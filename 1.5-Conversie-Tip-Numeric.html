@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="CSS/main-style.css">
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 1.5 Numeric-Conversie</title>
 </head>
 
@@ -31,7 +31,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaN.svg" alt="N" class="logo">
-          <h1>1.0 Tipuri numerice - Numeric Types</h1>
+          <h1>1.0 Tipuri numerice - Numeric Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -103,7 +103,7 @@
         </div>
       </div>
 
-<pre><code><span># Operații numerice.</span>
+      <pre><code><span># Operații numerice.</span>
 x1 = 7    <span># int</span>
 y1 = 4.5  <span># float</span> 
 rezultat_adunare = x1 + y1 <span># x este implicit convertit în float</span> 
@@ -120,13 +120,13 @@ rezultat_împărțire2 = x3 / y3
 print(rezultat_împărțire2, "/", type(rezultat_împărțire2)) <span>==> 2.0 / &lt;class 'float'&gt;</span> 
 </code></pre>
 
-    <div class="grid-container">
-      <p>Operații booleene și cu numere întregi: True este tratat ca 1, iar Fals ca 0 în operațiile numerice.</p>
+      <div class="grid-container">
+        <p>Operații booleene și cu numere întregi: True este tratat ca 1, iar Fals ca 0 în operațiile numerice.</p>
 
-      <p>Boolean and Integer Operations: True is treated as 1 and False as 0 in numeric operations.</p>
-    </div>
+        <p>Boolean and Integer Operations: True is treated as 1 and False as 0 in numeric operations.</p>
+      </div>
 
-<pre><code>este_activ = True
+      <pre><code>este_activ = True
 număr = 10
 total = este_activ + număr
 print(total)
@@ -143,7 +143,7 @@ print(type(total)) <span>==> 11 / &lt;class 'int'&gt;</span>
           incompatible. For instance, Python will not implicitly convert a number to a string for concatenation.</p>
       </div>
 
-<pre><code>text = "Adună cu : "
+      <pre><code>text = "Adună cu : "
 număr = 42
 try:
     adunate = text + număr
@@ -162,7 +162,7 @@ except TypeError:
           It prioritizes data integrity, converting to a "higher" data type to avoid loss.
           It is not performed for incompatible types, where explicit conversion is necessary.</p>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="ET">Conversie explicită (transformare de tip) - Explicit conversion (type casting)</h2>
@@ -177,20 +177,20 @@ except TypeError:
           value is of a specific type for an operation or to prevent unexpected behavior.</p>
       </div>
 
-<pre><code>int(x): Convertește x într-un număr întreg, trunchiind orice parte zecimală.
+      <pre><code>int(x): Convertește x într-un număr întreg, trunchiind orice parte zecimală.
 float(x): Convertește x într-un număr cu virgulă.
 boo(x): Convertește x într-o valoare booleană.
 complex(x): Convertește x într-un număr complex cu partea imaginară zero.
 </code></pre>
 
-<pre><code>int(x): Converts x to an integer, truncating any decimal part.
+      <pre><code>int(x): Converts x to an integer, truncating any decimal part.
 float(x): Converts x to a float.
 bool(x): Converts x to a boolean value.
 complex(x): Converts x to a complex number with an imaginary part of zero. 
 </code></pre>
 
 
-<pre><code><span># int(): Convertește o valoare într-un număr întreg.</span>
+      <pre><code><span># int(): Convertește o valoare într-un număr întreg.</span>
 şir = "123"
 conversie_la_întreg = int(şir) <span># Convertește șirul de caractere "123" în întreg 123</span>
 print(conversie_la_întreg, "/", type(conversie_la_întreg)) <span>==> 123 / &lt;class 'int'&gt;</span>
@@ -199,7 +199,7 @@ număr_trunchiat = int(număr_zecimal) <span># Convertește un număr cu virgul�
 print(număr_trunchiat, "/", type(număr_trunchiat)) <span>==> 3 / &lt;class 'int'&gt;</span>
 </code></pre>
 
-<pre><code><span># float(): Convertește o valoare într-un număr cu virgulă mobilă.</span>
+      <pre><code><span># float(): Convertește o valoare într-un număr cu virgulă mobilă.</span>
 şir2 = "3.141593"
 conversie_la_număr_zecimal = float(şir2) <span># Convertește șirul de caractere "3.141593" în float 3.141593</span>
 print(conversie_la_număr_zecimal, "/", type(conversie_la_număr_zecimal)) <span>==> 3.141593 / &lt;class 'float'&gt;</span>
@@ -208,7 +208,7 @@ număr_întreg_la_zecimal = float(număr_întreg) <span># Convertește întregul
 print(număr_întreg_la_zecimal, "/", type(număr_întreg_la_zecimal)) <span>==> 10.0 / &lt;class 'float'&gt;</span>
 </code></pre>
 
-<pre><code><span># bool(): Convertește o valoare într-o valoare booleană.</span>
+      <pre><code><span># bool(): Convertește o valoare într-o valoare booleană.</span>
 zero = 0
 boolean1 = bool(0) <span># Convertește întregul 0 în Fals</span>
 print(boolean1, "/", type(boolean1)) <span>==> False / &lt;class 'bool'&gt;</span>
@@ -250,7 +250,7 @@ print(boolean4, "/", type(boolean4)) <span>==> True / &lt;class 'bool'&gt;</span
           function or use string formatting methods.</p>
       </div>
 
-<pre><code><span># str() function (recomandat pentru concatenare simplă):</span>
+      <pre><code><span># str() function (recomandat pentru concatenare simplă):</span>
 text = "Vă salut spion faimos făra doi de zero: "
 număr = 7
 result = text + str(număr)
@@ -270,7 +270,7 @@ print(result)
 Rezultat pentru cele trei variante: Vă salut spion faimos făra doi de zero: 7
 </code></pre>
 
-<pre><code><span># try...except plus str() pentru Gestionarea erorilor</span>
+      <pre><code><span># try...except plus str() pentru Gestionarea erorilor</span>
 text = "Vă salut spion faimos făra doi de zero: "
 număr = 7
 try:
@@ -282,14 +282,15 @@ except TypeError:
 
       <p><b>Conversia la un număr complex: - Converting to a complex number:</b></p>
 
-    <div class="grid-container">
-      <p>Un singur argument numeric (întreg sau număr cu virgulă): Argumentul devine partea reală, iar partea
-        imaginară este setată la zero.</p>
-      <p>A single numeric argument (integer or float): The argument becomes the real part, and the imaginary part is set
-        to zero.</p>
-    </div>
+      <div class="grid-container">
+        <p>Un singur argument numeric (întreg sau număr cu virgulă): Argumentul devine partea reală, iar partea
+          imaginară este setată la zero.</p>
+        <p>A single numeric argument (integer or float): The argument becomes the real part, and the imaginary part is
+          set
+          to zero.</p>
+      </div>
 
-<pre><code>număr_real = 5
+      <pre><code>număr_real = 5
 complex_din_număr_întregi = complex(număr_real)
 print(complex_din_număr_întregi) <span>==> (5+0j)</span>
 
@@ -300,7 +301,7 @@ print(complex_din_număr_zecimal) <span>==> (2.04+0j)</span>
 
       <p>Două argumente numerice (parte reală și imaginară) - Two numeric arguments (real and imaginary parts).</p>
 
-<pre><code>parte_reală = 3
+      <pre><code>parte_reală = 3
 parte_imaginară = 5
 număr_complex = complex(parte_reală, parte_imaginară)
 print(număr_complex) <span>==> (3+5j)</span>
@@ -317,7 +318,7 @@ print(număr_complex) <span>==> (3+5j)</span>
       </div>
 
 
-<pre><code># Către un șir de caractere: Folosiți funcția str().
+      <pre><code># Către un șir de caractere: Folosiți funcția str().
 număr_complex = 11 + 5j
 complex_ca_șir = str(număr_complex)
 print(complex_ca_șir, "/", type(complex_ca_șir)) ==> (11+5j) / &lt;class 'str'&gt;
@@ -332,7 +333,7 @@ print(complex_ca_șir, "/", type(complex_ca_șir)) ==> (11+5j) / &lt;class 'str'
           first.</p>
       </div>
 
-<pre><code>număr_complex = 11 + 5j
+      <pre><code>număr_complex = 11 + 5j
 parte_reală = int(număr_complex.real)
 parte_imaginară = int(număr_complex.imag)
 print(parte_reală) <span>==> 11</span>
@@ -345,21 +346,22 @@ print(parte_imaginarăca_zecimală) <span>==> 5.0</span>
 </code></pre>
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
       </div>
     </div>
   </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+  <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 </body>
 
 </html>

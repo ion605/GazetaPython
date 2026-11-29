@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="CSS/main-style.css">
 
-    <link rel="icon" type="img/png" href="images/logo-title.png">
+    <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 2.3 Searcing and Checking</title>
 </head>
 
@@ -31,7 +31,7 @@
             <div class="titlu-1-0">
                 <div class="grid-cell">
                     <img src="images/literaT.svg" alt="T" class="logo">
-                    <h1>2.0 Tipuri Text-Text Type</h1>
+                    <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
                 </div>
             </div>
 
@@ -136,7 +136,7 @@
                 </div>
             </div>
 
-<pre><code>șir = "Salut, Lume!"
+            <pre><code>șir = "Salut, Lume!"
 rezultat_1 = șir.endswith("Lume!")
 rezultat_2 = șir.endswith("lume!") <span># Sensibilitate la majuscule/minuscule</span>
 
@@ -144,7 +144,7 @@ print(f"Se termină cu 'Lume!': {rezultat_1}") <span>==> True</span>
 print(f"Se termină cu 'lume!': {rezultat_2}") <span>==> False</span>
 </code></pre>
 
-<pre><code><span># parametrii de început și de sfârșit</span>
+            <pre><code><span># parametrii de început și de sfârșit</span>
 text = "Python Programare"
 rezultat1 = text.endswith("gram", 7, 14) <span># Verifică "Program"</span>
 rezultat2 = text.endswith("mare", 7) <span># Verifică de la indexul 7 până la sfârșit</span>
@@ -153,13 +153,13 @@ print(f"Se termină cu 'gram' în subșirul {text[7: 14]}: {rezultat1}")   <span
 print(f"Se termină cu 'mare' în subșirul de la indexul 7: {rezultat2}") <span>==> True</span>
 </code></pre>
 
-<pre><code><span># sufixe multiple (tuplu)</span>
+            <pre><code><span># sufixe multiple (tuplu)</span>
 nume_fișier = "imagine.png"
 rezultat = nume_fișier.endswith((".jpg", ".gif", ".png"))
 
 print(f"Se termină cu oricare dintre extensiile de imagine: {rezultat}") <span>==> True</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="SW">.startswith(prefix[, start[, end]])</h2>
 
@@ -217,7 +217,7 @@ print(f"Se termină cu oricare dintre extensiile de imagine: {rezultat}") <span>
                 </div>
             </div>
 
-<pre><code>șir = "Salut, lume Python!"
+            <pre><code>șir = "Salut, lume Python!"
 
 <span># Verifică dacă șirul începe cu un singur prefix</span>
 print(șir.startswith("Salut")) <span>==> True</span>
@@ -230,7 +230,7 @@ print(șir.startswith(("Salve", "Salut"))) <span>==> True</span>
 print(șir.startswith("lume", 7, 12))    <span># True (verifică lume în lume)</span>
 print(șir.startswith("lume", 0, 5))     <span># False (verifică Salut în Salut)</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="AN">.isalnum()</h2>
 
@@ -274,14 +274,14 @@ print(șir.startswith("lume", 0, 5))     <span># False (verifică Salut în Salu
                 </div>
             </div>
 
-<pre><code>print("Python3".isalnum())
+            <pre><code>print("Python3".isalnum())
 print("Salut Lume".isalnum()) <span># Fals (din cauza spațiului)</span>
 print("12345".isalnum()) 
 print("abc".isalnum())
 print("!@#".isalnum())        <span># Fals (din cauza caracterelor speciale)</span>
 print("".isalnum())           <span># Fals (șir gol)</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="AL">.isalpha()</h2>
@@ -306,7 +306,7 @@ print("".isalnum())           <span># Fals (șir gol)</span>
                     symbols, or whitespace) or if the string is empty.</p>
             </div>
 
-<pre><code><span># Șir de caractere doar cu caractere alfabetice</span>
+            <pre><code><span># Șir de caractere doar cu caractere alfabetice</span>
 şir1 = "SalutLume"
 print(şir1.isalpha()) <span># Adevărat</span>
 
@@ -330,7 +330,7 @@ print(şir5.isalpha()) <span># Fals</span>
 şir6 = "résumé"
 print(şir6.isalpha()) <span># Adevărat</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="AS">.isascii()</h2>
 
@@ -369,7 +369,7 @@ print(şir6.isalpha()) <span># Adevărat</span>
                 </div>
             </div>
 
-<pre><code><span># Exemplu de isascii() care returnează True</span>
+            <pre><code><span># Exemplu de isascii() care returnează True</span>
 şir_1 = "Salut, lume!"
 print(f"'{şir_1}'.isascii(): {şir_1.isascii()}") <span>==> True</span>
 
@@ -385,7 +385,7 @@ print(f"'{şir_3}'.isascii(): {şir_3.isascii()}") <span>==> True</span>
 şir_4 = "Linia1\nLinia2\tTabbed"
 print(f"'{şir_4}'.isascii(): {şir_4.isascii()}") <span>==> True</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="DL">.isdecimal()</h2>
@@ -452,7 +452,7 @@ print(f"'{şir_4}'.isascii(): {şir_4.isascii()}") <span>==> True</span>
                 </div>
             </div>
 
-<pre><code>s1 = "12345"
+            <pre><code>s1 = "12345"
 print(s1.isdecimal()) <span>==> True</span>
 
 s2 = "123.45"
@@ -467,7 +467,7 @@ print(s4.isdecimal()) <span>==> False</span>
 s5 = "123 456"
 print(s5.isdecimal()) <span>==> False</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="DT">.isdigit()</h2>
@@ -514,7 +514,7 @@ print(s5.isdecimal()) <span>==> False</span>
                 </div>
             </div>
 
-<pre><code><span># True deoarece toate caracterele sunt cifre</span>
+            <pre><code><span># True deoarece toate caracterele sunt cifre</span>
 șir1 = "12345"
 print(șir1.isdigit())
 
@@ -542,7 +542,7 @@ print(șir6.isdigit())
 print(șir7.isdigit())
 print(șir8.isdigit())
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="DF">.isidentifier()</h2>
 
@@ -591,7 +591,7 @@ print(șir8.isdigit())
                 </div>
             </div>
 
-<pre><code><span># Identificatori valizi</span>
+            <pre><code><span># Identificatori valizi</span>
 print("variabila_mea".isidentifier()) <span># True</span>
 print("Numere123".isidentifier()) <span># True</span>
 print("_privat".isidentifier()) <span># True</span>
@@ -640,14 +640,14 @@ print("variabila mea".isidentifier()) <span># Fals (conține un spațiu)</span>
                 </dl>
             </div>
 
-<pre><code>import keyword
+            <pre><code>import keyword
 
 print(keyword.iskeyword('if'))            <span>==> True</span>
 print(keyword.iskeyword('variabila_mea')) <span>==> False</span>
 print(keyword.iskeyword('None'))          <span>==> True</span>
 print(keyword.iskeyword('none'))          <span>==> False</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="LR">.islower()</h2>
@@ -707,7 +707,7 @@ print(keyword.iskeyword('none'))          <span>==> False</span>
             </div>
 
 
-<pre><code><span># True deoarece toate caracterele sunt scrise cu minuscule</span>
+            <pre><code><span># True deoarece toate caracterele sunt scrise cu minuscule</span>
 print("salut lume!".islower())
 
 <span># False deoarece 'S' este majusculă</span>
@@ -722,7 +722,7 @@ print("123!@#".islower())
 <span># False deoarece șirul este gol</span>
 print("".islower())
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="UR">.isupper()</h2>
 
@@ -797,7 +797,7 @@ print("".islower())
                 </div>
             </div>
 
-<pre><code><span># Returnează True deoarece toate caracterele sunt scrise cu majuscule</span>
+            <pre><code><span># Returnează True deoarece toate caracterele sunt scrise cu majuscule</span>
 print("SALUT".isupper())
 
 <span># Returnează False din cauza literei "a" minusculă</span>
@@ -812,7 +812,7 @@ print("123!".isupper())
 <span># Returnează False pentru un șir gol</span>
 print("".isupper())
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="NC">.isnumeric()</h2>
 
@@ -867,7 +867,7 @@ print("".isupper())
                 </div>
             </div>
 
-<pre><code><span># True</span>
+            <pre><code><span># True</span>
 print("123".isnumeric())
 print("½".isnumeric())
 print("²".isnumeric())
@@ -879,7 +879,7 @@ print("1 2 3".isnumeric())
 print("".isnumeric())
 print("-123".isnumeric())
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="PE">.isprintable()</h2>
@@ -931,7 +931,7 @@ print("-123".isnumeric())
                 </div>
             </div>
 
-<pre><code><span># Șir de caractere doar cu caractere imprimabile</span>
+            <pre><code><span># Șir de caractere doar cu caractere imprimabile</span>
 s1 = "Salut, lume!"
 print(s1.isprintable())  <span>==> True</span>
 
@@ -947,7 +947,7 @@ print(s3.isprintable())  <span>==> True</span>
 s4 = "Salut\tlume!"
 print(s4.isprintable())  <span>==> False</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="SE">.isspace()</h2>
 
@@ -1035,7 +1035,7 @@ print(s4.isprintable())  <span>==> False</span>
                 </div>
             </div>
 
-<pre><code>șir1 = " "
+            <pre><code>șir1 = " "
 șir2 = " Salut, lume "
 șir3 = "\t\n"
 șir4 = ""
@@ -1088,7 +1088,7 @@ print(f"'{șir5}'.este spațiu: {șir5.isspace()}") <span>==> True</span>
                     </dl>
                 </div>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="TE">.istitle()</h2>
 
@@ -1129,7 +1129,7 @@ print(f"'{șir5}'.este spațiu: {șir5.isspace()}") <span>==> True</span>
                 </div>
             </div>
 
-<pre><code>print("Salut Lume".istitle()) <span># True</span>
+            <pre><code>print("Salut Lume".istitle()) <span># True</span>
 print("Salut lume".istitle()) <span># Fals (deoarece 'lume' nu este scris cu majuscule)</span>
 print("Python Este Distractiv".istitle()) <span># True</span>
 print("Python este Distractiv".istitle()) <span># Fals (deoarece 'este' nu este scris cu majuscule)</span>
@@ -1138,13 +1138,15 @@ print("UN ALT EXEMPLU".istitle()) <span># Fals (toate majusculele, nu doar prima
 print("".istitle()) <span># Fals (șir gol)</span>
 </code></pre>
 
-      <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+            <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style
+                sheet</p>
+            <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru
+                style sheet</p>
 
 
             <div class="footer footer-link">
                 <footer>
-                    &copy; <span id="year-picior"></span> Gazeta Python.
+                    &copy; <span id="current-year"></span> Gazeta Python.
                     <address><a href="https://gazetapython.wordpress.com/" target="_blank"
                             rel="noopener">www.gazetapython.com</a>
                     </address>
@@ -1155,7 +1157,7 @@ print("".istitle()) <span># Fals (șir gol)</span>
     <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
     <script src="JS/treileaGreeting.js"></script>
-    <script src="JS/update-year.js"></script>
+    <script src="JS/script.js"></script>
 
 </body>
 

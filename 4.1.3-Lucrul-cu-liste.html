@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="CSS/main-style.css">
 
 
-    <link rel="icon" type="img/png" href="images/logo-title.png">
+    <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 4.1.3 Lucru cu liste</title>
 </head>
 
@@ -20,10 +20,10 @@
                 <img src="images/logo-menu.svg" alt="Gazeta Python">
                 <nav>
                     <ul>
-                      <li><a href="index.html" target="_blank" rel="noopener">Cuprins</a></li>
-                      <li><a href="stiri.html" target="_blank" rel="noopener">Știri</a></li>
-                      <li><a href="despre.html" target="_blank" rel="noopener">Despre</a></li>
-                      <li><a href="donare.html" target="_blank" rel="noopener">Donație</a></li>
+                        <li><a href="index.html" target="_blank" rel="noopener">Cuprins</a></li>
+                        <li><a href="stiri.html" target="_blank" rel="noopener">Știri</a></li>
+                        <li><a href="despre.html" target="_blank" rel="noopener">Despre</a></li>
+                        <li><a href="donare.html" target="_blank" rel="noopener">Donație</a></li>
                     </ul>
                 </nav>
             </div>
@@ -33,7 +33,8 @@
             <div class="titlu-1-0">
                 <div class="grid-cell">
                     <img src="images/literaS.svg" alt="S" class="logo">
-                    <h1>4.0 Tipuri secvență - Sequence Types</h1>
+                    <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Dark
+                        Mode</button>
                 </div>
             </div>
 
@@ -125,7 +126,7 @@
 
             <h3 id="LMA">Inițializare directă - Direct Initialization</h3>
 
-<pre><code><span># Listă 2D (matrice)</span>
+            <pre><code><span># Listă 2D (matrice)</span>
 listă_nivel_2d = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 
 <span># Listă 3D (cub)</span>
@@ -134,7 +135,7 @@ listă_nivel_3d = [[[1, 2], [3, 4]], [[5, 6], [7, 8]]]
 
             <h3 id="LMB">Creare dinamică folosind bucle - Dynamic Creation with Loops</h3>
 
-<pre><code>matrice = []
+            <pre><code>matrice = []
 rânduri = 3
 coloane = 2
 
@@ -147,7 +148,7 @@ for r in range(rânduri):
 matrice <span>==> [[6, 6], [6, 6], [6, 6]]</span>
 </code></pre>
 
-<pre><code>matrice = []
+            <pre><code>matrice = []
 for rând in range(5):
     matrice.append([])
     for _ in range(5):
@@ -171,7 +172,7 @@ matrice <span>==>
                     when initializing with default values or based on a pattern.</p>
             </div>
 
-<pre><code><span># Creează o matrice 3x3 inițializată cu zerouri</span>
+            <pre><code><span># Creează o matrice 3x3 inițializată cu zerouri</span>
 [[0 for _ in range(3)] for _ in range(3)] <span>==> [[0, 0, 0], [0, 0, 0], [0, 0, 0]]</span>
 
 <span># Creează o matrice 2x4 cu valori incrementale</span>
@@ -180,7 +181,7 @@ matrice <span>==>
 
             <p>Dimensiuni superioare (3D și dincolo de acesta) - Higher Dimensions (3D and Beyond)</p>
 
-<pre><code><span># O listă 3D de dimensiuni 2x3x4 (2 nivele, 3 rânduri, 4 coloane) completată cu zerouri</span>
+            <pre><code><span># O listă 3D de dimensiuni 2x3x4 (2 nivele, 3 rânduri, 4 coloane) completată cu zerouri</span>
 nivele = 2
 rânduri = 3
 coloane = 4
@@ -196,7 +197,7 @@ listă_3d <span>==>
             <h3 id="LMD">Adăugare pentru a crea liste dinamice multidimensionale - Appending to Create Dynamic
                 Multidimensional Lists</h3>
 
-<pre><code>listă_dinamică_2d = []
+            <pre><code>listă_dinamică_2d = []
 listă_dinamică_2d.append([10, 20])
 listă_dinamică_2d.append([30, 40])
 print(listă_dinamică_2d) <span>==> [[10, 20], [30, 40]]</span>
@@ -238,7 +239,7 @@ print(listă_dinamică_2d) <span>==> [[10, 20], [30, 40]]</span>
                 </dl>
             </div>
 
-<pre><code>import numpy as np
+            <pre><code>import numpy as np
 
 <span># Crearea unui tablou bidimensional (matrice: 2 linii, 2 coloane)</span>
 matrice_2d = np.array([[1, 2], [4, 5]])
@@ -257,7 +258,7 @@ print("3D Array Shape:", matrice_3d.shape)
 <span>==> 3D Array Shape: (2, 2, 2)</span>
 </code></pre>
 
-<pre><code>import numpy as np
+            <pre><code>import numpy as np
 
 <span># Creați un tablou 2D folosind NumPy</span>
 numpy_array = np.array([[1, 2], [3, 4]])
@@ -309,7 +310,7 @@ print(reorganizează_array)
                     a single, one-dimensional list. Several methods can achieve this.</p>
             </div>
 
-<pre><code><span># Pentru o listă 2D simplă (o listă de liste)</span>
+            <pre><code><span># Pentru o listă 2D simplă (o listă de liste)</span>
 matrice = [[8, 7, 6], [5, 4], [3, 2, 1]
 
 <span># o expresie de generare a unei liste (comprehension)</span>
@@ -319,7 +320,7 @@ aplatizat.reverse()
 print(aplatizat) <span>==> [1, 2, 3, 4, 5, 6, 7, 8]</span>
 </code></pre>
 
-<pre><code><span># generator recursiv cu yield</span>
+            <pre><code><span># generator recursiv cu yield</span>
 def aplatiza(listă):
     for element in listă:
         if isinstance(element, list):
@@ -333,7 +334,7 @@ aplatizat = list(aplatiza(listă_imbricată))
 print(aplatizat) <span>==> [1, 2, 3, 4, 5, 6, 7]</span>
 </code></pre>
 
-<pre><code><span># for loop și extend()</span>
+            <pre><code><span># for loop și extend()</span>
 listă_imbricată = [[1, 2], [3, 4, 5], [6]]
 listă_aplatizată = []
 for sublistă in listă_imbricată:
@@ -342,7 +343,7 @@ for sublistă in listă_imbricată:
 print(listă_aplatizată) <span>==> [1, 2, 3, 4, 5, 6]</span>
 </code></pre>
 
-<pre><code><span># aplatizare și extindere</span>
+            <pre><code><span># aplatizare și extindere</span>
 def aplatizare_extindere(liste_imbricate):
     listă_plată = []
     for rând in liste_imbricate:
@@ -359,7 +360,7 @@ aplatizare_extindere(matrice)
 <span>==> [9, 3, 8, 3, 4, 5, 2, 8, 6, 4, 3, 1, 1, 0, 4, 5]</span>
 </code></pre>
 
-<pre><code><span># aplatizare și concatenare</span>
+            <pre><code><span># aplatizare și concatenare</span>
 def aplatizare_concatenare(liste_imbricate):
     listă_imbricată = []
     for rând in liste_imbricate:
@@ -399,7 +400,7 @@ aplatizare_concatenare(matrice)
                 </dl>
             </div>
 
-<pre><code>from functools import reduce
+            <pre><code>from functools import reduce
 
 listă_imbricată = [[1, 2, 3], [4, 5], [6, 7]]
 listă = reduce(lambda x, y: x + y, listă_imbricată)
@@ -446,7 +447,7 @@ print(listă) <span>==> [1, 2, 3, 4, 5, 6, 7]</span>
                 </dl>
             </div>
 
-<pre><code>from functools import reduce
+            <pre><code>from functools import reduce
 from operator import iconcat
 
 listă_imbricată = [[1, 2, 3], [4, 5], [6, 7]]
@@ -488,7 +489,7 @@ print(listă) <span>==> [1, 2, 3, 4, 5, 6, 7]</span>
                 </dl>
             </div>
 
-<pre><code>import itertools
+            <pre><code>import itertools
 
 <span># Despachetează lista imbricată</span>
 listă_imbricată = [[1, 2], [3, 4, 5], [6]]
@@ -516,16 +517,16 @@ print(aplatizat) <span>==> [1, 2, 3, 4]</span>
                 </dl>
             </div>
 
-<pre><code>listă_imbricată = [[1, 2], [3, 4, 5], [6]]
+            <pre><code>listă_imbricată = [[1, 2], [3, 4, 5], [6]]
 listă_aplatizată = sum(listă_imbricată, [])
 print(listă_aplatizată) <span>==> [1, 2, 3, 4, 5, 6]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="ALA">Performanță la aplatizarea listelor - Performance While Flattening Lists</h2>
 
-<pre><code>from functools import reduce
+            <pre><code>from functools import reduce
 from itertools import chain
 from operator import add, concat, iconcat
 
@@ -633,7 +634,7 @@ aplatizare_reducere_adăugare()..........3357.71 ms</span>
                     list using .tolist(). The primary method for flattening a NumPy array is flatten().</p>
             </div>
 
-<pre><code>import numpy as np
+            <pre><code>import numpy as np
 
 <span># Creați o listă multidimensională</span>
 liste_imbricate =  [[0, 3, 2, 3],[3, 5, 2, 6],[8, 4, 3, 1]]
@@ -662,7 +663,7 @@ print(type(matrice_aplatizată)) <span>==> &lt;class 'numpy.ndarray'></span>
                 </dl>
             </div>
 
-<pre><code>import numpy as np
+            <pre><code>import numpy as np
 
 <span># Creați o listă multidimensională</span>
 liste_imbricate =  [[0, 3, 2, 3],[3, 5, 2, 6],[8, 4, 3, 1]]
@@ -675,7 +676,7 @@ print(listă_aplatizată)  <span>==> [0, 3, 2, 3, 3, 5, 2, 6, 8, 4, 3, 1]</span>
 print(type(listă_aplatizată)) <span>==> &lt;class 'list'></span>
 </code></pre>
 
-<pre><code>import numpy as np
+            <pre><code>import numpy as np
 
 matrice = np.array([[1, 2], [3, 4]])
 aplatizat = matrice.flatten().tolist()
@@ -724,7 +725,7 @@ print(aplatizat, "-", type(aplatizat)) <span>==> [1, 2, 3, 4] - &lt;class 'list'
                         used to combine them, followed by ravel() to flatten the result.</dd>
                 </dl>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="LB">Împărțirea listelor în bucăți - Splitting Lists Into Chunks</h2>
@@ -751,7 +752,7 @@ print(aplatizat, "-", type(aplatizat)) <span>==> [1, 2, 3, 4] - &lt;class 'list'
                 </dl>
             </div>
 
-<pre><code>def listă_bucăți(listă, dim_bucății):
+            <pre><code>def listă_bucăți(listă, dim_bucății):
     """Generează bucăți succesive de dimensiunea n din listă."""
     for i in range(0, len(listă), dim_bucății):
         yield listă[i: i + dim_bucății]
@@ -775,7 +776,7 @@ print(bucăți) <span>==> [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10]]</span>
                 </dl>
             </div>
 
-<pre><code>def listă_în_bucăți(intrare, dim_bucăți):
+            <pre><code>def listă_în_bucăți(intrare, dim_bucăți):
     """
     Împarte o listă în blocuri de dimensiune fixă.
 
@@ -847,7 +848,7 @@ print(blocuri_rezultate) <span>==> [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10]]</span
                 </dl>
             </div>
 
-<pre><code>lista_mea = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+            <pre><code>lista_mea = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 mărimea_bucății = 3
 bucăți = [lista_mea[i: i + mărimea_bucății] for i in range(0, len(lista_mea), mărimea_bucății)]
 print(bucăți)  <span>==> [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10]]</span>
@@ -875,7 +876,7 @@ print(bucăți)  <span>==> [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10]]</span>
                 </ul>
             </div>
 
-<pre><code>from more_itertools import chunked
+            <pre><code>from more_itertools import chunked
 
 numere = [1, 2, 3, 4, 5, 6, 7, 8]
 
@@ -888,7 +889,7 @@ for lot in chunked(numere, 3):
 [7, 8]</span>
 </code></pre>
 
-<pre><code>
+            <pre><code>
 from more_itertools import chunked as loturi
 
 try:
@@ -928,7 +929,7 @@ print(list(rezultat)) <span>==> [(1, 2, 3), (4, 5, 6), (7, 8, 9), (10,)]</span>
                     This forces Python to raise a ValueError if the data cannot be divided perfectly.</p>
             </div>
 
-<pre><code>from more_itertools import chunked
+            <pre><code>from more_itertools import chunked
 
 numere = [1, 2, 3, 4, 5]
 
@@ -951,7 +952,7 @@ except ValueError as e:
                     minimize RAM usage.</p>
             </div>
 
-<pre><code>from more_itertools import ichunked
+            <pre><code>from more_itertools import ichunked
 
 <span># Returnează sub-iteratori în loc de liste</span>
 for iterator_de_loturi in ichunked(range(1000000), 1000):
@@ -975,7 +976,7 @@ for iterator_de_loturi in ichunked(range(1000000), 1000):
                 </dl>
             </div>
 
-<pre><code>from itertools import batched
+            <pre><code>from itertools import batched
 
 lista_mea = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 mărimea_bucății = 3
@@ -997,7 +998,7 @@ print(bucăți) <span>==> [(1, 2, 3), (4, 5, 6), (7, 8, 9), (10,)]</span>
                 </dl>
             </div>
 
-<pre><code>import numpy as np
+            <pre><code>import numpy as np
 
 matrice = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
 num_bucăți = 3
@@ -1009,7 +1010,7 @@ print(bucăți)
 print([list(bucată) for bucată in bucăți])
 <span>==> [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10]]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="SC">Utilizarea unei liste ca stivă sau coadă - Using a List as a Stack or Queue</h2>
             <div class="grid-container">
@@ -1034,7 +1035,7 @@ print([list(bucată) for bucată in bucăți])
                 </dl>
             </div>
 
-<pre><code>stivă = []
+            <pre><code>stivă = []
 stivă.append(10)
 stivă.append(20)
 print(stivă) <span>==> [10, 20]</span>
@@ -1048,7 +1049,7 @@ print(stivă) <span>==> [10, 20]</span>
                     added (the top of the stack).</p>
             </div>
 
-<pre><code>stivă = [10, 20]
+            <pre><code>stivă = [10, 20]
 element_extras = stivă.pop() <span># Extrage 20</span>
 <span># Ieșire: 20</span>
 print(element_extras) <span>==> 20</span>
@@ -1069,7 +1070,7 @@ print(stivă)  <span>==> [10]</span>
                 </dl>
             </div>
 
-<pre><code>queue = []
+            <pre><code>queue = []
 queue.append('A') <span># Pune 'A' în coadă</span>
 queue.append('B') <span># Pune 'B' în coadă</span>
 print(queue)  <span>==> ['A', 'B']</span>
@@ -1083,7 +1084,7 @@ print(queue)  <span>==> ['A', 'B']</span>
                     the list (the front of the queue).</p>
             </div>
 
-<pre><code>coadă = ['A', 'B']
+            <pre><code>coadă = ['A', 'B']
 
 element_de_scos = coadă.pop(0) <span># Scoate 'A' din coadă</span>
 
@@ -1203,14 +1204,16 @@ print(coadă)  <span>==> ['B']</span>
                     rel="noopener">official Python documentation</a></p>
 
 
-      <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+            <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style
+                sheet</p>
+            <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru
+                style sheet</p>
 
 
 
             <div class="footer footer-link">
                 <footer>
-                    &copy; <span id="year-picior"></span> Gazeta Python.
+                    &copy; <span id="current-year"></span> Gazeta Python.
                     <address><a href="https://gazetapython.wordpress.com/" target="_blank"
                             rel="noopener">www.gazetapython.com</a></address>
                 </footer>
@@ -1220,7 +1223,7 @@ print(coadă)  <span>==> ['B']</span>
     <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
     <script src="JS/treileaGreeting.js"></script>
-    <script src="JS/update-year.js"></script>
+    <script src="JS/script.js"></script>
 
 </body>
 

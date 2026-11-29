@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="CSS/main-style.css">
 
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 2.1 Text-Create-String</title>
 </head>
 
@@ -33,7 +33,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaT.svg" alt="T" class="logo">
-          <h1>2.0 Tipuri Text-Text Type</h1>
+          <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -87,7 +87,7 @@
       </div>
 
 
-<pre><code><span># Ghilimele simple</span>
+      <pre><code><span># Ghilimele simple</span>
 şir_simplu = 'Salut, lume!'
 print(şir_simplu)
 
@@ -138,17 +138,17 @@ print(şir_simple_triple)
             well as emojis.</dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="CR">Constructor str() - str() Constructor</h2>
 
-    <div class="grid-container">
-      <p>Puteți converti alte tipuri de date în șiruri de caractere folosind funcția str() încorporată.</p>
+      <div class="grid-container">
+        <p>Puteți converti alte tipuri de date în șiruri de caractere folosind funcția str() încorporată.</p>
 
-      <p>You can convert other data types into strings using the built-in str() function.</p>
-    </div>
+        <p>You can convert other data types into strings using the built-in str() function.</p>
+      </div>
 
-<pre><code>număr = 123
+      <pre><code>număr = 123
 număr_ca_șir = str(123)   
 print(număr_ca_șir)       <span>==> 123</span>
 print(type(număr_ca_șir)) <span>==> &lt;class 'str'&gt;</span>
@@ -181,7 +181,7 @@ listă = [1, 2, 3]
             directly. Any operation that appears to modify a string actually creates a new string.</dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="MS">Metoda str() - str() Method</h2>
 
@@ -221,7 +221,7 @@ listă = [1, 2, 3]
       </div>
 
 
-<pre><code>class Carte:
+      <pre><code>class Carte:
     def __init__(self, titlul, autorul, anul):
         self.titlul = titlul
         self.autorul = autorul
@@ -251,7 +251,7 @@ print(str(cartea)) <span>==> 'Baltagul' de Mihail Sadoveanu (1930)</span>
             __repr__ will be used as a fallback when print() or str() is called.</dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="MR">Metoda repr() - repr() Method</h2>
 
@@ -302,7 +302,7 @@ print(str(cartea)) <span>==> 'Baltagul' de Mihail Sadoveanu (1930)</span>
         </dl>
       </div>
 
-<pre><code>class Punct:
+      <pre><code>class Punct:
     def __init__(self, x, y):
         self.x = x
         self.y = y
@@ -351,7 +351,7 @@ print(repr(p)) <span>==> Punctul cardinal(x=LONGITUDINE, y=LATITUDINE)</span>
         Consider a custom Pasăre class with both __repr__() and __str__() methods.
       </p>
 
-<pre><code>class Pasăre:
+      <pre><code>class Pasăre:
     def __init__(self, nume, vârstă):
         self.nume = nume
         self.vârstă = vârstă
@@ -410,7 +410,7 @@ print(f"{papagal} - apelat fără 'repr' sau 'str'") <span>==> Zeli are vârsta 
         </dl>
       </div>
 
-<pre><code>class Pasăre:
+      <pre><code>class Pasăre:
     def __init__(self, nume, vârstă):
         self.nume = nume
         self.vârstă = vârstă
@@ -427,7 +427,7 @@ papagal = Pasăre("Zeli", 5)
 print(f"{papagal} - apelat fără 'repr' sau 'str'") <span>==> Papagal('Zeli', 5) - apelat fără 'repr' sau 'str'</span>
 print(f"{str(papagal)} - apelat cu 'str'")         <span>==> Papagal('Zeli', 5) - apelat cu 'str'</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="SR">str() și repr() funcții încorporate - str() and repr() built-in functions</h2>
 
@@ -460,7 +460,7 @@ print(f"{str(papagal)} - apelat cu 'str'")         <span>==> Papagal('Zeli', 5) 
         </dl>
       </div>
 
-<pre><code>class ClasăStrig:
+      <pre><code>class ClasăStrig:
     def __init__(self, valoare):
         self.valoare = valoare
 
@@ -492,7 +492,7 @@ print(str(obct))      <span>==> Un obiect StrigClass cu valoare: 10</span>
         </dl>
       </div>
 
-<pre><code>class ClasăRepr:
+      <pre><code>class ClasăRepr:
     def __init__(self, valoare):
         self.valoare = valoare
 
@@ -537,7 +537,7 @@ print(repr(obct))    <span>==> ClasăRepr(valoare=10)</span>
       <p>Să creăm o clasă personalizată care implementează atât __str__(), cât și __repr__().<br>
         Let's create a custom class that implements both __str__() and __repr__().</p>
 
-<pre><code>class Angajat:
+      <pre><code>class Angajat:
     def __init__(self, nume, funcția):
         self.nume = nume
         self.funcția = funcția
@@ -557,7 +557,7 @@ ion = Angajat("Ion Barb", "poziția")
       <p>Funcția str() și funcția print(), care apelează str(), vor utiliza șirul de caractere lizibil de către om.<br>
         The str() function and the print() function, which calls str(), will use the human-readable string.</p>
 
-<pre><code><span># Folosind print()</span>
+      <pre><code><span># Folosind print()</span>
 print(ion)         <span>==> Eu sunt Ion Barb şi am poziția programator.</span>
 
 <span># Folosind str()</span>   
@@ -568,7 +568,7 @@ print(str(ion))    <span>==> Eu sunt Ion Barb şi am poziția programator.</span
         dezvoltatori.<br>
         repr() function (if you type the variable name) will use the developer-friendly string.</p>
 
-<pre><code><span># Folosind repr()</span>
+      <pre><code><span># Folosind repr()</span>
 repr(ion)         <span>==> "Angajat('Ion Barb', poziția)"</span>
 </code></pre>
 
@@ -594,7 +594,7 @@ repr(ion)         <span>==> "Angajat('Ion Barb', poziția)"</span>
             that object. </dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="SE">Secvențe de evadare în șirurile literale - Escape sequences in string literals</h2>
 
@@ -608,7 +608,7 @@ repr(ion)         <span>==> "Angajat('Ion Barb', poziția)"</span>
           initiated by a backslash (\) followed by one or more characters.</p>
       </div>
 
-<pre><code>\n: Reprezintă un caracter de linie nouă (se mută la o linie nouă).
+      <pre><code>\n: Reprezintă un caracter de linie nouă (se mută la o linie nouă).
 \n: Represents a newline character (moves to a new line).
 
 print("Prima linie\nA doua linie")
@@ -630,17 +630,17 @@ print('\'neața! dom\'le') <span>==> 'neața! dom'le</span>
 \": Represents a double quote within a double-quoted string.
 </code></pre>
 
-<pre><code>print("Mi-a spus, \"mâine să vii la întâlnire\".") <span>==> Mi-a spus, "mâine să vii la întâlnire".</span>
+      <pre><code>print("Mi-a spus, \"mâine să vii la întâlnire\".") <span>==> Mi-a spus, "mâine să vii la întâlnire".</span>
 </code></pre>
 
-<pre><code>\\: Reprezintă un caracter oblic inversat literal.
+      <pre><code>\\: Reprezintă un caracter oblic inversat literal.
 \\: Represents a literal backslash character.
 </code></pre>
 
-<pre><code>print("C:\\Users\\Username") <span>==> C:\Users\Username</span>
+      <pre><code>print("C:\\Users\\Username") <span>==> C:\Users\Username</span>
 </code></pre>
 
-<pre><code>\b: Represents a backspace character (șterge caracterul precedent).
+      <pre><code>\b: Represents a backspace character (șterge caracterul precedent).
   
 \r: Represents a carriage return character (mută cursorul la începutul liniei).
 
@@ -657,7 +657,7 @@ print('\'neața! dom\'le') <span>==> 'neața! dom'le</span>
 \xdd: Represents a character by its hexadecimal value dd.
 </code></pre>
 
-<pre><code>print("\x41")           <span>==> A</span>
+      <pre><code>print("\x41")           <span>==> A</span>
 print("\N{snake}")      <span>==> 🐍</span>
 print(len("\N{snake}")) <span>==> 1</span>
 print(len("🐍"))        <span>==> 1</span>
@@ -682,20 +682,21 @@ print("\N{pig}")        <span>==> 🐖</span>
         </dl>
       </div>
 
-<pre><code>cale = r"C:\Utilizatori\Documente\fișier.txt" <span>==> C:\Utilizatori\Documente\fișier.txt</span>
+      <pre><code>cale = r"C:\Utilizatori\Documente\fișier.txt" <span>==> C:\Utilizatori\Documente\fișier.txt</span>
 print(cale)
 </code></pre>
 
       <p>Nu interpretează \U, \D, or \f ca secvenţe escape</p>
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -705,7 +706,7 @@ print(cale)
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 </body>
 
 </html>

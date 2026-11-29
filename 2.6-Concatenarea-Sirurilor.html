@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="CSS/main-style.css">
 
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 2.6 Strings concatenation</title>
 </head>
 
@@ -32,7 +32,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaT.svg" alt="T" class="logo">
-          <h1>2.0 Tipuri Text-Text Type</h1>
+          <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -120,7 +120,7 @@
         </tr>
       </table>
 
-<pre><code><span># O bară oblică inversată la sfârșitul unei linii fizice</span>
+      <pre><code><span># O bară oblică inversată la sfârșitul unei linii fizice</span>
 şir_lung1 = "concatenare operatorul + pentru a uni șiruri de caractere. "\
              "repetiție operatorul * pentru a repeta un șir de caractere. "\
              "len() returnează numărul de caractere. "\
@@ -130,7 +130,7 @@ print(şir_lung1)
 <span>==> concatenare operatorul + pentru a uni șiruri de caractere. repetiție operatorul * pentru a repeta un șir de caractere. len() returnează numărul de caractere. conversie de majuscule/minuscule .lower(), .upper(), .title(), capitalize(). .find() returnează indexul unui subșir sau -1 dacă nu este găsit.</span>
 </code></pre>
 
-<pre><code><span># introduceți un șir lung pe mai multe linii între paranteze.</span>
+      <pre><code><span># introduceți un șir lung pe mai multe linii între paranteze.</span>
 şir_lung2 = (
     ".replace() returnează un șir nou cu toate aparițiile unui subșir înlocuit. "
     ".split() creează o listă de subșiruri pe baza unui separator. "
@@ -141,14 +141,14 @@ print(şir_lung2)
 <span>==> .replace() returnează un șir nou cu toate aparițiile unui subșir înlocuit. .split() creează o listă de subșiruri pe baza unui separator. .join() concatenează o listă de șiruri de caractere într-un singur șir. .strip(), .lstrip() sau .rstrip() pentru a elimina spațiile albe.</span>
 </code></pre>
 
-<pre><code><span># ghilimele duble și apostrofuri în același șir de caractere</span>
+      <pre><code><span># ghilimele duble și apostrofuri în același șir de caractere</span>
 urare = (
     "'neața' dom'le profesor "    <span># Șir de caractere cu apostrofuri</span>
     '"zice elevul in grabă"'      <span># Șir de caractere cu ghilimele duble</span>
 )         
 print(urare)  <span>==> 'neața' dom'le profesor "zice elevul in grabă"</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="PL">Operatorul (+) - (+) Operator</h2>
 
@@ -184,7 +184,7 @@ print(urare)  <span>==> 'neața' dom'le profesor "zice elevul in grabă"</span>
         </dl>
       </div>
 
-<pre><code><span># Concatenare șiruri de caractere</span>
+      <pre><code><span># Concatenare șiruri de caractere</span>
 șir1 = "Salut"
 șir2 = " Lume"
 șir_combinat = șir1 + șir2
@@ -210,7 +210,7 @@ număr_întreg = 3
 propoziție = "Am " + str(număr_întreg) + " " + fruct + "e."
 print(propoziție)           <span>==> Am 3 smochine.</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="MN">Metoda .join() - .join() Method</h2>
 
@@ -239,7 +239,7 @@ print(propoziție)           <span>==> Am 3 smochine.</span>
         </dl>
       </div>
 
-<pre><code><span># Dintr-o listă de șiruri de caractere</span>
+      <pre><code><span># Dintr-o listă de șiruri de caractere</span>
 cuvinte1 = ['Un', '"calculator"', 'obișnuit', 'costă', 'între', '500', 'și', '1000', 'lei.']
 
 <span># Concatenează elementele listei cu un separator de spațiu</span>
@@ -251,7 +251,7 @@ propoziție_fără_spațiu = ''.join(cuvinte1)
 print(propoziție_fără_spațiu)             <span>==> Un"calculator"obișnuitcostăîntre500și1000lei.</span>
 </code></pre>
 
-<pre><code><span># Unirea unei liste de șiruri de caractere cu un spațiu</span>
+      <pre><code><span># Unirea unei liste de șiruri de caractere cu un spațiu</span>
 cuvinte = ['Studierea', 'limbajului', 'Python', 'este', 'un', 'mare', 'beneficiu', 'pentru', 'programatori!']
 separator = ' '
 propoziție = separator.join(cuvinte)
@@ -285,7 +285,7 @@ print(propoziție_fructe_inversate) <span>==>  cireașă banană măr</span>
 
       <p><b>Valorile dicționarului șiruri de caractere</b></p>
 
-<pre><code>fructe = {"fruct1": "Măr", "fruct2": "Banană", "fruct3": "Cireșă"}
+      <pre><code>fructe = {"fruct1": "Măr", "fruct2": "Banană", "fruct3": "Cireșă"}
 
 <span># Extrage și unește valori cu virgulă și spațiu</span>
 rezultat = ", ".join(fructe.values())
@@ -304,7 +304,7 @@ print(rezultat)   <span>==> Măr, Banană, Cireșă</span>
           using a generator expression:</p>
       </div>
 
-<pre><code>valori_numere = {"a": 10, "b": 20, "c": 30}
+      <pre><code>valori_numere = {"a": 10, "b": 20, "c": 30}
 
 <span># Convertește fiecare valoare într-un șir de caractere la unirea elementelor</span>
 result = "-".join(str(valoare) for valoare in valori_numere.values())
@@ -313,7 +313,7 @@ print(result)  <span>==> 10-20-30</span>
 
       <p><b>Extrageți atât cheia, cât și valoarea</b></p>
 
-<pre><code>student-rol = {"nume": "Alina", "rol": "Elev"}
+      <pre><code>student-rol = {"nume": "Alina", "rol": "Elev"}
 
 <span># Unirea cheilor și valorilor formatate ca cheie=valoare</span>
 rezultat = ", ".join(f"{k}={v}" for k, v in student-rol.items())
@@ -321,7 +321,7 @@ rezultat = ", ".join(f"{k}={v}" for k, v in student-rol.items())
 print(rezultat)  <span>==> nume=Alina, rol=Elev</span>
 </code></pre>
 
-<pre><code><span># Concatenarea numerelor dintr-o listă</span>
+      <pre><code><span># Concatenarea numerelor dintr-o listă</span>
 <span># O listă de numere întregi</span>
 numere_întregi = [13, 17, 33, 11, 15]
 <span># Convertește fiecare număr într-un șir de caractere și unește-le cu o cratimă</span>
@@ -332,14 +332,14 @@ print(rezultat)  <span>==> 13-17-33-11-15</span>
 
       <p>Combinații - Combinations</p>
 
-<pre><code>base_url = "https://example.com/"
+      <pre><code>base_url = "https://example.com/"
 subpaths = ["blog", "2026", "06", "join-string"]
 
 full_url = base_url + "/".join(subpaths)
 print(full_url)  <span>==> https://example.com/blog/2025/06/join-string</span>
 </code></pre>
 
-<pre><code><span># separatoare cu mai multe caractere</span>
+      <pre><code><span># separatoare cu mai multe caractere</span>
 fructe = ["măr", "pară", "cireșă", "caisă"]
 separator1 = " | "
 separator2 = " --- "
@@ -353,7 +353,7 @@ join_fructe2 = separator2.join(fructe)
 print(join_fructe2)                    <span>==> măr --- pară --- cireșă --- caisă</span>
 </code></pre>
 
-<pre><code><span># divizarea unui singur șir de caractere</span>
+      <pre><code><span># divizarea unui singur șir de caractere</span>
 litere = ",".join("Salut Lume")
 print(litere)                          <span>==> S,a,l,u,t, ,L,u,m,e</span>
 </code></pre>
@@ -398,7 +398,7 @@ print(litere)                          <span>==> S,a,l,u,t, ,L,u,m,e</span>
         </dl>
       </div>
 
-<pre><code>import datetime
+      <pre><code>import datetime
 
 <span># Definiți separatorul</span>
 separator = " | "
@@ -430,7 +430,7 @@ print(șir_jurnal_evenimente) <span>==> 2026-06-30 14:05:51 | INFO | Autentifica
         </dl>
       </div>
 
-<pre><code>import datetime
+      <pre><code>import datetime
 
 <span># Listă cu tipuri de date mixte (șir de caractere și numere întregi)</span>
 detalii_eveniment = [
@@ -458,7 +458,7 @@ print(șir_de_jurnal) <span>==> 06:00:03 - EROARE - Conexiunea a eșuat pe port 
         </dl>
       </div>
 
-<pre><code>intrări_de_jurnal = []
+      <pre><code>intrări_de_jurnal = []
 
 <span># Creați o listă de șiruri separate de intrări în jurnal</span>
 intrări_de_jurnal.append(" | ".join(["2025-11-19 06:12:10", "INFO", "Aplicația a început"]))
@@ -495,7 +495,7 @@ print(jurnal_pe_linii_multiple)
             operator repeatedly, especially when dealing with a large number of elements or in loops.</dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="IO">Şiruri cu StringIO - Strings With StringIO</h2>
 
@@ -527,7 +527,7 @@ print(jurnal_pe_linii_multiple)
         </dl>
       </div>
 
-<pre><code>from io import StringIO
+      <pre><code>from io import StringIO
 
 buffer_amortizor = StringIO()
 </code></pre>
@@ -545,7 +545,7 @@ buffer_amortizor = StringIO()
       </div>
 
 
-<pre><code>buffer_amortizor.write("Bună")
+      <pre><code>buffer_amortizor.write("Bună")
 buffer_amortizor.write(" ")
 buffer_amortizor.write("să vă fie")
 buffer_amortizor.write(" ")
@@ -553,22 +553,22 @@ buffer_amortizor.write("inima.")
 buffer_amortizor.write("")
 </code></pre>
 
-    <div class="grid-container">
-      <dl>
-        <dt>Recuperează șirul concatenat.</dt>
-        <dd>Folosește metoda getvalue() pentru a recupera șirul complet stocat în amortizor.</dd>
-      </dl>
-      <dl>
-        <dt>Retrieve the concatenated string.</dt>
-        <dd>Use the getvalue() method to retrieve the complete string stored in the buffer.</dd>
-      </dl>
-    </div>
+      <div class="grid-container">
+        <dl>
+          <dt>Recuperează șirul concatenat.</dt>
+          <dd>Folosește metoda getvalue() pentru a recupera șirul complet stocat în amortizor.</dd>
+        </dl>
+        <dl>
+          <dt>Retrieve the concatenated string.</dt>
+          <dd>Use the getvalue() method to retrieve the complete string stored in the buffer.</dd>
+        </dl>
+      </div>
 
-<pre><code>șir_final = buffer_amortizor.getvalue()
+      <pre><code>șir_final = buffer_amortizor.getvalue()
 print(șir_final)  <span>==> Bună să vă fie inima.</span>
 </code></pre>
 
-<pre><code>from io import StringIO
+      <pre><code>from io import StringIO
 def concatenează_cu_șirul_io(listă_șiruri):
     amortizor = StringIO()
     for șir in listă_șiruri:
@@ -606,7 +606,7 @@ print(rezultat)  <span>==> Acest este un test.</span>
         </dl>
       </div>
 
-<pre><code>from io import StringIO
+      <pre><code>from io import StringIO
 
 fructe_grup = ["nuci", "căpșuni", "prune", "smochine"]
 propoziție = StringIO()
@@ -631,7 +631,7 @@ for fruct in fructe_grup[1:]:
           string.</p>
       </div>
 
-<pre><code>from io import StringIO
+      <pre><code>from io import StringIO
 
 <span># Creează un obiect (instanță) StringIO</span>
 șir = StringIO()
@@ -664,7 +664,8 @@ print(șir.read())  <span>==> Salut, Lume!</span>
           the return values.</p>
       </div>
 
-      <p><b>Extragerea valorilor numerice dintr-un obiect StringIO - Extracting Numerical Values from a StringIO Object.</b></p>
+      <p><b>Extragerea valorilor numerice dintr-un obiect StringIO - Extracting Numerical Values from a StringIO
+          Object.</b></p>
 
       <div class="grid-container">
         <p> Dacă aveți un obiect StringIO care conține text și doriți să extrageți numere din acel text, va trebui mai
@@ -673,7 +674,7 @@ print(șir.read())  <span>==> Salut, Lume!</span>
           first need to read the content of the StringIO object as a string and then process that string.</p>
       </div>
 
-<pre><code>from io import StringIO
+      <pre><code>from io import StringIO
 import re
 
 <span># Creați un obiect StringIO cu text care conține numere</span>
@@ -729,7 +730,7 @@ print(f"Listă {valori_numerice} de numere / {valori_numerice[0]} {type(valori_n
         </dl>
       </div>
 
-<pre><code>from io import StringIO
+      <pre><code>from io import StringIO
 
 text_tampon = StringIO("Mâine va fi o zi însorită")
 
@@ -749,7 +750,7 @@ text_tampon.read(3)
 print(f"Poziție după citirea a 3 caractere: {text_tampon.tell()}")  <span>==> Poziție după citirea a 3 caractere: 3</span>
 </code></pre>
 
-<pre><code>from io import StringIO
+      <pre><code>from io import StringIO
 
 propoziție = StringIO()
 while True:
@@ -765,7 +766,7 @@ while True:
 print("Propozițiile concatenate sunt:", propoziție.getvalue())
 </code></pre>
 
-<pre><code>from io import StringIO
+      <pre><code>from io import StringIO
 
 <span># Creează un flux de fișiere în memorie inițializat cu un șir de caractere</span>
 file_stream = StringIO("Linia unu.\nLinia doi.\n")
@@ -783,7 +784,7 @@ print(file_stream.getvalue())
     <span> Linia trei.</span>
 </code></pre>
 
-<pre><code>stream = StringIO("Iniţial Text")
+      <pre><code>stream = StringIO("Iniţial Text")
 stream.seek(0, 2)  <span># Deplasați cursorul la sfârșitul fluxului</span>
 stream.write(" Appended")
 print(stream.getvalue())  <span>==> Iniţial Text Appended</span>
@@ -794,13 +795,14 @@ file_stream.close()
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -810,7 +812,7 @@ file_stream.close()
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 
 </body>
 

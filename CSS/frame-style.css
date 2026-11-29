@@ -1,17 +1,64 @@
+/* Default Light Theme (Matches your current Gazeta Python look) */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --link-color: blue;
+  --link-visited: maroon;
+  --link-hover: green;
+  --link-active: #FF0000;
+  --counter-label: #8B008B;
+  --counter-number: blue;
+  --coming-soon: #D97706;
+  --upcoming-chapter: #32CD32;
+  --frame-bg: #f0f0f0;
+  --frame-border: #ccc;
+}
+
+/* Dark Theme Overrides (Adjusted for readability on dark backgrounds) */
+body.dark-mode {
+  --bg-color: #16181d;
+  --text-color: #e4e6eb;
+  --link-color: #60a5fa;
+  --link-visited: #c084fc;
+  --link-hover: #4ade80;
+  --link-active: #f87171;
+  --counter-label: #e879f9;
+  --counter-number: #60a5fa;
+  --coming-soon: #fbbf24;
+  --upcoming-chapter: #4ade80;
+  --frame-bg: #242731;
+  --frame-border: #3f4451;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Style for the Dark Mode Toggle Button */
+#theme-toggle {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
 iframe {
-  border: 4px solid black;
-  /* Add a custom border */
+  border: 4px solid var(--text-color);
   border-radius: 8px;
-  /* Rounded corners */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  /* Add a subtle shadow */
 }
 
 .iframe-container {
   position: relative;
   width: 100%;
   padding-bottom: 56.25%;
-  /* 16:9 aspect ratio (height / width * 100%) */
   overflow: hidden;
 }
 
@@ -22,24 +69,22 @@ iframe {
   width: 100%;
   height: 100%;
   border: none;
-  /* Remove default border */
 }
 
 a:link {
-  color: blue;
+  color: var(--link-color);
 }
 
 a:visited {
-  color: maroon;
+  color: var(--link-visited);
 }
 
 a:hover {
-  color: green;
+  color: var(--link-hover);
 }
 
 a:active {
-  color: #FF0000;
-  /* Color when clicked (Red) */
+  color: var(--link-active);
 }
 
 p {
@@ -57,28 +102,25 @@ li {
 }
 
 frame {
-  background-color: #f0f0f0;
-  /* Light gray background color */
-  border: 1px solid #ccc;
-  /* Optional: adds a visible border */
+  background-color: var(--frame-bg);
+  border: 1px solid var(--frame-border);
   padding: 15px;
-  /* Optional: space between content and border */
 }
 
 .visitor-counter {
   margin-top: 4px;
   font-size: 0.95em;
-  color: #8B008B;
+  color: var(--counter-label);
   font-weight: bold;
 }
 
 #visitor-count {
-  color: blue;
+  color: var(--counter-number);
   font-weight: bold;
 }
 
 .coming-soon {
-  color: #D97706;
+  color: var(--coming-soon);
   font-style: italic;
   font-size: 0.9em;
   font-weight: normal;
@@ -86,5 +128,5 @@ frame {
 }
 
 .upcoming-chapter {
-  color: #32CD32;
+  color: var(--upcoming-chapter);
 }

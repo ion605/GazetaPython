@@ -4,7 +4,6 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   font-size: .75rem;
   line-height: 1.125;
-  color: #1a1a1a;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
@@ -12,10 +11,91 @@ body {
   margin: 0 0 0 10px;
   padding: 0;
   min-height: 100vh;
-
-  /* Visual Background */
-  background-color: #ffffff;
 }
+
+/* === End General styles */
+
+/* Default Light Theme */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --table-border: #000000;
+  --link-color: blue;
+  --link-visited: maroon;
+  --link-hover: green;
+  --link-active: #FF0000;
+  --counter-label: #8B008B;
+  --counter-number: blue;
+  --coming-soon: #D97706;
+  --upcoming-chapter: #32CD32;
+  --frame-bg: #f0f0f0;
+  --frame-border: #ccc;
+}
+
+/* Dark Theme Overrides */
+body.dark-mode {
+  --bg-color: #16181d;
+  --text-color: #e4e6eb;
+  --table-border: #ffffff;
+  --link-color: #60a5fa;
+  --link-visited: #c084fc;
+  --link-hover: #4ade80;
+  --link-active: #f87171;
+  --counter-label: #e879f9;
+  --counter-number: #60a5fa;
+  --coming-soon: #fbbf24;
+  --upcoming-chapter: #4ade80;
+  --frame-bg: #242731;
+  --frame-border: #3f4451;
+}
+
+/* === Dark Mode Overrides for Colored Containers & Dividers === */
+
+/* Soften the pink documents box in Gazeta Python 1.0 */
+body.dark-mode .documents-1-0 {
+  background-color: #3b232a;
+  /* Deep muted rose */
+  color: var(--text-color);
+  /* Keeps text crisp off-white */
+  border: 1px solid #6b3d4a;
+}
+
+/* Tone down the bright 3px horizontal divider bars */
+body.dark-mode .first-empty-1-0 {
+  background-color: #a16207;
+  /* Muted amber/gold instead of bright yellow */
+}
+
+body.dark-mode .second-empty-1-0 {
+  background-color: #c2410c;
+  /* Deep burnt orange */
+}
+
+body.dark-mode .forth-empty-1-1 {
+  background-color: #3f6212;
+  /* Deep olive green instead of neon greenyellow */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Style for the Dark Mode Toggle Button */
+#theme-toggle {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+/* === End Theme styles */
 
 .logo {
   width: 2.75em;
@@ -56,13 +136,13 @@ ul {
 }
 
 .other a {
-  color: blue;
+  color: var(--link-color);
   padding: 0;
 }
 
 span {
   font-style: italic;
-  color: blue;
+  color: var(--link-color);
 }
 
 pre {
@@ -81,11 +161,16 @@ pre {
   width: fit-content;
   margin: 5px;
   padding: 5px;
-  border: 1px solid black;
+  border: 1px solid var(--text-color);
   border-radius: 5px;
   /* Ensure content appears above the background */
   position: relative;
   z-index: 1;
+}
+
+body.dark-mode pre {
+  background-color: var(--frame-bg);
+  color: #f87171;
 }
 
 .txt-brgd-ro {
@@ -97,7 +182,6 @@ pre {
   background-color: gray;
   color: white;
 }
-
 
 .bold {
   font-weight: bold;
@@ -119,9 +203,9 @@ caption {
 
 .curly-bracket {
   width: 15px;
-  border-top: 2px solid #000;
-  border-left: 2px solid #000;
-  border-bottom: 2px solid #000;
+  border-top: 2px solid var(--text-color);
+  border-left: 2px solid var(--text-color);
+  border-bottom: 2px solid var(--text-color);
   border-radius: 8px 0 0 8px;
   /* Creates the curly effect */
 }
@@ -147,8 +231,8 @@ td {
 }
 
 .outer-hidden td,
-th {
-  border: 1px solid black;
+.outer-hidden th {
+  border: 1px solid var(--table-border);
   /* Default inner borders */
   padding: 8px;
 }
@@ -181,10 +265,9 @@ th {
   /* 2 columns: line 1, line 2 */
   grid-template-rows: auto 3px auto auto 3px auto auto auto;
   /* 8 rows: line 1, line 2, line 3, line 4, line 5, line 6, line 7, line 8 line 9*/
-  /*gap: 10px;*/
   padding: 15px;
   /* This adds borders to all four sides of the main grid */
-  border: 1.5px dashed blue;
+  /*border: 1.5px dashed var(--link-color);*/
 }
 
 .first-empty-1-0 {
@@ -198,16 +281,13 @@ th {
   /* Spans all the way across */
   grid-row: 3 / 4;
   /* Sits in the row */
-  /*background: tomato;*/
   margin: 0;
   /* Removes standard browser heading margins */
-  /*background: fuchsia;*/
 }
 
 .ro-en-1-0 {
   grid-column: 1 / -1;
   grid-row: 4 / 5;
-  /*background-color: aqua;*/
 }
 
 .second-empty-1-0 {
@@ -219,13 +299,13 @@ th {
 .contents-1-0 {
   grid-column: 1 / -1;
   grid-row: 6 / 7;
-  /*background: lightgreen;*/
 }
 
 .documents-1-0 {
   grid-column: 1 / -1;
   grid-row: 7 / 8;
   background: #FFC0CB;
+  color: #000000;
 }
 
 /* === End Gazeta Python 1.0 === */
@@ -237,31 +317,21 @@ th {
   grid-template-rows: auto 3px auto 3px auto 3px auto 3px auto auto;
   /* 9 rows: line 1, line 2, line 3, line 4, line 5, line 6, line 7, line 8 line 9 line 10*/
   padding: 15px;
-  /* This adds borders to all around the container  */
-  border: 1.5px dashed blue;
+  /* This adds borders to all around the container */
+  /*border: 1.5px dashed var(--link-color);*/
 }
 
 .first-empty-1-1 {
   grid-column: 1 / -1;
   grid-row: 2 / 3;
-  /*background: pink;*/
 }
 
 /* --- used titlu-1-0 --- */
-.titlu-1-1 {
-  grid-column: 1 / -1;
-  /* Spans all the way across */
-  grid-row: 3 / 4;
-  /* Sits in the row */
-  margin: 0;
-  /* Removes standard browser heading margins */
-}
 
 .second-empty-1-1 {
   grid-column: 1 / -1;
   grid-row: 4 / 5;
   margin: 0;
-  /*background: paleturquoise;*/
 }
 
 .subtitlu-1-1 {
@@ -271,19 +341,16 @@ th {
   /* Sits in the row */
   margin: 0;
   /* Removes standard browser heading margins */
-  /*background: #E6E6FA;*/
 }
 
 .third-empty-1-1 {
   grid-column: 1 / -1;
   grid-row: 6 / 7;
-  /*background: red;*/
 }
 
 .ro-en-1-1 {
   grid-column: 1 / -1;
   grid-row: 7 / 8;
-  /*background-color: aqua;*/
 }
 
 .forth-empty-1-1 {
@@ -295,7 +362,7 @@ th {
 .contents-1-1 {
   grid-column: 1 / -1;
   grid-row: 9 / 10;
-  background: whitesmoke;
+  background: var(--frame-bg);
 }
 
 /* === End Gazeta Python 1.1 === */
@@ -409,7 +476,7 @@ footer {
   text-align: center;
   font-size: .5em;
   padding: .5em;
-  border: 2px solid #333333;
+  border: 2px solid var(--frame-border);
   border-radius: 5px;
   color: aquamarine;
   /* Recommended to keep the border within the box width */
@@ -477,14 +544,13 @@ footer {
 .navigare nav ul li a:link,
 .navigare nav ul li a:visited {
   color: yellow;
+  font-weight: bolder;
 }
 
 .navigare nav ul li a:hover {
   text-decoration: underline !important;
+  color: #000000;
   font-weight: bolder;
-  /* Makes the text bold */
-  color: #0000ff;
-  /* Changes the color (e.g., blue) */
   background-color: gainsboro;
 }
 
@@ -497,7 +563,7 @@ footer {
 
 /* === End Nav Menu Styles === */
 
-/* === Go To Botton Style === */
+/* === Go To Style === */
 .go-to {
   display: block;
   text-align: center;
@@ -508,18 +574,11 @@ footer {
   color: #3498db;
   background-color: wheat;
   border: double;
-
   /* Smoothly animate both color and background */
   transition: color 0.3s ease, background-color 0.3s ease;
 }
 
 /* Link Setup */
-.go-to a {
-  text-decoration: none !important;
-  /* Removes the default underline */
-  cursor: pointer;
-  /* Changes cursor to a hand */
-}
 
 /* Unvisited links */
 .go-to a:link {
@@ -546,39 +605,32 @@ footer {
   color: black;
 }
 
-/* === End Go To Botton Style === */
+/* === End Go To Style === */
 
 /* === ro-en links === */
-.ro-en ul li a {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  /* Adjust this value to move the line further down */
-}
 
 .ro-en ul li a:link,
 .ro-en ul li a:visited {
-  color: black;
+  color: var(--text-color);
 }
 
 .ro-en ul li a:hover {
   text-decoration: underline !important;
   font-weight: bolder;
   /* Makes the text bold */
-  color: #0000ff;
-  /* Changes the color (e.g., blue) */
-  background-color: gainsboro;
+  color: var(--link-color);
+  background-color: var(--frame-bg);
 }
 
 .ro-en ul li a:focus,
 .ro-en ul li a:active {
-  color: black;
+  color: var(--text-color);
   font-weight: bold;
   text-decoration: none !important;
 }
 
 /* === end ro-en links ===*/
-
-#year-picior {
+#current-year {
   color: #ffffff
 }
 

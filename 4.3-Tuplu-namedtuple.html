@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="CSS/main-style.css">
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 4.3 NamedTuple</title>
 </head>
 
@@ -31,7 +31,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaS.svg" alt="S" class="logo">
-          <h1>4.0 Tipuri secvență - Sequence Types</h1>
+          <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -183,7 +183,7 @@
       </table>
 
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 <span># O listă de caractere pentru numele câmpurilor</span>
 Punct = namedtuple("Punct", ["x", "y"])
@@ -192,7 +192,7 @@ print(Punct(0, 1)) <span>==> Punct(x=0, y=1)</span>
 </code></pre>
 
       <div class="grid-container">
-<pre><code>from collections import namedtuple
+        <pre><code>from collections import namedtuple
 
 <span># Nume de câmpuri separate prin spațiu</span>
 Punct = namedtuple("Punct", "x y")
@@ -200,7 +200,7 @@ print(Punct)       <span>==> &lt;class '__main__.Punct'></span>
 print(Punct(0, 1)) <span>==> Punct(x=0, y=1)</span>
 </code></pre>
 
-<pre><code>from collections import namedtuple
+        <pre><code>from collections import namedtuple
 
 <span># Nume de câmpuri separate prin virgulă</span>
 Punct = namedtuple("Punct", "x, y")
@@ -210,7 +210,7 @@ print(Punct(0, 1)) <span>==> Punct(x=0, y=1)</span>
       </div>
 
       <div class="grid-container">
-<pre><code>from collections import namedtuple
+        <pre><code>from collections import namedtuple
 
 <span># O expresie generator pentru numele câmpului</span>
 Punct = namedtuple("Punct", (câmp for câmp in"xy"))
@@ -218,7 +218,7 @@ print(Punct)       <span>==> &lt;class '__main__.Punct'></span>
 print(Punct(0, 1)) <span>==> Punct(x=0, y=1)</span>
 </code></pre>
 
-<pre><code>from collections import namedtuple
+        <pre><code>from collections import namedtuple
 
 <span># O expresie generator pentru numele câmpului</span>
 Punct = namedtuple("Punct", (val for val in"uvxy"))
@@ -231,7 +231,7 @@ print(Punct(0, 1, 4, 13)) <span>==> Punct(u=0, v=1, x=4, y=13)</span>
       <p>Utilizarea despachetării dicționarelor - Using dictionary unpacking.</p>
 
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 Punct = namedtuple("Punct", "x y")
 <span># Argumente keywords</span>
@@ -271,7 +271,7 @@ print(Punct(**{"x": 2, "y": 3})) <span>==> Punct(x=2, y=3)</span>
         </dl>
       </div>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 try:
     <span># Definirea unui namedtuple folosind o mulțime set</span>
@@ -288,7 +288,7 @@ except Exception as e:
       <p>Nu sunt acceptate numele care încep cu un caracter de subliniere (_) - Names starting with an underscore (_)
         are not accepted.</p>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 try:
     Punct = namedtuple("Punct", ["x", "_y"])
@@ -300,7 +300,7 @@ except ValueError as e:
       <p>Motivația utilizării numelor de câmp în locul indicilor - Motivation Using Field Names Instead of Indices.</p>
 
       <div class="grid-container">
-<pre><code><span># Tuplu conține: lăţime, pentru, preţ şi greutate</span>
+        <pre><code><span># Tuplu conține: lăţime, pentru, preţ şi greutate</span>
 daltă = (16, "lemn", 4.5, 0.1)
 
 try:
@@ -318,7 +318,7 @@ except Exception as e:
 <span>==> Condiții îndeplinite. Dalta este bună!</span>
 </code></pre>
 
-<pre><code>from collections import namedtuple
+        <pre><code>from collections import namedtuple
 
 <span># Definește structura de tuplu cu nume</span>
 Daltă = namedtuple("Daltă", ("lăţime pentru preţ greutate"))
@@ -345,7 +345,7 @@ except TypeError as e:
         <p>If the explanation of the tuple is Modified removed from the code using indexing, it can create confusion for
           anyone reading or modifying the code. With named tuples, there is no such confusion.</p>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h3 id="NFA">Metode și atribute încorporate - Built-in Methods and Attributes</h3>
@@ -385,7 +385,7 @@ except TypeError as e:
         </ul>
       </div>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 <span># Definește un namedtuple cu o valoare implicită</span>
 Punct = namedtuple("Punct", ["x", "y", "z"], defaults=[14])
@@ -417,7 +417,7 @@ print(punct2._asdict()) <span>==> {'x': 10, 'y': 99, 'z': 30}</span>
       </div>
 
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 <span># Definește structura de tuplu cu nume</span>
 Daltă = namedtuple("Daltă", ["utilizator", "pentru", "preţ", "greutate"])
@@ -435,7 +435,7 @@ print(rezultat)
 <span>==> Daltă(utilizator='Gicu', pentru='lemn', preţ=4.5, greutate=0.1)</span>
 </code></pre>
 
-<pre><code><span># citire a valorilor returnate</span>
+      <pre><code><span># citire a valorilor returnate</span>
 
 <span># 1. După numele proprietății (notație cu punct)</span>
 print(rezultat.utilizator) <span>==> Gicu</span>
@@ -450,7 +450,7 @@ print(pentru)     <span>==> lemn</span>
 print(rezultat[0]) <span>==> Gicu</span>
 print(rezultat[1]) <span>==> lemn</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h3 id="NFB">Crearea de instanțe nametuple din obiecte iterabile - Creating nametuple instances from iterables
@@ -464,7 +464,7 @@ print(rezultat[1]) <span>==> lemn</span>
           items matches the number of fields defined in the named tuple.</p>
       </div>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 <span># Definirea clasei namedtuple</span>
 Persoană = namedtuple("Persoană", ["nume", "vârstă", "oraș"])
@@ -497,7 +497,7 @@ print(instanță_persoană) <span>==> Persoană(nume='Andrei', vârstă=45, ora�
       </div>
 
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 <span># Definirea clasei namedtuple</span>
 Persoană = namedtuple("Persoană", ["nume", "vârstă", "oraș"])
@@ -521,7 +521,7 @@ else:
 <span>==> Instanță creată: Persoană(nume='Andrei', vârstă=45, oraș='Craiova')</span>
 </code></pre>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 <span># Definirea clasei namedtuple</span>
 Persoană = namedtuple("Persoană", ["nume", "vârstă", "oraș"])
@@ -547,7 +547,7 @@ else:
 
 
       <div class="grid-container">
-<pre><code>from collections import namedtuple
+        <pre><code>from collections import namedtuple
 
 <span># Definește structura clasei namedtuple</span>
 Punct = namedtuple("Punct", ["x", "y"])
@@ -569,7 +569,7 @@ print(y) <span>==> 20</span>
 </code></pre>
 
 
-<pre><code>from collections import namedtuple
+        <pre><code>from collections import namedtuple
 
 <span># Definește structura clasei namedtuple</span>
 Punct = namedtuple("Punct", "x y")
@@ -591,7 +591,7 @@ print(y) <span>==> 20</span>
 </code></pre>
       </div>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 Mașină = namedtuple("Mașină", "marcă model an preț")
 
@@ -618,7 +618,7 @@ except AttributeError as e:
 <span>==> Error: can't set attribute</span>
 </code></pre>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 Persoană = namedtuple("Persoană", ["nume", "copii"])
 
@@ -688,7 +688,7 @@ print(f"{tată} are {len(copii)} copii")
 
       <p>Crearea unei instanțe folosind metoda ._fields() - Creating an instance using ._fields() method.</p>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 Cumnată = namedtuple("Cumnată", ["nume", "greutate"])
 
@@ -710,7 +710,7 @@ print(f"Gina are înălțimea de {gina.înălțime}")
         </p>
       </div>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 Cumnată = namedtuple("Cumnată", ["nume", "vârstă", "greutate", "înălțime"])
 gina = Cumnată("Gina", 65, 67, 1.69)
@@ -723,7 +723,7 @@ greutate: 67
 înălțime: 1.69</span>
 </code></pre>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 Cumnată = namedtuple("Cumnată", ["nume", "vârstă", "greutate", "înălțime"])
 gina = Cumnată("Gina", 65, 67, 1.69)
@@ -731,7 +731,7 @@ print(gina._asdict().items())
 
 <span>==> dict_items([('nume', 'Gina'), ('vârstă', 65), ('greutate', 67), ('înălțime', 1.69)])</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -780,7 +780,7 @@ print(gina._asdict().items())
       </div>
 
       <div class="grid-container">
-<pre><code>from collections import namedtuple
+        <pre><code>from collections import namedtuple
 
 <span># x este obligatoriu, y implicit este 0, iar z implicit este 10</span>
 Punct = namedtuple("Punct", ["x", "y", "z"], defaults=(0, 10))
@@ -793,7 +793,7 @@ punct3 = Punct(5, 2, 3)
 print(punct3)           <span>==> Punct(x=5, y=2, z=3)</span>
 </code></pre>
 
-<pre><code>from typing import NamedTuple
+        <pre><code>from typing import NamedTuple
 
 class Miting(NamedTuple):
     nume: str
@@ -822,7 +822,7 @@ print(prezentator) <span>==> Miting(nume='Gigi', rol='moderator', sosit=True)</s
           (Comma-Separated Values) headers.</p>
       </div>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 <span># break şi def sunt cuvinte-cheie, iar x este duplicat</span>
 Eşantion = namedtuple("Eşantion", ["x", "break", "def", "x"], rename=True)
@@ -840,7 +840,7 @@ print(renumit) <span>==> Eşantion(x=10, _1='şir', _2='logaritm', _3=20)</span>
           module where the class was defined.</p>
       </div>
 
-<pre><code>from collections import namedtuple
+      <pre><code>from collections import namedtuple
 
 <span># Definiție standard</span>
 PunctA = namedtuple("PunctA", ["x", "y"])
@@ -850,7 +850,7 @@ print(PunctA.__module__)  <span>==> __main__</span>
 PunctB = namedtuple("PunctB", ["x", "y"], module="pachetul_meu")
 print(PunctB.__module__)  <span>==> pachetul_meu</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="GA">Gruparea numărului de argumente - Grouping the number of arguments</h2>
@@ -869,7 +869,7 @@ print(PunctB.__module__)  <span>==> pachetul_meu</span>
         </div>
       </div>
 
-<pre><code><span># Este dificil de urmărit ce valoare corespunde cărui parametru</span>
+      <pre><code><span># Este dificil de urmărit ce valoare corespunde cărui parametru</span>
 def creare_daltă(nume, lăţime, pentru, preţ, greutate, email):
     print(f"Se creează {nume} {pentru}, lăţimea de {lăţime} mm  ({email})")
 
@@ -892,7 +892,7 @@ daltă_date = DaltăConfigurație('"Daltă"', 18, "pentru lemn", 4.7, 100, "gicu
 crează_daltă(daltă_date)
 <span>==> Se creează "Daltă" pentru lemn, lăţimea de 18 mm (gicu@example.com)</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -908,7 +908,7 @@ crează_daltă(daltă_date)
           you to access fields by name rather than numeric indexes.</p>
       </div>
 
-<pre><code>from typing import NamedTuple
+      <pre><code>from typing import NamedTuple
 
 class User(NamedTuple):
     id: int
@@ -924,7 +924,7 @@ class User(NamedTuple):
           retaining all the functionality of the original code.</p>
       </div>
 
-<pre><code>from typing import NamedTuple
+      <pre><code>from typing import NamedTuple
 
 <span># Definirea configurației parametrilor folosind NamedTuple</span>
 class DaltăConfigurație(NamedTuple):
@@ -947,7 +947,7 @@ crează_daltă(daltă_date)
 <span>==> Se creează "Daltă" pentru lemn, lăţimea de 18 mm (gicu@example.com)</span>
 </code></pre>
 
-<pre><code>from typing import NamedTuple
+      <pre><code>from typing import NamedTuple
 
 class Utilizator(NamedTuple):
     nume_utilizator: str
@@ -960,7 +960,7 @@ print(utilizator.nume_utilizator) <span>==> andi123</span>
 </code></pre>
 
 
-<pre><code>from typing import NamedTuple
+      <pre><code>from typing import NamedTuple
 
 class MembruGroup(NamedTuple):
     nume: str
@@ -977,7 +977,7 @@ membru2 = MembruGroup("Gigi", 25, "Solist vocal")
 print(membru2.abilitate) <span>==> Solist vocal</span>
 </code></pre>
 
-<pre><code>from typing import NamedTuple
+      <pre><code>from typing import NamedTuple
 
 <span># Echivalent cu structura bazată pe clase, dar fără valori implicite</span>
 MembruGroup = NamedTuple("MembruGroup", [("nume", str), ("vârstă", int), ("abilitate", str)])
@@ -1018,7 +1018,7 @@ print(membru2.abilitate) <span>==> Solist vocal</span>
           <li>Unpacking: They still support standard tuple unpacking.</li>
         </ul>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -1032,7 +1032,7 @@ print(membru2.abilitate) <span>==> Solist vocal</span>
           you intend to add methods within the class.</p>
       </div>
 
-<pre><code>from dataclasses import dataclass
+      <pre><code>from dataclasses import dataclass
 
 <span># Definirea configurației parametrilor folosind dataclass</span>
 @dataclass
@@ -1058,7 +1058,7 @@ crează_daltă(daltă_date)
 
       <p>clasa complet imutabilă (frozen) - class completely immutable (frozen)</p>
 
-<pre><code>from dataclasses import dataclass
+      <pre><code>from dataclasses import dataclass
 
 <span># Activarea imutabilității prin parametrul frozen=True</span>
 @dataclass(frozen=True)
@@ -1114,7 +1114,7 @@ crează_daltă(daltă_date)
 
 
 
-<pre><code>from dataclasses import dataclass
+      <pre><code>from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class DaltăConfigurație:
@@ -1159,7 +1159,7 @@ crează_daltă(daltă_specială)
       <p>Codul privind modul în care teoria se corelează cu practica. - The code regarding how theory correlates with
         practice.</p>
 
-<pre><code>from typing import NamedTuple
+      <pre><code>from typing import NamedTuple
 
 <span># Câmpurile cu valori implicite (opționale) trebuie să fie ultimele</span>
 class FormularInscriere(NamedTuple):
@@ -1203,7 +1203,7 @@ except TypeError as e:
     print(f"Eroare de validare: {e}")
 </code></pre>
 
-<pre><code>Doar datele obligatorii:
+      <pre><code>Doar datele obligatorii:
 FormularInscriere(nume='Costel Smadu', cnp='1040304051607', nota_bac=8.4, cămin=False, telefon_cell='Fără telefon')
 S-a solicitat cămin? False
 
@@ -1254,13 +1254,14 @@ Eroare de validare: FormularInscriere.__new__() missing 1 required positional ar
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -1270,7 +1271,7 @@ Eroare de validare: FormularInscriere.__new__() missing 1 required positional ar
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 
 </body>
 

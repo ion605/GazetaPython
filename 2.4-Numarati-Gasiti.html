@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="CSS/main-style.css">
 
-    <link rel="icon" type="img/png" href="images/logo-title.png">
+    <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 2.4 Count and Find</title>
 </head>
 
@@ -31,7 +31,7 @@
             <div class="titlu-1-0">
                 <div class="grid-cell">
                     <img src="images/literaT.svg" alt="T" class="logo">
-                    <h1>2.0 Tipuri Text-Text Type</h1>
+                    <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
                 </div>
             </div>
 
@@ -69,7 +69,7 @@
 
         <div class="contents-1-1">
 
-<h2 id="LN">len(string)</h2>
+            <h2 id="LN">len(string)</h2>
 
             <p>Syntax: len(string)</p>
 
@@ -92,7 +92,7 @@
                     To find the length of a string, you pass the string as an argument to the len() function.</p>
             </div>
 
-<pre><code><span># Utilizare de bază</span>
+            <pre><code><span># Utilizare de bază</span>
 <span># Rețineți că spațiul, virgula și semnul exclamării sunt toate considerate caractere în lungime.</span>
 șirul_meu = "Salut, programatorilor!"
 lungime = len(șirul_meu)
@@ -114,7 +114,7 @@ print(f"Lungimea unui șir cu spații: {len(frază)}") <span>==> Lungimea unui �
                     before counting, you can use the <b>.strip()</b> string method:</p>
             </div>
 
-<pre><code>frază2 = " spații la început și la sfârșit "
+            <pre><code>frază2 = " spații la început și la sfârșit "
 lungime = len(frază2)
 print(f"Lungimea frază2 cu spații la început și la sfârșit: {lungime}") <span>==> ...: 33</span>
 lungime_redusă = len(frază2.strip()) 
@@ -139,7 +139,7 @@ print(f"Lungimea frază2 fară spații la început și la sfârșit: {lungime_re
                     <dd>It returns an integer representing the length.</dd>
                 </dl>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="CT">.count(sub[, start[, end]])</h2>
 
@@ -178,7 +178,7 @@ print(f"Lungimea frază2 fară spații la început și la sfârșit: {lungime_re
                 </div>
             </div>
 
-<pre><code>șirul_fructe = "măr pară măr strugure măr"
+            <pre><code>șirul_fructe = "măr pară măr strugure măr"
 subșir_de_numărat = "măr"
 
 <span># Numără aparițiile cuvântului "măr" în întregul șir</span>
@@ -200,7 +200,7 @@ print(f"Aparițiile cuvântului '{subșir_de_numărat}' în intervalul (1, 18): 
             </div>
 
 
-<pre><code>șir_cu_majuscule_minuscule = "Măr pară măr strugure măr"
+            <pre><code>șir_cu_majuscule_minuscule = "Măr pară măr strugure măr"
 subșir_de_numărat = "măr"
 
 <span># Sensibil la majuscule și minuscule</span>
@@ -212,7 +212,7 @@ insensibil_la_numărat = șir_cu_maj_min.lower().count(subșir_de_numărat)
 print(f"Numără toate aparițiile cuvântului '{subșir_de_numărat}' : {insensibil_la_numărat}") <span>==> ...: 3</span>
 </code></pre>
 
-<pre><code>secretul_meu = """
+            <pre><code>secretul_meu = """
 Am ascuns ceva pe ascuns ca numai eu să stiu. Unde am ascuns nimeni nu trebuie să stie.
 Să ascund ceva pe ascuns a trebuit să privesc în jur cu atenție ca nimeni să nu mă vadă unde am ascuns. 
 Ce am ascuns este secretul meu. Nu o să spun la nimeni.
@@ -237,7 +237,7 @@ cuvânt5 = "Am"
 numără5 = secretul_meu.title().count(cuvânt5)
 print(f"Cuvânt '{cuvânt5}' a fost găsit de {numără5} ori după secretul_meu.title()") <span>==> ... a fost găsit de 4 ori după secretul_meu.title()</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="FD">.find(sub[, start[, end]])</h2>
@@ -290,7 +290,7 @@ print(f"Cuvânt '{cuvânt5}' a fost găsit de {numără5} ori după secretul_meu
                 </div>
             </div>
 
-<pre><code>text = "Salut, bine ai venit în lumea mea." <span># Găsiți prima apariție a grupului de cuvinte "bine ai venit"</span>
+            <pre><code>text = "Salut, bine ai venit în lumea mea." <span># Găsiți prima apariție a grupului de cuvinte "bine ai venit"</span>
 
 indice1 = text.find("bine ai venit")
 print(f"Grupul 'bine ai venit' începe la indicele: {indice1}") <span>==> ... indicele: 7</span>
@@ -309,7 +309,7 @@ print(f"Indicele lui 'Python': {indice4}") <span>==> Indicele lui 'Python': -1</
 </code></pre>
 
 
-<pre><code>text2 = "E distractiv să înveți Python!"
+            <pre><code>text2 = "E distractiv să înveți Python!"
 subșir2 = "Python"
 
 indice2 = text2.find(subșir2)
@@ -326,14 +326,14 @@ else:
     print(f"{subșir2} nu este găsit în: '{text2}'")
 </code></pre>
 
-<pre><code><span># Argument opțional pentru indicele de început</span>
+            <pre><code><span># Argument opțional pentru indicele de început</span>
 text3 = "măr pară măr"
 indice3 = text3.find("măr", 1) <span># Căutare de la indicele 1</span>
 print(f'A doua apariție a fructului "măr" găsită la indicele: {indice3}') <span>==> ... "măr" găsită la indicele: 9</span>
 </code></pre>
 
 
-<pre><code>secretul_tău = """
+            <pre><code>secretul_tău = """
 Ai ascuns ceva pe ascuns ca numai tu să stii. Unde ai ascuns nimeni nu trebuie să stie.
 Să ascunzi ceva pe ascuns a trebuit să privesti în jur cu atenție ca nimeni  să nu vadă unde ai ascuns. 
 Ce ai ascuns este secretul tău. Nu o să spuni la nimeni.
@@ -356,7 +356,7 @@ print(f"Ultimul grup '{găsește}' începe la indicele: {indice_3}") <span>==> .
 # Insensibil la majuscule și minuscule 
 print(f"Grupul '{găsește}' este de {secretul_tău.lower().count(găsește)} ori în textul 'secretul_tău'") <span>==> ... este de 4 ori ...</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="NX">.index(sub[, start[, end]])</h2>
 
@@ -409,7 +409,7 @@ print(f"Grupul '{găsește}' este de {secretul_tău.lower().count(găsește)} or
             </div>
 
 
-<pre><code>text = "În Python programarea este un sport al creierului."
+            <pre><code>text = "În Python programarea este un sport al creierului."
 
 <span># Găsește indicele lui "programarea"</span>
 indice_prog = text.index("programarea")
@@ -420,7 +420,7 @@ indice_este = text.index("este", 20, 26) <span># Caută între indicele 20 și 2
 print(f"Cuvântul 'este' începe la indicele: {indice_este}") <span>==> Cuvântul 'este' începe la indicele: 22</span>
 </code></pre>
 
-<pre><code><span># Exemplu de ValueError dacă subșirul nu este găsit</span>
+            <pre><code><span># Exemplu de ValueError dacă subșirul nu este găsit</span>
 try:
     indice_html = text.index("HTML")
     print(f"Indicele lui 'html': {indice_html}")
@@ -428,7 +428,7 @@ except ValueError as e:
     print(f"Eroare: {e}") <span>==> Eroare: substring not found</span>
 </code></pre>
 
-<pre><code>text = "A învăța Python este un mare beneficiu pentru programatori!"
+            <pre><code>text = "A învăța Python este un mare beneficiu pentru programatori!"
 subșir = "Python"
 
 try:
@@ -437,7 +437,7 @@ try:
 except ValueError:
     print(f'"{subșir}" nu a fost găsit în "{text}"')
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="RD">.rfind(sub[, start[, end]])</h2>
@@ -485,7 +485,7 @@ except ValueError:
                 </div>
             </div>
 
-<pre><code>șir = "salut lume salut şi la fârşit salut lume din nou"
+            <pre><code>șir = "salut lume salut şi la fârşit salut lume din nou"
 subșir = "salut"
 
 <span># Găsește ultima apariție a cuvântului "lume" în întregul șir</span>
@@ -500,7 +500,7 @@ print(f"Ultima apariție a cuvântului '{subșir}' în 'salut lume salu': {indic
 indice_negăsit = șir.rfind("python")
 print(f"Ultima apariție a cuvântului 'python': {indice_negăsit}") <span>==> Ultima apariție a cuvântului 'python': -1</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="RX">.rindex(sub[, start[, end]])</h2>
 
@@ -552,7 +552,7 @@ print(f"Ultima apariție a cuvântului 'python': {indice_negăsit}") <span>==> U
                 </div>
             </div>
 
-<pre><code>text = "salut lume salut python"
+            <pre><code>text = "salut lume salut python"
 
 <span># Găsește ultima apariție a lui "salut"</span>
 indice1 = text.rindex("salut")
@@ -568,7 +568,7 @@ try:
 except ValueError as e:
     print(f"Error: {e}")  <span>==> Error: substring not found</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="ST">.split(sep=None, maxsplit=-1)</h2>
@@ -619,7 +619,7 @@ except ValueError as e:
                 </div>
             </div>
 
-<pre><code><span># Împărțirea prin spații albe implicite</span>
+            <pre><code><span># Împărțirea prin spații albe implicite</span>
 text = "  Salut   lume\nPython este   grozav.  "
 cuvinte = text.split()
 print(cuvinte)         <span>==> ['Salut', 'lume', 'Python', 'este', 'grozav.']</span>
@@ -646,7 +646,7 @@ print(fructe)           <span>==> ['măr', 'pară', 'cireșă', 'caisă', 'smoch
                     maxsplit=3 va duce la cel mult 4 elemente în listă.</p>
             </div>
 
-<pre><code><span># Împărțirea cu maxsplit.</span>
+            <pre><code><span># Împărțirea cu maxsplit.</span>
 cale = "C:/Users/Documents/file.txt"
 trei_părți = cale.split('/', 2) <span># Împărțiți cel mult de două ori</span>
 print(trei_părți)  <span>==> ['C:', 'Users', 'Documents/file.txt']</span>
@@ -659,19 +659,20 @@ print(număr_divizări)  <span>==> ['2025-09-21', 'INFO', 'Utilizator', 'autenti
             <p>maxsplit=0 înseamnă că nu se efectuează divizări.<br>
                 maxsplit=0 means no splits are performed.</p>
 
-<pre><code>șir_separă = "  Salut lume \n Python  "
+            <pre><code>șir_separă = "  Salut lume \n Python  "
 rezultat = șir_separă.split(sep=None, maxsplit=-1)
 print(rezultat)  <span>==> ['Salut', 'lume', 'Python']</span>
 </code></pre>
 
-          <div class="grid-container">
-            <p>În acest exemplu, șirul este împărțit prin diversele caractere spațiere, iar lista rezultată conține doar
-                "caracterele-cuvintele" care nu sunt goale.</p>
-             <p>In this example, the string is split by the various whitespace characters, and the resulting list
-                contains only the non-empty "characters-words."</p>
-          </div>
+            <div class="grid-container">
+                <p>În acest exemplu, șirul este împărțit prin diversele caractere spațiere, iar lista rezultată conține
+                    doar
+                    "caracterele-cuvintele" care nu sunt goale.</p>
+                <p>In this example, the string is split by the various whitespace characters, and the resulting list
+                    contains only the non-empty "characters-words."</p>
+            </div>
 
-<pre><code><span># înlocuiți delimitatorii înainte de divizarea unui șir de caractere</span>
+            <pre><code><span># înlocuiți delimitatorii înainte de divizarea unui șir de caractere</span>
 <span># metoda șir.replace() pentru a standardiza delimitatorii la un singur caracter,</span>
 <span>#și apoi se folosește str.split() cu caracterul respectiv.</span>
 culori = "verde,galbenă;roșie,roz"
@@ -729,7 +730,7 @@ print(culori_virgulă)  <span>==> ['verde', 'galbenă', 'roșie', 'roz']</span>
                 </dl>
             </div>
 
-<pre><code>șirul_meu = " Salut, lume! \n"
+            <pre><code>șirul_meu = " Salut, lume! \n"
 șirul_curățat = șirul_meu.strip()
 print(șirul_curățat)   <span>==> Salut, lume!</span>
 </code></pre>
@@ -753,7 +754,7 @@ print(șirul_curățat)   <span>==> Salut, lume!</span>
                 </dl>
             </div>
 
-<pre><code>șir_curățat = "Salut lume!"
+            <pre><code>șir_curățat = "Salut lume!"
 listă_split = șir_curățat.split()
 print(listă_split)  <span>==> ['Salut', 'lume!']</span>
 </code></pre>
@@ -776,7 +777,7 @@ print(listă_split)  <span>==> ['Salut', 'lume!']</span>
                 </dl>
             </div>
 
-<pre><code>culori = "  verde  galbenă  roșie  roz   "
+            <pre><code>culori = "  verde  galbenă  roșie  roz   "
 procesează_lista = culori.strip().split()
 print(procesează_lista)   <span>==> ['verde', 'galbenă', 'roșie', 'roz']</span>
 </code></pre>
@@ -789,7 +790,7 @@ print(procesează_lista)   <span>==> ['verde', 'galbenă', 'roșie', 'roz']</spa
                     spaces, but you also need to account for potential extra spaces at the beginning or end of the
                     input.</p>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="SL">.splitlines([keepends])</h2>
 
@@ -842,7 +843,7 @@ print(procesează_lista)   <span>==> ['verde', 'galbenă', 'roșie', 'roz']</spa
                 </div>
             </div>
 
-<pre><code><span># Comportament implicit (keepends=False)</span>
+            <pre><code><span># Comportament implicit (keepends=False)</span>
 text1 = "Linia 1\nLinia 2\r\nLinia 3"
 linii1 = text1.splitlines()
 print(f"Rezultat text1: {linii1}") <span>==> Rezultat text1: ['Linia 1', 'Linia 2', 'Linia 3']</span>
@@ -897,7 +898,7 @@ print(f"Rezultat text4: {linii4}") <span>==> Rezultat text4: ['', '']</span>
                 </div>
             </div>
 
-<pre><code>text_cu_linie_nouă_finală = "Salut\n"
+            <pre><code>text_cu_linie_nouă_finală = "Salut\n"
 
 <span># Se folosește splitlines()</span>
 print(text_cu_linie_nouă_finală.splitlines()) <span>==> ['Salut']</span>
@@ -905,7 +906,7 @@ print(text_cu_linie_nouă_finală.splitlines()) <span>==> ['Salut']</span>
 <span># Se folosește split('\n')</span>
 print(text_cu_linie_nouă_finală.split('\n')) <span>==> ['Salut', '']</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="PN">.partition(sep)</h2>
@@ -964,7 +965,7 @@ print(text_cu_linie_nouă_finală.split('\n')) <span>==> ['Salut', '']</span>
                 </div>
             </div>
 
-<pre><code>şir = "gutuie_căpșună_strugure"
+            <pre><code>şir = "gutuie_căpșună_strugure"
 
 <span># Partiționare cu un separator existent</span>
 rezultat1 = şir.partition("_")
@@ -977,7 +978,7 @@ print(rezultat2)  <span>==> ('gutuie_căpșună_strugure', '', '')</span>
 print("joi@14@2025".partition("@")) <span>==> ('joi', '@', '14@2025')</span>
 print("joi.14.2025".partition("@")) <span>==> ('joi.14.2025', '', '')</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="RN">.rpartition(sep)</h2>
@@ -1033,7 +1034,7 @@ print("joi.14.2025".partition("@")) <span>==> ('joi.14.2025', '', '')</span>
                 </div>
             </div>
 
-<pre><code><span># Separator găsit</span>
+            <pre><code><span># Separator găsit</span>
 text = "căpșună-măr-strugure-gutuie"
 rezultat = text.rpartition('-')
 print(rezultat)  <span>==> ('căpșună-măr-strugure', '-', 'gutuie')</span>
@@ -1052,7 +1053,7 @@ print(f"Numefișier: {numefișier}, Extensie: {extensie}") <span>==> Numefișier
 print("joi@14@2025".rpartition("@"))  <span>==> ('joi@14', '@', '2025')</span>
 print("joi.14.2025".rpartition("@"))  <span>==> ('', '', 'joi.14.2025')</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="MT">.maketrans(x[, y[, z]])</h2>
@@ -1125,7 +1126,7 @@ print("joi.14.2025".rpartition("@"))  <span>==> ('', '', 'joi.14.2025')</span>
                 </div>
             </div>
 
-<pre><code>tabel_de_traducere = str.maketrans({'c': 'C', 'ă': 'Ă'})
+            <pre><code>tabel_de_traducere = str.maketrans({'c': 'C', 'ă': 'Ă'})
 șir_original = "măr căpșună"
 șir_tradus = șir_original.translate(tabel_de_traducere)
 print(șir_tradus)                                        <span>==> mĂr CĂpșunĂ</span>
@@ -1143,20 +1144,20 @@ tabel_de_traducere3 = str.maketrans("abcr", "ABCF", "def")
 print(șir_tradus3)                                        <span>==> ABCFg</span>
 </code></pre>
 
-<pre><code>x: characters to be replaced ("abcr")
+            <pre><code>x: characters to be replaced ("abcr")
 
 y: replacement characters for x ("ABCF")
 
 z: characters to be deleted  ("def")
 </code></pre>
 
-<pre><code>x: caractere de înlocuit ("abcr")
+            <pre><code>x: caractere de înlocuit ("abcr")
 
 y: caractere de înlocuit pentru x ("ABCF")
 
 z: caractere de șterse ("def")
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -1208,7 +1209,7 @@ z: caractere de șterse ("def")
                 </div>
             </div>
 
-<pre><code>tabel_traducere = str.maketrans("aeiouăâî", "12345678", "klm")
+            <pre><code>tabel_traducere = str.maketrans("aeiouăâî", "12345678", "klm")
 șir = "îți plac căpșunile? Le găsești la km 12"
 traduce_șir = șir.translate(tabel_traducere)
 print(traduce_șir)                          <span>==> 8ț3 p1c c6pș5n32? L2 g6s2șt3 1  12</span>
@@ -1240,12 +1241,12 @@ print(traduce_șir)                          <span>==> 8ț3 p1c c6pș5n32? L2 g6
                     ord()) to their replacements or None for deletion.</p>
             </div>
 
-<pre><code>dict_traducere = {ord('a'): 'A', ord('b'): None}
+            <pre><code>dict_traducere = {ord('a'): 'A', ord('b'): None}
 text = "arbagic busuioc"
 text_tradus = text.translate(dict_traducere)
 print(text_tradus)   <span>==> ArAgic usuioc</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="RE">Găsiți cu Regex-Find with Regex</h2>
@@ -1294,14 +1295,15 @@ print(text_tradus)   <span>==> ArAgic usuioc</span>
                 </div>
             </div>
 
-          <div class="grid-container">
-            <p><b>re.search(model, şir):</b> Caută prima apariție a modelului în șir. Returnează un obiect potrivit dacă
-                este găsit, altfel None.</p>
-            <p><b>re.search(pattern, string):</b> Searches for the first occurrence of the pattern in the string.
-                Returns a match object if found, None otherwise.</p>
-          </div>
+            <div class="grid-container">
+                <p><b>re.search(model, şir):</b> Caută prima apariție a modelului în șir. Returnează un obiect potrivit
+                    dacă
+                    este găsit, altfel None.</p>
+                <p><b>re.search(pattern, string):</b> Searches for the first occurrence of the pattern in the string.
+                    Returns a match object if found, None otherwise.</p>
+            </div>
 
-<pre><code>import re
+            <pre><code>import re
 
 text1 = "E foarte interesant să înveți Python!"
 cuvânt1 = "python" <span># Căutare fără distincție între majuscule și minuscule</span>
@@ -1347,14 +1349,15 @@ else:
     print("Nu s-a găsit nicio potrivire.") <span>==> Prima potrivire: 126 studenți</span>
 </code></pre>
 
-          <div class="grid-container">
-            <p><b>re.findall(model, şir):</b> Returnează o listă cu toate potrivirile nesuprapuse ale modelului din
-                șir.</p>
-            <p><b>re.findall(pattern, string):</b> Returns a list of all non-overlapping matches of the pattern in the
-                string.</p>
-          </div>
+            <div class="grid-container">
+                <p><b>re.findall(model, şir):</b> Returnează o listă cu toate potrivirile nesuprapuse ale modelului din
+                    șir.</p>
+                <p><b>re.findall(pattern, string):</b> Returns a list of all non-overlapping matches of the pattern in
+                    the
+                    string.</p>
+            </div>
 
-<pre><code>toate_potrivirile1 = re.findall(model1, text2)
+            <pre><code>toate_potrivirile1 = re.findall(model1, text2)
 print(f"Toate potrivirile: {toate_potrivirile1}") <span>==> Toate potrivirile: ['câine', 'câine', 'câine']</span>
 
 toate_potrivirile2 = re.findall(model2, text2)
@@ -1367,28 +1370,30 @@ toate_potrivirile4 = re.findall(model4, text4)
 print(f"Toate potrivirile: {toate_potrivirile4}") <span>==> Toate potrivirile: ['126 studenți']</span>
 </code></pre>
 
-          <div class="grid-container">
-            <p><b>re.compile()</b> pentru performanță: Pentru modelele utilizate în mod repetat, compilarea lor poate
-                îmbunătăți performanța.</p>
-            <p><b>re.compile()</b> for performance: For patterns used repeatedly, compiling them can improve
-                performance.</p>
-          </div>
+            <div class="grid-container">
+                <p><b>re.compile()</b> pentru performanță: Pentru modelele utilizate în mod repetat, compilarea lor
+                    poate
+                    îmbunătăți performanța.</p>
+                <p><b>re.compile()</b> for performance: For patterns used repeatedly, compiling them can improve
+                    performance.</p>
+            </div>
 
-<pre><code>text_pentru_compile = "Pisici, epuri şi un câine într-o curte. Pisicile  şi epurii sar peste câinele tolănit."
+            <pre><code>text_pentru_compile = "Pisici, epuri şi un câine într-o curte. Pisicile  şi epurii sar peste câinele tolănit."
 model_compilat = re.compile(r"\b\w+\b") <span># Caută cuvinte întregi</span>
 cuvinte_compilate = model_compilat.findall(text_pentru_compile)
 print(f"Cuvinte extrase: {cuvinte_compilate}")
 <span>==> Cuvinte extrase: ['Pisici', 'epuri', 'şi', 'un', 'câine', 'într', 'o', 'curte', 'Pisicile', 'şi', 'epurii', 'sar', 'peste', 'câinele', 'tolănit']</span>
 </code></pre>
 
-          <div class="grid-container">
-            <p><b>re.sub(model, înlocuire, şir):</b> Înlocuiește toate aparițiile modelului din șir cu înlocuitorul
-                specificat.</p>
-            <p><b>re.sub(pattern, replacement, string):</b> Replaces all occurrences of the pattern in the string with
-                the specified replacement.</p>
-          </div>
+            <div class="grid-container">
+                <p><b>re.sub(model, înlocuire, şir):</b> Înlocuiește toate aparițiile modelului din șir cu înlocuitorul
+                    specificat.</p>
+                <p><b>re.sub(pattern, replacement, string):</b> Replaces all occurrences of the pattern in the string
+                    with
+                    the specified replacement.</p>
+            </div>
 
-<pre><code>text_nou1 = re.sub(model1, "epure", text2)
+            <pre><code>text_nou1 = re.sub(model1, "epure", text2)
 print(f"Text după substituția1:\n{text_nou1}")
 <span>==> Text după substituția1:
     Aneta are un epure și o pisică neagră care sare repede peste epurele tolănit, iar epurele nici măcar nu clipește.</span>
@@ -1421,7 +1426,7 @@ print(f"Text împărțit: {text_împărțit1}")
                 </dl>
             </div>
 
-<pre><code>import re
+            <pre><code>import re
 
 text5 = "O curte, 3 pisici şi un câine. O pisică neagră sare repede peste câinele tolănit. Numărul meu este 222-173-9999."
 
@@ -1491,7 +1496,7 @@ print(rezultat5)
                 </dl>
             </div>
 
-<pre><code>import re
+            <pre><code>import re
 
 <span># Găsește toate cuvintele care încep cu p</span>
 text6 = "programarea cu python este puternică."
@@ -1518,7 +1523,7 @@ print(potrivire6) <span>==> ['programarea', 'python', 'puternic']</span>
                 </dl>
             </div>
 
-<pre><code>import re
+            <pre><code>import re
 
 <span># Găsește șiruri de caractere care au cel puțin 6 caractere</span>
 <span># și conțin cel puțin o cifră și o literă mare.</span>
@@ -1551,7 +1556,7 @@ else:
                 </dl>
             </div>
 
-<pre><code>import re
+            <pre><code>import re
 
 text8 = "Semaforul  are trei culori: roșu și galben și verde ."
 model8 = r"roșu | verde | galben"
@@ -1577,7 +1582,7 @@ print(se_potrivește8)
             </div>
 
 
-<pre><code>import re
+            <pre><code>import re
 
 <span># Se potrivește cu un cuvânt, iar dacă acesta începe cu ghilimele duble,</span>
 <span>#trebuie să se termine tot cu ghilimele duble.</span>
@@ -1803,7 +1808,7 @@ print(f"Text 10 se potrivește cu: {potriviri10}") <span>==> Text 10 se potrive�
             </div>
 
 
-<pre><code>import re
+            <pre><code>import re
 text_interval1 = "Acesta este un șir de testare cu un agricultor care ară aria cu plugul."
 model_interval1 = r"ară aria"
 potrivire_interval1 = re.search(model_interval1, text_interval1)
@@ -1836,7 +1841,7 @@ else:
                     named groups). This allows you to get the span of a specific capturing group within your regex.</p>
             </div>
 
-<pre><code>text_mail = "email: utilizator@exemplu.com"
+            <pre><code>text_mail = "email: utilizator@exemplu.com"
 model_mail = r"(\w+)@(\w+\.\w+)"
 potrivire_mail = re.search(model_mail, text_mail)
 
@@ -1879,7 +1884,7 @@ else:
                         sharing.</dd>
                 </dl>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="PR">operatorul in - in operator</h2>
@@ -1898,7 +1903,7 @@ else:
                     string. It returns True if the substring is found and False otherwise.</p>
             </div>
 
-<pre><code>text_câine_pisică = "O pisică neagră care sare repede peste un câinele tolănit."
+            <pre><code>text_câine_pisică = "O pisică neagră care sare repede peste un câinele tolănit."
 
 <span># Verificare pentru un singur cuvânt</span>
 print("repede" in text_câine_pisică)  <span>==> True</span>
@@ -1948,7 +1953,7 @@ print("Sare".lower() in text_câine_pisică) <span>==> True</span>
             </div>
 
 
-<pre><code>print("epure" not in text_câine_pisică) <span>==> True</span>
+            <pre><code>print("epure" not in text_câine_pisică) <span>==> True</span>
 </code></pre>
 
             <div class="grid-container">
@@ -1994,7 +1999,7 @@ print("Sare".lower() in text_câine_pisică) <span>==> True</span>
                 </dl>
             </div>
 
-<pre><code><span># 1. Utilizarea funcției 'in' cu o listă</span>
+            <pre><code><span># 1. Utilizarea funcției 'in' cu o listă</span>
 fructe = ["măr", "banană", "cireașă"] print("banană" in fructe) <span>==>: True</span>
 
 <span># 2. Utilizarea funcției 'in' cu un șir de caractere (sensibil la majuscule/minuscule)</span>
@@ -2013,12 +2018,14 @@ print("invitat" (not in interzis) <span>==>: True</span>
 </code></pre>
 
 
-      <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+            <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style
+                sheet</p>
+            <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru
+                style sheet</p>
 
             <div class="footer footer-link">
                 <footer>
-                    &copy; <span id="year-picior"></span> Gazeta Python.
+                    &copy; <span id="current-year"></span> Gazeta Python.
                     <address><a href="https://gazetapython.wordpress.com/" target="_blank"
                             rel="noopener">www.gazetapython.com</a>
                     </address>
@@ -2029,7 +2036,7 @@ print("invitat" (not in interzis) <span>==>: True</span>
     <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
     <script src="JS/treileaGreeting.js"></script>
-    <script src="JS/update-year.js"></script>
+    <script src="JS/script.js"></script>
 
 </body>
 

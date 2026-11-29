@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="CSS/main-style.css">
 
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 2.2 Text-Converse</title>
 </head>
 
@@ -32,7 +32,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaT.svg" alt="T" class="logo">
-          <h1>2.0 Tipuri Text-Text Type</h1>
+          <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -100,7 +100,7 @@
       <p>Returnează un șir nou cu toate caracterele convertite în majuscule sau minuscule.<br>
         Return a new string with all characters converted to lowercase or uppercase.</p>
 
-<pre><code><span># Conversie de minuscule/majuscule</span>
+      <pre><code><span># Conversie de minuscule/majuscule</span>
 s = "Salut, lume"
 print(s.lower())  <span>==> salut, lume</span>
 print(s.upper())  <span>==> SALUT, LUME</span>
@@ -166,7 +166,7 @@ print(șirul.upper())  <span>==> SALUT, LUMEA PYTHON!</span>
         </div>
       </div>
 
-<pre><code>text_şir = "salut lumea lui Python"
+      <pre><code>text_şir = "salut lumea lui Python"
 textul_titlu = text_şir.title()
 print(textul_titlu)             <span>==> Salut Lumea Lui Python</span>
 
@@ -197,7 +197,7 @@ print(titlu_text_şir4)          <span>==> Acesta-Es#Te 1*Test</span>
           rest of the characters converted to lowercase.</p>
       </div>
 
-<pre><code>text_capit = "salut lume."
+      <pre><code>text_capit = "salut lume."
 text_cu_majusculă = text_capit.capitalize()
 print(text_cu_majusculă) <span>==> Salut lume.</span>
 
@@ -288,7 +288,7 @@ print(alt_șir_capitalizat) <span>==> Python este distractiv!</span>
       </div>
 
 
-<pre><code>text_fold1 = "Salut, lume"
+      <pre><code>text_fold1 = "Salut, lume"
 text_fold2 = "SALUT, LUME"
 text_fold3 = "Stradă"
 text_fold4 = "STRADĂ"
@@ -304,7 +304,7 @@ if text_fold3.casefold() == text_fold4.casefold():
 else:
     print("Șirurile nu sunt egale după casefolding.")
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="SC">swapcase()</h2>
@@ -343,7 +343,7 @@ else:
         </div>
       </div>
 
-<pre><code>text_swap = "SaLUT, lUmE"
+      <pre><code>text_swap = "SaLUT, lUmE"
 text_case_schimbate = text_swap.swapcase()
 print(text_case_schimbate)                 <span>==> sAlut, LuMe</span>
 
@@ -355,7 +355,7 @@ alt_șir_swap = "pYThoN"
 altul_schimbat = alt_șir_swap.swapcase()
 print(altul_schimbat)                      <span>==> PytHOn</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="EC">.encode()</h2>
 
@@ -401,7 +401,7 @@ print(altul_schimbat)                      <span>==> PytHOn</span>
         </dl>
       </div>
 
-<pre><code><span># Codificarea unui șir simplu în UTF-8 (implicit)</span>
+      <pre><code><span># Codificarea unui șir simplu în UTF-8 (implicit)</span>
 text = "Salut, lume!"
 octeți_codificați = text.encode()
 
@@ -410,7 +410,7 @@ print(f"Octeți codificați (UTF-8): {octeți_codificați}")        <span>==> Oc
 print(f"Tipul de octeți codificați: {type(octeți_codificați)}") <span>==> Tipul de octeți codificați: &lt;class 'bytes'&gt;</span>
 </code></pre>
 
-<pre><code><span># Codificarea unui șir de caractere cu un caracter special într-o codificare specifică</span>
+      <pre><code><span># Codificarea unui șir de caractere cu un caracter special într-o codificare specifică</span>
 şir = "stradă!"
 try:
     şir_codificat = şir.encode(encoding='latin-1')
@@ -420,7 +420,7 @@ except UnicodeEncodeError as e:
 <span>==> Eroare: 'latin-1' codec can't encode character '\u0103' in position 5: ordinal not in range(256)</span>
 </code></pre>
 
-<pre><code><span># Folosirea parametrului strict'(va genera o eroare UnicodeEncodeError)</span>
+      <pre><code><span># Folosirea parametrului strict'(va genera o eroare UnicodeEncodeError)</span>
 şir = "Salut, lume! 😊"
 try:
     şir_codificat = şir.encode('ascii', errors='strict')
@@ -430,41 +430,45 @@ except UnicodeEncodeError as e:
 <span>==> Eroare: 'ascii' codec can't encode character '\U0001f60a' in position 13: ordinal not in range(128)</span>
 </code></pre>
 
-    <div class="grid-container">
-      <dl>
-        <dt>ignora</dt>
-        <dd>Caracterele care nu pot fi codificate sunt pur și simplu evitate și omise din secvența de octeți rezultată.
-          Acest lucru poate duce la pierderea de date fără nicio eroare explicită.</dd>
-      </dl>
-      <dl>
-        <dt>ignore</dt>
-        <dd>Characters that cannot be encoded are simply skipped and omitted from the resulting byte sequence. This can
-          lead to data loss without any explicit error.</dd>
-      </dl>
-    </div>
+      <div class="grid-container">
+        <dl>
+          <dt>ignora</dt>
+          <dd>Caracterele care nu pot fi codificate sunt pur și simplu evitate și omise din secvența de octeți
+            rezultată.
+            Acest lucru poate duce la pierderea de date fără nicio eroare explicită.</dd>
+        </dl>
+        <dl>
+          <dt>ignore</dt>
+          <dd>Characters that cannot be encoded are simply skipped and omitted from the resulting byte sequence. This
+            can
+            lead to data loss without any explicit error.</dd>
+        </dl>
+      </div>
 
-<pre><code>şir = "Salut, lume! 😊"
+      <pre><code>şir = "Salut, lume! 😊"
 şir_codificat_ignor = şir.encode('ascii', errors='ignore')
 print(şir_codificat_ignor)  <span>==> b'Salut, lume! '</span>
 </code></pre>
 
-    <div class="grid-container">
-      <dl>
-        <dt>înlocui</dt>
-        <dd>Caracterele necodificabile sunt înlocuite cu un caracter de înlocuire (de obicei, un semn de întrebare ? sau
-          un provizoriu similar) în codificarea țintă. Aceasta indică faptul că datele au fost pierdute, dar se
-          păstrează lungimea șirului.</dd>
+      <div class="grid-container">
+        <dl>
+          <dt>înlocui</dt>
+          <dd>Caracterele necodificabile sunt înlocuite cu un caracter de înlocuire (de obicei, un semn de întrebare ?
+            sau
+            un provizoriu similar) în codificarea țintă. Aceasta indică faptul că datele au fost pierdute, dar se
+            păstrează lungimea șirului.</dd>
 
-      </dl>
-      <dl>
-        <dt>replace</dt>
-        <dd>Unencodable characters are replaced with a replacement character (usually a question mark ? or a similar
-          placeholder) in the target encoding. This indicates that data was lost but maintains the length of the string.
-        </dd>
-      </dl>
-    </div>
+        </dl>
+        <dl>
+          <dt>replace</dt>
+          <dd>Unencodable characters are replaced with a replacement character (usually a question mark ? or a similar
+            placeholder) in the target encoding. This indicates that data was lost but maintains the length of the
+            string.
+          </dd>
+        </dl>
+      </div>
 
-<pre><code><span># Gestionarea erorilor de codificare cu replace</span>
+      <pre><code><span># Gestionarea erorilor de codificare cu replace</span>
 text_cu_erori = "Acest text conține 2 caractere necodificabile:  😊"
 caractere_înlocuite = text_cu_erori.encode('ascii', errors='replace')
 
@@ -475,40 +479,43 @@ print(f"Octeți codificați (ASCII cu 'replace'): {caractere_înlocuite}")
 <span>==> Octeți codificați (ASCII cu 'replace'): b'Acest text con?ine 2 caractere necodificabile:  ?'</span>
 </code></pre>
 
-    <div class="grid-container">
-      <dl>
-        <dt>xmlcharrefreplace</dt>
-        <dd>xmlcharrefreplace: Caracterele necodificabile sunt înlocuite cu referințe de caractere XML (de exemplu,
-          &#128516; pentru emoji-ul cu fața zâmbitoare). Acest lucru este util la generarea de ieșiri XML sau HTML.</dd>
-      </dl>
-      <dl>
-        <dt>xmlcharrefreplace</dt>
-        <dd>xmlcharrefreplace: Unencodable characters are replaced by XML character references (e.g., &#128516; for the
-          smiling face emoji). This is useful when generating XML or HTML output.</dd>
-      </dl>
-    </div>
+      <div class="grid-container">
+        <dl>
+          <dt>xmlcharrefreplace</dt>
+          <dd>xmlcharrefreplace: Caracterele necodificabile sunt înlocuite cu referințe de caractere XML (de exemplu,
+            &#128516; pentru emoji-ul cu fața zâmbitoare). Acest lucru este util la generarea de ieșiri XML sau HTML.
+          </dd>
+        </dl>
+        <dl>
+          <dt>xmlcharrefreplace</dt>
+          <dd>xmlcharrefreplace: Unencodable characters are replaced by XML character references (e.g., &#128516; for
+            the
+            smiling face emoji). This is useful when generating XML or HTML output.</dd>
+        </dl>
+      </div>
 
-<pre><code>şir = "Salut, lume! 😊"
+      <pre><code>şir = "Salut, lume! 😊"
 şir_codificat_xml = şir.encode('ascii', errors='xmlcharrefreplace')
 print(şir_codificat_xml) <span>==> b'Salut, lume! &amp;#128516;'</span>
 </code></pre>
 
-    <div class="grid-container">
-      <dl>
-        <dt>backslashreplace</dt>
-        <dd>Caracterele necodificabile sunt înlocuite cu secvențele de escape backslash din Python (de exemplu,
-          \U0001f60a pentru emoji-ul cu fața zâmbitoare). Această funcție este adesea folosită pentru repareare sau
-          atunci când aveți nevoie de o reprezentare imprimabilă a caracterului necodificabil.</dd>
-      </dl>
-      <dl>
-        <dt>backslashreplace</dt>
-        <dd>Unencodable characters are replaced by Python's backslash escape sequences (e.g., \U0001f60a for the smiling
-          face emoji). This is often used for debugging or when you need a printable representation of the unencodable
-          character.</dd>
-      </dl>
-    </div>
+      <div class="grid-container">
+        <dl>
+          <dt>backslashreplace</dt>
+          <dd>Caracterele necodificabile sunt înlocuite cu secvențele de escape backslash din Python (de exemplu,
+            \U0001f60a pentru emoji-ul cu fața zâmbitoare). Această funcție este adesea folosită pentru repareare sau
+            atunci când aveți nevoie de o reprezentare imprimabilă a caracterului necodificabil.</dd>
+        </dl>
+        <dl>
+          <dt>backslashreplace</dt>
+          <dd>Unencodable characters are replaced by Python's backslash escape sequences (e.g., \U0001f60a for the
+            smiling
+            face emoji). This is often used for debugging or when you need a printable representation of the unencodable
+            character.</dd>
+        </dl>
+      </div>
 
-<pre><code>şir = "Salut, lume! 😊"
+      <pre><code>şir = "Salut, lume! 😊"
 şir_codificat_backslash = şir.encode('ascii', errors='backslashreplace')
 print(şir_codificat_backslash) <span>==> b'Salut, lume! \\U0001f60a'</span>
 </code></pre>
@@ -519,7 +526,7 @@ print(şir_codificat_backslash) <span>==> b'Salut, lume! \\U0001f60a'</span>
         <p>Choosing the appropriate errors handling strategy depends on the specific requirements of your application
           and how you want to manage data that cannot be represented in the chosen encoding.</p>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CL">Conversia unei liste într-un șir de caractere<br>Convert a list to a string</h2>
@@ -550,7 +557,7 @@ print(şir_codificat_backslash) <span>==> b'Salut, lume! \\U0001f60a'</span>
         <b>.join()</b> for lists of strings:
       </p>
 
-<pre><code>fructe = ["mere", "pere", "cireșe", "caise"]
+      <pre><code>fructe = ["mere", "pere", "cireșe", "caise"]
 
 separator = ", "
 șir_fructe = separator.join(fructe)
@@ -577,20 +584,21 @@ print(șir_fructe2) <span>==> mere pere cireșe caise</span>
         </dl>
       </div>
 
-<pre><code>numere = [1, 2, 3, 4, 5]
+      <pre><code>numere = [1, 2, 3, 4, 5]
 separator = "-"
 șir_numere = separator.join(map(str, numere))
 
 print(șir_numere)  <span>==> 1-2-3-4-5</span>
 </code></pre>
 
-    <div class="grid-container">
-      <p>Utilizarea unei expresii generatoare: Aceasta este adesea cea mai lizibilă și "Pythonic" abordare pentru
-        listele de tip mixt.</p>
-      <p>Using a generator expression: This is often the most readable and "Pythonic" approach for mixed-type lists.</p>
-    </div>
+      <div class="grid-container">
+        <p>Utilizarea unei expresii generatoare: Aceasta este adesea cea mai lizibilă și "Pythonic" abordare pentru
+          listele de tip mixt.</p>
+        <p>Using a generator expression: This is often the most readable and "Pythonic" approach for mixed-type lists.
+        </p>
+      </div>
 
-<pre><code>listă_mixtă = ['Ultimele', 'patru', 'cifre', 'ale', 'numărului', 'de', 'telefon', ':', 7936]
+      <pre><code>listă_mixtă = ['Ultimele', 'patru', 'cifre', 'ale', 'numărului', 'de', 'telefon', ':', 7936]
 
 <span># Convertește fiecare element într-un șir de caractere și unește-l cu spații</span>
 rezultat = ' '.join(str(item) for item in listă_mixtă)
@@ -598,15 +606,15 @@ rezultat = ' '.join(str(item) for item in listă_mixtă)
 print(rezultat)  <span>==> Ultimele patru cifre ale numărului de telefon : 7936</span>
 </code></pre>
 
-    <div class="grid-container">
-      <p><b>Buclare și concatenare:</b> Puteți itera prin listă și construi șirul prin concatenarea elementelor. Acest
-        lucru este mai puțin eficient pentru listele mari.</p>
-      <p><b>Looping and concatenation:</b> You can iterate through the list and build the string by concatenating
-        elements. This is less efficient for large lists.
-      </p>
-    </div>
+      <div class="grid-container">
+        <p><b>Buclare și concatenare:</b> Puteți itera prin listă și construi șirul prin concatenarea elementelor. Acest
+          lucru este mai puțin eficient pentru listele mari.</p>
+        <p><b>Looping and concatenation:</b> You can iterate through the list and build the string by concatenating
+          elements. This is less efficient for large lists.
+        </p>
+      </div>
 
-<pre><code>litere = ["a", "b", "c"]
+      <pre><code>litere = ["a", "b", "c"]
 șir_rezultat = ""
 for literă in litere:
     șir_rezultat += literă
@@ -614,14 +622,15 @@ for literă in litere:
 print(șir_rezultat) <span>==> abc</span>
 </code></pre>
 
-    <div class="grid-container">
-      <p><b>Conversia str() a întregii liste:</b> Aceasta convertește lista însăși în reprezentarea sa sub formă de șir
-        de caractere, inclusiv parantezele și virgulele.</p>
-      <p><b>str() conversion of the whole list:</b> This converts the list itself into its string representation,
-        including the brackets and commas.</p>
-    </div>
+      <div class="grid-container">
+        <p><b>Conversia str() a întregii liste:</b> Aceasta convertește lista însăși în reprezentarea sa sub formă de
+          șir
+          de caractere, inclusiv parantezele și virgulele.</p>
+        <p><b>str() conversion of the whole list:</b> This converts the list itself into its string representation,
+          including the brackets and commas.</p>
+      </div>
 
-<pre><code>lucruri = ["uşă", "vază", "pocal", "polonic", "rindea"]
+      <pre><code>lucruri = ["uşă", "vază", "pocal", "polonic", "rindea"]
 reprezentare_șir = str(lucruri)
 
 print(f"{lucruri} / {type(lucruri)}")  
@@ -652,21 +661,22 @@ print(f"{reprezentare_șir} / {type(reprezentare_șir)}")
           brackets and commas, you can use the built-in str() function, though this is less common.</dd>
       </dl>
 
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="CD">Conversia unui dicționar într-un șir de caractere<br>
         Convert a dictionary to a string</h2>
 
-    <div class="grid-container">
-      <p><b>Utilizarea funcției str():</b>
-        Cea mai simplă metodă este utilizarea funcției str() încorporată, care convertește dicționarul în reprezentarea
-        sa standard de tip șir de caractere.</p>
-      <p><b>Using str():</b>
-        The simplest method is to use the built-in str() function, which converts the dictionary into its standard
-        string representation.</p>
-    </div>
+      <div class="grid-container">
+        <p><b>Utilizarea funcției str():</b>
+          Cea mai simplă metodă este utilizarea funcției str() încorporată, care convertește dicționarul în
+          reprezentarea
+          sa standard de tip șir de caractere.</p>
+        <p><b>Using str():</b>
+          The simplest method is to use the built-in str() function, which converts the dictionary into its standard
+          string representation.</p>
+      </div>
 
-<pre><code>dicţionar = {'nume': 'prun', 'grupa': 'pomi fructiferi'}
+      <pre><code>dicţionar = {'nume': 'prun', 'grupa': 'pomi fructiferi'}
 dicţionar_ca_șir = str(dicţionar)
 
 print(f"{dicţionar_ca_șir} / {type(dicţionar_ca_șir)}") <span>==> {'nume': 'prun', 'grupa': 'pomi fructiferi'} / &lt;class 'str'&gt;</span>
@@ -698,7 +708,7 @@ print(f"{dicţionar_ca_șir} / {type(dicţionar_ca_șir)}") <span>==> {'nume': '
         </div>
       </div>
 
-<pre><code>import json
+      <pre><code>import json
 
 strugure = {'nume': 'Rară Neagră', 'coloare': 'negru', 'locaţie': 'Moldova'}
 șir_json = json.dumps(strugure, ensure_ascii=False)
@@ -709,7 +719,7 @@ print(f"{șir_json} / {type(șir_json)}") <span>==> {"nume": "Rară Neagră", "c
       <p>Utilizați parametrul <b>indent</b> pentru o ieșire JSON mai lizibilă:<br>
         Use the <b>indent</b> parameter for more readable JSON output:</p>
 
-<pre><code>lucrător = {"nume": "Virgil", "ocupaţie": "viticultor", "locaţie": "Dealul Viilor"}
+      <pre><code>lucrător = {"nume": "Virgil", "ocupaţie": "viticultor", "locaţie": "Dealul Viilor"}
 json_șir_formatat = json.dumps(lucrător, ensure_ascii=False, indent=4)
 
 print(json_șir_formatat)
@@ -735,7 +745,7 @@ print(type(json_șir_formatat))
           into a dictionary using eval() (though eval() should be used with caution due to security risks).</p>
       </div>
 
-<pre><code>stoc_de_fructe = {'caisă': {'cantitate': 10, 'preț': 2.40}}
+      <pre><code>stoc_de_fructe = {'caisă': {'cantitate': 10, 'preț': 2.40}}
 print(type(stoc_de_fructe)) <span>==> &lt;class 'dict'&gt;</span>
 
 șir_repr = repr(stoc_de_fructe)
@@ -744,34 +754,35 @@ print(type(șir_repr)) <span>==> &lt;class 'str'&gt;</span>
 </code></pre>
 
 
-    <div class="grid-container">
-      <p>Formatare personalizată cu metode de tip șir (de exemplu, <b>join()</b> și <b>șiruri f</b>):
-        Pentru un control sporit asupra formatului șirului, puteți parcurge dicționarul și construi șirul folosind
-        metode precum join() sau șiruri f.</p>
+      <div class="grid-container">
+        <p>Formatare personalizată cu metode de tip șir (de exemplu, <b>join()</b> și <b>șiruri f</b>):
+          Pentru un control sporit asupra formatului șirului, puteți parcurge dicționarul și construi șirul folosind
+          metode precum join() sau șiruri f.</p>
 
-      <p>Custom Formatting with String Methods (e.g., <b>join()</b> and <b>f-strings</b>):
-        For more control over the string format, you can iterate through the dictionary and build the string using
-        methods like join() or f-strings.</p>
-    </div>
+        <p>Custom Formatting with String Methods (e.g., <b>join()</b> and <b>f-strings</b>):
+          For more control over the string format, you can iterate through the dictionary and build the string using
+          methods like join() or f-strings.</p>
+      </div>
 
-<pre><code>fruct = {'gutuie': 'galbenă', 'mărime': 'medie'}
+      <pre><code>fruct = {'gutuie': 'galbenă', 'mărime': 'medie'}
 fruct_formatat = ', '.join(f"{cheie}: {valoare}" for cheie, valoare in fruct.items())
 print(fruct_formatat) <span>==> gutuie: galbenă, mărime: medie</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CS">Conversia unei liste de dicționare într-un șir de caractere<br>Convert a list of dictionary to a
         string</h2>
 
-    <div class="grid-container">
-      <p>Utilizarea funcției <b>json.dumps()</b> pentru șiruri formatate JSON:
-        Această metodă este potrivită atunci când este necesară o reprezentare JSON standard a listei de dicționare.</p>
-      <p>Using <b>json.dumps()</b> for JSON-formatted string:
-        This method is suitable when a standard JSON representation of the list of dictionaries is required.</p>
-    </div>
+      <div class="grid-container">
+        <p>Utilizarea funcției <b>json.dumps()</b> pentru șiruri formatate JSON:
+          Această metodă este potrivită atunci când este necesară o reprezentare JSON standard a listei de dicționare.
+        </p>
+        <p>Using <b>json.dumps()</b> for JSON-formatted string:
+          This method is suitable when a standard JSON representation of the list of dictionaries is required.</p>
+      </div>
 
-<pre><code>import json
+      <pre><code>import json
 
 date_personale = [
     {"nume": "Virgil", "vârstă": 85, "oraş": "Turnu Severin"},
@@ -805,16 +816,16 @@ print(șir_json_indent)
 ]
 </code></pre>
 
-    <div class="grid-container">
-      <p>Folosirea <b>str() și join()</b> pentru o reprezentare simplă a șirurilor de caractere:
-        Această abordare convertește fiecare dicționar în reprezentarea sa de șir de caractere folosind str() și apoi
-        unește aceste șiruri de caractere.</p>
-      <p>Using <b>str() and join()</b> for a simple string representation:
-        This approach converts each dictionary to its string representation using str() and then joins these strings.
-      </p>
-    </div>
+      <div class="grid-container">
+        <p>Folosirea <b>str() și join()</b> pentru o reprezentare simplă a șirurilor de caractere:
+          Această abordare convertește fiecare dicționar în reprezentarea sa de șir de caractere folosind str() și apoi
+          unește aceste șiruri de caractere.</p>
+        <p>Using <b>str() and join()</b> for a simple string representation:
+          This approach converts each dictionary to its string representation using str() and then joins these strings.
+        </p>
+      </div>
 
-<pre><code>date_personale = [
+      <pre><code>date_personale = [
     {"nume": "Virgil", "vârstă": 85, "oraş": "Turnu Severin"},
     {"nume": "Tatiana", "vârstă": 90, "oraş": "Craiova"},
     {"nume": "Sever", "vârstă": 70, "oraş": "Hunedoara"}
@@ -832,14 +843,14 @@ print(reprezentare_șir)
 {'nume': 'Sever', 'vârstă': 70, 'oraş': 'Hunedoara'}</span>
 </code></pre>
 
-    <div class="grid-container">
-      <p>Un format personalizat folosind <b>join și f-strings:</b>
-        Această metodă este utilă pentru construirea unui format specific, lizibil de către om.</p>
-      <p>Using a <b>join and f-strings</b> for custom formatting:
-        This method is useful for building a specific, human-readable format.</p>
-    </div>
+      <div class="grid-container">
+        <p>Un format personalizat folosind <b>join și f-strings:</b>
+          Această metodă este utilă pentru construirea unui format specific, lizibil de către om.</p>
+        <p>Using a <b>join and f-strings</b> for custom formatting:
+          This method is useful for building a specific, human-readable format.</p>
+      </div>
 
-<pre><code>date_personale = [
+      <pre><code>date_personale = [
     {"nume": "Virgil", "vârstă": 85, "oraş": "Turnu Severin"},
     {"nume": "Tatiana", "vârstă": 90, "oraş": "Craiova"},
     {"nume": "Sever", "vârstă": 70, "oraş": "Hunedoara"}
@@ -861,7 +872,7 @@ print(șir_formatat)
           with f-strings.</p>
       </div>
 
-<pre><code>date_personale = [
+      <pre><code>date_personale = [
     {"nume": "Virgil", "vârstă": 85, "oraş": "Turnu Severin"},
     {"nume": "Tatiana", "vârstă": 75, "oraş": "Craiova"},
     {"nume": "Sever", "vârstă": 81, "oraş": "Hunedoara"}
@@ -885,7 +896,7 @@ print(rezultat)
           extract and format them.</p>
       </div>
 
-<pre><code>date_personale = [
+      <pre><code>date_personale = [
     {"nume": "Virgil", "vârstă": 85, "oraş": "Turnu Severin"},
     {"nume": "Tatiana", "vârstă": 75, "oraş": "Craiova"},
     {"nume": "Sever", "vârstă": 81, "oraş": "Hunedoara"}
@@ -897,13 +908,14 @@ print(șir_nume) <span>==> Virgil, Tatiana, Sever</span>
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -913,7 +925,7 @@ print(șir_nume) <span>==> Virgil, Tatiana, Sever</span>
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 </body>
 
 </html>

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="CSS/main-style.css">
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 2.8 ASCII</title>
 </head>
 
@@ -31,7 +31,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaT.svg" alt="T" class="logo">
-          <h1>2.0 Tipuri Text-Text Type</h1>
+          <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -45,29 +45,29 @@
 
       <div class="third-empty-1-1"></div>
 
-        <div class="ro-en-1-1 container-links ro-en">
+      <div class="ro-en-1-1 container-links ro-en">
         <div>
-        <ul>
-          <li>În acest capitol veți studia:</li>
-          <li><a href="#RD">funcţia ord()</a></li>
-          <li><a href="#HR">funcţia chr()</a></li>
-          <li><a href="#AS">funcţia ascii()</a></li>
-          <li><a href="#MS">metoda string.isascii()</a></li>
-          <li><a href="#AL">șir.ascii_letters</a></li>
-          <li><a href="#ME">metoda encode()</a></li>
-        </ul>
+          <ul>
+            <li>În acest capitol veți studia:</li>
+            <li><a href="#RD">funcţia ord()</a></li>
+            <li><a href="#HR">funcţia chr()</a></li>
+            <li><a href="#AS">funcţia ascii()</a></li>
+            <li><a href="#MS">metoda string.isascii()</a></li>
+            <li><a href="#AL">șir.ascii_letters</a></li>
+            <li><a href="#ME">metoda encode()</a></li>
+          </ul>
         </div>
 
         <div>
-        <ul>
-          <li>In this chapter, you will study:</li>
-          <li><a href="#RD">the ord() function</a></li>
-          <li><a href="#HR">the chr() function</a></li>
-          <li><a href="#AS">the ascii() function</a></li>
-          <li><a href="#MS">the string.isascii() method</a></li>
-          <li><a href="#AL">string.ascii_letters</a></li>
-          <li><a href="#ME">the encode() method</a></li>
-        </ul>
+          <ul>
+            <li>In this chapter, you will study:</li>
+            <li><a href="#RD">the ord() function</a></li>
+            <li><a href="#HR">the chr() function</a></li>
+            <li><a href="#AS">the ascii() function</a></li>
+            <li><a href="#MS">the string.isascii() method</a></li>
+            <li><a href="#AL">string.ascii_letters</a></li>
+            <li><a href="#ME">the encode() method</a></li>
+          </ul>
         </div>
       </div>
     </header>
@@ -90,11 +90,12 @@
 
       <h2 id="RD">funcţia ord() - ord() function</h2>
 
-    <div class="grid-container">
-      <p><b>ord()</b> built-in function returnează valoarea întreagă ASCII (sau punctul de cod Unicode) a unui anumit
-        caracter.</p>
-      <p><b>ord()</b> built-in function returns the integer ASCII value (or Unicode code point) of a given character.</p>
-    </div>
+      <div class="grid-container">
+        <p><b>ord()</b> built-in function returnează valoarea întreagă ASCII (sau punctul de cod Unicode) a unui anumit
+          caracter.</p>
+        <p><b>ord()</b> built-in function returns the integer ASCII value (or Unicode code point) of a given character.
+        </p>
+      </div>
 
       <div class="grid-container">
         <dl>
@@ -120,7 +121,7 @@
       </div>
 
 
-<pre><code>text = "Salut"
+      <pre><code>text = "Salut"
 for literă in text:
     print(f"Numărul de cod Unicode pentru '{literă}' este: {ord(literă)}")
 <span>==></span> Numărul de cod Unicode pentru 'S' este: 83
@@ -130,7 +131,7 @@ for literă in text:
     Numărul de cod Unicode pentru 't' este: 116
 </code></pre>
 
-<pre><code>print(ord('A'))  ==> 65
+      <pre><code>print(ord('A'))  ==> 65
 print(ord('p'))  ==> 112
 print(ord('~'))  ==> 126
 print(ord('!'))  ==> 33
@@ -138,9 +139,10 @@ print(ord('€'))  ==> 8364  <span># Unicode for Euro sign</span>
 print(ord('\n')) ==> 10    <span># Caracter new line</span>
 </code></pre>
 
-      <p><b>Conversia unui șir întreg</b> într-o listă de valori ASCII - <b>Converting an entire string</b> to a list of ASCII values</p>
+      <p><b>Conversia unui șir întreg</b> într-o listă de valori ASCII - <b>Converting an entire string</b> to a list of
+        ASCII values</p>
 
-<pre><code>şir = "salut"
+      <pre><code>şir = "salut"
 listă = [ord(caracter) for caracter in şir]
 print(listă)
 <span>==> [115, 97, 108, 117, 116]</span>
@@ -150,7 +152,7 @@ print(listă)
         eroare TypeError.<br>
         Note: If you provide a string with a length greater than one to ord(), it will raise a TypeError.</p>
 
-<pre><code>try:
+      <pre><code>try:
     print(ord("AB"))
 except TypeError as e:
     print(f"Error: {e}")
@@ -164,7 +166,10 @@ except TypeError as e:
             pentru procesare, stocare sau transmitere.</dd>
           <dd>Algoritmi de criptare: Pot fi utilizați în algoritmi care se bazează pe valorile numerice ale
             caracterelor.</dd>
-          <dd>Validarea datelor: Poate ajuta la validarea caracterelor introduse pe baza valorilor Unicode, verificând dacă punctul de cod al unui caracter se încadrează într-un anumit interval (de exemplu, asigurarea faptului că un caracter este o literă majusculă prin verificarea dacă punctul său de cod este cuprins între 65 și 90).</dd>
+          <dd>Validarea datelor: Poate ajuta la validarea caracterelor introduse pe baza valorilor Unicode, verificând
+            dacă punctul de cod al unui caracter se încadrează într-un anumit interval (de exemplu, asigurarea faptului
+            că un caracter este o literă majusculă prin verificarea dacă punctul său de cod este cuprins între 65 și
+            90).</dd>
           <dd>Manipularea caracterelor: Efectuarea de operații aritmetice asupra caracterelor folosind valorile lor
             întregi.</dd>
         </dl>
@@ -182,7 +187,7 @@ except TypeError as e:
       </div>
 
 
-<pre><code>def validare_utilizator(nume_util):
+      <pre><code>def validare_utilizator(nume_util):
     if not isinstance(nume_util, str):
         return f"Numele de utilizator trebuie să fie un șir de caractere: {nume_util}"
     if not (6 &lt;= len(nume_util) &lt;= 18):
@@ -230,7 +235,7 @@ print(validare3) <span>==> Invalid character '!' în numele utilizatorului: 'num
       <p>Efectuarea operațiilor aritmetice asupra caracterelor folosind valorile lor întregi.<br>
         Performing arithmetic operations on characters by using their integer values.</p>
 
-<pre><code>import math
+      <pre><code>import math
 valoare_caracter_a = ord("A")  <span>==> 65</span>
 valoare_caracter_b = ord("B")  <span>==> 66</span>
 valoare_caracter_d = ord("d")  <span>==> 100</span>
@@ -239,18 +244,20 @@ adunare = valoare_caracter_a + valoare_caracter_b  <span>==> 131</span>
 scădere = valoare_caracter_d - valoare_caracter_a  <span>==> 35</span>
 radical = math.sqrt(valoare_caracter_d)            <span>==> 10</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="HR">funcţia chr() - chr() function</h2>
 
-    <div class="grid-container">
-      <p><b>chr()</b> built-in function este inversa funcției ord(). Preia o valoare întreagă ASCII (sau un punct de cod
-        Unicode) și returnează caracterul corespunzător.</p>
-      <p><b>chr()</b> built-in function is the inverse of ord(). It takes an integer ASCII value (or Unicode code point)
-        and returns the corresponding character.</p>
-    </div>
+      <div class="grid-container">
+        <p><b>chr()</b> built-in function este inversa funcției ord(). Preia o valoare întreagă ASCII (sau un punct de
+          cod
+          Unicode) și returnează caracterul corespunzător.</p>
+        <p><b>chr()</b> built-in function is the inverse of ord(). It takes an integer ASCII value (or Unicode code
+          point)
+          and returns the corresponding character.</p>
+      </div>
 
-<pre><code>print(chr(65))  <span>==> A</span>
+      <pre><code>print(chr(65))  <span>==> A</span>
 print(chr(90))  <span>==> Z</span>
 print(chr(112)) <span>==> p</span>
 print(chr(126)) <span>==> ~</span>
@@ -260,13 +267,13 @@ print(chr(33))  <span>==> !</span>
       <p>Conversia unei liste de valori ASCII înapoi într-un șir de caractere.<br>
         Converting a list of ASCII values back to a string.</p>
 
-<pre><code>listă_ascii = [115, 97, 108, 117, 116]
+      <pre><code>listă_ascii = [115, 97, 108, 117, 116]
 şir_listă = "".join([chr(valoare) for valoare in listă_ascii])
 print(şir_listă) <span>==> salut</span>
 </code></pre>
 
 
-<pre><code>
+      <pre><code>
 <span># Exemplu folosind ord() și chr() împreună</span>
 caracter = 'B'
 punct_cod = ord(caracter)
@@ -305,7 +312,7 @@ print(f"Se convertește înapoi la caracter: '{caracter_convertit}'")
       <p>Aplicație pentru ord() și chr()<br>
         Application for ord() and chr()</p>
 
-<pre><code>def cifrarea_textului(text, schimb):
+      <pre><code>def cifrarea_textului(text, schimb):
     text_cifrat = ""
     <span># Asigurați-vă că schimbarea este în intervalul 0-25</span>
     schimb %= 26
@@ -368,7 +375,7 @@ print(f"Mesaj descifrat: {descifrare_mesaj}")  <span>==> Mesaj descifrat: Am tri
           <dd>Decryption reverses this process by applying a negative shift.</dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="AS">funcţia ascii() - ascii() function</h2>
 
@@ -383,7 +390,7 @@ print(f"Mesaj descifrat: {descifrare_mesaj}")  <span>==> Mesaj descifrat: Am tri
       </div>
 
 
-<pre><code>print(ascii("Pythön este interesant")) <span>==> 'Pyth\xf6n este interesant'</span>
+      <pre><code>print(ascii("Pythön este interesant")) <span>==> 'Pyth\xf6n este interesant'</span>
 fruct = "măr"
 print(ascii(fruct)) <span>==> 'm\u0103r'</span>
 
@@ -391,7 +398,7 @@ print(ascii(fruct)) <span>==> 'm\u0103r'</span>
 listă = ["Salut", "în", 5, "minute"]
 print(ascii(listă))   <span>==> ['Salut', '\xeen', 5, 'minute']</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2>metoda string.isascii() - str.isascii() method<br></h2>
@@ -404,7 +411,7 @@ print(ascii(listă))   <span>==> ['Salut', '\xeen', 5, 'minute']</span>
           returns True if all characters are ASCII, and False otherwise.</p>
       </div>
 
-<pre><code>print("salut".isascii()) <span>==> True</span>
+      <pre><code>print("salut".isascii()) <span>==> True</span>
 print("Bacău".isascii()) <span>==> False</span>
 </code></pre>
       <p class="go-to"><a href="#sus">Sus-Top</a></p>
@@ -419,7 +426,7 @@ print("Bacău".isascii()) <span>==> False</span>
           ASCII letters.</p>
       </div>
 
-<pre><code>import string
+      <pre><code>import string
 print(string.ascii_letters) <span>==> abcdefghijklmnopqrstuvwxyz<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
 </code></pre>
 
@@ -433,7 +440,7 @@ print(string.ascii_letters) <span>==> abcdefghijklmnopqrstuvwxyz<br>ABCDEFGHIJKL
           programs.</p>
       </div>
 
-<pre><code>import string
+      <pre><code>import string
 
 litere_ascii_minuscule = string.ascii_lowercase
 print(litere_ascii_minuscule)  <span>==> abcdefghijklmnopqrstuvwxyz</span>
@@ -441,7 +448,7 @@ print(litere_ascii_minuscule)  <span>==> abcdefghijklmnopqrstuvwxyz</span>
 litere_ascii_majuscule = string.ascii_uppercase
 print(litere_ascii_majuscule)  <span>==> ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="ME">metoda encode() - encode() method</h2>
@@ -455,7 +462,7 @@ print(litere_ascii_majuscule)  <span>==> ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
           bytes using a specified encoding. To encode a string into ASCII, you can pass 'ascii' as the argument.</p>
       </div>
 
-<pre><code>text = "Salut, lume!"
+      <pre><code>text = "Salut, lume!"
 ascii_codificat = text.encode('ascii')
 print(ascii_codificat)  <span>==> b'Salut, lume!'</span>
 </code></pre>
@@ -475,12 +482,13 @@ print(ascii_codificat)  <span>==> b'Salut, lume!'</span>
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -490,7 +498,7 @@ print(ascii_codificat)  <span>==> b'Salut, lume!'</span>
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 </body>
 
 </html>

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="CSS/main-style.css">
 
-    <link rel="icon" type="img/png" href="images/logo-title.png">
+    <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 2.7 String multiplication</title>
 </head>
 
@@ -31,7 +31,7 @@
             <div class="titlu-1-0">
                 <div class="grid-cell">
                     <img src="images/literaT.svg" alt="T" class="logo">
-                    <h1>2.0 Tipuri Text-Text Type</h1>
+                    <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
                 </div>
             </div>
 
@@ -43,35 +43,35 @@
                 </div>
             </div>
 
-          <div class="third-empty-1-1"></div>
+            <div class="third-empty-1-1"></div>
 
-              <div class="ro-en-1-1 container-links ro-en">
+            <div class="ro-en-1-1 container-links ro-en">
                 <div>
-                <ul>
-                    <li>În acest capitol veți studia:</li>
-                    <li><a href="#AX">* Multiplicarea secventei</a></li>
-                    <li><a href="#TX">* Multiplicare pentru a crea un tabel</a></li>
-                    <li><a href="#ML">map(), funcția lambda si join()</a></li>
-                    <li><a href="#BF">bucla for</a></li>
-                    <li><a href="#BW">bucla while</a></li>
-                    <li><a href="#FR">Functia itertools.repeat()</a></li>
-                    <li><a href="#LC">List comprehension</a></li>
-                </ul>
+                    <ul>
+                        <li>În acest capitol veți studia:</li>
+                        <li><a href="#AX">* Multiplicarea secventei</a></li>
+                        <li><a href="#TX">* Multiplicare pentru a crea un tabel</a></li>
+                        <li><a href="#ML">map(), funcția lambda si join()</a></li>
+                        <li><a href="#BF">bucla for</a></li>
+                        <li><a href="#BW">bucla while</a></li>
+                        <li><a href="#FR">Functia itertools.repeat()</a></li>
+                        <li><a href="#LC">List comprehension</a></li>
+                    </ul>
                 </div>
 
                 <div>
-                <ul>
-                    <li>In this chapter, you will study:</li>
-                    <li><a href="#AX">* Sequence multiplication</a></li>
-                    <li><a href="#TX">* Multiplication to create a table</a></li>
-                    <li><a href="#ML">map(), the lambda function, and join()</a></li>
-                    <li><a href="#BF">for loop</a></li>
-                    <li><a href="#BW">while loop</a></li>
-                    <li><a href="#FR">The itertools.repeat() function</a></li>
-                    <li><a href="#LC">List comprehension</a></li>
-                </ul>
+                    <ul>
+                        <li>In this chapter, you will study:</li>
+                        <li><a href="#AX">* Sequence multiplication</a></li>
+                        <li><a href="#TX">* Multiplication to create a table</a></li>
+                        <li><a href="#ML">map(), the lambda function, and join()</a></li>
+                        <li><a href="#BF">for loop</a></li>
+                        <li><a href="#BW">while loop</a></li>
+                        <li><a href="#FR">The itertools.repeat() function</a></li>
+                        <li><a href="#LC">List comprehension</a></li>
+                    </ul>
+                </div>
             </div>
-          </div>
         </header>
 
         <div class="forth-empty-1-1"></div>
@@ -111,7 +111,9 @@
                     <dd>Multiplicarea a două șiruri de caractere (de exemplu, "2" * "3" va genera o eroare TypeError).
                         Dacă aveți de-a face cu numere formatate ca text, trebuie mai întâi să le convertiți folosind
                         funcția int() sau float().</dd>
-                    <dd>Eficiență: Înmulțirea șirurilor este, în general, cea mai eficientă și lizibilă metodă de a repeta un șir în Python, comparativ cu utilizarea buclelor sau a metodei str.join() în același scop.</dd>
+                    <dd>Eficiență: Înmulțirea șirurilor este, în general, cea mai eficientă și lizibilă metodă de a
+                        repeta un șir în Python, comparativ cu utilizarea buclelor sau a metodei str.join() în același
+                        scop.</dd>
                 </dl>
 
                 <dl>
@@ -130,14 +132,14 @@
                         repeating a string in Python compared to using loops or str.join() for the same purpose.</dd>
                 </dl>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="AX">*Multiplicarea secvenței - *Sequence multiplication</h2>
 
             <p>Sintaxă: șir_repetat = șir_original * valoare_întregră</p>
 
-<pre><code><span># Repetiție șir de caractere</span>
+            <pre><code><span># Repetiție șir de caractere</span>
 text = "Python "
 text_repetat = text * 3   
 print(text_repetat) <span>==> Python Python Python</span>
@@ -166,12 +168,12 @@ print(înmulțire_negativă) <span>==> ""</span>
                     out the trailing extra separator at the end:</p>
             </div>
 
-<pre><code><span># Repetați cu o virgulă, apoi eliminați ultima virgulă</span>
+            <pre><code><span># Repetați cu o virgulă, apoi eliminați ultima virgulă</span>
 elimină_ultimul = ("Element," * 4)[:-1]
 print(elimină_ultimul) <span>==> Element,Element,Element,Element</span>
 </code></pre>
 
-<pre><code><span># Înmulțiți fiecare element cu 5</span>
+            <pre><code><span># Înmulțiți fiecare element cu 5</span>
 numere = [1, 2, 3, 4]
 multiplicator = 5
 
@@ -195,7 +197,7 @@ multiplicatori = range(1, 6) <span># 1 la 5</span>
 rezultat = [val * i for i in multiplicatori]
 print(rezultat) <span>==> [7, 14, 21, 28, 35]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="TX">*Multiplicare pentru a crea un tabel - *Multiplication to create a table</h2>
@@ -240,7 +242,7 @@ print(rezultat) <span>==> [7, 14, 21, 28, 35]</span>
             </div>
 
 
-<pre><code>fructe = [
+            <pre><code>fructe = [
 ["Mere", 100, 90],
 ["Caise", 95, 85],
 ["Pere", 80, 75]
@@ -253,15 +255,17 @@ for rând in fructe:
     Pere       80    75</span>   
 </code></pre>
 
-          <div class="grid-container">
-            <p><b>Șirurile f</b> (literale de șir formatate) și <b>șir.format()</b> pot fi folosite pentru a crea tabele
-                într-un format bazat pe text.</p>
-            <p><b>f-strings</b> (formatted string literals) and <b>str.format()</b>, can be used to create tables in a
-                text-based format.</p>
-          </div>
+            <div class="grid-container">
+                <p><b>Șirurile f</b> (literale de șir formatate) și <b>șir.format()</b> pot fi folosite pentru a crea
+                    tabele
+                    într-un format bazat pe text.</p>
+                <p><b>f-strings</b> (formatted string literals) and <b>str.format()</b>, can be used to create tables in
+                    a
+                    text-based format.</p>
+            </div>
 
 
-<pre><code>date = [
+            <pre><code>date = [
     {"nume": "Virgil", "vârstă": 85, "oraş": "Severin"},
     {"nume": "Tatiana", "vârstă": 90, "oraş": "Herculane"},
     {"nume": "Sever", "vârstă": 70, "oraş": "Lugoj"}
@@ -324,7 +328,7 @@ for rând in date:
 
             <p>Folosind o <b>funcție</b> personalizată - Using a personalized <b>function</b>.</p>
 
-<pre><code>def creare_imprimare_tabel(datele, antete=None):
+            <pre><code>def creare_imprimare_tabel(datele, antete=None):
     """
         Creează și afișează un tabel formatat dintr-o listă de liste sau o listă de dicționare.
 
@@ -402,7 +406,7 @@ Vasile | 67     | Balet
 </code></pre>
 
 
-<pre><code>def tabele_multiple(sursa, antete=None):
+            <pre><code>def tabele_multiple(sursa, antete=None):
     """
         Creează și afișează un tabel formatat din date(sursa).
 
@@ -517,7 +521,7 @@ print("\n")
                 </dl>
             </div>
 
-<pre><code><span># Mai întâi, instalați:</span> <a href="https://pip.pypa.io/en/latest/installation/" target="_blank" rel="noopener">pip install --upgrade pip</a> şi <a href="https://pypi.org/project/prettytable/" target="_blank" rel="noopener">pip install prettytable</a>
+            <pre><code><span># Mai întâi, instalați:</span> <a href="https://pip.pypa.io/en/latest/installation/" target="_blank" rel="noopener">pip install --upgrade pip</a> şi <a href="https://pypi.org/project/prettytable/" target="_blank" rel="noopener">pip install prettytable</a>
 from prettytable import PrettyTable
 
 fructe = [
@@ -552,7 +556,7 @@ print(tabel.get_string(header=False))
 +-------+-----+----+
 </code></pre>
 
-<pre><code><span># Inițializați tabelul și definiți anteturile</span>
+            <pre><code><span># Inițializați tabelul și definiți anteturile</span>
 tabel = PrettyTable()
 tabel.field_names = ["Nume Student", "Scor", "Gradul"]
 
@@ -592,7 +596,7 @@ print(tabel)
             </div>
 
 
-<pre><code><span># Mai întâi, instalați-o cu pip:</span> <a href="https://pypi.org/project/tabulate/" target="_blank" rel="noopener">pip install tabulate</a>.
+            <pre><code><span># Mai întâi, instalați-o cu pip:</span> <a href="https://pypi.org/project/tabulate/" target="_blank" rel="noopener">pip install tabulate</a>.
 from tabulate import tabulate
 
 def creează_imprimă_tabel(sursa_de_date, antete=None):
@@ -674,12 +678,13 @@ creează_imprimă_tabel(date_personale, antete="keys")
 +---------+----------+---------------+
 </code></pre>
 
-          <div class="grid-container">
-            <p>Argumentul <b>tablefmt</b> din biblioteca Python tabulate specifică formatul de ieșire dorit pentru un
-                tabel. Acesta permite utilizatorilor să controleze prezentarea vizuală a datelor la imprimarea lor
-                frumoasă.</p>
+            <div class="grid-container">
+                <p>Argumentul <b>tablefmt</b> din biblioteca Python tabulate specifică formatul de ieșire dorit pentru
+                    un
+                    tabel. Acesta permite utilizatorilor să controleze prezentarea vizuală a datelor la imprimarea lor
+                    frumoasă.</p>
                 <p>The <b>tablefmt argument</b> in the Python tabulate library specifies the desired output format for a
-                table. It allows users to control the visual presentation of the data when pretty-printing it.</p>
+                    table. It allows users to control the visual presentation of the data when pretty-printing it.</p>
             </div>
 
             <div class="grid-container">
@@ -724,7 +729,7 @@ creează_imprimă_tabel(date_personale, antete="keys")
                 </dl>
             </div>
 
-<pre><code>from tabulate import tabulate
+            <pre><code>from tabulate import tabulate
 
 listă_sursă_nivel_2 = [["Mere", 10],["Pere", 25],["Gutui", 5]]
 listă_antet_2 = ["Fructe", "Cantitate"]
@@ -749,7 +754,7 @@ print(tabulate(listă_sursă_nivel_2, headers=listă_antet_2, tablefmt="pipe"))
 </code></pre>
 
 
-<pre><code>from tabulate import tabulate
+            <pre><code>from tabulate import tabulate
 
 date = [["zecimal", 3.1415], ["țelină", "32.0"]]
 headers = ["șiruri", "numere"]
@@ -801,21 +806,21 @@ print(tabulate(date, headers=headers, tablefmt="html"))
             </table>
 
             <div class="grid-container">
-            <dl>
-                <dt>Utilizarea bibliotecii rich.</dt>
-                <dd>Oferă o clasă Table puternică pentru crearea de tabele plăcute din punct de vedere estetic, cu
-                    culori și alte stiluri.</dd>
-            </dl>
-            <dl>
-                <dt>Using the <b>rich library.</b></dt>
-                <dd>Provides a powerful Table class for creating aesthetically pleasing tables with colors and other
-                    styles.</dd>
-            </dl>
-          </div>
+                <dl>
+                    <dt>Utilizarea bibliotecii rich.</dt>
+                    <dd>Oferă o clasă Table puternică pentru crearea de tabele plăcute din punct de vedere estetic, cu
+                        culori și alte stiluri.</dd>
+                </dl>
+                <dl>
+                    <dt>Using the <b>rich library.</b></dt>
+                    <dd>Provides a powerful Table class for creating aesthetically pleasing tables with colors and other
+                        styles.</dd>
+                </dl>
+            </div>
 
 
 
-<pre><code><span># Mai întâi, instalați-o cu pip:</span> <a href="https://pypi.org/project/rich/" target="_blank" rel="noopener">pip install rich</a>.
+            <pre><code><span># Mai întâi, instalați-o cu pip:</span> <a href="https://pypi.org/project/rich/" target="_blank" rel="noopener">pip install rich</a>.
 
 from rich.console import Console
 from rich.table import Table
@@ -892,7 +897,7 @@ consolă.print(tabel)
                 </dl>
             </div>
 
-<pre><code>from rich.console import Console
+            <pre><code>from rich.console import Console
 from rich.table import Table
 
 <span># Creați un obiect Console (opțional, dar este o practică bună pentru imprimarea randabilelor Rich)</span>
@@ -945,7 +950,7 @@ consolă.print(tabel)
             </div>
 
 
-<pre><code><span># Mai întâi, instalați-o cu pip:</span> <a href="https://pandas.pydata.org/docs/getting_started/install.html" target="_blank" rel="noopener">pip install pandas</a>.
+            <pre><code><span># Mai întâi, instalați-o cu pip:</span> <a href="https://pandas.pydata.org/docs/getting_started/install.html" target="_blank" rel="noopener">pip install pandas</a>.
 import pandas as pd
 
 date_personale_panda = [
@@ -965,7 +970,7 @@ print(df)
 
 
 
-<pre><code>import pandas as pd
+            <pre><code>import pandas as pd
 
 <span># Creați un dicționar unde cheile sunt nume de coloane și valorile sunt liste de date</span>
 date = {
@@ -986,7 +991,7 @@ print(df)
 
 
 
-<pre><code>import pandas as pd
+            <pre><code>import pandas as pd
 <span># Creați o listă de liste unde fiecare listă interioară reprezintă un rând</span>
 date = [
 ['Alexe', 25, 'Piteşti'],
@@ -1007,7 +1012,7 @@ print(df)
 
 
 
-<pre><code>import pandas as pd
+            <pre><code>import pandas as pd
 
 <span># Create an empty DataFrame</span>
 df = pd.DataFrame()
@@ -1020,7 +1025,7 @@ print(df)
 0   Barbu       90
 1  Juvete       85
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="ML">map(), funcția lambda și join() - map(), lambda function and join()</h2>
@@ -1040,7 +1045,7 @@ print(df)
             </div>
 
 
-<pre><code><span># Definiți o listă de șiruri de caractere</span>
+            <pre><code><span># Definiți o listă de șiruri de caractere</span>
 şiruri = ["salut", "lume", "python"]
 <span># Definiți numărul de repetări</span>
 repetiții = 3
@@ -1055,7 +1060,8 @@ print(șiruri_repetate) <span>==> ['salut salut salut ', 'lume lume lume ', 'pyt
             <div class="grid-container">
                 <dl>
                     <dt>Explicație:</dt>
-                    <dd>şiruri = ["salut", "lume", "python"]: Inițializează o listă care conține șirurile ce urmează să fie   procesate.</dd>
+                    <dd>şiruri = ["salut", "lume", "python"]: Inițializează o listă care conține șirurile ce urmează să
+                        fie procesate.</dd>
                     <dd>repetiții = 3: Aceasta setează numărul dorit de repetări ale fiecărui șir.</dd>
                     <dt>lambda x: (x + " ") este o funcție anonimă (funcția lambda)</dt>
                     <dd>x reprezintă fiecare șir individual din şiruri în timpul iterației.</dd>
@@ -1104,7 +1110,7 @@ print(șiruri_repetate) <span>==> ['salut salut salut ', 'lume lume lume ', 'pyt
             </div>
 
 
-<pre><code>cuvânt = "salut"
+            <pre><code>cuvânt = "salut"
 factor = 3
 <span># Se aplică o funcție lambda fiecărui caracter din șir</span>
 iterator_litere = map(lambda literă: literă * factor, cuvânt)
@@ -1160,7 +1166,7 @@ print(rezultat)  <span>==> sss aaa lll uuu ttt</span>
                     You can use the range() function to repeat an action a specific number of times without needing a
                     sequence.</p>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="BF">bucla for - for loop</h2>
 
@@ -1175,7 +1181,7 @@ print(rezultat)  <span>==> sss aaa lll uuu ttt</span>
             </div>
 
 
-<pre><code><span># Buclarea peste o listă de șiruri de caractere</span>
+            <pre><code><span># Buclarea peste o listă de șiruri de caractere</span>
 fructe = ["prune ", "mere ", "cireșe "]
 factor = 3
 
@@ -1201,7 +1207,7 @@ for indice, valoare in enumerate(fructe):
 </code></pre>
 
 
-<pre><code><span># Repetarea unui număr fix de ori</span>
+            <pre><code><span># Repetarea unui număr fix de ori</span>
 for i in range(3):
     print("Salut, Python")
 ==> Salut, Python
@@ -1236,7 +1242,7 @@ for i in range(3):
             </div>
 
 
-<pre><code>Sintaxă:
+            <pre><code>Sintaxă:
     
 while condition:
     <span># Bloc de cod care va fi executat în mod repetat</span>
@@ -1248,7 +1254,8 @@ while condition:
                     <dt>Explicație:</dt>
                     <dd>condiție while: Cuvântul cheie "while" inițiază bucla, urmat de o condiție (o expresie
                         booleană). Această condiție este evaluată la începutul fiecărei iterații.</dd>
-                    <dd>Două-puncte (:) la sfârșitul condiției unei instrucțiuni while marchează sfârșitul antetului buclei și semnalează începutul corpului acesteia.</dd>
+                    <dd>Două-puncte (:) la sfârșitul condiției unei instrucțiuni while marchează sfârșitul antetului
+                        buclei și semnalează începutul corpului acesteia.</dd>
                     <dd>Bloc de cod indentat: Instrucțiunile indentate sub instrucțiunea while formează corpul buclei.
                         Aceste instrucțiuni sunt executate în mod repetat atâta timp cât condiția este evaluată ca
                         True.
@@ -1268,7 +1275,8 @@ while condition:
                     <dt>Explanation:</dt>
                     <dd>while condition: The while keyword initiates the loop, followed by a condition (a boolean
                         expression). This condition is evaluated at the beginning of each iteration.</dd>
-                    <dd>The colon (:) at the end of a while condition represents the end of the loop header and signals the start of the loop body</dd>
+                    <dd>The colon (:) at the end of a while condition represents the end of the loop header and signals
+                        the start of the loop body</dd>
                     <dd>Indented Code Block: The statements indented below the while statement form the loop's body.
                         These statements are executed repeatedly as long as the condition evaluates to True.</dd>
                     <dt>How Repetition Occurs:</dt>
@@ -1283,7 +1291,7 @@ while condition:
                 </dl>
             </div>
 
-<pre><code>numără = 0
+            <pre><code>numără = 0
 while numără &lt; 3: <span># Două puncte marchează sfârșitul antetului</span>
     print(f"Numărul este: {numără}") <span># Bloc de cod indentat (corpul buclei)</span>
     numără += 1  <span># Incrementează numărul până când condiția este falsă</span>
@@ -1315,7 +1323,7 @@ print("Bucla sa terminat.")
             </div>
 
 
-<pre><code>cuvânt = "Salut"
+            <pre><code>cuvânt = "Salut"
 indice = 0
 factor = 3
 while indice &lt; len(cuvânt):
@@ -1325,7 +1333,7 @@ while indice &lt; len(cuvânt):
 </code></pre>
 
 
-<pre><code>numără = 0
+            <pre><code>numără = 0
 factor = 2
 while numără &lt; 3:
     intrare = input("Introduceți un cuvânt: ")
@@ -1353,7 +1361,7 @@ print("Bucla sa terminat.")
             </div>
 
 
-<pre><code>propoziție = "Aneta are un câine și o pisică neagră care sare repede peste câinele tolănit."
+            <pre><code>propoziție = "Aneta are un câine și o pisică neagră care sare repede peste câinele tolănit."
 print(f"Propoziția are {len(propoziție)} de caractere.") <span>==> Propoziția are '77' de caractere.</span>
 căutare_caracter = "e"
 caracter_găsit = 0
@@ -1367,7 +1375,7 @@ print(f"Litera '{căutare_caracter}' apare de {caracter_găsit} ori.")
 </code></pre>
 
 
-<pre><code><span># căutarea unui caracter</span>
+            <pre><code><span># căutarea unui caracter</span>
 șirul_meu = "salut lume"
 caracter_țintă = "u"
 indice = 0
@@ -1396,7 +1404,7 @@ else:
                     Unlike some other languages, Python does not have a native do-while loop. However, you can emulate
                     one by using while True and a break statement to exit the loop once a condition is met.</p>
             </div>
-<pre><code>while True:
+            <pre><code>while True:
     intrare_utilizator = input("Introduceți 'q': ")
     if intrare_utilizator.lower() == 'q':
         break
@@ -1418,7 +1426,7 @@ print("Bucla s-a terminat.")
             </div>
 
 
-<pre><code>parolă = ""
+            <pre><code>parolă = ""
 while parolă != "secret":
     parolă = input("Introduce parola: ")
     if parolă != "secret":
@@ -1464,7 +1472,7 @@ print("Accesul aprobat")
             <p>For more details and examples, refer to the <a
                     href="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement" target="_blank"
                     rel="noopener">Python official documentation, "while loop".</a></p>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="FR">Funcția itertools.repeat() - itertools.repeat() Function</h2>
@@ -1512,7 +1520,7 @@ print("Accesul aprobat")
                 </dl>
             </div>
 
-<pre><code>from itertools import repeat
+            <pre><code>from itertools import repeat
 
 <span># Repetă un cuvânt de 3 ori</span>
 for cuvânt in repeat("Salut", times=3):
@@ -1521,7 +1529,7 @@ for cuvânt in repeat("Salut", times=3):
 </code></pre>
 
 
-<pre><code>from itertools import repeat
+            <pre><code>from itertools import repeat
 
 <span># Folosind repeat cu zip</span>
 fructe = ["măr", "pară", "cireșă", "caisă", "smochină"]
@@ -1535,7 +1543,7 @@ print(f"Start inventar fructe cantitate: {inventar_dicţionar}")
 </code></pre>
 
 
-<pre><code>import itertools
+            <pre><code>import itertools
 
 numără = 0
 for item in itertools.repeat([1, 2]):
@@ -1547,25 +1555,25 @@ for item in itertools.repeat([1, 2]):
     [1, 2]
 </code></pre>
 
-                <p>Pentru mai multe detalii și exemple, consultați <a
+            <p>Pentru mai multe detalii și exemple, consultați <a
                     href="https://docs.python.org/3/library/itertools.html#itertools.repeat" target="_blank"
                     rel="noopener">Documentația oficială Python itertools.repeat().</a></p>
-            
-                <p>For more details and examples, refer to the official <a
+
+            <p>For more details and examples, refer to the official <a
                     href="https://docs.python.org/3/library/itertools.html#itertools.repeat" target="_blank"
                     rel="noopener">Python itertools.repeat() documentation.</a></p>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
             <h2 id="LC">List comprehension</h2>
 
-          <div class="grid-container">
-            <p>Pentru iterarea unei liste de șiruri de caractere, o înțelegere a listei este adesea considerată mai
-                "Pythonic" și mai ușor de citit decât map() cu lambda.</p>
-            <p>For iterating over a list of strings, a list comprehension is often considered more "Pythonic" and
-                readable than map() with lambda.</p>
-          </div>
+            <div class="grid-container">
+                <p>Pentru iterarea unei liste de șiruri de caractere, o înțelegere a listei este adesea considerată mai
+                    "Pythonic" și mai ușor de citit decât map() cu lambda.</p>
+                <p>For iterating over a list of strings, a list comprehension is often considered more "Pythonic" and
+                    readable than map() with lambda.</p>
+            </div>
 
-<pre><code>șiruri_de_caractere = ["salut", "lume", "python"]
+            <pre><code>șiruri_de_caractere = ["salut", "lume", "python"]
 număr_repetiții = 3
 
 șiruri_repetate_comp = [șir * număr_repetiții for șir in șiruri_de_caractere]
@@ -1616,13 +1624,15 @@ print(șiruri_repetate_comp)
             </div>
 
 
-      <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+            <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style
+                sheet</p>
+            <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru
+                style sheet</p>
 
 
             <div class="footer footer-link">
                 <footer>
-                    &copy; <span id="year-picior"></span> Gazeta Python.
+                    &copy; <span id="current-year"></span> Gazeta Python.
                     <address><a href="https://gazetapython.wordpress.com/" target="_blank"
                             rel="noopener">www.gazetapython.com</a>
                     </address>
@@ -1633,7 +1643,7 @@ print(șiruri_repetate_comp)
     <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
     <script src="JS/treileaGreeting.js"></script>
-    <script src="JS/update-year.js"></script>
+    <script src="JS/script.js"></script>
 
 </body>
 

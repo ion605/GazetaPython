@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="CSS/main-style.css">
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 4.1.2 Copii ale listelor</title>
 </head>
 
@@ -32,7 +32,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaS.svg" alt="S" class="logo">
-          <h1>4.0 Tipuri secvență - Sequence Types</h1>
+          <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -154,7 +154,7 @@
       </div>
       <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
-<pre><code>a = 10
+      <pre><code>a = 10
 b = 10
 print(f"id(a): {id(a)}") <span>==> id(a): 140725442810952</span>
 print(f"id(b): {id(b)}") <span>==> id(b): 140725442810952</span>
@@ -164,7 +164,7 @@ print(a is b)  <span>==> True</span>
 print(id(a) == id(b))  <span>==> True</span>
 </code></pre>
 
-<pre><code>numere_1 = [1, 2, 3, 4, 5]
+      <pre><code>numere_1 = [1, 2, 3, 4, 5]
 numere_2 = [1, 2, 3, 4, 5]
 print(f"id(numere_1): {id(numere_1)}") <span>==> id(numere_1): 2682903487168</span>
 print(f"id(numere_2): {id(numere_2)}") <span>==> id(numere_2): 2682903487680</span>
@@ -210,7 +210,7 @@ print(id(numere_1) == id(numere_2)) <span>==> False</span>
         </div>
       </div>
 
-<pre><code>numere = [1, 2, 3]
+      <pre><code>numere = [1, 2, 3]
 listă_alias = numere   # listă_alias este acum un alias al listei 'numere'
 print(f"ID-ul listei 'numere' este: {id(numere)}")
 <span>==> ID-ul listei 'numere' este: 2624342837184</span>
@@ -237,7 +237,7 @@ print(listă_alias is numere) <span>==> True</span>
         </div>
       </div>
 
-<pre><code>numere = [1, 2, 3]
+      <pre><code>numere = [1, 2, 3]
 listă_alias = numere
 listă_alias.append(4)
 
@@ -248,7 +248,7 @@ print(f"Lista 'alias' după modificare : {listă_alias}")
 print(id(numere) == id(listă_alias)) <span>==> True</span>
 </code></pre>
 
-<pre><code>listă_eterogenă = [1, "salut", 3.14, True, [5, 6], {"key": "value"}]
+      <pre><code>listă_eterogenă = [1, "salut", 3.14, True, [5, 6], {"key": "value"}]
 alias_eterogen = listă_eterogenă
 alias_eterogen[1] = "ne vedem mâine"
 alias_eterogen[4].append(7)
@@ -372,7 +372,7 @@ print(f"Listă eterogenă {listă_eterogenă}")
         </div>
 
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -422,7 +422,7 @@ print(f"Listă eterogenă {listă_eterogenă}")
           <td>Nu</td>
         </tr>
       </table>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -464,7 +464,7 @@ print(f"Listă eterogenă {listă_eterogenă}")
           </dl>
         </div>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h3 id="CSA">Secționarea listei ([:]) - List Slicing ([:])</h3>
@@ -479,7 +479,7 @@ print(f"Listă eterogenă {listă_eterogenă}")
           copy of the original list or to select specific subsets of elements from a sequence..</p>
       </div>
 
-<pre><code>listă_mixtă = ["salut", 123, True, [6, 7]]
+      <pre><code>listă_mixtă = ["salut", 123, True, [6, 7]]
 copie_superficială = listă_mixtă[:]
 
 print(f"ID-ul celui de-al patrulea element in listă_mixtă: {id(listă_mixtă[3])}")
@@ -513,7 +513,7 @@ print(f"Lista originală după modificarea copiei: {listă_mixtă}")
 print(f"După modificare cele două liste conţin aceleaşi elemente: {copie_superficială == listă_mixtă}")
 <span>==> După modificare cele două liste conţin aceleaşi elemente: False</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h3 id="CSB">Constructorul list() - list() Constructor</h3>
@@ -521,7 +521,7 @@ print(f"După modificare cele două liste conţin aceleaşi elemente: {copie_sup
       <p>Transmiterea listei originale către constructorul list() creează o nouă listă din elementele sale.<br>
         Passing the original list to the list() constructor creates a new list from its elements.</p>
 
-<pre><code>listă_mixtă = ["salut", 123, True, [6, 7]]
+      <pre><code>listă_mixtă = ["salut", 123, True, [6, 7]]
 copie_superficială_2 = list(listă_mixtă)
 
 print(f"ID-ul listei care generează copia supreficială: {id(listă_mixtă)}")
@@ -548,7 +548,7 @@ print(f"Lista originală după modificarea copiei: {listă_mixtă}")
 print(f"După modificare cele două liste conţin aceleaşi elemente: {copie_superficială_2 == listă_mixtă}")
 <span>==> După modificare cele două liste conţin aceleaşi elemente: False</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h3 id="CSC">Metoda copy() - copy() Method</h3>
 
@@ -560,7 +560,7 @@ print(f"După modificare cele două liste conţin aceleaşi elemente: {copie_sup
           sets, that creates a shallow copy of the object.</p>
       </div>
 
-<pre><code>listă_mixtă = ["salut", 123, True, [6, 7]]
+      <pre><code>listă_mixtă = ["salut", 123, True, [6, 7]]
 copie_superficială_3 = listă_mixtă.copy()
 
 print(f"ID-ul listei care generează copia supreficială: {id(listă_mixtă)}")
@@ -658,7 +658,7 @@ print(f"După modificare cele două liste conţin aceleaşi elemente: {copie_sup
           </dl>
         </div>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h3 id="CSD">Funcția copy.copy() - copy.copy() Function</h3>
@@ -714,7 +714,7 @@ print(f"După modificare cele două liste conţin aceleaşi elemente: {copie_sup
         </div>
       </div>
 
-<pre><code>import copy
+      <pre><code>import copy
 listă_mixtă = ["salut", 123, True, [6, 7]]
 copie_superficială_4 = copy.copy(listă_mixtă)
 
@@ -742,7 +742,7 @@ print(f"După modificare cele două liste conţin aceleaşi elemente: {copie_sup
 <span>==> După modificare cele două liste conţin aceleaşi elemente: False</span>
 </code></pre>
 
-<pre><code>from copy import copy
+      <pre><code>from copy import copy
 
 <span># Listă de dicționare</span>
 inventar = [
@@ -800,7 +800,7 @@ print(copie_inventar is inventar)  <span>==> False</span>
             __copy__() dunder method directly within your class definition.</p>
         </div>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="DC">Copii detaliate ale unei liste - Deep Copies of a List</h2>
 
@@ -819,7 +819,7 @@ print(copie_inventar is inventar)  <span>==> False</span>
           function from the built-in copy module is used.</p>
       </div>
 
-<pre><code>import copy
+      <pre><code>import copy
 
 listă_mixtă = ["salut", 123, True, [6, 7]]
 listă_copiată_în_detaliu = copy.deepcopy(listă_mixtă)
@@ -863,7 +863,7 @@ print(f"După modificare cele două liste conţin aceleaşi elemente: {listă_co
           of all objects, including nested lists, resulting in full independence between the original and the copy. </p>
       </div>
 
-<pre><code>import copy
+      <pre><code>import copy
 
 inventar = [
 {"fructe": {"măr": 50,"pară": 30,"cireșă": 35}},
@@ -889,7 +889,7 @@ print(copie_inventar == inventar) <span>==> True</span>
 print(copie_inventar is inventar) <span>==> False</span>
 </code></pre>
 
-<pre><code><span>Adăugați al treilea dicționar la copia inventarului</span> 
+      <pre><code><span>Adăugați al treilea dicționar la copia inventarului</span> 
 <span>și modificați o valoare legată de inventarul original.</span>
 copie_inventar.append({"legume": {"morcovi": 11, "ceapă": 7, "ardei": 2}})
 copie_inventar[1]["lactate"]["lapte"] = 200
@@ -907,7 +907,7 @@ print(f"Inventar:\n{inventar}")
 {'lactate': {'brânză': 15, 'lapte': 20, 'iaurt': 25}}
 ]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="SD">Copierea superficială vs. copierea profundă - Shallow vs Deep Copying</h2>
@@ -1018,7 +1018,7 @@ print(f"Inventar:\n{inventar}")
           <td>Mai lentă și cu un consum mai mare de memorie.</td>
         </tr>
       </table>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CR">Concatenarea și repetiția listelor - Concatenating and Repeating Lists</h2>
@@ -1064,7 +1064,7 @@ print(f"Inventar:\n{inventar}")
           <td>Inițializarea listelor cu valori primitive</td>
         </tr>
       </table>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h3 id="CRA">Concatenarea listelor - Concatenating Lists</h3>
 
@@ -1084,7 +1084,7 @@ print(f"Inventar:\n{inventar}")
         </dl>
       </div>
 
-<pre><code>numere = [1, 2, 3]
+      <pre><code>numere = [1, 2, 3]
 litere = ["a", "b", "c"]
 listă_combinată = numere + litere
 print(f"Listă combinată: {listă_combinată}")
@@ -1108,7 +1108,7 @@ print(f"Listă combinată: {listă_combinată}")
         </dl>
       </div>
 
-<pre><code>listă_numere = [1, 2, 3]
+      <pre><code>listă_numere = [1, 2, 3]
 
 <span># Afișează adresa de memorie originală</span>
 print(f"ID-ul înainte de modificare: {id(listă_numere)}")
@@ -1123,7 +1123,7 @@ print(f"ID-ul după de modificare: {id(listă_numere)}")
 <span>==> ID-ul după de modificare: 2025887542144</span>
 </code></pre>
 
-<pre><code><span># Obiect mutabil (Ambele variabile se modifică)</span>
+      <pre><code><span># Obiect mutabil (Ambele variabile se modifică)</span>
 lista_a = [1, 2]
 lista_b = lista_a   <span># Ambele indică spre aceeași listă</span>
 lista_a += [3]      <span># Modifică obiectul subiacent</span>
@@ -1191,14 +1191,14 @@ print(lista_b)      <span>==> [1, 2, 3] (și list_b este actualizată!)</span>
         </dl>
       </div>
 
-<pre><code>lista1 = [1, 2, 3]
+      <pre><code>lista1 = [1, 2, 3]
 lista2 = [4, 5, 6]
 lista3 = [7, 8]
 listă_combinată = [*lista1, *lista2, *lista3]
 print(listă_combinată) <span>==> [1, 2, 3, 4, 5, 6, 7, 8]</span>
 </code></pre>
 
-<pre><code><span># Combină o listă cu diferite tipuri iterabile</span>
+      <pre><code><span># Combină o listă cu diferite tipuri iterabile</span>
 listă = [1, 2]
 tuplu = (3, 4)
 interval = range(5, 7)
@@ -1234,14 +1234,14 @@ print(listă_combinată) <span>==> [1, 2, 3, 4, 5, 6]</span>
         </dl>
       </div>
 
-<pre><code><span># Extinderea cu o altă listă</span>
+      <pre><code><span># Extinderea cu o altă listă</span>
 numere = [1, 2, 3]
 litere = ["a", "b", "c"]
 numere.extend(litere)
 print(numere) <span>==> [1, 2, 3, 'a', 'b', 'c']</span>
 </code></pre>
 
-<pre><code><span># Extinderea cu alte iterabile</span>
+      <pre><code><span># Extinderea cu alte iterabile</span>
 numere = [1, 2, 3]
 <span># Tuplu</span>
 numere.extend((4, 5)) 
@@ -1275,7 +1275,7 @@ print(numere) <span>==> [1, 2, 3, 4, 5, 'A', 'B']</span>
         </tr>
       </table>
 
-<pre><code><span># append() adaugă lista însăși</span>
+      <pre><code><span># append() adaugă lista însăși</span>
 x = [1, 2]
 x.append([3, 4])
 print(x)  <span>==> [1, 2, [3, 4]]</span>
@@ -1313,7 +1313,7 @@ print(y)  <span>==> [1, 2, 3, 4]</span>
         </dl>
       </div>
 
-<pre><code>numere = [1, 2, 3]
+      <pre><code>numere = [1, 2, 3]
 listă_repetată = numere * 3
 print(listă_repetată) <span>==> [1, 2, 3, 1, 2, 3, 1, 2, 3]</span>
 </code></pre>
@@ -1333,7 +1333,7 @@ print(listă_repetată) <span>==> [1, 2, 3, 1, 2, 3, 1, 2, 3]</span>
         </dl>
       </div>
 
-<pre><code>numere = [4, 5, 6]
+      <pre><code>numere = [4, 5, 6]
 număr_repetări = 3
 listă_de_elemente_repetate = [număr for număr in numere for _ in range(număr_repetări)]
 print(listă_de_elemente_repetate)  <span>==> [4, 4, 4, 5, 5, 5, 6, 6, 6]</span>
@@ -1352,7 +1352,7 @@ print(listă_de_elemente_repetate)  <span>==> [4, 4, 4, 5, 5, 5, 6, 6, 6]</span>
         </dl>
       </div>
 
-<pre><code>matrice = [[15] * 2] * 3 
+      <pre><code>matrice = [[15] * 2] * 3 
 print(f"Matricea originală: {matrice}")
 <span>==> Matricea originală: [[15, 15], [15, 15], [15, 15]]</span>
 <span># Primul element modificat în fiecare grupă</span>
@@ -1361,7 +1361,7 @@ print(f"Matricea după modificare: {matrice}")
 <span>==> Matricea după modificare: [[99, 15], [99, 15], [99, 15]]</span>
 </code></pre>
 
-<pre><code><span># list comprehension pentru a inițializa liste interne distincte</span>
+      <pre><code><span># list comprehension pentru a inițializa liste interne distincte</span>
 matrice = [[15] * 2 for _ in range(3)] 
 print(f"Matricea originală: {matrice}")
 <span>==> Matricea originală: [[15, 15], [15, 15], [15, 15]]</span>
@@ -1392,7 +1392,7 @@ print(f"Matricea după modificare {matrice}")
         </dl>
       </div>
 
-<pre><code><span># Definește trei liste separate</span>
+      <pre><code><span># Definește trei liste separate</span>
 sporturi = ["Tenis", "Fotbal"]
 zile = ["Luni", "Marţi"]
 când = ["dimineaţă", "după amiază"]
@@ -1413,7 +1413,7 @@ for sport in sporturi:
 <span>==> Sportul: Fotbal, Ziua: Marţi - timpul: după amiază</span>
 </code></pre>
 
-<pre><code>listă_nivel_unu = [7, 8]
+      <pre><code>listă_nivel_unu = [7, 8]
 număr_repetări = 2
 listă_de_elemente_repetate = []
 for element in listă_nivel_unu:
@@ -1440,7 +1440,7 @@ print(listă_de_elemente_repetate) <span>==> [7, 7, 8, 8]</span>
           Technically, "_" is a completely valid, normal variable name in Python. However, developers choose it
           exclusively as a "don't care" marker.</p>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h3>itertools.repeat() built-in Python function</h3>
@@ -1467,7 +1467,7 @@ print(listă_de_elemente_repetate) <span>==> [7, 7, 8, 8]</span>
         </div>
       </div>
 
-<pre><code>import itertools
+      <pre><code>import itertools
 
 <span># Creează o listă formată din repetarea unei singure valori.</span>
 listă_repetată = list(itertools.repeat(7, 4))
@@ -1486,14 +1486,14 @@ print(tupluri) <span>==>[(12, 'par'), (14, 'par'), (16, 'par')]</span>
 </code></pre>
 
 
-<pre><code>from itertools import repeat
+      <pre><code>from itertools import repeat
 
 <span># Generează o listă cu 4 șiruri identice</span>
 listă = list(repeat("Fluviu", 4))
 print(listă) <span>==> ['Fluviu', 'Fluviu', 'Fluviu', 'Fluviu']</span>
 </code></pre>
 
-<pre><code>from itertools import repeat
+      <pre><code>from itertools import repeat
 
 <span># Execuție în blocuri</span>
 rezultat = ["Mergi acolo!" for _ in repeat(None, 3)]
@@ -1509,7 +1509,7 @@ n = 3
 print(șir_repetat) <span>==> [Mergi acolo! Mergi acolo! Mergi acolo!]</span>
 </code></pre>
 
-<pre><code>from itertools import repeat
+      <pre><code>from itertools import repeat
 
 <span># Definește o listă și numărul de repetări.</span>
 cuvinte = ["salut", "lume", "python"]
@@ -1531,7 +1531,7 @@ print(rezultat) <span>==> ['salut salut salut', 'lume lume lume', 'python python
           generator yielding sequences) into a single flat iterator</p>
       </div>
 
-<pre><code>import itertools
+      <pre><code>import itertools
 a_b = ['a', 'b']
 rptă = 2
 listă = list(
@@ -1549,24 +1549,25 @@ print(list(iterator_plat)) <span>==> [1, 2, 3, 4, 5, 6]</span>
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
       </div>
     </div>
   </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+  <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 
 </body>
 

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="CSS/main-style.css">
-    <link rel="icon" type="img/png" href="images/logo-title.png">
+    <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 4.2 Tuplu</title>
 </head>
 
@@ -18,10 +18,10 @@
                 <img src="images/logo-menu.svg" alt="Gazeta Python">
                 <nav>
                     <ul>
-                      <li><a href="index.html" target="_blank" rel="noopener">Cuprins</a></li>
-                      <li><a href="stiri.html" target="_blank" rel="noopener">Știri</a></li>
-                      <li><a href="despre.html" target="_blank" rel="noopener">Despre</a></li>
-                      <li><a href="donare.html" target="_blank" rel="noopener">Donație</a></li>
+                        <li><a href="index.html" target="_blank" rel="noopener">Cuprins</a></li>
+                        <li><a href="stiri.html" target="_blank" rel="noopener">Știri</a></li>
+                        <li><a href="despre.html" target="_blank" rel="noopener">Despre</a></li>
+                        <li><a href="donare.html" target="_blank" rel="noopener">Donație</a></li>
                     </ul>
                 </nav>
             </div>
@@ -31,7 +31,8 @@
             <div class="titlu-1-0">
                 <div class="grid-cell">
                     <img src="images/literaS.svg" alt="S" class="logo">
-                    <h1>4.0 Tipuri secvență - Sequence Types</h1>
+                    <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Dark
+                        Mode</button>
                 </div>
             </div>
 
@@ -138,7 +139,7 @@
                     </dl>
                 </div>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="DU">Definirea tuplurilor - Defining Tuples</h2>
@@ -154,14 +155,14 @@
             <p>Definește un tuplu: plasează valori separate prin virgulă între paranteze rotunde ()<br>
                 Define a tuple: place comma-separated values inside standard parentheses ()</p>
 
-<pre><code>nume = ("Cristina", "Andrei", "Mihai", "Vasile", "Alexandru", "Elena", "Ioana")
+            <pre><code>nume = ("Cristina", "Andrei", "Mihai", "Vasile", "Alexandru", "Elena", "Ioana")
 articole = ('ușă', 'pat', 'masă', 'oglindă', 'poartă')
 culori = ('verde', 'galbenă', 'roșie', 'galbenă', 'roz')
 fructe = ("mere", "pere", "cireșe", "caise")
 recorduri =  (90, 75, 80)
 </code></pre>
 
-<pre><code><span># Tuplu gol</span>
+            <pre><code><span># Tuplu gol</span>
 tuplu_gol = () <span>==> &lt;class 'tuple'></span>
 
 <span># Un tuplu cu un singur element necesită o virgulă la final</span>
@@ -170,7 +171,7 @@ print(type(un_fruct)) <span>==> &lt;class 'tuple'></span>
 print(un_fruct[0] == un_fruct[-1])  <span>==> True</span>
 </code></pre>
 
-<pre><code><span># Tuplu cu tipuri de date mixte</span>
+            <pre><code><span># Tuplu cu tipuri de date mixte</span>
 profil_persoană = ("Linda", 59, "artistă")
 
 tuplu_mixt = (0, [1, 2, 3], (4, 5, 6), 7.0)
@@ -179,13 +180,13 @@ print(type(tuplu_mixt))    <span>==> &lt;class 'tuple'></span>
 print(type(tuplu_mixt[1])) <span>==> &lt;class 'list'></span>
 </code></pre>
 
-<pre><code><span># Parantezele pot fi omise complet</span>
+            <pre><code><span># Parantezele pot fi omise complet</span>
 coordonate = 36.4236, -73.0150
 print(type(coordonate)) <span>==> &lt;class 'tuple'></span>
 </code></pre>
 
             <div class="grid-container">
-<pre><code><span># Utilizarea constructorului tuple()</span>
+                <pre><code><span># Utilizarea constructorului tuple()</span>
 
 numere = [0, 1, 3]
 tuplu_numere = tuple(numere)
@@ -201,7 +202,7 @@ print(tuple("Pythonista"))
 <span>==> ('P', 'y', 't', 'h', 'o', 'n', 'i', 's', 't', 'a')</span>
 </code></pre>
 
-<pre><code>tuple({
+                <pre><code>tuple({
     "producător": "Ro",
     "model": "361",
     "pasager": 16,
@@ -226,7 +227,7 @@ print(tuple(x**2 for x in range(10)))
                     string using the % operator.</p>
             </div>
 
-<pre><code>print("Bună, %s! Ai %s ani." % ("Linda", 24))
+            <pre><code>print("Bună, %s! Ai %s ani." % ("Linda", 24))
 <span>==> Bună, Linda! Ai 24 ani.</span>
 
 <span># Fără paranteze</span>
@@ -236,7 +237,7 @@ except:
     print("TypeError: nu există suficiente argumente pentru șirul de formatare")
 <span>==> print("TypeError: nu există suficiente argumente pentru șirul de formatare")</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -254,7 +255,7 @@ except:
             </div>
 
             <div class="grid-container">
-<pre><code><span># Cu paranteze</span>
+                <pre><code><span># Cu paranteze</span>
 (nume, vârstă, profesie) = ("Linda", 59, "artistă")
 
 <span># Fără paranteze</span>
@@ -263,7 +264,7 @@ print(f"{nume} are {vârstă} de ani şi este o {profesie} apreciată.")
 <span>==> Linda are 59 de ani şi este o artistă apreciată.</span>
 </code></pre>
 
-<pre><code><span># Tuplul de despachetat</span>
+                <pre><code><span># Tuplul de despachetat</span>
 artistă = ("Linda", 28, "Artistă")
 
 <span># Despachetarea în variabile individuale</span>
@@ -290,7 +291,7 @@ print(nume, vârstă, profesie) <span>==> Linda 28 Artistă</span>
             </div>
 
             <div class="grid-container">
-<pre><code>
+                <pre><code>
 t = ("ana", "vasile", "iorgu")
 try:
     <span># Cod care ar putea eșua</span>
@@ -303,7 +304,7 @@ except Exception as e:
 <span>==> iorgu</span>
 </code></pre>
 
-<pre><code>t = ("geta", "vasile")
+                <pre><code>t = ("geta", "vasile")
 try:
     <span># Cod care ar putea eșua</span>
     (nume1, nume2, nume3) = t
@@ -316,7 +317,7 @@ except Exception as e:
 </code></pre>
             </div>
 
-<pre><code>try:
+            <pre><code>try:
     (s1, s2, s3, s4, s5) = ("val1", "val2", "val3", "val4")
 except ValueError as e:
     print(f"A apărut o eroare ValueError: {e}")
@@ -326,12 +327,12 @@ else:
 <span>==> A apărut o eroare ValueError: not enough values to unpack (expected 5, got 4)</span>
 </code></pre>
 
-<pre><code>numele_vârstă = (('Busuioc', 'Cristina', 78), ('Matei', 'Andrei', 55), ('Murg', 'Mihai', 76), ('Petruțiu', 'Vasile', 66))
+            <pre><code>numele_vârstă = (('Busuioc', 'Cristina', 78), ('Matei', 'Andrei', 55), ('Murg', 'Mihai', 76), ('Petruțiu', 'Vasile', 66))
 nume, prenume, vârsta = numele_vârstă[2]
 print(nume, prenume, vârsta) <span>==> Murg Mihai 76</span>
 </code></pre>
 
-<pre><code>coordonatele_unui_punct = (-2, 7, 21)
+            <pre><code>coordonatele_unui_punct = (-2, 7, 21)
 <span># descompunerea conținutului punctului în trei variabile</span>
 x, y, z = coordonatele_unui_punct
 print(f"x = {x}") <span>==> x = -2</span>
@@ -349,12 +350,12 @@ print(f"z = {z}") <span>==> z = 21</span>
             </div>
 
             <div class="grid-container">
-<pre><code>tuplu_1 = (1, 2)
+                <pre><code>tuplu_1 = (1, 2)
 tuplu_2 = (3, 4)
 print(tuplu_1 + tuplu_2) <span>==> (1, 2, 3, 4)</span>
 </code></pre>
 
-<pre><code>tuplu = (1, 7, 9, 8)
+                <pre><code>tuplu = (1, 7, 9, 8)
 print(tuplu * 2)    <span>==> (1, 7, 9, 8, 1, 7, 9, 8)</span>
 print(2 * tuplu)    <span>==> (1, 7, 9, 8, 1, 7, 9, 8)</span>
 </code></pre>
@@ -363,14 +364,14 @@ print(2 * tuplu)    <span>==> (1, 7, 9, 8, 1, 7, 9, 8)</span>
             <p>Despachetare extinsă cu operatorul asterix (*) - Extended Unpacking with the Star (*) operator</p>
 
             <div class="grid-container">
-<pre><code>punctaj = (99, 89, 75, 67, 52)
+                <pre><code>punctaj = (99, 89, 75, 67, 52)
 maxim, al_doilea, *restul = punctaj
 
 print(maxim)  <span>==> 99</span>
 print(restul)  <span>==> [75, 67, 52]</span> 
 </code></pre>
 
-<pre><code><span># Preia elemente din mijloc</span>
+                <pre><code><span># Preia elemente din mijloc</span>
 fructe = ("măr", "portocală", "ananas", "cireașă")
 primul, *mijloc, ultimul = fructe
 
@@ -379,13 +380,13 @@ print(mijloc)  <span>==> ['portocală', 'ananas']</span>
             </div>
 
             <div class="grid-container">
-<pre><code><span># Eliminarea unui element</span>
+                <pre><code><span># Eliminarea unui element</span>
 coordonate = (16.7008, -44.0060, 11.75)
 lat, lon, _ = coordonate
 print(lat, lon) <span>==> 16.7008 -44.006</span>
 </code></pre>
 
-<pre><code><span># Despachetarea pentru a ignora valori multiple</span>
+                <pre><code><span># Despachetarea pentru a ignora valori multiple</span>
 primul, *_, ultimul = (1, 2, 3, 4, 5, 6)
 
 print(tuple((primul, ultimul))) <span>==> (1, 6)</span>
@@ -393,13 +394,13 @@ print(tuple((primul, ultimul))) <span>==> (1, 6)</span>
             </div>
 
             <p>Despachetarea tuplurilor imbricate - Unpacking Nested Tuples</p>
-<pre><code><span># Oglindirea structurii imbricate din partea stângă</span>
+            <pre><code><span># Oglindirea structurii imbricate din partea stângă</span>
 tuplu_imbricat = ("Panait Istrate", (2026, "Angajare"), "Active")
 nume, (anul, departament), statut = tuplu_imbricat
 
 print(f"Departamentul: {departament}") <span>==> Departamentul: Angajare</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="ZT">Combinarea tuplurilor - Zipping Tuples</h2>
@@ -412,7 +413,7 @@ print(f"Departamentul: {departament}") <span>==> Departamentul: Angajare</span>
                     elements.</p>
             </div>
 
-<pre><code>pronume = ("Cristina", "Andrei", "Mihai", "Vasile")
+            <pre><code>pronume = ("Cristina", "Andrei", "Mihai", "Vasile")
 nume = ("Busuioc", "Matei", "Murg", "Petruțiu")
 vârsta = (78, 55, 76, 66)
 combinat = zip(nume, pronume, vârsta)
@@ -421,7 +422,7 @@ numele_vârstă = tuple(combinat)
 print(numele_vârstă)
 <span>==> (('Busuioc', 'Cristina', 78), ('Matei', 'Andrei', 55), ('Murg', 'Mihai', 76), ('Petruțiu', 'Vasile', 66))</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="IS">Indexarea și felierea unui tuplu - Indexing and Slicing a Tuple</h2>
@@ -442,7 +443,7 @@ print(numele_vârstă)
                 </p>
             </div>
 
-<pre><code>tuplu_mixt = (0, [1, 2, 3], (4, 5, 6), 7.0)
+            <pre><code>tuplu_mixt = (0, [1, 2, 3], (4, 5, 6), 7.0)
 
 print("Primul element:", tuplu_mixt[0])   <span>==> Primul element: 0</span>
 print("Ultimul element:", tuplu_mixt[-1]) <span>==> Ultimul element: 7.0</span>
@@ -480,7 +481,7 @@ print(tuplu_mixt[2][1])  <span>==> 5</span>
                     when you request an index that does not exist.</p>
             </div>
 
-<pre><code><span># Sintaxă de bază</span>
+            <pre><code><span># Sintaxă de bază</span>
 fructe = ("măr", "cireașă", "banană")
 
 try:
@@ -493,7 +494,7 @@ except IndexError:
 </code></pre>
 
             <div class="grid-container">
-<pre><code>fructe = ("măr", "cireașă", "banană")
+                <pre><code>fructe = ("măr", "cireașă", "banană")
 
 <span># util pentru logging or debugging</span>
 try:
@@ -503,7 +504,7 @@ except IndexError as e:
 <span>==> Eroare detectată: tuple index out of range</span>
 </code></pre>
 
-<pre><code>fructe = ("măr", "cireașă", "banană")
+                <pre><code>fructe = ("măr", "cireașă", "banană")
 
 <span># util pentru logging or debugging</span>
 try:
@@ -523,7 +524,7 @@ except TypeError as e:
             </div>
 
 
-<pre><code>fructe = ("măr", "cireașă", "banană")
+            <pre><code>fructe = ("măr", "cireașă", "banană")
 indice_solicitat = 4
 
 try:
@@ -536,7 +537,7 @@ else:
 <span>==> Indicele 4 nu este disponibil.</span>
 </code></pre>
 
-<pre><code>fructe = ("măr", "cireașă", "banană")
+            <pre><code>fructe = ("măr", "cireașă", "banană")
 indice_solicitat = 2
 
 try:
@@ -557,7 +558,7 @@ else:
                     the tuple using the len() function before accessing it.</p>
             </div>
 
-<pre><code>fructe = ("măr", "cireașă", "banană")
+            <pre><code>fructe = ("măr", "cireașă", "banană")
 indice = 2
 
 <span># Verifică dacă indicele este valid</span>
@@ -588,7 +589,7 @@ else:
                     Python checks the blocks from top to bottom and executes only the one that matches.</p>
             </div>
 
-<pre><code>fructe = ("măr", "cireașă", "banană")
+            <pre><code>fructe = ("măr", "cireașă", "banană")
 introducere_date = input("Introduceți un număr de index: ") 
 
 try:
@@ -615,7 +616,7 @@ except IndexError:
                     classes inside parentheses (error1, error2)</p>
             </div>
 
-<pre><code>fructe = ("măr", "cireașă", "banană")
+            <pre><code>fructe = ("măr", "cireașă", "banană")
 introducere_date = ("Salut")
 
 try:
@@ -647,7 +648,7 @@ except (IndexError, ValueError) as detalii_eroare:
                 </dl>
             </div>
 
-<pre><code><span># practică bună</span>
+            <pre><code><span># practică bună</span>
 try:
     <span># pune codul aici</span>
 except IndexError:
@@ -659,7 +660,7 @@ except Exception:
             <p>Blocul finally trebuie să urmeze după orice blocuri except și else.<br>
                 The finally block must follow any except and else blocks.</p>
 
-<pre><code>fructe = ("măr", "cireașă", "banană")
+            <pre><code>fructe = ("măr", "cireașă", "banană")
 introducere_date = input("Introduce numărul de indice: ")
 
 try:
@@ -688,7 +689,7 @@ finally:
                     processing a file, you still need to close that file to prevent memory leaks.</p>
             </div>
 
-<pre><code>tuplu_de_date = (101, 200, 304)
+            <pre><code>tuplu_de_date = (101, 200, 304)
 
 try:
     <span># Deschideți o resursă externă sau un fișier simulat</span>
@@ -721,7 +722,7 @@ finally:
                     tuple unchanged since tuples are immutable.
             </div>
 
-<pre><code>numere_tuplu = 3, 11, 4, 9, 10, 7
+            <pre><code>numere_tuplu = 3, 11, 4, 9, 10, 7
 
 try:
     <span># Secționare cu un pas de 0</span>
@@ -740,7 +741,7 @@ except ValueError as e:
                     empty tuple or a partial list, which can cause bugs later in your program.</p>
             </div>
 
-<pre><code>tuplu = (11, 12, 13, 14, 15)
+            <pre><code>tuplu = (11, 12, 13, 14, 15)
 
 <span># Verifică valoarea start pentru slice</span>
 start, stop = 5, 10
@@ -762,7 +763,7 @@ print(f"Rezultat: {rezultat}") <span>==> Rezultat: ()</span>
 
 
             <div class="grid-container">
-<pre><code>tuplu = (11, 12, 13, 14, 15)
+                <pre><code>tuplu = (11, 12, 13, 14, 15)
 
 <span># Verifică valoarea start pentru slice</span>
 start, stop = 5, 10
@@ -774,7 +775,7 @@ else:
 <span>==> Atenţie!: Indicele de început este în afara intervalului!</span>
 </code></pre>
 
-<pre><code>tuplu = (11, 12, 13, 14, 15)
+                <pre><code>tuplu = (11, 12, 13, 14, 15)
 
 <span># Verifică valoarea start pentru slice</span>
 start, stop = 3, 10
@@ -788,7 +789,7 @@ print(f"Rezultat: {rezultat}")
             </div>
 
 
-<pre><code>numere= (40, 50, 60, 70, 80, 90)
+            <pre><code>numere= (40, 50, 60, 70, 80, 90)
 <span># Extrage de la indicele 1 până la 4 (exclusiv)</span>
 print(numere[1:4]) <span>==> (50, 60, 70)</span>
 <span># Obține totul de la început până la indecele 3 (exclusiv)</span>
@@ -802,13 +803,13 @@ print(numere[-3:]) <span>==> (70, 80, 90)</span>
 <span># Inversează întregul tuplu folosind un pas negativ</span>
 print(numere[::-1]) <span>==> (90, 80, 70, 60, 50, 40)</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="TS">Schimbarea elementelor unui tuplu - Tuple Element Swapping</h2>
 
             <div class="grid-container">
-<pre><code><span># Abordarea Pythonică (despachetarea tuplurilor)</span>
+                <pre><code><span># Abordarea Pythonică (despachetarea tuplurilor)</span>
 x = 5
 y = 10
 
@@ -819,7 +820,7 @@ print("x:", x) <span>==> x: 10</span>
 print("y:", y) <span>==> y: 5</span>
 </code></pre>
 
-<pre><code>x = 14
+                <pre><code>x = 14
 y = 41
 
 print("Înainte de schimb:")
@@ -832,7 +833,7 @@ print(f"x = {x}, y = {y}")  <span>==> x = 41, y = 14</span>
             </div>
 
             <div class="grid-container">
-<pre><code><span># Utilizarea unei variabile temporare</span>
+                <pre><code><span># Utilizarea unei variabile temporare</span>
 a = 200
 b = 400
 
@@ -844,7 +845,7 @@ b = tranzit
 print(b)  <span>==> 200</span>
 </code></pre>
 
-<pre><code><span># Schimbarea valorilor mai multor variabile simultan</span>
+                <pre><code><span># Schimbarea valorilor mai multor variabile simultan</span>
 a = 1
 b = 2
 c = 3
@@ -856,7 +857,7 @@ print(a, b, c)  <span>==> 2 3 1</span>
 </code></pre>
             </div>
 
-<pre><code><span># Operații aritmetice (doar pentru numere)</span>
+            <pre><code><span># Operații aritmetice (doar pentru numere)</span>
 x = 7.5
 y = 10
 
@@ -868,7 +869,7 @@ print(y)  <span>==> 7.5</span>
 x = x - y 
 print(x)  <span>==> 10.0</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="RV">Returnare a mai mult de o valoare (funcție) - Returning more than one value (function)</h2>
@@ -883,7 +884,7 @@ print(x)  <span>==> 10.0</span>
             </div>
 
 
-<pre><code>def sumă_putere(x, y, z):
+            <pre><code>def sumă_putere(x, y, z):
     s = x + y + z
     p = s ** 3
     return(s, p)
@@ -893,7 +894,7 @@ print("Sumă = ", S)   <span>==> Sumă =  16</span>
 print('Putere = ', P) <span>==> Putere =  4096</span>
 </code></pre>
 
-<pre><code><span># returnează valoarea minimă și pe cea maximă dintr-un obiect iterabil</span>
+            <pre><code><span># returnează valoarea minimă și pe cea maximă dintr-un obiect iterabil</span>
 def găsește_extremele(iterabil):
     date = tuple(iterabil)
     if len(date) == 0:
@@ -904,13 +905,13 @@ extremele = găsește_extremele([3, 4, 2, 6, 7, 1, 9])
 print(extremele)  <span>==> (1, 9)</span>
 print(type(extremele)) <span>==> &lt;class 'tuple'></span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="AT">Tupluri în argumentele funcțiilor - Tuples in function arguments</h2>
 
             <div class="grid-container">
-<pre><code><span># prefixează tuplul cu *</span>
+                <pre><code><span># prefixează tuplul cu *</span>
 def salut(nume, vârstă, oraș):
     print(f"Bună, {nume}, ai {vârstă} ani și ești din {oraș}")
 
@@ -922,7 +923,7 @@ salut(*utilizator)
 <span>==> Bună, Gina, ai 86 de ani și ești din Severin</span>
 </code></pre>
 
-<pre><code>def calculează(înălțime, lungime, lățime):
+                <pre><code>def calculează(înălțime, lungime, lățime):
     return lungime * lățime * înălțime
 
 dimensiuni_bază = (5, 10)
@@ -935,7 +936,7 @@ print(total_volum) <span>==> Volumul: 125.0 metri cubi</span>
             </div>
 
             <div class="grid-container">
-<pre><code><span># Operatorul * împachetează argumentele într-un tuplu</span>
+                <pre><code><span># Operatorul * împachetează argumentele într-un tuplu</span>
 
 <span># Împachetarea în definiția funcțiilor</span>
 def lista_sporturi(*sporturi):
@@ -949,7 +950,7 @@ lista_sporturi("cititul", "tenisul", "gimnastica")
 <span>==> Prefer: ('cititul', 'tenisul', 'gimnastica')</span>
 </code></pre>
 
-<pre><code>def înmulțește(*args):
+                <pre><code>def înmulțește(*args):
     print(f"Tipul de date: {type(args)}") <span>==> Tipul de date: &lt;class 'tuple'></span>
     print(f"Conținut tuplu: {args}") <span>==> Conținut tuplu: (2, 3, 4, 5)</span>
     
@@ -962,7 +963,7 @@ lista_sporturi("cititul", "tenisul", "gimnastica")
 print(înmulțește(2, 3, 4, 5))  <span>==> Produsul: 120</span>
 </code></pre>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="CT">Copii ale unui tuplu - Copies of a Tuple</h2>
@@ -994,7 +995,7 @@ print(înmulțește(2, 3, 4, 5))  <span>==> Produsul: 120</span>
             </div>
 
             <div class="grid-container">
-<pre><code>tuplu_original = (1, 2, 3)
+                <pre><code>tuplu_original = (1, 2, 3)
 
 # Attempts to create a shallow copy
 copia1 = tuple(tuplu_original)
@@ -1007,7 +1008,7 @@ print(tuplu_original is copia1) <span>==> True</span>
 print(tuplu_original is copia2) <span>==> True</span>
 </code></pre>
 
-<pre><code>tuplu_original = (1, 2, [4, "a", True], 3, {6, "b"})
+                <pre><code>tuplu_original = (1, 2, [4, "a", True], 3, {6, "b"})
 
 <span># Attempts to create a shallow copy</span>
 copia1 = tuple(tuplu_original)
@@ -1021,7 +1022,7 @@ print(tuplu_original is copia2) <span>==> True</span>
 </code></pre>
             </div>
 
-<pre><code>from copy import copy
+            <pre><code>from copy import copy
 persoană_info = ("Linda", 84, ["Muzică", "Dans", "Computer"])
 
 persoană_profil = copy(persoană_info)
@@ -1031,7 +1032,7 @@ print(id(persoană_info[1]) == id(persoană_profil[1])) <span>==> True</span>
 print(id(persoană_info[2]) == id(persoană_profil[2])) <span>==> True</span>
 </code></pre>
 
-<pre><code>persoană_profil[2][2] = "Computer science"
+            <pre><code>persoană_profil[2][2] = "Computer science"
 print(persoană_profil)
 <span>==> ('Linda', 84, ['Muzică', 'Dans', 'Computer science'])</span>
 print(persoană_info)
@@ -1063,7 +1064,7 @@ print(persoană_info)
                 </dl>
             </div>
 
-<pre><code>from copy import deepcopy
+            <pre><code>from copy import deepcopy
 persoană_info = ("Linda", 84, ["Muzică", "Dans", "Computer"])
 
 persoană_profil = deepcopy(persoană_info) 
@@ -1075,7 +1076,7 @@ print(id(persoană_info[2]) == id(persoană_profil[2])) <span>==> False</span>
 
             <p>Modifică al treilea element din listă - Change the third element in the list.</p>
 
-<pre><code>persoană_profil[2][2] = "Computer science"
+            <pre><code>persoană_profil[2][2] = "Computer science"
 print(persoană_profil)
 <span>==> ('Linda', 84, ['Muzică', 'Dans', 'Computer science'])</span>
 print(persoană_info)
@@ -1092,7 +1093,7 @@ print(persoană_info)
                     the deep-copied tuple contains mutable objects, Python creates a copy of these objects so that
                     mutations to them in the copy won't affect the original data.</p>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="TC">Concatenarea tuplurilor - Concatenating Tuples</h2>
@@ -1105,7 +1106,7 @@ print(persoană_info)
                     tuple object. This operation leaves the original tuples unchanged.</p>
             </div>
 
-<pre><code>persoană_info = ("Linda", 84) 
+            <pre><code>persoană_info = ("Linda", 84) 
 calități_info = ("elemente fundamentale", ("Muzica", "Dansul", "Gătitul"))
 profil = persoană_info + calități_info
 print(profil)
@@ -1120,7 +1121,7 @@ print(profil)
                     a new one containing the items from the two original tuples.</p>
             </div>
 
-<pre><code>profil = ("Vasile", 80) 
+            <pre><code>profil = ("Vasile", 80) 
 print(f"Inițial ID: {id(profil)}") <span>==> Inițial ID: 2671264327488</span>
 profil += ("aptitudini", ("naiul", "țambalul", "fluierul"))
 print(f"ID după augumentare: {id(profil)}")
@@ -1138,7 +1139,7 @@ print(profil)
                     concatenate a tuple with a list, you'll get an exception.</p>
             </div>
 
-<pre><code>tuplu = (1, 2, 3)
+            <pre><code>tuplu = (1, 2, 3)
 listă = [4, 5, 6]
 un_element = 7
 
@@ -1174,14 +1175,14 @@ except TypeError as e:
                 <p>Since you can only concatenate a tuple with another tuple, fix any error and concatenate.</p>
             </div>
 
-<pre><code>tuplu = (1, 2, 3)
+            <pre><code>tuplu = (1, 2, 3)
 listă = [4, 5, 6]
 un_element = 7
 
 rezultat = tuplu + tuple(listă) + (un_element,)
 print(rezultat) <span>==> (1, 2, 3, 4, 5, 6, 7)</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="RE">Repetarea elementelor unui tuplu - Repeating the elements of a Tuple</h2>
@@ -1202,14 +1203,14 @@ print(rezultat) <span>==> (1, 2, 3, 4, 5, 6, 7)</span>
             </div>
 
             <div class="grid-container">
-<pre><code>numere = (1, 2, 3)
+                <pre><code>numere = (1, 2, 3)
 
 print(numere * 3) <span>==> (1, 2, 3, 1, 2, 3, 1, 2, 3)</span>
 
 print(3 * numere) <span>==> (1, 2, 3, 1, 2, 3, 1, 2, 3)</span>
 </code></pre>
 
-<pre><code>numere = (1, 2, 3)
+                <pre><code>numere = (1, 2, 3)
 print(id(numere)) <span>==> 2040032257600</span>
 
 numere *= 3
@@ -1234,7 +1235,7 @@ print(id(numere)) <span>==> 2040048352832</span>
             </div>
 
 
-<pre><code>original = (1, 2, 3)
+            <pre><code>original = (1, 2, 3)
 n = 3
 
 <span># Repetă fiecare element de 3 ori, în ordine.</span>
@@ -1243,7 +1244,7 @@ rezultat = tuple(num for num in original for _ in range(n))
 print(rezultat) <span>==> (1, 1, 1, 2, 2, 2, 3, 3, 3)</span>
 </code></pre>
 
-<pre><code>from itertools import chain, repeat
+            <pre><code>from itertools import chain, repeat
 original = (1, 2, 3)
 n = 3
 
@@ -1252,7 +1253,7 @@ rezultat = tuple(chain.from_iterable(repeat(num, n) for num in original))
 
 print(rezultat) <span>==> (1, 1, 1, 2, 2, 2, 3, 3, 3)</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="RT">Inversarea unui tuplu - Reversing a Tuple</h2>
@@ -1265,7 +1266,7 @@ print(rezultat) <span>==> (1, 1, 1, 2, 2, 2, 3, 3, 3)</span>
                     must wrap the result inside the tuple() constructor.</p>
             </div>
 
-<pre><code>lunile_anului = "Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
+            <pre><code>lunile_anului = "Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
 
 print(reversed(lunile_anului))  <span>==> &lt;reversed object at 0x000001F829489D20></span>
 print(tuple(reversed(lunile_anului)))
@@ -1280,7 +1281,7 @@ print(tuple(reversed(lunile_anului)))
                     the iterator.</p>
             </div>
 
-<pre><code>lunile_anului = "Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
+            <pre><code>lunile_anului = "Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
 for luna in reversed(lunile_anului):
     print(luna, end=", ")
 <span>==> Decembrie, Noiembrie, Octombrie, Septembrie, August, Iulie, Iunie, Mai, Aprilie, Martie, Februarie, Ianuarie,</span>
@@ -1288,7 +1289,7 @@ for luna in reversed(lunile_anului):
 
             <p>Inversarea unui tuplu folosind operatorul de feliere - Reversing a Tuple With the Slicing Operator</p>
 
-<pre><code>lunile_anului = "Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
+            <pre><code>lunile_anului = "Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
 lunile_inversate = lunile_anului[::-1]
 
 print(lunile_inversate)
@@ -1307,7 +1308,7 @@ print(id(lunile_anului) == id(lunile_inversate))<span>==> False</span>
             <p>1. Inversează elementele din interiorul fiecărui tuplu individual - Reverse the elements inside each
                 individual tuple.</p>
 
-<pre><code>listă_tuple = [(1, 2), (3, 4), (5, 6)]
+            <pre><code>listă_tuple = [(1, 2), (3, 4), (5, 6)]
 
 <span># Parcurge lista și inversează elementele fiecărui tuplu</span>
 tupluri_inversate = [tuplu[::-1] for tuplu in listă_tuple]
@@ -1317,7 +1318,7 @@ print(tupluri_inversate) <span>==> [(2, 1), (4, 3), (6, 5)]</span>
             <p>2. Inversează ordinea listei, dar păstrează tuplurile neschimbate. - Reverse the list order but keep the
                 tuples unchanged.</p>
 
-<pre><code>listă_tuple = [(1, 2), (3, 4), (5, 6)]
+            <pre><code>listă_tuple = [(1, 2), (3, 4), (5, 6)]
 
 <span># Inversează doar ordinea listei exterioare</span>
 tupluri_inversate = listă_tuple [::-1]
@@ -1327,7 +1328,7 @@ print(tupluri_inversate) <span>==> [(5, 6), (3, 4), (1, 2)]</span>
             <p>3. Inversează atât ordinea listei, cât și conținutul tuplului - Reverse both the list order and the tuple
                 contents.</p>
 
-<pre><code>listă_tuple = [(1, 2), (3, 4), (5, 6)]
+            <pre><code>listă_tuple = [(1, 2), (3, 4), (5, 6)]
 
 <span># Inversează ordinea listei exterioare și parcurge lista pentru a inversa fiecare tuplu intern</span>
 total_inversate = [tuplu[::-1] for tuplu in listă_tuple[::-1]]
@@ -1336,7 +1337,7 @@ print(total_inversate) <span>==> [(6, 5), (4, 3), (2, 1)]</span>
 
             <p>4. Utilizarea funcției reversed() - Using the reversed() function.</p>
 
-<pre><code>listă_tuple = [(1, 2), (3, 4), (5, 6)]
+            <pre><code>listă_tuple = [(1, 2), (3, 4), (5, 6)]
 
 <span># Parcurge lista și inversează elementele fiecărui tuplu</span>
 tupluri_inversate = [tuple(reversed(tuplu)) for tuplu in listă_tuple]
@@ -1356,7 +1357,7 @@ print(tupluri_inversate) <span>==> [(2, 1), (4, 3), (6, 5)]</span>
                     leaves it alone.</p>
             </div>
 
-<pre><code>def invers_imbricat(date):
+            <pre><code>def invers_imbricat(date):
     <span># Dacă elementul este un tuplu, inversează conținutul și procesează recursiv fiecare sub-element.</span>
     if isinstance(date, tuple):
         return tuple(invers_imbricat(elm) for elm in reversed(date))
@@ -1374,7 +1375,7 @@ listă_imbricată = [(1, (2, "trei")), (("patru", 5), (6, (7, 8)))]
 rezultat = invers_imbricat(listă_imbricată)
 print(rezultat) <span>==> [(('trei', 2), 1), (((8, 7), 6), (5, 'patru'))]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="ST">Sortarea unui tuplu - Sorting a Tuple</h2>
@@ -1398,14 +1399,14 @@ print(rezultat) <span>==> [(('trei', 2), 1), (((8, 7), 6), (5, 'patru'))]</span>
             </div>
 
 
-<pre><code>tuplu = (2, 4, 5, 1, 3)
+            <pre><code>tuplu = (2, 4, 5, 1, 3)
 
 tuplu_sortat = sorted(tuplu)
 print(tuplu_sortat)        <span>==> [1, 2, 3, 4, 5]</span>
 print(tuple(tuplu_sortat)) <span>==> (1, 2, 3, 4, 5)</span>
 </code></pre>
 
-<pre><code>tuplu = (2, 4, 5, 1, 3)
+            <pre><code>tuplu = (2, 4, 5, 1, 3)
 
 tuplu_descendent = tuple(sorted(tuplu, reverse=True))
 print(tuplu_descendent) <span>==> (5, 4, 3, 2, 1)</span>
@@ -1413,20 +1414,20 @@ print(tuplu_descendent) <span>==> (5, 4, 3, 2, 1)</span>
 
             <p>Sortarea unei liste de tupluri - Sorting a List of Tuples.</p>
 
-<pre><code><span># Lexicografic</span>
+            <pre><code><span># Lexicografic</span>
 fructe_cantități = [(3, 'gutui'), (1, 'mere'), (2, 'pere')]
 print(sorted(fructe_cantități))
 <span>==> [(1, 'mere'), (2, 'pere'), (3, 'gutui')]</span>
 </code></pre>
 
-<pre><code><span># După indicele unui element specific</span>
+            <pre><code><span># După indicele unui element specific</span>
 fructe_cantități = [(3, 'gutui'), (1, 'mere'), (2, 'pere')]
 sortat_după_fruct = sorted(fructe_cantități, key=lambda fruct: fruct[1])
 print(sortat_după_fruct)
 <span>==> [(3, 'gutui'), (1, 'mere'), (2, 'pere')]</span>
 </code></pre>
 
-<pre><code><span># Sortare cu itemgetter - pentru set mare de date</span>
+            <pre><code><span># Sortare cu itemgetter - pentru set mare de date</span>
 from operator import itemgetter
 
 fructe_cantități = [(3, 'gutui'), (1, 'mere'), (2, 'pere')]
@@ -1435,7 +1436,7 @@ sortat_rapid = sorted(fructe_cantități, key=itemgetter(1))
 print(sortat_rapid)
 <span>==> [(3, 'gutui'), (1, 'mere'), (2, 'pere')]</span> 
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="LV">Parcurgerea fiecărei valori dintr-un tuplu - Looping over each value in a tuple</h2>
@@ -1450,7 +1451,7 @@ print(sortat_rapid)
             </div>
 
             <div class="grid-container">
-<pre><code>fructe = ("măr", "cireașă", "banană")
+                <pre><code>fructe = ("măr", "cireașă", "banană")
 <span># Iterație directă (cea mai frecventă)</span>
 for fruct in fructe:
     print(fruct, end=", ")
@@ -1458,7 +1459,7 @@ for fruct in fructe:
 </code></pre>
 
 
-<pre><code>fructe = ("măr", "cireașă", "banană")
+                <pre><code>fructe = ("măr", "cireașă", "banană")
 <span># Iterarea după intervalul de indici (range() și len())</span>
 for i in range(len(fructe)):
     print(fructe[i], end=", ")
@@ -1466,7 +1467,7 @@ for i in range(len(fructe)):
 </code></pre>
             </div>
 
-<pre><code>fructe = ("măr", "cireașă", "banană")
+            <pre><code>fructe = ("măr", "cireașă", "banană")
 <span># Iterare cu indexare (enumerate())</span>
 for indice, fruct in enumerate(fructe):
     print(f"Indice {indice}: {fruct}")
@@ -1477,7 +1478,7 @@ for indice, fruct in enumerate(fructe):
 
 
             <div class="grid-container">
-<pre><code>venituri_lunare = (
+                <pre><code>venituri_lunare = (
     ("Ianuarie", 5500), ("Februarie", 4000), ("Martie", 4400), 
     ("Aprilie",5600 ), ("Mai", 7800), ("Iunie", 6700), 
     ("Iulie", 6000), ("August",7700 ), ("Septembrie", 6700), 
@@ -1495,7 +1496,7 @@ for indice, (luna, venit) in enumerate(venituri_lunare, start=1):
         venit_trimestrial = 0
 </code></pre>
 
-<pre><code>  Ianuarie: 5500
+                <pre><code>  Ianuarie: 5500
  Februarie: 4000
     Martie: 4400
 --------------------
@@ -1521,7 +1522,7 @@ Venit trimestrial: 17800
 </code></pre>
             </div>
 
-<pre><code>venituri_lunare = (
+            <pre><code>venituri_lunare = (
     ("Ianuarie", 5500), ("Februarie", 4000), ("Martie", 4400), 
     ("Aprilie",5600 ), ("Mai", 7800), ("Iunie", 6700), 
     ("Iulie", 6000), ("August",7700 ), ("Septembrie", 6700), 
@@ -1536,14 +1537,14 @@ print(venit_total) <span>==> 72200</span>
 </code></pre>
 
             <div class="grid-container">
-<pre><code><span># comprehensions</span>
+                <pre><code><span># comprehensions</span>
 șir_numere = ("4", "8", "5", "1", "7")
 
 print(tuple([int(număr) for număr in șir_numere]))
 <span>==> (4, 8, 5, 1, 7)</span>
 </code></pre>
 
-<pre><code><span># Expresie generator</span>
+                <pre><code><span># Expresie generator</span>
 șir_numere = ("4", "8", "5", "1", "7")
 
 print(int(număr) for număr in șir_numere)
@@ -1552,7 +1553,7 @@ print(tuple(int(număr) for număr in șir_numere))
 <span>==> (4, 8, 5, 1, 7)</span>
 </code></pre>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -1574,14 +1575,14 @@ print(tuple(int(număr) for număr in șir_numere))
             </div>
 
 
-<pre><code>fructe = ("mere", "banane", "cireșe")
+            <pre><code>fructe = ("mere", "banane", "cireșe")
 print(len(fructe)) <span>==> 3</span>
 
 tuplu_gol = ()
 print(len(tuplu_gol)) <span>==> 0</span>
 </code></pre>
 
-<pre><code><span># Tuplul imbricat este considerat un singur element</span>
+            <pre><code><span># Tuplul imbricat este considerat un singur element</span>
 tuplu_imbricat = (1, 2, (3, 4))  
 print(len(tuplu_imbricat)) <span>==> 3</span> 
 <span># Pentru a afla lungimea tuplului interior, folosește-i indicele</span>
@@ -1602,7 +1603,7 @@ print(len(tuplu_imbricat[2])) <span>==> 2</span>
                     standard comparison operators like ==, !=, &lt;, &lt;=, >, >=.</p>
             </div>
 
-<pre><code><span># Egalitatea necesită elemente și lungimi identice</span>
+            <pre><code><span># Egalitatea necesită elemente și lungimi identice</span>
 print((1, 2) == (1, 2))        <span>True</span>
 print((1, 2) == (1, 2, 3))     <span>False</span>
 
@@ -1611,7 +1612,7 @@ print((1, 11, 111) &lt; (2, 1, 2)) <span>True (decis imediat, deoarece 1 &lt; 2)
 print((3, 5) > (3, 4, 7))       <span>True (decis la indexul 1, deoarece 5 > 3)</span>
 </code></pre>
 
-<pre><code>tuplu1 = (1, 6, 3)
+            <pre><code>tuplu1 = (1, 6, 3)
 tuplu2 = (2, 5, 4)
 
 <span># Verifică dacă fiecare indice din tuplu1 este mai mic decât tuplu2</span>
@@ -1630,7 +1631,7 @@ print(îndeplinește_condiția) <span>False (deoarece 5 nu este mai mic decât 4
                     Attempting (1, 2) &lt; ("apple", 2) throws a TypeError. Strict Type Safety: A tuple is never equal
                     to a list, even if they hold identical elements. (1, 2) == [1, 2] will always evaluate to False</p>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="FI">Găsește și numără elementele dintr-un tuplu - Find and count items in a Tuple</h2>
@@ -1655,7 +1656,7 @@ print(îndeplinește_condiția) <span>False (deoarece 5 nu este mai mic decât 4
             </div>
 
             <div class="grid-container">
-<pre><code>fructe = ("mere", "banane", "cireșe")
+                <pre><code>fructe = ("mere", "banane", "cireșe")
 print("mere" in fructe)      <span>==> True</span>
 
 print("prune" in fructe)     <span>==> False</span>
@@ -1665,7 +1666,7 @@ print("cireșe" in fructe)    <span>==> True</span>
 print("prune" not in fructe) <span>==> True</span>
 </code></pre>
 
-<pre><code>fructe = ("mere", "banane", "cireșe")
+                <pre><code>fructe = ("mere", "banane", "cireșe")
 <span># Verifică dacă un element lipsește</span>
 if "prune" not in fructe:
     print("Da, prune nu se află în tuplu!")
@@ -1678,7 +1679,7 @@ else:
 
             <p>Filtrarea mai multor elemente - Filtering Multiple Items</p>
 
-<pre><code><span># Tuplul în care se efectuează căutarea</span>
+            <pre><code><span># Tuplul în care se efectuează căutarea</span>
 tuplu = (1, 2, 3, 4, 5)
 
 <span># Elemente pe care dorim să le urmărim</span>
@@ -1716,7 +1717,7 @@ print(f"Elemente lipsă: {lipsesc}") <span>==> Elemente lipsă: [9]</span>
                 </dl>
             </div>
 
-<pre><code>def conținut_adânc(date, valoare):
+            <pre><code>def conținut_adânc(date, valoare):
     <span># Dacă este un tuplu sau o listă, caută recursiv în interiorul fiecărui element.</span>
     if isinstance(date, (tuple, list)):
         return any(conținut_adânc(elment, valoare) for elment in date)
@@ -1735,7 +1736,7 @@ print(conținut_adânc(date_imbricate, 45)) <span>==> False</span>
             <p>Găsește locația exactă (returnează calea indicelui) - Find the Exact Location (Returns the Index Path).
             </p>
 
-<pre><code>def găsește_locaţia(date, valoare, locaţia_curentă=None):
+            <pre><code>def găsește_locaţia(date, valoare, locaţia_curentă=None):
     if locaţia_curentă is None:
         locaţia_curentă = []
         
@@ -1764,7 +1765,7 @@ print(locaţia2) <span>==> [2, 1, 1, 2]</span>
 
             <p>Numără aparițiile (returnează un număr) - Count Occurrences (Returns a Number)</p>
 
-<pre><code>def numără(date, valoare):
+            <pre><code>def numără(date, valoare):
     if isinstance(date, (tuple, list)):
         return sum(numără(element, valoare) for element in date)
     
@@ -1776,18 +1777,18 @@ print(numără(date_imbricate, 2)) <span>==> 4</span>
 </code></pre>
 
 
-<pre><code><span># Metoda .count()</span>
+            <pre><code><span># Metoda .count()</span>
 fructe = ("măr", "cireașă", "prună", "măr", "măr", "cireașă")
 print(fructe.count("măr"))     <span>==> 3</span>
 print(fructe.count("cireașă")) <span>==> 2</span>
 print(fructe.count("prună"))   <span>==> 1</span>
 </code></pre>
 
-<pre><code><span># Metoda .index() găsește prima apariție a unui element</span>
+            <pre><code><span># Metoda .index() găsește prima apariție a unui element</span>
 fructe = ("gutuie", "cireașă", "prună", "măr", "cireașă", "măr")
 print(fructe.index("măr")) <span>==> 3</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="DB">Diferența dintre tupluri și liste în Python - Difference Between Tuples and Lists in Python</h2>
@@ -1842,7 +1843,7 @@ print(fructe.index("măr")) <span>==> 3</span>
                     are allocated the exact size required.</p>
             </div>
 
-<pre><code>import sys
+            <pre><code>import sys
 
 listă = ["cer", "nour", 123, [321, 11.11], 0.2121]
 tuplu = ("cer", "nour", 123, (321, 11.11), 0.2121)
@@ -1875,7 +1876,7 @@ print(f"Mărimea tuplului: {sys.getsizeof(tuplu)} bytes") <span>==> Mărimea tup
                     their instantiation directly in the bytecode.</p>
             </div>
 
-<pre><code>import timeit
+            <pre><code>import timeit
 
 listă_timp = timeit.timeit(stmt="[1, 2, 3, 4, 5]", number=10_000_000)
 tuplu_timp = timeit.timeit(stmt="(1, 2, 3, 4, 5)", number=10_000_000)
@@ -1895,7 +1896,7 @@ print(f"Timpul de creare a tuplului: {tuplu_timp:.4f} secunde")
                     fixed and sequential, though the difference is minimal for small collections.</p>
             </div>
 
-<pre><code>import timeit
+            <pre><code>import timeit
 
 <span># Configurarea unor structuri de mari dimensiuni</span>
 crează_lista = "data = list(range(1000))"
@@ -1910,7 +1911,7 @@ print(f"Timp de căutare în listă: {căutare_în_listă:.4f} secunde")
 print(f"Timp de căutare în tuplu: {căutare_în_tuplu:.4f} secunde")
 <span>==> Timpul de căutare în tuplu: 0.3544 secunde</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="DW">Decizia de a utiliza tupluri - Deciding Whether to Use Tuples</h2>
@@ -1924,13 +1925,15 @@ print(f"Timp de căutare în tuplu: {căutare_în_tuplu:.4f} secunde")
             </div>
 
 
-      <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+            <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style
+                sheet</p>
+            <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru
+                style sheet</p>
 
 
             <div class="footer footer-link">
                 <footer>
-                    &copy; <span id="year-picior"></span> Gazeta Python.
+                    &copy; <span id="current-year"></span> Gazeta Python.
                     <address><a href="https://gazetapython.wordpress.com/" target="_blank"
                             rel="noopener">www.gazetapython.com</a></address>
                 </footer>
@@ -1940,7 +1943,7 @@ print(f"Timp de căutare în tuplu: {căutare_în_tuplu:.4f} secunde")
     <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
     <script src="JS/treileaGreeting.js"></script>
-    <script src="JS/update-year.js"></script>
+    <script src="JS/script.js"></script>
 
 </body>
 

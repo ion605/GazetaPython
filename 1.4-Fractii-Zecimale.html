@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="CSS/main-style.css">
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 1.4 Fractii-Zecimale</title>
 </head>
 
@@ -32,7 +32,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaN.svg" alt="N" class="logo">
-          <h1>1.0 Tipuri numerice - Numeric Types</h1>
+          <h1>1.0 Tipuri numerice - Numeric Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -96,7 +96,7 @@
           associated with floating-point numbers.</p>
       </div>
 
-<pre><code>from fractions import Fraction
+      <pre><code>from fractions import Fraction
 
 <span># Din numere întregi</span>
 fracţia1 = Fraction(3, 4)  <span># Reprezintă 3/4</span>
@@ -118,15 +118,17 @@ print(fracţia4)
 </code></pre>
 
       <p>Operații aritmetice - Arithmetic Operations</p>
-      
-    <div class="grid-container">
-      <p>Obiectele fracționale acceptă operații aritmetice standard ca (+, -, *, /) cu alte obiecte fracționale, numere
-        întregi, numere cu virgulă mobilă și obiecte zecimale.</p>
-      <p>Fraction objects support standard arithmetic operations as (+, -, *, /) with other Fraction objects, integers,
-        floats, and Decimal objects.</p>
-    </div>
 
-<pre><code>from fractions import Fraction
+      <div class="grid-container">
+        <p>Obiectele fracționale acceptă operații aritmetice standard ca (+, -, *, /) cu alte obiecte fracționale,
+          numere
+          întregi, numere cu virgulă mobilă și obiecte zecimale.</p>
+        <p>Fraction objects support standard arithmetic operations as (+, -, *, /) with other Fraction objects,
+          integers,
+          floats, and Decimal objects.</p>
+      </div>
+
+      <pre><code>from fractions import Fraction
 
 adunare = Fraction(1, 3) + Fraction(2, 3)
 înmulțire_intreg = Fraction(2, 5) * 3
@@ -136,7 +138,7 @@ print(adunare)           <span>==> 1</span>
 print(înmulțire_intreg)  <span>==> 6/5</span>
 print(înmulțire_fracții) <span>==> 2/9</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="FM">Fracții metode și proprietăți - Fractions Methods and Properties</h2>
@@ -184,13 +186,14 @@ print(înmulțire_fracții) <span>==> 2/9</span>
 
       <p>Crearea și accesarea instanțelor - Creating and Accessing Instances</p>
 
-    <div class="grid-container">
-      <p>Puteți accesa numărătorul și numitorul unei fracții folosind atributele .numerator și .denominator.</p>
-      <p>You can retrieve the numerator and denominator of a Fraction using the .numerator and .denominator attributes.
-      </p>
-    </div>
+      <div class="grid-container">
+        <p>Puteți accesa numărătorul și numitorul unei fracții folosind atributele .numerator și .denominator.</p>
+        <p>You can retrieve the numerator and denominator of a Fraction using the .numerator and .denominator
+          attributes.
+        </p>
+      </div>
 
-<pre><code>from fractions import Fraction
+      <pre><code>from fractions import Fraction
 
 fracție = Fraction(2, 8) <span># Simplificare automată la 1/4</span>
 
@@ -247,13 +250,15 @@ produs_fracție = f1 * f2
 print(f"f1 * f2: {produs_fracție}") <span>==> f1 * f2: 3/8</span>
 </code></pre>
 
-    <div class="grid-container">
-      <p>Conversia fracției în număr zecimal: Folosește funcția float() încorporată pentru a converti o fracție înapoi într-un număr cu virgulă mobilă.</p>
+      <div class="grid-container">
+        <p>Conversia fracției în număr zecimal: Folosește funcția float() încorporată pentru a converti o fracție înapoi
+          într-un număr cu virgulă mobilă.</p>
 
-      <p>Converting Fraction to float: Use the built-in float() function to convert a Fraction back into a floating-point number.</p>
-    </div>
+        <p>Converting Fraction to float: Use the built-in float() function to convert a Fraction back into a
+          floating-point number.</p>
+      </div>
 
-<pre><code>from fractions import Fraction
+      <pre><code>from fractions import Fraction
 
 fracție = Fraction(3, 4)
 număr_cu_virgulă = float(fracție)
@@ -268,7 +273,7 @@ rezultat_ca_zecimal = int(șir_numărător) / int(șir_numitor)
 print(f"'{șir_fracție}' formă zecimală ->: {rezultat_ca_zecimal}") <span>==> '11/16' formă zecimală ->: 0.6875</span>
 </code></pre>
 
-<pre><code><span># Dintr-un șir de caractere</span>
+      <pre><code><span># Dintr-un șir de caractere</span>
 fracție_şir = "3/4"
 fracție_obiect = Fraction(fracție_şir)
 valoare_zecimală = float(fracție_obiect)
@@ -339,7 +344,7 @@ print(f"'{şir_număr_mixt}' formă zecimală ->: {zecimal_mixt}") <span>==> '1 
         </dl>
       </div>
 
-<pre><code>from math import pi
+      <pre><code>from math import pi
 from fractions import Fraction
 
 <span># Fără numitor_limită, pi este o fracție foarte complexă</span>
@@ -383,7 +388,7 @@ print(f"Fracție recuperată din 0.5: {fracţie_recuperată}") <span>==> 1/2</sp
       </div>
 
 
-<pre><code>from fractions import Fraction
+      <pre><code>from fractions import Fraction
 
 fracție = Fraction(3, 7)
 numărător, numitor = fracție.as_integer_ratio()
@@ -429,7 +434,7 @@ print(f"(Numărător, Numitor): {fracție_nesimplificată.as_integer_ratio()}") 
       <p>O metodă de clasă pentru a construi o fracție reprezentând valoarea exactă a unui număr cu virgulă.<br>
         A class method to construct a Fraction representing the exact value of a float.</p>
 
-<pre><code>from fractions import Fraction
+      <pre><code>from fractions import Fraction
 fracție_exactă = Fraction.from_float(0.5) 
 fracția_mea = Fraction.from_float(0.2)
 print(fracție_exactă) <span>==> 1/2</span>
@@ -447,7 +452,7 @@ print(fracția_mea)    <span>==> 3602879701896397/18014398509481984</span>
       </div>
 
 
-<pre><code>fracția_mea = Fraction.from_float(0.3)
+      <pre><code>fracția_mea = Fraction.from_float(0.3)
 print(fracția_mea)  <span>==> 5404319552844595/18014398509481984</span>
 </code></pre>
 
@@ -461,7 +466,7 @@ print(fracția_mea)  <span>==> 5404319552844595/18014398509481984</span>
         </p>
       </div>
 
-<pre><code>from fractions import Fraction
+      <pre><code>from fractions import Fraction
 
 <span># Reprezentare exactă dintr-un șir de caractere</span>
 fracție_exactă_din_șir = Fraction('0.7')
@@ -517,7 +522,7 @@ print(f"Din float: {Fraction.from_float(0.7)}") <span>==> 3152519739159347/45035
         </dl>
       </div>
 
-<pre><code>from fractions import Fraction
+      <pre><code>from fractions import Fraction
 
 fracție_componente = Fraction(3, 2) <span># Reprezintă 1.5</span>
 număr_zecimal = float(fracție_componente)
@@ -541,7 +546,7 @@ print(număr_rotunjit) <span># ==>: 2</span>
       </div>
 
 
-<pre><code>from fractions import Fraction
+      <pre><code>from fractions import Fraction
 
 fracție_pi = Fraction(22, 7) <span># ~3.142857</span>
 
@@ -589,7 +594,7 @@ print(round(fracție_pi, 2))   <span>==> 157/50</span>
             calculations.</dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="DS">Zecimale (decimal.Decimal)-Decimals (decimal.Decimal)</h2>
@@ -631,7 +636,7 @@ print(round(fracție_pi, 2))   <span>==> 157/50</span>
         </dl>
       </div>
 
-<pre><code>from decimal import Decimal
+      <pre><code>from decimal import Decimal
 
 <span># Crearea unui obiect Decimal dintr-un șir de caractere pentru o reprezentare precisă</span>
 num1 = Decimal("0.1")
@@ -703,7 +708,7 @@ print(resultat_standard) <span>==> 0.30000000000000004</span>
         </div>
       </div>
 
-<pre><code>from decimal import Decimal, getcontext
+      <pre><code>from decimal import Decimal, getcontext
 
 <span># Vizualizați contextul implicit</span>
 print(f"Precizie implicită: {getcontext().prec}")   <span>==> 28</span>
@@ -719,7 +724,7 @@ result = Decimal('1') / Decimal('7')
 print(f"Rezultat cu precizie implicită: {result}")  <span>==> 0.1428571428571428571428571429</span>
 </code></pre>
 
-<pre><code>from decimal import Decimal
+      <pre><code>from decimal import Decimal
 
 <span># Crearea directă a unui Decimal dintr-un float poate introduce erori</span>
 decimal_standard = Decimal(0.1)
@@ -736,7 +741,7 @@ decimal_precis = Decimal('0.1')
 print(f"Decimal('0.1') -> {decimal_precis} rezultat precis!") <span>==> 0.1 rezultat precis!</span>
 </code></pre>
 
-<pre><code>from decimal import localcontext
+      <pre><code>from decimal import localcontext
 
 with localcontext(prec=3):
     rezultat = Decimal(72) / Decimal(7)
@@ -780,14 +785,14 @@ with localcontext(prec=3):
 
       <p><b>Decimal.as_integer_ratio()</b></p>
 
-    <div class="grid-container">
-      <p><b>as_integer_ratio()</b> oferă o reprezentare exactă sub formă de fracție, ceea ce poate fi util pentru
-        evitarea inexactităților în virgulă mobilă (floating-point).</p>
-      <p><b>as_integer_ratio()</b> provides an exact representation as a fraction, which can be useful for avoiding
-        floating-point inaccuracies.</p>
-    </div>
+      <div class="grid-container">
+        <p><b>as_integer_ratio()</b> oferă o reprezentare exactă sub formă de fracție, ceea ce poate fi util pentru
+          evitarea inexactităților în virgulă mobilă (floating-point).</p>
+        <p><b>as_integer_ratio()</b> provides an exact representation as a fraction, which can be useful for avoiding
+          floating-point inaccuracies.</p>
+      </div>
 
-<pre><code>from decimal import Decimal
+      <pre><code>from decimal import Decimal
 
 d = Decimal('0.1')
 numărător, numitor = d.as_integer_ratio()
@@ -796,11 +801,12 @@ print(f"{d} ca raport întreg: {numărător}/{numitor}") <span>==> 0.1 ca raport
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -810,7 +816,7 @@ print(f"{d} ca raport întreg: {numărător}/{numitor}") <span>==> 0.1 ca raport
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 </body>
 
 </html>

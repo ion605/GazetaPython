@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="CSS/main-style.css">
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 5.2 Dictionar-Chei-Valori</title>
 </head>
 
@@ -31,7 +31,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaD.svg" alt="D" class="logo">
-          <h1>5.0 Tipuri dicționare - Dictionary Types</h1>
+          <h1>5.0 Tipuri dicționare - Dictionary Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -108,7 +108,7 @@
             built-in methods like .keys(), .values(), and .items()</p>
         </div>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -123,7 +123,7 @@
       </div>
 
 
-<pre><code>persoană = {"nume": "Cristina", "vârstă": 50, "oraş": "Turnu Severin"}
+      <pre><code>persoană = {"nume": "Cristina", "vârstă": 50, "oraş": "Turnu Severin"}
 
 print(persoană["nume"])  <span>==&gt; Cristina</span>
 print(f'{persoană["nume"]} are vârsta de {persoană["vârstă"]} de ani şi locuieste in oraşul {persoană["oraş"]}')
@@ -132,7 +132,7 @@ print(f'{persoană["nume"]} are vârsta de {persoană["vârstă"]} de ani şi lo
 
       <p>Cum să previi erorile de tip KeyError - How to Prevent KeyError Failures</p>
 
-<pre><code><span># Operatorul "in"</span>
+      <pre><code><span># Operatorul "in"</span>
 persoană = {"nume": "Cristina", "oraş": "Turnu Severin"}
 if "vârstă" in persoană:
     print(persoană["vârstă"])
@@ -165,14 +165,14 @@ else:
         </div>
       </div>
 
-<pre><code>dict_cu_listă = {"nume": "Alexa", "scorul": [90, 85, 92], "oraş": "Dearborn"}
+      <pre><code>dict_cu_listă = {"nume": "Alexa", "scorul": [90, 85, 92], "oraş": "Dearborn"}
 print(f'Al doilea scor al Alexei este: {dict_cu_listă["scorul"][1]}%')
 
 <span>==&gt; Al doilea scor al Alexei este: 85%</span>
 </code></pre>
 
 
-<pre><code>date_familie = {
+      <pre><code>date_familie = {
     "nume": "Popescu", "prenume": "Cristina", "vârstă": 57, "oraş": "Severin", 
     "soț": "Constantin",
     "ocupaţie": "programator",
@@ -190,7 +190,7 @@ print(f'Lista cu puctaje a lui {date_familie["copii"][0]} este {date_familie["sc
 print(f'{date_familie["prenume"]} are un câine pe nume {date_familie["animale"]["câine"]}')
 <span>==&gt; Cristina are un câine pe nume Rex</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="VKB">Obține cheile din dicționar - Get keys in dictionary</h2>
@@ -207,7 +207,7 @@ print(f'{date_familie["prenume"]} are un câine pe nume {date_familie["animale"]
           dictionary view object that displays a dynamic view of the dictionary's keys.</p>
       </div>
 
-<pre><code>date_familie = {
+      <pre><code>date_familie = {
     "nume": "Popescu", "prenume": "Cristi", "vârstă": 57, "oraş": "Severin", 
     "soț": "Constantin",
     "ocupaţie": "programator",
@@ -241,7 +241,7 @@ chei_despachetate = [*date_familie]
 print(chei_despachetate)
 <span>==&gt; ['nume', 'prenume', 'vârstă', 'oraş', 'soț', 'ocupaţie', 'copii', 'scoruri', 'animale']</span>	
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="VKC">Obţine cheile în diferite condiții - Get keys under different conditions</h2>
@@ -249,7 +249,7 @@ print(chei_despachetate)
       <p>Filtrează cheile în funcție de valorile asociate acestora - Filter keys based on the values associated with
         them</p>
 
-<pre><code>nume = {"Cristina": 40, "Andrei": 50, "Mihai": 75, "Vasile": 67, "Alexandru": 39, "Elena": 41, "Ioana": 19}
+      <pre><code>nume = {"Cristina": 40, "Andrei": 50, "Mihai": 75, "Vasile": 67, "Alexandru": 39, "Elena": 41, "Ioana": 19}
 
 <span># Obține chei unde valoarea este mai mică de 50</span>
 chei_valoare_mai_mică_de_50 = [cheie for cheie, valoare in nume.items() if valoare &lt; 50]
@@ -265,7 +265,7 @@ print(f"Chei cu valori pare {chei_pare_valoare}")
       <p>Filtrează cheile în funcție de proprietățile cheilor în sine - Filter keys based on properties of the keys
         themselves.</p>
 
-<pre><code>nume = {"Cristina": 40, "Cornel": 50, "Mihai": 75, "Vasile": 67, "Alexandru": 39, "Elena": 41, "Corina": 19}
+      <pre><code>nume = {"Cristina": 40, "Cornel": 50, "Mihai": 75, "Vasile": 67, "Alexandru": 39, "Elena": 41, "Corina": 19}
 dict_mixt = {"imagine.jpg": "conţine_binary", "file.csv": "date_constante", "file.txt": "conţine_txt", "imagine.gif": "conţine_rgb"}
 
 <span># Obține chei unde numărul de caractere este mai mare de 6</span>
@@ -303,7 +303,7 @@ print(f"Chei care încep cu imagine {chei_imagine}")
       </div>
 
 
-<pre><code><span># Obține chei unde cheia începe cu util și statutul este activ</span>
+      <pre><code><span># Obține chei unde cheia începe cu util și statutul este activ</span>
 angajați = {'utilizator_Cornel': {'statut': 'activ', 'vârstă': 30},
             'utilizator_Cristi': {'statut': 'inactiv', 'vârstă': 25},
             'administrator_Corina': {'statut': 'activ', 'vârstă': 40}}
@@ -314,7 +314,7 @@ utilizatori_activi = [
 print(f"Utilizatori activi: {utilizatori_activi}")
 <span>==&gt; Utilizatori activi: ['utilizator_Cornel']</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="VKD">Metoda .get(key, default=None) - .get(key, default=None) Method</h2>
@@ -358,7 +358,7 @@ print(f"Utilizatori activi: {utilizatori_activi}")
         </div>
       </div>
 
-<pre><code>fructe = {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15}
+      <pre><code>fructe = {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15}
 print(f'Sunt: {fructe.get("măr")} de mere in listă')
 <span>==&gt; Sunt: 50 de mere in listă</span>
 
@@ -371,7 +371,7 @@ print(f'Valoare implicită pentru gutuie: {fructe.get("gutuie", "vom avea in toa
 </code></pre>
 
 
-<pre><code>dict_cu_listă = {"nume": "Virginia", "vârstă": 21, "greutatea": None, "scorul": [90, 85, 92], "oraş": "Herculane"}
+      <pre><code>dict_cu_listă = {"nume": "Virginia", "vârstă": 21, "greutatea": None, "scorul": [90, 85, 92], "oraş": "Herculane"}
 
 <span># Cheia există, returnează valoarea</span>
 print(f'{dict_cu_listă.get("nume")} are vârsta de: {dict_cu_listă.get("vârstă")} de ani')
@@ -397,7 +397,7 @@ print(rezultat_greutate)
 
       <p>Dicționare imbricate - Nested dictionaries</p>
 
-<pre><code>inventar = {
+      <pre><code>inventar = {
 "fructe": {"mere": 50, "pere": 30, "cireșe": 35, "caise": 25, "smochine": 15},
 "lactate": {"brânză": 15, "lapte": 20," iaurt": 25}
 }
@@ -420,7 +420,7 @@ print(f"În inventar cutii cu sana: {cutii_cu_sana}")
 
       <p>Extrage dintr-un dicționar inexistent - Extract from a non-existent dictionary.</p>
 
-<pre><code>inventar = {
+      <pre><code>inventar = {
 "fructe": {"mere": 50, "pere": 30, "cireșe": 35, "caise": 25, "smochine": 15},
 "lactate": {"brânză": 15, "lapte": 20," iaurt": 25}
 }
@@ -459,7 +459,7 @@ print(f"Morcovi în legume : {morcovi_cantitate}")
 
       <p>Listă de dicționare List of dictionaries</p>
 
-<pre><code>date_lipsă = [
+      <pre><code>date_lipsă = [
     {"nume": "Virgil", "vârstă": 85, "oraş": "Turnu Severin"},
     {"nume": "Tatiana", "vârstă": 90},
     {"nume": "Sever", "vârstă": 70, "oraş": "Lugoj"}
@@ -489,16 +489,16 @@ print(walrus_ignoră_lipsă_oraş) <span>==&gt; ['Turnu Severin', 'Lugoj']</span
       </div>
 
       <div class="grid-container">
-  <pre><code>n = len(a_list)
+        <pre><code>n = len(a_list)
 if n > 10:
     print(n)
 </code></pre>
 
-  <pre><code>if (n := len(a_list)) > 10:
+        <pre><code>if (n := len(a_list)) > 10:
     print(n)
 </code></pre>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="VKE">Obţine valorile cu .values() - Get values with .values()</h2>
@@ -517,7 +517,7 @@ if n > 10:
           view object stays dynamically updated automatically if the dictionary changes.</p>
       </div>
 
-<pre><code>persoană = {
+      <pre><code>persoană = {
     "nume": "Menta", "prenume": "Cristina", "vârstă": 77, "oraş": "Severin", 
     "soț": "Nelu", 
     "copii": ["Virgil", "Tatiana", "Sever"],
@@ -540,7 +540,7 @@ print(toate_valorile_comprehension)
 </code></pre>
 
       <div class="grid-container">
-  <pre><code>fructe_preț = {'caisă': 2.40, 'cireșă': 2.12, 'măr': 1.69, 'pară': 1.5, 'smochină': 1.7}
+        <pre><code>fructe_preț = {'caisă': 2.40, 'cireșă': 2.12, 'măr': 1.69, 'pară': 1.5, 'smochină': 1.7}
 prețuri_mici = []
         
 for preț in fructe_preț.values():
@@ -550,7 +550,7 @@ print(prețuri_mici)
 <span>==&gt; [1.69, 1.5, 1.7]</span>
 </code></pre>
 
-  <pre><code>fructe_preț = {'caisă': 2.40, 'cireșă': 2.12, 'măr': 1.69, 'pară': 1.5, 'smochină': 1.7}
+        <pre><code>fructe_preț = {'caisă': 2.40, 'cireșă': 2.12, 'măr': 1.69, 'pară': 1.5, 'smochină': 1.7}
 
 preț_modificat = {}
 for fruct, preț in fructe_preț.items():
@@ -583,7 +583,7 @@ print(preț_modificat)
         </dl>
       </div>
 
-<pre><code>fructe = ["măr", "Pară", "cireșă", "Caisă", "smochină", "prună", "piersică", "Strugure"]
+      <pre><code>fructe = ["măr", "Pară", "cireșă", "Caisă", "smochină", "prună", "piersică", "Strugure"]
 <span># Crearea unui dicționar în care cheile sunt primele caractere, iar valorile sunt liste de cuvinte</span>
 dicţionar_grupat = {}
 for fruct in fructe:
@@ -604,7 +604,7 @@ print(dicţionar_grupat)
 
       <p>Crearea de grupuri pe baza unor condiții - Creating groups based on conditions.</p>
 
-<pre><code>fructe = ["măr", "Pară", "cireșă", "Caisă", "smochină", "prună", "piersică", "Strugure"]
+      <pre><code>fructe = ["măr", "Pară", "cireșă", "Caisă", "smochină", "prună", "piersică", "Strugure"]
 <span># Crearea unui dicționar în care cheile sunt primele caractere, iar valorile sunt liste de cuvinte</span>
 dicţionar_grupat = {}
 for fruct in fructe:
@@ -622,7 +622,7 @@ print(grupuri_listă)
 print(dicţionar_grupat)
 <span>==&gt; {'m': ['măr'], 'p': ['Pară', 'prună', 'piersică'], 'c': ['cireșă', 'Caisă'], 's': ['smochină', 'Strugure']}</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="VKF">Iterarea prin elemente cu .items() - Iterating through items with .items()</h2>
@@ -646,7 +646,7 @@ print(dicţionar_grupat)
           key-value tuples into separate variables within the for loop.</p>
       </div>
 
-<pre><code>persoană = {"nume": "Cristina", "vârstă": 50, "oraş": "Severin"}
+      <pre><code>persoană = {"nume": "Cristina", "vârstă": 50, "oraş": "Severin"}
 for cheie, valoare in persoană.items():
     print(f"{cheie}: {valoare}")
 
@@ -676,7 +676,7 @@ for cheie, valoare in persoană.items():
 
       <div class="grid-container">
 
-  <pre><code>persoană = {"nume": "Cristina", "vârstă": 50, "oraş": "Severin"}
+        <pre><code>persoană = {"nume": "Cristina", "vârstă": 50, "oraş": "Severin"}
 for tuplu in persoană.items():
     print(tuplu)
     print(type(tuplu))
@@ -685,7 +685,7 @@ for tuplu in persoană.items():
     print('---------')
 </code></pre>
 
-  <pre><code>('nume', 'Cristina')
+        <pre><code>('nume', 'Cristina')
 &lt;class 'tuple'>
 nume
 Cristina
@@ -709,7 +709,7 @@ Severin
         <p>The items() method returns dict_items, which can be converted to a list using list().</p>
       </div>
 
-<pre><code>persoană = {"nume": "Cristina", "vârstă": 50, "oraş": "Severin"}
+      <pre><code>persoană = {"nume": "Cristina", "vârstă": 50, "oraş": "Severin"}
 print(persoană.items())
 <span>==&gt; dict_items([('nume', 'Cristina'), ('vârstă', 50), ('oraş', 'Severin')])</span>
 print(type(persoană.items()))
@@ -732,13 +732,13 @@ print(type(list(persoană.items())[0]))
       </div>
 
       <div class="grid-container">
-  <pre><code>dicţionare_în_listă = [{"Cristina": 40}, {"Andrei": 50}, {"Mihai": 75}, {"Vasile": 67}, {"Alexandru": 39}, {"Elena": 41}, {"Ioana": 19}]
+        <pre><code>dicţionare_în_listă = [{"Cristina": 40}, {"Andrei": 50}, {"Mihai": 75}, {"Vasile": 67}, {"Alexandru": 39}, {"Elena": 41}, {"Ioana": 19}]
 for dicţionar in dicţionare_în_listă:
     for cheie, valoare in dicţionar.items():
         print(f"{cheie}: are {valoare} de ani")
 </code></pre>
 
-  <pre><code>Cristina: are 40 de ani
+        <pre><code>Cristina: are 40 de ani
 Andrei: are 50 de ani
 Mihai: are 75 de ani
 Vasile: are 67 de ani
@@ -757,7 +757,7 @@ Ioana: are 19 de ani
       </div>
 
 
-<pre><code>from itertools import chain
+      <pre><code>from itertools import chain
 inventar = {"fructe": {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15}}
 for fruct, valoare in chain(inventar.items()):
         print(f"{fruct}: {valoare}")
@@ -765,21 +765,21 @@ for fruct, valoare in chain(inventar.items()):
 </code></pre>
 
       <div class="grid-container">
-  <pre><code>from itertools import chain
+        <pre><code>from itertools import chain
 inventar = {"fructe": {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15}}
 for fruct, valoare in chain(inventar.items()):
     for cheie, cheie_val in chain(valoare.items()):
         print(f"{cheie}: {cheie_val}")
 </code></pre>
 
-  <pre><code>măr: 50
+        <pre><code>măr: 50
 pară: 30
 cireșă: 35
 caisă: 25
 smochină: 15
 </code></pre>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="VKG">Calcule cu chei și valori - Calculations with keys and values</h2>
@@ -805,7 +805,7 @@ smochină: 15
       </div>
 
       <div class="grid-container">
-  <pre><code>prețuri = {"caisă": 2.40, "cireșă": 2.12, "măr": 1.69, "pară": 1.50, "smochină": 1.70}
+        <pre><code>prețuri = {"caisă": 2.40, "cireșă": 2.12, "măr": 1.69, "pară": 1.50, "smochină": 1.70}
 
 <span># Calculează suma tuturor valorilor</span>
 total_cost = sum(prețuri.values()) 
@@ -819,7 +819,7 @@ preț_min = min(prețuri.values())
 print("$", round(preț_min,2)) <span>==&gt; $ 1.5</span>
 </code></pre>
 
-  <pre><code>prețuri = {"caisă": 2.40, "cireșă": 2.12, "măr": 1.69, "pară": 1.50, "smochină": 1.70}
+        <pre><code>prețuri = {"caisă": 2.40, "cireșă": 2.12, "măr": 1.69, "pară": 1.50, "smochină": 1.70}
 
 <span># Găsește cel mai ieftin fruct (returnează cheia)</span>
 ce_mai_ieftin = min(prețuri, key=prețuri.get)
@@ -883,7 +883,7 @@ print(f"Cel mai scump fruct: {cel_mai_scump}")
           using a lambda (anonymous) function:</p>
       </div>
 
-<pre><code>prețuri = {'caisă': 2.40, 'cireșă': 2.12, 'măr': 1.69, 'pară': 1.50, 'smochină': 1.70}
+      <pre><code>prețuri = {'caisă': 2.40, 'cireșă': 2.12, 'măr': 1.69, 'pară': 1.50, 'smochină': 1.70}
 
 <span># Acest lucru face exact același lucru:</span>
 cel_mai_ieftin = min(prețuri, key=lambda preț: prețuri[preț])
@@ -893,7 +893,7 @@ cel_mai_scump = max(prețuri, key=lambda preț: prețuri[preț])
 print(f"Cel mai scump fruct: {cel_mai_scump}") <span>==&gt; Cel mai scump fruct: caisă</span>
 </code></pre>
 
-<pre><code>fructe_cantitate = {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15}
+      <pre><code>fructe_cantitate = {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15}
 fructe_preț = {"caisă": 2.40, "cireșă": 2.12, "măr": 1.69, "pară": 1.50, "smochină": 1.70}
 
 total_preț = 0.00
@@ -904,7 +904,7 @@ print("$", round(total_preț, 2)) <span>==&gt; $ 9.41</span>
 print(f"$ {round(sum(fructe_preț.values()), 2)}") <span>==&gt; $ 9.41</span>
 </code></pre>
 
-<pre><code>fructe_cantitate = {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15}
+      <pre><code>fructe_cantitate = {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15}
 fructe_preț = {"caisă": 2.40, "cireșă": 2.12, "măr": 1.69, "pară": 1.50, "smochină": 1.70}
 
 total = []
@@ -915,7 +915,7 @@ for cheie1, valoare1 in fructe_cantitate.items():
 print(total) <span>==&gt; [84.5, 45.0, 74.2, 60.0, 25.5]</span>
 </code></pre>
 
-<pre><code><span># folosind list comprehension</span>
+      <pre><code><span># folosind list comprehension</span>
 fructe_cantitate = {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15}
 fructe_preț = {"caisă": 2.40, "cireșă": 2.12, "măr": 1.69, "pară": 1.50, "smochină": 1.70}
 total = [fructe_cantitate[fruct] * fructe_preț[fruct] for fruct in fructe_cantitate if fruct in fructe_preț]
@@ -932,7 +932,7 @@ print(total) <span>==&gt; [84.5, 45.0, 74.2, 60.0, 25.5]</span>
           corresponding quantity and price.</p>
       </div>
 
-<pre><code>fructe_cantitate = {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15} 
+      <pre><code>fructe_cantitate = {"măr": 50, "pară": 30, "cireșă": 35, "caisă": 25, "smochină": 15} 
 fructe_preț = {"caisă": 2.40, "cireșă": 2.12, "măr": 1.69, "pară": 1.50, "smochină": 1.70}
 
 <span># Combinarea dicționarelor sub formă de sub-dicționar {cantitate, preț}</span>
@@ -948,12 +948,13 @@ print(fructe_combinate)
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -963,7 +964,7 @@ print(fructe_combinate)
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 
 </body>
 

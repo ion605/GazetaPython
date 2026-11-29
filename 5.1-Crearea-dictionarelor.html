@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="CSS/main-style.css">
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 5.1 Dicționar-Creare</title>
 </head>
 
@@ -31,7 +31,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaD.svg" alt="D" class="logo">
-          <h1>5.0 Tipuri dicționare - Dictionary Types</h1>
+          <h1>5.0 Tipuri dicționare - Dictionary Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -49,7 +49,7 @@
 
         <div>
           <ul>
-          <li>În acest capitol veți studia:</li>
+            <li>În acest capitol veți studia:</li>
             <li><a href="#CD">Crearea dicționarelor în Python</a>
               <ul>
                 <li><a href="#CDA">Dicționar literal(acolade {})</a></li>
@@ -95,7 +95,7 @@
         <p>Dictionaries are used to store data values in key:value pairs. A dictionary is a collection which is ordered,
           changeable and do not allow duplicates. In Python 3.6 and earlier, dictionaries are unordered.</p>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CDA">Dicționar literal (acolade {}) - Dictionary Literals (Curly Braces {})</h2>
@@ -108,7 +108,7 @@
           within curly braces.</p>
       </div>
 
-<pre><code><span># Dicționar gol</span>
+      <pre><code><span># Dicționar gol</span>
 dict_gol = {}
 
 <span># Dicționar cu perechi cheie-valoare inițiale</span>
@@ -122,7 +122,7 @@ print(type(persoană )) <span>==&gt; &lt;class 'dict'></span>
 
       <h3>Atribuirea manuală a cheilor unui dicționar - Assigning keys manually to a dictionar</h3>
 
-<pre><code>persoană = {} <span># Inițializează un dicționar gol</span>
+      <pre><code>persoană = {} <span># Inițializează un dicționar gol</span>
 
 persoană["prenumele"] = "Ana"
 persoană["numele"] = "Florescu"
@@ -146,7 +146,7 @@ print(persoană, "/", type(persoană))
       </div>
 
       <div class="grid-container">
-<pre><code>pătrate = {}
+        <pre><code>pătrate = {}
 for intreg in range(1, 10):
     pătrate[intreg] = intreg**2
     
@@ -154,7 +154,7 @@ print(pătrate)
 <span>==&gt; {1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 6: 36, 7: 49, 8: 64, 9: 81}</span>
 </code></pre>
 
-<pre><code>produs = {}
+        <pre><code>produs = {}
 for i in range(3):
     cheie = f"cheie_{i}"
     valoare = i * 10
@@ -172,7 +172,7 @@ print(produs)
           another dictionary or an iterable of key-value pairs.</p>
       </div>
 
-<pre><code>actualizare = {}
+      <pre><code>actualizare = {}
 persoană = [("nume", "Cristina"), ("vârstă", 50), ("oraş", "Severin")]
 for cheie, valoare in persoană:
     actualizare.update({cheie: valoare})
@@ -187,7 +187,7 @@ print(actualizare) <span>==&gt; {'nume': 'Cristina', 'vârstă': 50, 'oraş': 'S
           already exist in the dictionary. If the key exists, it returns its current value without modifying it.</p>
       </div>
 
-<pre><code>fructe = {"măr": 50}
+      <pre><code>fructe = {"măr": 50}
 for i in range(3):
     cheie = f"element_{i}"
     valoare_implicită = f"valoare_implicită_{i}"
@@ -231,7 +231,7 @@ print(fructe)
             i=1, and i=2), creating and adding new key-value pairs to the fructe dictionary.</li>
         </ul>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -241,7 +241,7 @@ print(fructe)
       <p>Constructorul dict() poate fi utilizat în mai multe moduri.<br>
         The dict() constructor can be used in several ways.</p>
 
-<pre><code><span># dicționar gol</span>
+      <pre><code><span># dicționar gol</span>
 dict()
 
 dict(**kwargs)
@@ -256,13 +256,13 @@ dict(iterable, **kwargs)
         From an Iterable of Key-Value Pairs (e.g., a list of tuples).</p>
 
       <div class="grid-container">
-<pre><code>dicționar_persoane = dict(Cristi = 40, Andrei = 50, Mihai =75, Vasile= 67, Alex = 39, Elena = 41)
+        <pre><code>dicționar_persoane = dict(Cristi = 40, Andrei = 50, Mihai =75, Vasile= 67, Alex = 39, Elena = 41)
 
 print(dicționar_persoane)
 <span>==&gt; {'Cristi': 40, 'Andrei': 50, 'Mihai': 75, 'Vasile': 67, 'Alex': 39, 'Elena': 41}</span>
 </code></pre>
 
-<pre><code>fructe = [("măr", 50), ("pară", 30), ("cireșă", 35), ("caisă", 25), ("smochină", 15)]
+        <pre><code>fructe = [("măr", 50), ("pară", 30), ("cireșă", 35), ("caisă", 25), ("smochină", 15)]
 numără_fructe = dict(fructe)
 
 print(numără_fructe)
@@ -273,7 +273,7 @@ print(numără_fructe)
       <p><b>dict() & zip()</b></p>
 
       <div class="grid-container">
-<pre><code>fructe = ["măr", "pară", "cireșă", "caisă", "smochină"]
+        <pre><code>fructe = ["măr", "pară", "cireșă", "caisă", "smochină"]
 cantități = [50, 25, 15, 40, 35]
 prețuri = [1.69, 1.50, 2.12, 2.00, 1.70]
 
@@ -284,7 +284,7 @@ print(list(zipped))
 <span>==&gt; [('măr', 50, 1.69), ('pară', 25, 1.5), ('cireșă', 15, 2.12), ('caisă', 40, 2.0), ('smochină', 35, 1.7)]</span>
 </code></pre>
 
-<pre><code>fructe = ["măr", "pară", "cireșă", "caisă", "smochină"]
+        <pre><code>fructe = ["măr", "pară", "cireșă", "caisă", "smochină"]
 cantități = [50, 25, 15, 40, 35]
 prețuri = [1.69, 1.50, 2.12, 2.00, 1.70]
 
@@ -301,7 +301,7 @@ print(fructe_prețuri)   <span>==&gt; {'măr': 1.69, 'pară': 1.5, 'cireșă': 2
         <div>
           <p>Metoda directă - Direct Method</p>
 
-  <pre><code>numere = [1, 2, 3, 4]
+          <pre><code>numere = [1, 2, 3, 4]
 
 <span># Create a dictionary of {number: square}</span>
 dicționar_nou = dict(map(lambda x: (x, x**2), numere))
@@ -314,7 +314,7 @@ print(dicționar_nou)
         <div>
           <p>Combinare a două liste - Pairing Two Lists</p>
 
-<pre><code>chei = ['a', 'b', 'c']
+          <pre><code>chei = ['a', 'b', 'c']
 valori = [1, 2, 3]
 
 <span># Dublează valorile în timp ce creezi dicționarul</span>
@@ -344,14 +344,14 @@ print(dicționar_nou) <span>==&gt; {'a': 2, 'b': 4, 'c': 6}</span>
       </div>
 
       <div class="grid-container">
-<pre><code><span># Creați un dicționar din două liste folosind zip()</span>
+        <pre><code><span># Creați un dicționar din două liste folosind zip()</span>
 chei = ["a", "b", "c"]
 valori = [1, 2, 3]
 dicționar = {cheie: valoare for cheie, valoare in zip(chei, valori)}
 print(dicționar) <span>==&gt; {'a': 1, 'b': 2, 'c': 3}</span>
 </code></pre>
 
-<pre><code><span># Creați un dicționar cu numere la pătrat</span>
+        <pre><code><span># Creați un dicționar cu numere la pătrat</span>
 
 pătrate = {x: x**2 for x in range(5)}
 
@@ -361,7 +361,7 @@ print(pătrate) <span>==&gt; {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}</span>
 
       <p>Din argumentele Keyword - From Keyword Arguments.</p>
 
-<pre><code>datele = dict(nume="Cristina", profesia="Pensionară")
+      <pre><code>datele = dict(nume="Cristina", profesia="Pensionară")
 print(datele) <span>==&gt; {'nume': 'Cristina', 'profesia': 'Pensionară'}</span>
 </code></pre>
 
@@ -386,7 +386,7 @@ print(datele) <span>==&gt; {'nume': 'Cristina', 'profesia': 'Pensionară'}</span
           <dd>Dictionaries are ordered (from Python 3.7+): The order of insertion is preserved.</dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CDC">Metoda clasei .fromkeys() - .fromkeys() Class Method</h2>
@@ -430,7 +430,7 @@ print(datele) <span>==&gt; {'nume': 'Cristina', 'profesia': 'Pensionară'}</span
         </div>
       </div>
 
-<pre><code><span># Creați un dicționar cu chei dintr-o listă și o valoare implicită de None</span>
+      <pre><code><span># Creați un dicționar cu chei dintr-o listă și o valoare implicită de None</span>
 lista_cheilor = ["măr", "pară", "cireșă", "caisă", "smochină"]
 dicţionar_none = dict.fromkeys(lista_cheilor)
 print(f"Dicţionar cu valori nule: {dicţionar_none}")
@@ -471,7 +471,7 @@ print(f"Dicţionar cu valori zero: {șirul_de_dicte}")
       </div>
 
 
-<pre><code><span># Crearea unui dicționar cu liste goale pentru gestionarea mai multor chei</span>
+      <pre><code><span># Crearea unui dicționar cu liste goale pentru gestionarea mai multor chei</span>
 chei = ["dimineață", "după-amiază"]
 programare = dict.fromkeys(chei, [])
 
@@ -484,7 +484,7 @@ print(programare)
 </code></pre>
 
 
-<pre><code>chei = ["dimineață", "după-amiază"]
+      <pre><code>chei = ["dimineață", "după-amiază"]
 
 programare = {cheie: [] for cheie in chei}
 
@@ -495,7 +495,7 @@ print(programare)
 <span>==&gt; {'dimineață': [], 'după-amiază': ['studiu']}</span>
 </code></pre>
 
-<pre><code>
+      <pre><code>
 chei = ["dimineață", "după-amiază"]
 programare = {}
 
@@ -507,7 +507,7 @@ programare["după-amiază"].append("studiu")
 print(programare)
 <span>==&gt; {'dimineață': [], 'după-amiază': ['studiu']}</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CDE">Dicționar din Diferența Simetrică - Dictionary from Symmetric Difference</h2>
@@ -545,7 +545,7 @@ print(programare)
         </div>
       </div>
 
-<pre><code>dict1 = {'a': 1, 'b': 2, 'c': 3}
+      <pre><code>dict1 = {'a': 1, 'b': 2, 'c': 3}
 dict2 = {'c': 4, 'd': 5, 'e': 6}
 
 chei_in_a = set(dict1.keys())
@@ -565,7 +565,7 @@ print(symmetric_diff_dict) <span>==&gt; {'b': 2, 'd': 5, 'e': 6, 'a': 1}</span>
       <p>Identifică dicționarul din care inițial provin cheile unice - Find which dictionary the unique keys originally
         came from.</p>
 
-<pre><code>dict1 = {'a': 1, 'b': 2, 'c': 3}
+      <pre><code>dict1 = {'a': 1, 'b': 2, 'c': 3}
 dict2 = {'c': 4, 'd': 5, 'e': 6}
 
 <span># Identifică cheile unice pentru fiecare parte</span>
@@ -600,7 +600,7 @@ print(originea_cheilor) <span>==&gt; {'b': 'dict1', 'a': 'dict1', 'd': 'dict2', 
 
       <p>Compunere condițională de dicționar (pe un singur rând) - Conditional Dict Comprehension (Single Line)</p>
 
-<pre><code>dict1 = {'a': 1, 'b': 2, 'c': 3}
+      <pre><code>dict1 = {'a': 1, 'b': 2, 'c': 3}
 dict2 = {'c': 4, 'd': 5, 'e': 6}
 set_1 = set(dict1.keys())
 
@@ -611,7 +611,7 @@ print(originea_cheilor) <span>==&gt; {'b': 'dict1', 'e': 'dict2', 'a': 'dict1', 
 
       <p>Păstrarea valorilor originale alături de origine - Preserving Original Values alongside the Origin.</p>
 
-<pre><code>dict1 = {'a': 1, 'b': 2, 'c': 3}
+      <pre><code>dict1 = {'a': 1, 'b': 2, 'c': 3}
 dict2 = {'c': 4, 'd': 5, 'e': 6}
 set_1 = set(dict1.keys())
 
@@ -624,7 +624,7 @@ cheie_valoare_origine = {
 print(cheie_valoare_origine)
 <span>==&gt; {'e': (6, 'dict2'), 'd': (5, 'dict2'), 'b': (2, 'dict1'), 'a': (1, 'dict1')}</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CDF">Adăugare, actualizare, implicit în dicționar - Add, update, default to Dictionary</h2>
@@ -641,7 +641,7 @@ print(cheie_valoare_origine)
         </p>
       </div>
 
-<pre><code>persoană = {"nume":"Virgil"}
+      <pre><code>persoană = {"nume":"Virgil"}
 
 <span># Adaugă o nouă pereche cheie-valoare</span>
 persoană["vârstă"] = 30
@@ -656,7 +656,7 @@ print(persoană) <span>==&gt; {'nume': 'Virgil', 'vârstă': 30}</span>
           dictionary into an existing one.</p>
       </div>
 
-<pre><code>maşină = {"marca": "Dacia"}
+      <pre><code>maşină = {"marca": "Dacia"}
 culoare = {"culoare": "roşu"}
 
 <span># Adaugă mai multe articole</span>
@@ -674,7 +674,7 @@ print(maşină) <span>==&gt; {'marca': 'Dacia', 'model': 'Duster', 'anul': 2006,
         </p>
       </div>
 
-<pre><code>oraşe = {"oraş": "Turnu Severin"}
+      <pre><code>oraşe = {"oraş": "Turnu Severin"}
 
 <span># Adaugă dacă populația nu există</span>
 oraşe.setdefault("populație", 79865)
@@ -699,7 +699,7 @@ print(oraşe) <span>==&gt; {'oraş': 'Turnu Severin', 'populație': 79865}</span
         </dl>
       </div>
 
-<pre><code>dict1 = {'a': 1, 'b': 2}
+      <pre><code>dict1 = {'a': 1, 'b': 2}
 dict2 = {'c': 3, 'd': 4}
 dict3 = {'b': 5, 'e': 6}
 
@@ -723,7 +723,7 @@ print(dicționare_combinate) <span>==&gt; {'a': 1, 'b': 5, 'c': 3, 'd': 4, 'e': 
         </dl>
       </div>
 
-<pre><code>dict1 = {'a': 1, 'b': 2}
+      <pre><code>dict1 = {'a': 1, 'b': 2}
 dict2 = {'c': 3, 'd': 4}
 dict3 = {'b': 5, 'e': 6}
 
@@ -748,7 +748,7 @@ print(dict1)  <span>==&gt; {'a': 1, 'b': 5, 'c': 3, 'd': 4, 'e': 6}</span>
         </dl>
       </div>
 
-<pre><code>dict1 = {'a': 1, 'b': 2}
+      <pre><code>dict1 = {'a': 1, 'b': 2}
 dict2 = {'c': 3, 'd': 4}
 dict3 = {'b': 5, 'e': 6}
 
@@ -781,7 +781,7 @@ print(merge_dict) <span>==&gt; {'a': 1, 'b': 5, 'c': 3, 'd': 4, 'e': 6}</span>
         </div>
       </div>
 
-<pre><code>dict1 = {'a': 1, 'b': 2}
+      <pre><code>dict1 = {'a': 1, 'b': 2}
 dict2 = {'b': 3, 'c': 4}
 
 dict1 |= dict2
@@ -816,7 +816,7 @@ print(dict1) <span>==&gt; {'a': 1, 'b': 3, 'c': 4}</span>
       </div>
 
 
-<pre><code>from collections import ChainMap
+      <pre><code>from collections import ChainMap
 
 dict1 = {'a': 1, 'b': 2}
 dict2 = {'c': 3, 'd': 4}
@@ -833,7 +833,7 @@ print(f"Valoarea lui b din îmbinare_chainmap este egală cu valoarea lui b din 
 </code></pre>
 
 
-<pre><code>from collections import ChainMap
+      <pre><code>from collections import ChainMap
 
 dict1 = {'a': 1, 'b': 2}
 dict2 = {'c': 3, 'd': 4}
@@ -870,13 +870,14 @@ print(f"Valoarea lui b din îmbinare_chainmap este egală cu valoarea lui b din 
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -886,7 +887,7 @@ print(f"Valoarea lui b din îmbinare_chainmap este egală cu valoarea lui b din 
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 
 </body>
 

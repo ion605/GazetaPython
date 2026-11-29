@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="CSS/main-style.css">
 
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 1.3 Numere-Complexe</title>
 
 </head>
@@ -33,7 +33,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaN.svg" alt="N" class="logo">
-          <h1>1.0 Tipuri numerice - Numeric Types</h1>
+          <h1>1.0 Tipuri numerice - Numeric Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -46,32 +46,32 @@
       </div>
     </header>
 
-      <div class="third-empty-1-1"></div>
+    <div class="third-empty-1-1"></div>
 
-      <div class="ro-en-1-1 container-links ro-en">
-        <div>
-          <ul>
-            <li>În acest capitol veți studia:</li>
-            <li><a href="#CN">Număr complex</a></li>
-            <li><a href="#CL">Numere complexe literale</a></li>
-            <li><a href="#CR">Constructorul complex()</a></li>
-            <li><a href="#CM">Metodele numerelor complexe</a></li>
-            <li><a href="#CF">Funcția complex() încorporată</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <ul>
-            <li>In this chapter you will study:</li>
-            <li><a href="#CN">Complex Number(complex)</a></li>
-            <li><a href="#CL">Complex number literals</a></li>
-            <li><a href="#CR">Complex() constructor</a></li>
-            <li><a href="#CM">Complex number methods</a></li>
-            <li><a href="#CF">The Built-in complex() function</a></li>
-          </ul>
-        </div>
+    <div class="ro-en-1-1 container-links ro-en">
+      <div>
+        <ul>
+          <li>În acest capitol veți studia:</li>
+          <li><a href="#CN">Număr complex</a></li>
+          <li><a href="#CL">Numere complexe literale</a></li>
+          <li><a href="#CR">Constructorul complex()</a></li>
+          <li><a href="#CM">Metodele numerelor complexe</a></li>
+          <li><a href="#CF">Funcția complex() încorporată</a></li>
+        </ul>
       </div>
-  
+
+      <div>
+        <ul>
+          <li>In this chapter you will study:</li>
+          <li><a href="#CN">Complex Number(complex)</a></li>
+          <li><a href="#CL">Complex number literals</a></li>
+          <li><a href="#CR">Complex() constructor</a></li>
+          <li><a href="#CM">Complex number methods</a></li>
+          <li><a href="#CF">The Built-in complex() function</a></li>
+        </ul>
+      </div>
+    </div>
+
     <div class="forth-empty-1-1"></div>
 
     <div class="contents-1-1">
@@ -96,14 +96,15 @@
 
       <h2 id="CL">Numere complexe literale - Complex number literals</h2>
 
-    <div class="grid-container">
-      <p>În Python, literalii numerelor complexe sunt o modalitate directă de a reprezenta numerele complexe, care
-        constau dintr-o parte reală și o parte imaginară.</p>
-      <p>In Python, complex number literals are a direct way to represent complex numbers, which consist of a real part
-        and an imaginary part.</p>
-    </div>
+      <div class="grid-container">
+        <p>În Python, literalii numerelor complexe sunt o modalitate directă de a reprezenta numerele complexe, care
+          constau dintr-o parte reală și o parte imaginară.</p>
+        <p>In Python, complex number literals are a direct way to represent complex numbers, which consist of a real
+          part
+          and an imaginary part.</p>
+      </div>
 
-<pre><code>x = 3 + 4j
+      <pre><code>x = 3 + 4j
 x2 = -1 + 2J   <span># Utilizarea majusculei J este, de asemenea, validă</span>
 print(f"Partea reală: {x.real}")      <span># Accesează partea reală</span>
 print(f"Partea Imaginară: {x.imag}")  <span># Accesează partea imaginară</span>
@@ -127,7 +128,7 @@ print(type(x2))                       <span>==> &lt;class 'complex'&gt;</span>
       <p>
         Tip: Tipul unui literal complex în Python este complex.<br>
         Type: The type of a complex literal in Python is complex.</p>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="CR">Constructorul complex() - Complex() constructor</h2>
 
@@ -155,12 +156,12 @@ print(type(x2))                       <span>==> &lt;class 'complex'&gt;</span>
         </div>
       </div>
 
-<pre><code>număr7 = complex(4, -7)  <span># Creează un număr complex 4 - 7j</span>
+      <pre><code>număr7 = complex(4, -7)  <span># Creează un număr complex 4 - 7j</span>
 număr8 = complex(10)     <span># Creează un număr complex 10 + 0j (partea imaginară are implicit valoarea 0)</span>
 număr9 = complex("1+1j") <span># Creează un număr complex dintr-un șir de caractere</span>
 număr10 = complex()      <span># Creează numărul complex 0j</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CM">Metodele numerelor complexe - Complex number methods</h2>
@@ -185,7 +186,7 @@ număr10 = complex()      <span># Creează numărul complex 0j</span>
       <p>Returnează magnitudinea (modulul) numărului complex.<br>
         Returns the magnitude (modulus) of the complex number.</p>
 
-<pre><code>abs(3 + 2j)   <span># sqrt(3<sup>2</sup> + 2<sup>2</sup>) = sqrt(13) ==> 3.605551275463989</span>
+      <pre><code>abs(3 + 2j)   <span># sqrt(3<sup>2</sup> + 2<sup>2</sup>) = sqrt(13) ==> 3.605551275463989</span>
 </code></pre>
 
       <p>z.conjugate():</p>
@@ -193,12 +194,12 @@ număr10 = complex()      <span># Creează numărul complex 0j</span>
       <p>Returnează conjugatul complex al numărului.<br>
         Returns the complex conjugate of the number.</p>
 
-<pre><code>(3 + 2j).conjugate()   <span>==> (3-2j)</span>
+      <pre><code>(3 + 2j).conjugate()   <span>==> (3-2j)</span>
 </code></pre>
 
       <p>Operații aritmetice - Arithmetic Operations</p>
 
-<pre><code>x1 = 2 + 3j
+      <pre><code>x1 = 2 + 3j
 x2 = 1 - 4j
 
 print(f"Adunare: {x1} + {x2} = {x1 + x2}")              <span>==> (3-1j)</span>
@@ -259,7 +260,7 @@ print(f"Ridicare la putere: {x1} ** {x2} = {x1 ** x2}") <span>==> (-98.433953424
         </div>
       </div>
 
-<pre><code>import cmath
+      <pre><code>import cmath
 <span># Crearea unui număr complex</span>
 z = complex(3, 4)
 <span># Accesarea atributelor</span>
@@ -339,7 +340,7 @@ print(f"e^z: {valoare_exponenţială}")            <span>==> (-13.12878308146215
       <p>Crearea unui număr complex cu părți reale și imaginare.<br>
         Creating a complex number with real and imaginary parts.</p>
 
-<pre><code>număr_complex = complex(7)
+      <pre><code>număr_complex = complex(7)
 print(număr_complex)       <span>==> (7+0j)</span>
 </code></pre>
 
@@ -356,7 +357,7 @@ print(număr_complex)       <span>==> (7+0j)</span>
           operator.</p>
       </div>
 
-<pre><code>număr_complex = complex("1+2j")
+      <pre><code>număr_complex = complex("1+2j")
 print(număr_complex)            <span>==> (1+2j)</span>
 </code></pre>
 
@@ -382,12 +383,13 @@ print(număr_complex)            <span>==> (1+2j)</span>
       </div>
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -397,7 +399,7 @@ print(număr_complex)            <span>==> (1+2j)</span>
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 </body>
 
 </html>

@@ -9,7 +9,7 @@
 
   <link rel="stylesheet" href="CSS/main-style.css">
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python-Built-in Types</title>
 </head>
 
@@ -17,7 +17,7 @@
 
   <header>
     <h1 id="sus"><img src="gp-logo.png" alt="GAZETA PYTHON"><br>
-      Built-in Types-Tipuri încorporate</h1>
+      Built-in Types-Tipuri încorporate</h1> <button id="theme-toggle" type="button">Dark Mode</button>
   </header>
 
   <div class="main-1-0">
@@ -61,7 +61,8 @@
           truth value types.</p>
       </div>
 
-      <p>Prezentare generală a <a href="https://docs.python.org/3/library/stdtypes.html" target="_blank" rel="noopener">tipurilor
+      <p>Prezentare generală a <a href="https://docs.python.org/3/library/stdtypes.html" target="_blank"
+          rel="noopener">tipurilor
           încorporate</a> din Python - Overview of Python <a href="https://docs.python.org/3/library/stdtypes.html"
           target="_blank" rel="noopener">Built-in Types</a></p>
 
@@ -162,7 +163,7 @@
         </dl>
       </div>
 
-<pre><code><code>animal = "vulpe"
+      <pre><code><code>animal = "vulpe"
 print(type(animal)) <span>==> &lt;class 'str'&gt;</span>
 </code></code></pre>
 
@@ -181,7 +182,7 @@ print(type(animal)) <span>==> &lt;class 'str'&gt;</span>
       </div>
 
 
-<pre><code><code><span># Creați dinamic o clasă numită "ClasaMea"</span>
+      <pre><code><code><span># Creați dinamic o clasă numită "ClasaMea"</span>
 <span># Aceasta moștenește de la "object" și are atributul "valoare"</span>
 ClasaMea = type('ClasaMea', (object,), {'valoare': 100})
 
@@ -224,16 +225,15 @@ print(type(obiect))   <span>==> &lt;class '__main__.ClasaMea'&gt;</span>
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a>
         pentru style sheet
       </p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a>
         pentru style
         sheet</p>
 
     </div>
     <div class="footer footer-link">
       <footer>
-        &copy; <span id="year-picior"></span> Gazeta Python.
-        <address><a href="https://gazetapython.wordpress.com/" target="_blank"
-            rel="noopener">www.gazetapython.com</a>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
         </address>
       </footer>
     </div>
@@ -241,7 +241,7 @@ print(type(obiect))   <span>==> &lt;class '__main__.ClasaMea'&gt;</span>
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/primulGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 
 </body>
 

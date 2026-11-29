@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="CSS/main-style.css">
 
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 1.2 Numere-Cu-Virgula</title>
 
 </head>
@@ -33,7 +33,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaN.svg" alt="N" class="logo">
-          <h1>1.0 Tipuri numerice - Numeric Types</h1>
+          <h1>1.0 Tipuri numerice - Numeric Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -104,14 +104,14 @@
 
       <h2 id="FL">Numerele cu virgulă literale - Floating literals</h2>
 
-    <div class="grid-container">
-      <p>Literalii în virgulă mobilă din Python reprezintă numere reale, care pot avea o parte fracționară. Sunt
-        imuabile și sunt de tipul de date float.</p>
-      <p>Floating-point literals in Python represent real numbers, which are numbers that can have a fractional part.
-        They are immutable and are of the float data type.</p>
-    </div>
+      <div class="grid-container">
+        <p>Literalii în virgulă mobilă din Python reprezintă numere reale, care pot avea o parte fracționară. Sunt
+          imuabile și sunt de tipul de date float.</p>
+        <p>Floating-point literals in Python represent real numbers, which are numbers that can have a fractional part.
+          They are immutable and are of the float data type.</p>
+      </div>
 
-<pre><code>print(4.2)
+      <pre><code>print(4.2)
 print(type(4.2))
 print(4.)
 print(type(.4))
@@ -125,14 +125,15 @@ print(type(4.25e-4))
 
       <p>Notație zecimală standard - Standard decimal notation</p>
 
-    <div class="grid-container">
-      <p>Aceasta este cea mai comună modalitate de a scrie numere în virgulă mobilă, folosind o virgulă pentru a separa
-        partea întreagă de partea fracționară.<br>
-      <p>This is the most common way to write floating-point numbers, using a decimal point to separate the whole and
-        fractional parts.</p>
-    </div>
+      <div class="grid-container">
+        <p>Aceasta este cea mai comună modalitate de a scrie numere în virgulă mobilă, folosind o virgulă pentru a
+          separa
+          partea întreagă de partea fracționară.<br>
+        <p>This is the most common way to write floating-point numbers, using a decimal point to separate the whole and
+          fractional parts.</p>
+      </div>
 
-<pre><code>x = 3.14159 <span># Un număr cu o parte zecimală</span>
+      <pre><code>x = 3.14159 <span># Un număr cu o parte zecimală</span>
 y = -2.5    <span># Un număr  negativ</span>
 z = .5      <span># Un număr în care partea întreagă este zero</span>
 w = 0.0     <span># Un număr în care partea întreagă şi zecimală sunt zero</span>
@@ -158,7 +159,7 @@ print(type(x), type(y), type(z), type(w)) <span>==> &lt;class 'float'&gt; &lt;cl
         </div>
       </div>
 
-<pre><code>număr_imens = 1,87e45       <span># Reprezintă 1,87 × 10<sup>45</sup></span>
+      <pre><code>număr_imens = 1,87e45       <span># Reprezintă 1,87 × 10<sup>45</sup></span>
 
 viteza_luminii = 2,998e8    <span># Reprezintă 2,998 × 10<sup>8</sup></span>
 
@@ -169,12 +170,13 @@ număr_mare = 1.23e5         <span># Reprezintă 1.23 * 10<sup>5</sup> (123000.0
 număr_mic = 4.56E-3         <span># Reprezintă 4.56 * 10<sup>-3</sup> (0.00456)</span>
 </code></pre>
 
-    <div class="grid-container">
-      <p>Python poate reprezentă, de asemenea, valori numerice speciale care nu se comportă ca numere obișnuite. Acestea
-        le puteți accesa folosind constructorul float() încorporat.</p>
-      <p>Python can also represent special numerical values that do not behave like regular numbers. You access these
-        using the built-in float() constructor.</p>
-    </div>
+      <div class="grid-container">
+        <p>Python poate reprezentă, de asemenea, valori numerice speciale care nu se comportă ca numere obișnuite.
+          Acestea
+          le puteți accesa folosind constructorul float() încorporat.</p>
+        <p>Python can also represent special numerical values that do not behave like regular numbers. You access these
+          using the built-in float() constructor.</p>
+      </div>
 
       <div class="grid-container">
         <dl>
@@ -212,7 +214,7 @@ număr_mic = 4.56E-3         <span># Reprezintă 4.56 * 10<sup>-3</sup> (0.00456
         </dl>
       </div>
 
-<pre><code>x = float('nan')
+      <pre><code>x = float('nan')
 print(x)         <span>==> nan</span>
 
 <span># math.isnan(): Pentru verificarea valorilor cu un singur număr în virgulă mobilă în biblioteca standard.</span>
@@ -251,7 +253,7 @@ print(math.isnan(x)) <span>==> True</span>
 
       <p>Arithmetic operations - Operații aritmetice</p>
 
-<pre><code>print(10 / 5)  <span># Împărțirea obișnuită are ca rezultat întotdeauna un număr cu zecimale</span>
+      <pre><code>print(10 / 5)  <span># Împărțirea obișnuită are ca rezultat întotdeauna un număr cu zecimale</span>
 print(1 + 2.5) <span># Adăugarea unui număr zecimal la un număr întreg are ca rezultat un număr cu zecimale</span>
 </code></pre>
 
@@ -262,7 +264,7 @@ print(1 + 2.5) <span># Adăugarea unui număr zecimal la un număr întreg are c
           target="_blank" rel="noopener">Python 3.6</a>))
       </p>
 
-<pre><code>populație = 7_800_000_000.0             <span># Sublinieri pentru claritate în numere mari</span>
+      <pre><code>populație = 7_800_000_000.0             <span># Sublinieri pentru claritate în numere mari</span>
 
 număr_foarte_specific = 1_234.567_89e10 <span># Folosit în notație științifică</span>
 print(număr_foarte_specific)
@@ -290,7 +292,7 @@ print(număr_foarte_specific)
         </dl>
       </div>
 
-<pre><code>print(0.1 + 0.2) 
+      <pre><code>print(0.1 + 0.2) 
 <span>==> 0.30000000000000004 - Probleme de precizie în virgulă mobilă</span>
 </code></pre>
 
@@ -308,19 +310,19 @@ print(număr_foarte_specific)
         </div>
       </div>
 
-<pre><code>import math
+      <pre><code>import math
 
 rezultat = 0.1 + 0.2
 print(rezultat == 0.3)             <span># Fals</span>
 print(math.isclose(rezultat, 0.3)) <span># Adevărat</span>
 </code></pre>
 
-    <div class="grid-container">
-      <p>Pentru aplicații financiare sau științifice care necesită reprezentare zecimală exactă și rotunjire precisă,
-        luați în considerare utilizarea modulului decimal.</p>
-      <p>For financial or scientific applications that require exact decimal representation and precise rounding,
-        consider using the decimal module.</p>
-    </div>
+      <div class="grid-container">
+        <p>Pentru aplicații financiare sau științifice care necesită reprezentare zecimală exactă și rotunjire precisă,
+          luați în considerare utilizarea modulului decimal.</p>
+        <p>For financial or scientific applications that require exact decimal representation and precise rounding,
+          consider using the decimal module.</p>
+      </div>
 
       <div class="grid-container">
         <dl>
@@ -342,27 +344,28 @@ print(math.isclose(rezultat, 0.3)) <span># Adevărat</span>
             would result in 5.0.</dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="FM">Metodele numerelor cu virgulă - Float methods</h2>
 
-    <div class="grid-container">
-      <p>Tipul float încorporat în Python oferă mai multe metode pentru manipularea și inspectarea numerelor în virgulă
-        mobilă. Iată câteva dintre metodele cheie:</p>
-      <p>Python's built-in float type provides several methods for manipulating and inspecting floating-point numbers.
-        Here are some of the key methods.</p>
-    </div>
+      <div class="grid-container">
+        <p>Tipul float încorporat în Python oferă mai multe metode pentru manipularea și inspectarea numerelor în
+          virgulă
+          mobilă. Iată câteva dintre metodele cheie:</p>
+        <p>Python's built-in float type provides several methods for manipulating and inspecting floating-point numbers.
+          Here are some of the key methods.</p>
+      </div>
 
       <h3>float.as_integer_ratio()</h3>
 
-    <div class="grid-container">
-      <p>Această metodă returnează o pereche de numere întregi (numărător, numitor) reprezentând numărul în virgulă
-        mobilă ca o fracție exactă. Numitorul este întotdeauna o putere pozitivă a lui 2.</p>
-      <p>This method returns a pair of integers (numerator, denominator) representing the floating-point number as an
-        exact fraction. The denominator is always a positive power of 2.</p>
-    </div>
+      <div class="grid-container">
+        <p>Această metodă returnează o pereche de numere întregi (numărător, numitor) reprezentând numărul în virgulă
+          mobilă ca o fracție exactă. Numitorul este întotdeauna o putere pozitivă a lui 2.</p>
+        <p>This method returns a pair of integers (numerator, denominator) representing the floating-point number as an
+          exact fraction. The denominator is always a positive power of 2.</p>
+      </div>
 
-<pre><code>număr1 = 0.75                                                        
+      <pre><code>număr1 = 0.75                                                        
 numărător1, numitor1 = număr1.as_integer_ratio()                     
 print(f"Numărul {număr1} ca raport întreg: {numărător1}/{numitor1}") 
 <span>==> Numărul 0.75 ca raport întreg: 3/4</span>
@@ -380,25 +383,26 @@ print(f"Numărul {număr3} ca raport: {numărător3}/{numitor3}")
 
       <h3>float.is_integer()</h3>
 
-    <div class="grid-container">
-      <p>Această metodă returnează True dacă numărul cu float este un număr finit cu valoare integrală (adică nu are
-        parte fracțională) și False în caz contrar.</p>
-      <p>This method returns True if the float is a finite number with an integral value (meaning it has no fractional
-        part), and False otherwise.</p>
-    </div>
+      <div class="grid-container">
+        <p>Această metodă returnează True dacă numărul cu float este un număr finit cu valoare integrală (adică nu are
+          parte fracțională) și False în caz contrar.</p>
+        <p>This method returns True if the float is a finite number with an integral value (meaning it has no fractional
+          part), and False otherwise.</p>
+      </div>
 
-<pre><code>x = 3.0
+      <pre><code>x = 3.0
 print(x.is_integer()) <span>==> True</span>
 
 y = 3.5
 print(y.is_integer()) <span>==> False</span>
 </code></pre>
 
-    <div class="grid-container">
-      <p>În principal pentru compatibilitatea cu numerele în virgulă mobilă, această metodă returnează întotdeauna True
-        pentru obiectele int.</p>
-      <p>Primarily for compatibility with floating-point numbers, this method always returns True for int objects.</p>
-    </div>
+      <div class="grid-container">
+        <p>În principal pentru compatibilitatea cu numerele în virgulă mobilă, această metodă returnează întotdeauna
+          True
+          pentru obiectele int.</p>
+        <p>Primarily for compatibility with floating-point numbers, this method always returns True for int objects.</p>
+      </div>
 
       <div class="grid-container">
         <dl>
@@ -429,7 +433,7 @@ print(y.is_integer()) <span>==> False</span>
         </dl>
       </div>
 
-<pre><code>număr1 = 10.0
+      <pre><code>număr1 = 10.0
 număr2 = 10.5
 număr3 = 5
 
@@ -458,21 +462,22 @@ except AttributeError as e:
 
       <div class="grid-container">
         <div>
-        <p>Această metodă returnează o reprezentare a numărului în virgulă mobilă sub formă de șir hexazecimal. Acest
-          lucru poate fi util pentru înțelegerea reprezentării interne a numerelor cu virgulă mobilă.</p>
+          <p>Această metodă returnează o reprezentare a numărului în virgulă mobilă sub formă de șir hexazecimal. Acest
+            lucru poate fi util pentru înțelegerea reprezentării interne a numerelor cu virgulă mobilă.</p>
 
-        <p>Python acceptă crearea de literali hexazecimali în virgulă mobilă, deși acest lucru este mai puțin comun.
-          Aceștia sunt scriși cu prefixul 0x sau 0X, cifre hexazecimale pentru mantisă, un separator p sau P și un
-          exponent întreg zecimal. Exponentul este interpretat ca o putere a lui 2, nu a lui 10.</p>
+          <p>Python acceptă crearea de literali hexazecimali în virgulă mobilă, deși acest lucru este mai puțin comun.
+            Aceștia sunt scriși cu prefixul 0x sau 0X, cifre hexazecimale pentru mantisă, un separator p sau P și un
+            exponent întreg zecimal. Exponentul este interpretat ca o putere a lui 2, nu a lui 10.</p>
         </div>
 
         <div>
-        <p>This method returns a representation of the floating-point number as a hexadecimal string. This can be useful
-          for understanding the internal representation of floats.<br></p>
+          <p>This method returns a representation of the floating-point number as a hexadecimal string. This can be
+            useful
+            for understanding the internal representation of floats.<br></p>
 
-        <p>Python supports creating hexadecimal floating-point literals, though this is less common. They are written
-          with a 0x or 0X prefix, hexadecimal digits for the mantissa, a p or P separator, and a decimal integer
-          exponent. The exponent is interpreted as a power of 2, not 10.</p>
+          <p>Python supports creating hexadecimal floating-point literals, though this is less common. They are written
+            with a 0x or 0X prefix, hexadecimal digits for the mantissa, a p or P separator, and a decimal integer
+            exponent. The exponent is interpreted as a power of 2, not 10.</p>
         </div>
       </div>
 
@@ -508,7 +513,7 @@ except AttributeError as e:
           2.5 * 10<sup>3</sup>, the mantissa is 2.5.</p>
       </div> 
 
-<pre><code>using_method = float.fromhex('0x1.2p3')    <span># 0x1.2p3 este (1 + 2/16) * 2<sup>3</sup>, sau 1.125 * 8 = 9.0</span>
+      <pre><code>using_method = float.fromhex('0x1.2p3')    <span># 0x1.2p3 este (1 + 2/16) * 2<sup>3</sup>, sau 1.125 * 8 = 9.0</span>
 print(f"0x1.2p3 ca număr zecimal: {using_method}") <span>==> 0x1.2p3 ca număr zecimal: 9.0</span>
 
 valoare1 = float.fromhex('0x1.8p-12')
@@ -534,13 +539,13 @@ print(f"-0x1p10 ca număr zecimal: {valoare3}")     <span>==> -0x1p10 ca număr 
       <h3>float.hex()</h3>
 
       <div class="grid-container">
-      <p>Această metodă convertește un număr standard Python cu virgulă în reprezentarea sa hexazecimală sub formă de
-        șir de caractere.</p>
-      <p>This method converts a standard Python float into its hexadecimal string representation.</p>
+        <p>Această metodă convertește un număr standard Python cu virgulă în reprezentarea sa hexazecimală sub formă de
+          șir de caractere.</p>
+        <p>This method converts a standard Python float into its hexadecimal string representation.</p>
       </div>
 
 
-<pre><code>număr_zecimal1 = 0.375
+      <pre><code>număr_zecimal1 = 0.375
 reprezentare_hex1 = număr_zecimal1.hex()
 print(f"0.375 în hexazecimal: {reprezentare_hex1}")  <span>==> 0.375 în hexazecimal: 0x1.8000000000000p-2</span>
 
@@ -548,7 +553,7 @@ număr_zecimal2 = 1024.0
 reprezentare_hex2 = număr_zecimal2.hex()
 print(f"1024.0 în hexazecimal: {reprezentare_hex2}") <span>==> 1024.0 în hexazecimal: 0x1.0000000000000p+10</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="DM">Metode ale operatorilor (Metode dunder) - Operator methods (Dunder methods)</h2>
 
@@ -635,7 +640,7 @@ print(f"1024.0 în hexazecimal: {reprezentare_hex2}") <span>==> 1024.0 în hexaz
       </div>
 
 
-<pre><code><span># Conversia unui număr întreg într-un număr cu virgulă mobilă</span>
+      <pre><code><span># Conversia unui număr întreg într-un număr cu virgulă mobilă</span>
 rezultat1 = float(10)
 print(rezultat1) <span>==> 10.0</span>
 
@@ -664,7 +669,7 @@ număr_zecimal = float(șir_spații_albe)
 print(f"{număr_zecimal} din număr cu spații albe") <span>==> -99.5 din număr cu spații albe</span>
 </code></pre>
 
-<pre><code>șir_notație_științifică = "2.5e-3"
+      <pre><code>șir_notație_științifică = "2.5e-3"
 număr_zecimal = float(șir_notație_științifică)
 print(f'{număr_zecimal} rezultat din notația științifică "{șir_notație_științifică}"') <span>==> 0.0025 rezultat din notația științifică "2.5e-3"</span>
 </code></pre>
@@ -673,7 +678,7 @@ print(f'{număr_zecimal} rezultat din notația științifică "{șir_notație_ș
 
       <p>Converting an empty string or non-numeric value. - Potential ValueError exceptions</p>
 
-<pre><code>try:
+      <pre><code>try:
     float("")
 except ValueError as e:
     print(f"Error: {e}")  <span>==> Error: could not convert string to float: ''</span>
@@ -709,11 +714,12 @@ except ValueError as e:
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -723,7 +729,7 @@ except ValueError as e:
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 </body>
 
 </html>

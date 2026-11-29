@@ -13,7 +13,7 @@ if (hour < 12) {
 } else if (hour >= 12 && hour < 18) {
   greetingMessage = "Bună ziua! Bun venit în lumea Python.";
 } else {
-  greetingMessage = "Bună seara! Bun venit în lumea Python\n Noapte bună.";
+  greetingMessage = "Bună seara! Bun venit în lumea Python Noapte bună.";
 }
 
 // Display the alert with the determined greeting

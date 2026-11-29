@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="CSS/main-style.css">
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 4.1.4 Liste comprehension</title>
 </head>
 
@@ -32,7 +32,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaS.svg" alt="S" class="logo">
-          <h1>4.0 Tipuri secvență - Sequence Types</h1>
+          <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -165,13 +165,13 @@
         </dl>
       </div>
 
-<pre><code><span>Pentru a crea o listă de numere de la 0 la 4</span>
+      <pre><code><span>Pentru a crea o listă de numere de la 0 la 4</span>
 
 numere = [x for x in range(5)]
 print(numere) <span>==> [0, 1, 2, 3, 4]</span>
 </code></pre>
 
-<pre><code><span># Crează o listă nouă cu rezultatul împărțirii rotunjit în jos</span>
+      <pre><code><span># Crează o listă nouă cu rezultatul împărțirii rotunjit în jos</span>
 <span>#la cel mai apropiat număr întreg</span>
 print([n // 2 for n in [1,2,3,4,5,6,7,8,9,10]])
 <span>==> [0, 1, 1, 2, 2, 3, 3, 4, 4, 5]</span>
@@ -195,19 +195,19 @@ print([x % 2 for x in range(11)]) <span>==> [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]</s
           value of the pair.</p>
       </div>
 
-<pre><code>perechi = [(1, 'a'), (2, 'b'), (3, 'c')]
+      <pre><code>perechi = [(1, 'a'), (2, 'b'), (3, 'c')]
 [x for x, _ in perechi] <span>==> [1, 2, 3]</span>
 </code></pre>
 
 
-<pre><code>listă = [0, 1, 2, 3]
+      <pre><code>listă = [0, 1, 2, 3]
 generator_de_pătrate = (x**2 for x in listă)
 print(generator_de_pătrate)
 <span>==> &lt;generator object &lt;genexpr> at 0x0000016983F346C0></span>
 print(list(generator_de_pătrate)) <span>==> [0, 1, 4, 9]</span>
 </code></pre>
 
-<pre><code>numere = [3, 4, 5, 6, 7, 8, 9]
+      <pre><code>numere = [3, 4, 5, 6, 7, 8, 9]
 <span># Accesează elemente folosind o listă de indici</span>
 indici = [0, 2]
 elemente_selectate = [numere[i] for i in indici]
@@ -224,7 +224,7 @@ print(elemente_selectate)  <span>==> [3, 5]</span>
           This is the most "Pythonic" and concise way to perform the conversion.</p>
       </div>
 
-<pre><code>data_pentru_comp = [(10, 'măr', 'verede'), (20, 'pară', 'galbenă'), (30, 'cireșă', 'roșie')]
+      <pre><code>data_pentru_comp = [(10, 'măr', 'verede'), (20, 'pară', 'galbenă'), (30, 'cireșă', 'roșie')]
 
 listă_imbricată = [list(element) for element in data_pentru_comp]
 print(listă_imbricată)
@@ -239,7 +239,7 @@ print(listă_imbricată)
           any non-zero integer (positive or negative) evaluates to True.</p>
       </div>
 
-<pre><code>listă_întregi = [0, 1, 5, -2, 0]
+      <pre><code>listă_întregi = [0, 1, 5, -2, 0]
 listă_booleană = [bool(x) for x in listă_întregi]
 print(listă_booleană) <span>==> [False, True, True, True, False]</span>
 
@@ -249,14 +249,14 @@ listă_booleană = [int(bool(x)) for x in listă_întregi]
 print(listă_booleană) <span>==> [0, 1, 1, 1, 0]</span>
 </code></pre>
 
-<pre><code><span># repetă fiecare număr din listă de trei ori</span>
+      <pre><code><span># repetă fiecare număr din listă de trei ori</span>
 numere = [4, 5, 6]
 repetări = 3
 listă_de_numere_repetate = [număr for număr in numere for _ in range(repetări)]
 print(listă_de_numere_repetate) <span>==> [4, 4, 4, 5, 5, 5, 6, 6, 6]</span>
 </code></pre>
 
-<pre><code><span># Creează o matrice 3x3 inițializată cu zerouri</span>
+      <pre><code><span># Creează o matrice 3x3 inițializată cu zerouri</span>
 [[0 for _ in range(3)] for _ in range(3)]
 <span>==> [[0, 0, 0], [0, 0, 0], [0, 0, 0]]</span>
 
@@ -265,7 +265,7 @@ print(listă_de_numere_repetate) <span>==> [4, 4, 4, 5, 5, 5, 6, 6, 6]</span>
 <span>==> [[0, 1, 2, 3], [4, 5, 6, 7]]</span>
 </code></pre>
 
-<pre><code>listă_imbricată = [[1, 2], [3, 4, 5], [6]]
+      <pre><code>listă_imbricată = [[1, 2], [3, 4, 5], [6]]
 listă_aplatizată = [element for sublistă in listă_imbricată for element in sublistă]
 print(listă_aplatizată) <span>==> [1, 2, 3, 4, 5, 6]</span>
 
@@ -274,7 +274,7 @@ mărimea_bucății = 3
 bucăți = [lista_mea[i: i + mărimea_bucății] for i in range(0, len(lista_mea), mărimea_bucății)]
 print(bucăți) <span>==> [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10]]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="FG">Filtrarea cu o condiție - Filtering with a Condition</h2>
@@ -282,14 +282,14 @@ print(bucăți) <span>==> [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10]]</span>
 
       <h3 id="FGA">IF</h3>
 
-<pre><code>print([număr for număr in range(11) if x % 2 == 0]) 
+      <pre><code>print([număr for număr in range(11) if x % 2 == 0]) 
 <span>==> [0, 2, 4, 6, 8, 10]</span>
 
 print([număr for număr in range(11) if not x % 2])
 <span>==> [0, 2, 4, 6, 8, 10]</span>
 </code></pre>
 
-<pre><code>listă = [0, 1, 2, 3]
+      <pre><code>listă = [0, 1, 2, 3]
 
 listă_pare = [x for x in listă if x % 2 == 0]
 print(listă_pare) <span>==> [0, 2]</span>
@@ -298,7 +298,7 @@ listă_pare = [x for x in listă if x % 2 != 1]
 print(listă_pare) [0, 2]<span>==> [0, 2]</span>
 </code></pre>
 
-<pre><code>numere = [2, 1, 3, 4, 7, 11, 18]
+      <pre><code>numere = [2, 1, 3, 4, 7, 11, 18]
 
 numere_la_pătrat = [num**2 for num in numere]
 print(numere_la_pătrat) <span>==> [4, 1, 9, 16, 49, 121, 324]</span>
@@ -307,21 +307,21 @@ numere_impare = [num for num in numere if num % 2 == 1]
 print(numere_impare)    <span>==> [1, 3, 7, 11]</span>
 </code></pre>
 
-<pre><code>numere = [int(x) for x in range(100, 200) if x % 7 == 0 and x % 5 != 0]
+      <pre><code>numere = [int(x) for x in range(100, 200) if x % 7 == 0 and x % 5 != 0]
 
 print(numere)
 <span>==> [112, 119, 126, 133, 147, 154, 161, 168, 182, 189, 196]</span>
 print(type(numere[0])) <span>==> &lt;class 'int'></span>
 </code></pre>
 
-<pre><code>articole = ["măr", "cămară", "pară", "cireșă", "caisă", "amară"]
+      <pre><code>articole = ["măr", "cămară", "pară", "cireșă", "caisă", "amară"]
 
 articole_filtrate = [articol for articol in articole if "ar" in articol]
 print(f"Articole care conțin 'ar': {articole_filtrate}")
 <span>==> Articole care conțin 'ar': ['cămară', 'pară', 'amară']</span>
 </code></pre>
 
-<pre><code>numere = [10, 25, 30, 45, 50, 15]
+      <pre><code>numere = [10, 25, 30, 45, 50, 15]
 
 <span># Creează o listă nouă cu numere mai mari de 20</span>
 numere_extrase = [număr for număr in numere if număr > 20]
@@ -348,7 +348,7 @@ print(numere_extrase) <span>==> [25, 30, 45, 50]</span>
         </ul>
       </div>
 
-<pre><code>lista_mea = [1, 2, 2, 3, 4, 4, 5]
+      <pre><code>lista_mea = [1, 2, 2, 3, 4, 4, 5]
 colector = []
 
 <span># Creează o listă nouă fără duplicate</span>
@@ -378,7 +378,7 @@ print(listă_unice) <span>==> [1, 2, 3, 4, 5]</span>
           at the beginning of the expression, right before the for loop.</p>
       </div>
 
-<pre><code><span># înlocuirea numerele negative cu 0 într-o listă</span>
+      <pre><code><span># înlocuirea numerele negative cu 0 într-o listă</span>
 prețuri = [1.25, -9.45, 10.22]
 prețuri_ajustate = [preț if preț > 0 else 0 for preț in prețuri]
 print(prețuri_ajustate) <span>==> [1.25, 0, 10.22]</span>
@@ -392,7 +392,7 @@ print(prețuri_ajustate) <span>==> [1.25, 0, 10.22]</span>
         </p>
       </div>
 
-<pre><code>numere = [1, 2, 3, 4, 5]
+      <pre><code>numere = [1, 2, 3, 4, 5]
 numere_transformate = [număr if număr % 2 == 0 else -număr for număr in numere]
 print(numere_transformate) <span>==> [-1, 2, -3, 4, -5]</span>
 </code></pre>
@@ -431,17 +431,17 @@ print(numere_transformate) <span>==> [-1, 2, -3, 4, -5]</span>
         </dl>
       </div>
 
-<pre><code>numere = [1, 2, 3, 4, 5, 6]
+      <pre><code>numere = [1, 2, 3, 4, 5, 6]
 filtrat_transformat = ['Mare' if număr >= 4 else 'Mic' for număr in numere if număr > 2]
 print(filtrat_transformat) <span>==> ['Mic', 'Mare', 'Mare', 'Mare']</span>
 </code></pre>
 
-<pre><code>listă_întregi = [0, 1, 5, -2, 0]
+      <pre><code>listă_întregi = [0, 1, 5, -2, 0]
 listă_binară_condițională = [1 if x != 0 else 0 for x in listă_întregi]
 print(listă_binară_condițională) <span>==> [0, 1, 1, 1, 0]</span> 
 </code></pre>
 
-<pre><code>numere = [1, 2, 3, 4, 5]
+      <pre><code>numere = [1, 2, 3, 4, 5]
 <span># Înlocuiește numerele impare cu Impar și numerele pare cu Par</span>
 par_impar = ["Par" if num % 2 == 0 else "Impar" for num in numere]
 
@@ -458,7 +458,7 @@ print(par_impar)  <span>==> ['Impar', 'Par', 'Impar', 'Par', 'Impar']</span>
           using nested if-else statements.</p>
       </div>
 
-<pre><code>numere = [5, 12, 25, 8, 18, 30]
+      <pre><code>numere = [5, 12, 25, 8, 18, 30]
 
 categorii = [
 "Mic" if număr &lt; 10 else ("Mediu" if 10 &lt;= număr &lt; 20 else "Mare") for număr in numere
@@ -476,7 +476,7 @@ print(categorii) <span>==> ['Mic', 'Mediu', 'Mare', 'Mic', 'Mediu', 'Mare']</spa
           list comprehension for better clarity.</p>
       </div>
 
-<pre><code>numere = [1, 2, 3, 4, 5]
+      <pre><code>numere = [1, 2, 3, 4, 5]
 rezultat = ["unu" if număr == 1 else ("doi" if număr == 2 else "alt număr") for număr in numere]
 print(rezultat) <span>==> ['unu', 'doi', 'alt număr', 'alt număr', 'alt număr']</span>
 </code></pre>
@@ -491,7 +491,7 @@ print(rezultat) <span>==> ['unu', 'doi', 'alt număr', 'alt număr', 'alt număr
           another if-else ("Two" if x == 2 else "Other"). This effectively creates the elif and else branches.
           The if-else expression(s) must appear before the for clause in the list comprehension.</p>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h3 id="FGC">ZIP()</h3>
@@ -532,14 +532,14 @@ print(rezultat) <span>==> ['unu', 'doi', 'alt număr', 'alt număr', 'alt număr
         </div>
       </div>
 
-<pre><code>listă_nume = ["Cornel", "Zina", "Bobei"]
+      <pre><code>listă_nume = ["Cornel", "Zina", "Bobei"]
 listă_scor = [85, 92, 78]
 
 nume_punctaj = [[nume, punctaj] for nume, punctaj in zip(listă_nume, reversed(listă_scor))]
 print(nume_punctaj) <span>==> [['Cornel', 78], ['Zina', 92], ['Bobei', 85]]</span>
 </code></pre>
 
-<pre><code>fructe = ["măr", "pară", "cireșă"]
+      <pre><code>fructe = ["măr", "pară", "cireșă"]
 culori =  ['verede', 'galbenă', 'roșie']
 
 <span># Creați o listă combinată din fructe și culori</span>
@@ -573,7 +573,7 @@ print(listă_combinată) <span>==> ['măr - verede', 'pară - galbenă', 'cireș
 
       <p>Operații matematice asupra mai multor liste - Math Operations on Multiple Lists</p>
 
-<pre><code>lista1 = [1, 2, 3]
+      <pre><code>lista1 = [1, 2, 3]
 lista2 = [10, 20, 30]
 lista3 = [-1, 3, -3.5]
 
@@ -581,7 +581,7 @@ print([x * y * z for x, y, z in zip(lista1, lista2, lista3)])
 <span>==> [-10, 120, -315.0]</span>
 </code></pre>
 
-<pre><code>prețuri = [10.15, 20, 33]
+      <pre><code>prețuri = [10.15, 20, 33]
 reducere = [1, 2.25, 3.75]
 
 <span># Calculează prețul după reducere pentru fiecare articol.</span>
@@ -591,7 +591,7 @@ print(total)  <span>==> [9.15, 17.75, 29.25]</span>
 
       <p>Filtrare condițională - Conditional Filtering</p>
 
-<pre><code>fructe = ["mere", "pere", "cireșe"]
+      <pre><code>fructe = ["mere", "pere", "cireșe"]
 stoc = [15, 0, 8]
 
 <span># Păstrează doar articolele al căror stoc este mai mare de 0</span>
@@ -601,13 +601,13 @@ print(disponibil)  <span>==> ['mere', 'cireșe']</span>
 
       <p>Crearea de liste plate - Creating Flat Lists</p>
 
-<pre><code>lista_a = [5, 3, 1]
+      <pre><code>lista_a = [5, 3, 1]
 lista_b = [6, 4, 2]
 aplatizat = [num for pereche in zip(list_b, list_a) for num in pereche]
 print(aplatizat)  <span>==> [6, 5, 4, 3, 2, 1]</span>
 print(list(reversed(aplatizat)))  <span>==> [1, 2, 3, 4, 5, 6]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h3 id="FGD">ENUMEREATE()</h3>
@@ -623,7 +623,7 @@ print(list(reversed(aplatizat)))  <span>==> [1, 2, 3, 4, 5, 6]</span>
           enumerate() function in the for loop segment and unpack (index, item) pairs.</p>
       </div>
 
-<pre><code>fructe = ["măr", "pară", "cireșă"]
+      <pre><code>fructe = ["măr", "pară", "cireșă"]
 <span># Combină indicele și valoarea într-un șir formatat</span>
 rezultat =[f"{i}: {fruct}" for i, fruct in enumerate(fructe)]
 print(rezultat) <span>==> ['0: măr', '1: pară', '2: cireșă']</span>
@@ -633,7 +633,7 @@ print(rezultat) <span>==> ['0: măr', '1: pară', '2: cireșă']</span>
         Filter elements based on their values and their specific index.</p>
 
 
-<pre><code>nume = ["Cristina", "Andrei", "Mihai", "Vasile", "Alexandru", "Elena", "Ioana"]
+      <pre><code>nume = ["Cristina", "Andrei", "Mihai", "Vasile", "Alexandru", "Elena", "Ioana"]
 <span># Filtrare pentru elemente cu lungime > 5 la un index par</span>
 nume_filtrat = [(index, numele) for index, numele in enumerate(nume) if len(numele) > 5 and index % 2 == 0]
 print(nume_filtrat)  <span>==> [(0, 'Cristina'), (4, 'Alexandru')]</span>
@@ -641,7 +641,7 @@ print(nume_filtrat)  <span>==> [(0, 'Cristina'), (4, 'Alexandru')]</span>
 
       <p>Indice de pornire personalizat - Custom Starting Index</p>
 
-<pre><code>intrări = ["Introduce Parola", "Introduce ID-ul de utilizator ", "Dă clic pe Continuă"]
+      <pre><code>intrări = ["Introduce Parola", "Introduce ID-ul de utilizator ", "Dă clic pe Continuă"]
 <span># Începe numărătoarea de la 1 în loc de 0.</span>
 numără = [f"Intrare {i}: {intrare}" for i, intrare in enumerate(intrări, start=1)]
 
@@ -651,14 +651,14 @@ print(numără)
 
       <p>Lucrul cu mai multe liste (zip() + enumerate()) - Working with Multiple Lists (zip() + enumerate())</p>
 
-<pre><code>fructe = ["mere", "pere", "cireșe"]
+      <pre><code>fructe = ["mere", "pere", "cireșe"]
 cantități = [15, 7, 8]
 
 <span># Despachetarea exterioară separă indicele de tuplul comprimat.</span>
 inventar = [(f"La indexul {i}", cantitate, fruct) for i, (fruct, cantitate) in enumerate(zip(fructe, cantități))]
 print(inventar) <span>==> [('La indexul 0', 15, 'mere'), ('La indexul 1', 7, 'pere'), ('La indexul 2', 8, 'cireșe')]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h3 id="FGE">LEN()</h3>
@@ -681,7 +681,7 @@ print(inventar) <span>==> [('La indexul 0', 15, 'mere'), ('La indexul 1', 7, 'pe
           into a list of integers representing their sizes.</p>
       </div>
 
-<pre><code><span># Crează o listă nouă din altă listă</span>
+      <pre><code><span># Crează o listă nouă din altă listă</span>
 fructe = ["măr", "pară", "cireșă"]
 listă_nivel_3 = [
     [[1, 2], [3, 4]], [[5, 6, [9]], [7, 8]], [[9, 10]], [[11, [12, 13]]]
@@ -700,14 +700,14 @@ print([len(listă) for listă in listă_nivel_3]) <span>==> [2, 2, 1, 1]</span>
           your exact length requirements.</p>
       </div>
 
-<pre><code>nume = ["cristina", "Andrei", "Mihai", "vasile", "alexandru", "Elena", "ioana"]
+      <pre><code>nume = ["cristina", "Andrei", "Mihai", "vasile", "alexandru", "Elena", "ioana"]
 <span># Creează o listă nouă în care primul caracter din fiecare cuvânt</span> 
 <span>este majusculă și îndeplinește condiția</span>
 nume_lungi = [numele.title() for numele in nume if len(numele) >= 7]
 print(nume_lungi) <span>==> ['Cristina', 'Alexandru']</span>
 </code></pre>
 
-<pre><code>articole =['pădure', 'ușă', 'pat', 'plapumă', 'oglindă', 'poartă']
+      <pre><code>articole =['pădure', 'ușă', 'pat', 'plapumă', 'oglindă', 'poartă']
 <span># Filtrează și transformă simultan</span>
 cuvinte_filtrate = [cuvânt.upper() for cuvânt in articole if len(cuvânt) > 4 and cuvânt.startswith("p")]
 print(cuvinte_filtrate)  <span>==> ['PĂDURE', 'PLAPUMĂ', 'POARTĂ']</span>
@@ -721,12 +721,12 @@ print(cuvinte_filtrate)  <span>==> ['PĂDURE', 'PLAPUMĂ', 'POARTĂ']</span>
           single line of code.</p>
       </div>
 
-<pre><code>fructe = ["măr", "pară", "cireșă", "portocală"]
+      <pre><code>fructe = ["măr", "pară", "cireșă", "portocală"]
 <span># Obține lungimile, dar numai pentru cuvintele cu un număr par de caractere</span>
 numere_pare = [len(fruct) for fruct in fructe if len(fruct) % 2 == 0]
 print(numere_pare)  <span>==> [4, 6]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -778,25 +778,25 @@ print(numere_pare)  <span>==> [4, 6]</span>
         </div>
       </div>
 
-<pre><code>listă_nivel_2 = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+      <pre><code>listă_nivel_2 = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 numere = [număr for sublistă in listă_nivel_2 for număr in sublistă]
 print(numere) <span>==> [1, 2, 3, 4, 5, 6, 7, 8, 9]</span>
 </code></pre>
 
-<pre><code>listă_imbricată = [[1, 2], [3, 4, 5], 6]
+      <pre><code>listă_imbricată = [[1, 2], [3, 4, 5], 6]
 listă_aplatizată = [număr for sublistă in listă_imbricată for număr in (sublistă if isinstance(sublistă, list) else[sublistă])]
 print(listă_aplatizată) <span>==> [1, 2, 3, 4, 5, 6]</span>
 </code></pre>
 
 
-<pre><code>listă_nivel_2 = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+      <pre><code>listă_nivel_2 = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 numere_pare = [număr for sublistă in listă_nivel_2 for număr in sublistă if număr % 2 == 0]
 print(numere_pare)  <span>==> [2, 4, 6, 8]</span>
 </code></pre>
 
       <p>Crearea unei matrice 3x3 - Creating a matrix 3x3</p>
 
-<pre><code>matrice = [[j for j in range(3)] for i in range(3)]
+      <pre><code>matrice = [[j for j in range(3)] for i in range(3)]
 print(matrice) <span>==> [[0, 1, 2], [0, 1, 2], [0, 1, 2]]</span>
 </code></pre>
 
@@ -824,7 +824,7 @@ print(matrice) <span>==> [[0, 1, 2], [0, 1, 2], [0, 1, 2]]</span>
         <p>Nested list comprehensions can significantly improve code readability and conciseness for specific tasks
           involving nested iterations, but for very complex logic, traditional for loops might be more explicit.</p>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CL">Liste comune din două sau mai multe liste imbricate - Common lists from two or more nested lists</h2>
@@ -882,7 +882,7 @@ print(matrice) <span>==> [[0, 1, 2], [0, 1, 2], [0, 1, 2]]</span>
         <p>The most efficient way to find identical common sublists across any number of nested lists.</p>
       </div>
 
-<pre><code>listă_imbricată1 = [[1, 2], [3, 4], [5, 6], [4, 8]]
+      <pre><code>listă_imbricată1 = [[1, 2], [3, 4], [5, 6], [4, 8]]
 listă_imbricată2 = [[3, 4], [7, 8], [4, 8], [9, 10]]
 listă_imbricată3 = [[4, 8], [3, 4], [11, 12], [13, 14]]
 
@@ -902,7 +902,7 @@ print(f"Listele comune: {listă_comune}")
 <span>==> Listele comune: [[3, 4], [4, 8]]</span>
 </code></pre>
 
-<pre><code>lista1 = [[1, 2], [3, 4], [5, 6], [4, 8]]
+      <pre><code>lista1 = [[1, 2], [3, 4], [5, 6], [4, 8]]
 lista2 = [[3, 4], [7, 8], [4, 8], [9, 10]]
 lista3 = [[4, 8], [3, 4], [11, 12], [13, 14]]
 
@@ -920,7 +920,7 @@ print(liste_comune) <span>==> [[3, 4], [4, 8]]</span>
 
       <p>O singură linie pentru a converti, intersecta și restaura liste.</p>
 
-<pre><code>liste_imbricate = [
+      <pre><code>liste_imbricate = [
     [[1, 2], [3, 4], [5, 6], [4, 8], [7, 9]],
     [[3, 4], [7, 8], [4, 8], [9, 10]],
     [[4, 8], [3, 4], [11, 12], [13, 14]]
@@ -933,7 +933,7 @@ print(liste_comune) <span>==> [[3, 4], [4, 8]]</span>
 
       <p>Seturi pentru căutare rapidă.</p>
 
-<pre><code>lista1 = [[1, 2], [3, 4], [5, 6]]
+      <pre><code>lista1 = [[1, 2], [3, 4], [5, 6]]
 lista2 = [[3, 4], [7, 8], [1, 2]]
 
 set2 = {tuple(element) for element in lista2}
@@ -943,7 +943,7 @@ duplicate = [sublistă for sublistă in lista1 if tuple(sublistă) in set2]
 
 print(duplicate) <span>==> [[1, 2], [3, 4]]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -967,7 +967,7 @@ print(duplicate) <span>==> [[1, 2], [3, 4]]</span>
           this reversed copy.</p>
       </div>
 
-<pre><code>listă_originală = [1, 2, 3, 4, 5]
+      <pre><code>listă_originală = [1, 2, 3, 4, 5]
 listă_inversată = [element for element in listă_originală[::-1]]
 print(listă_inversată) <span>==> Lista inversată: [5, 4, 3, 2, 1]</span>
 print(listă_originală) <span>==> Lista originală: [1, 2, 3, 4, 5]</span>
@@ -983,7 +983,7 @@ print(listă_originală) <span>==> Lista originală: [1, 2, 3, 4, 5]</span>
           list comprehension then builds a new list from this iterator.</p>
       </div>
 
-<pre><code>listă_originală = [1, 2, 3, 4, 5]
+      <pre><code>listă_originală = [1, 2, 3, 4, 5]
 listă_inversată = [element for element in reversed(listă_originală)]
 print(listă_inversată)  <span>==> [5, 4, 3, 2, 1]</span>
 print(listă_originală)  <span>==> [1, 2, 3, 4, 5]</span>
@@ -997,7 +997,7 @@ print(listă_originală)  <span>==> [1, 2, 3, 4, 5]</span>
           comprehension combined with the reversed().</p>
       </div>
 
-<pre><code>listă_originală = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+      <pre><code>listă_originală = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 
 <span># Inversarea listei exterioare și a elementelor interioare</span>
 listă_inversată = [list(reversed(interior)) for interior in reversed(listă_originală)]
@@ -1016,13 +1016,13 @@ print(listă_inversată) <span>==> [[9, 8, 7], [6, 5, 4], [3, 2, 1]]</span>
 
       <p>Utilizarea funcției range() bazată pe indici - Using Index-Based range()</p>
 
-<pre><code>listă_originală = [1, 2, 3, 4, 5]
+      <pre><code>listă_originală = [1, 2, 3, 4, 5]
 <span># Parcurge prin iterație de la ultimul indice în jos până la 0.</span>
 listă_inversată = [listă_originală[i] for i in range(len(listă_originală) - 1, -1, -1)]
 
 print(listă_inversată) <span>==> [5, 4, 3, 2, 1]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CE">Numărarea elementelor - Counting elements</h2>
@@ -1041,7 +1041,7 @@ print(listă_inversată) <span>==> [5, 4, 3, 2, 1]</span>
         </dl>
       </div>
 
-<pre><code>fructe = ["măr", "pară", "cireșă", "măr", "caisă", "smochină", "măr"]
+      <pre><code>fructe = ["măr", "pară", "cireșă", "măr", "caisă", "smochină", "măr"]
 numără_merele = len([fruct for fruct in fructe if fruct=="măr"])
 numără_caisele = len([fruct for fruct in fructe if fruct=="caisă"])
 
@@ -1067,7 +1067,7 @@ print(f"În lista de fructe {fructe[4]} există: {numără_caisele} dată")
         </dl>
       </div>
 
-<pre><code>listă_originală = [[1, 2], 3, [4, 5, 6], 7, 8, [9], 10]
+      <pre><code>listă_originală = [[1, 2], 3, [4, 5, 6], 7, 8, [9], 10]
 numără_sublistele = len([element for element in listă_originală if isinstance(element, list)])
 numără_elemente = len([element for element in listă_originală if not isinstance(element, list)])
 
@@ -1093,7 +1093,7 @@ print(f"În lista originală există {numără_elemente} elemente care nu sunt l
         </dl>
       </div>
 
-<pre><code>fructe = ["măr", "pară", "cireșă", "măr", "caisă", "smochină", "măr", "cireșă"]
+      <pre><code>fructe = ["măr", "pară", "cireșă", "măr", "caisă", "smochină", "măr", "cireșă"]
 <span># Creează o listă de numărători corespunzătoare fiecărui element</span>
 listă_numărători = [fructe.count(fruct) for fruct in fructe]
 
@@ -1115,14 +1115,14 @@ print(listă_numărători) <span>==> [3, 1, 2, 3, 1, 1, 3, 2]</span>
         </dl>
       </div>
 
-<pre><code>fructe = ["măr", "pară", "cireșă", "caisă", "smochină"]
+      <pre><code>fructe = ["măr", "pară", "cireșă", "caisă", "smochină"]
 <span># Adaugă 1 pentru fiecare număr par găsit.</span>
 lungime_pară = sum(1 for fruct in fructe if len(fruct) % 2 == 0)
 
 print(f"Sunt {lungime_pară} fructe care au lungimea divizibilă la 2")
 <span>==> Sunt 3 fructe care au lungimea divizibilă la 2</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="AS">Adăugarea sau scăderea elementelor dintr-o listă - Adding or subtracting elements in a list</h2>
@@ -1159,7 +1159,7 @@ print(f"Sunt {lungime_pară} fructe care au lungimea divizibilă la 2")
         </dl>
       </div>
 
-<pre><code><span># Adăugarea unei valori fiecărui element</span>
+      <pre><code><span># Adăugarea unei valori fiecărui element</span>
 numere = [1, 2, 3, 4]
 
 listă_nouă_adăugată = [x + 5 for x in numere]
@@ -1196,7 +1196,7 @@ print(f"Scăderea pe elemente: {scădere_element_cu_element}")
         </dl>
       </div>
 
-<pre><code><span># Elemente de filtrare (îndepărtând pe cele care nu îndeplinesc condiția)</span>
+      <pre><code><span># Elemente de filtrare (îndepărtând pe cele care nu îndeplinesc condiția)</span>
 numere = [1, 2, 3, 4, 5, 6]
 
 elimină_numere_mai_mari = [număr for număr in numere if număr &lt; 4]
@@ -1217,7 +1217,7 @@ print(elimină_numere_mai_mari) <span>==> [1, 2, 3]</span>
         </dl>
       </div>
 
-<pre><code>numere = [107, 152, 201, 250]
+      <pre><code>numere = [107, 152, 201, 250]
 
 <span># Adună 5 dacă este par, scade 7 dacă este impar.</span>
 modificat = [x + 5 if x % 2 == 0 else x - 7 for x in numere]
@@ -1236,7 +1236,7 @@ print(modificat) <span>==> [100, 157, 194, 255]</span>
         </dl>
       </div>
 
-<pre><code>numere = [11, 4, 25, 13, 8]
+      <pre><code>numere = [11, 4, 25, 13, 8]
 
 <span># Scade elementul curent din următorul element</span>
 diferențe = [numere[i+1] - numere[i] for i in range(len(numere) - 1)]
@@ -1254,7 +1254,7 @@ print(diferențe) <span>==> [-7, 21, -12, -5]</span>
             href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noopener">append(),
             insert(), extend(), remove(), or pop()</a></p>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="RE">Repetarea fiecărui element dintr-o listă - Repeating Each Element within a List</h2>
@@ -1268,7 +1268,7 @@ print(diferențe) <span>==> [-7, 21, -12, -5]</span>
       </div>
 
 
-<pre><code>numere = [4, 5, 6]
+      <pre><code>numere = [4, 5, 6]
 
 număr_repetări = 3
 listă_de_elemente_repetate = [număr for număr in numere for _ in range(număr_repetări)]
@@ -1280,7 +1280,7 @@ repetări = 3
 listă_repetată = [i for i in de_repetat for _ in range(repetări)]
 print(listă_repetată) <span>==> [[1, 2, 3], [1, 2, 3], [1, 2, 3]]<span>==> </span></span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="DS">Elemente duplicate dintr-o listă - Duplicates Items From a List</h2>
@@ -1297,7 +1297,7 @@ print(listă_repetată) <span>==> [[1, 2, 3], [1, 2, 3], [1, 2, 3]]<span>==> </s
       </div>
 
 
-<pre><code><span># Înțelegerea listei pentru identificarea duplicatelor</span>
+      <pre><code><span># Înțelegerea listei pentru identificarea duplicatelor</span>
 numere = [1, 2, 3, 4, 2, 5, 3, 6, 7, 7]
 găsite = set()
 duplicate = []
@@ -1367,7 +1367,7 @@ print(duplicate) <span>==> [2, 3, 7]</span>
         </dl>
       </div>
 
-<pre><code>lista_mea = [1, 2, 2, 3, 4, 4, 5]
+      <pre><code>lista_mea = [1, 2, 2, 3, 4, 4, 5]
 colector = []
 [x for x in lista_mea if x not in colector and not colector.append(x)]
 print(f"Lista fără duplicate{colector}")
@@ -1381,7 +1381,7 @@ print(f"Lista fără duplicate{colector}")
         <p><b>Identify Duplicates:</b> This can be achieved by comparing the count of each element to 1.</p>
       </div>
 
-<pre><code>from collections import Counter
+      <pre><code>from collections import Counter
 
 listă_duplicate = [1, 2, 3, 2, 4, 1, 5, 2]
 duplicate = [număr for număr, numără  in Counter(listă_duplicate).items() if numără > 1]
@@ -1398,7 +1398,7 @@ print(duplicate)  <span>==> [1, 2]</span>
           duplicate elements appear.</p>
       </div>
 
-<pre><code>listă_duplicate = [1, 2, 3, 2, 4, 1, 5, 2]
+      <pre><code>listă_duplicate = [1, 2, 3, 2, 4, 1, 5, 2]
 duplicate_indici = {număr: [indice for indice, _ in enumerate(listă_duplicate) if _ == număr] for număr in listă_duplicate}
 print(duplicate_indici) <span>==> {1: [0, 5], 2: [1, 3, 7], 3: [2], 4: [4], 5: [6]}</span>
 </code></pre>
@@ -1430,7 +1430,7 @@ print(duplicate_indici) <span>==> {1: [0, 5], 2: [1, 3, 7], 3: [2], 4: [4], 5: [
           </ul>
         </div>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="CM">Crearea de liste multidimensionale - Creating Multidimensional Lists</h2>
@@ -1445,7 +1445,7 @@ print(duplicate_indici) <span>==> {1: [0, 5], 2: [1, 3, 7], 3: [2], 4: [4], 5: [
           to define dimensions as rows and columns.</p>
       </div>
 
-<pre><code><span># Creează o matrice 3x3 inițializată cu zerouri</span>
+      <pre><code><span># Creează o matrice 3x3 inițializată cu zerouri</span>
 [[0 for _ in range(3)] for _ in range(3)]  <span>==> 
 [
   [0, 0, 0], 
@@ -1461,7 +1461,7 @@ print(duplicate_indici) <span>==> {1: [0, 5], 2: [1, 3, 7], 3: [2], 4: [4], 5: [
 ]</span>
 </code></pre>
 
-<pre><code><span># Creează o matrice 3x4 în care elementele sunt (indice_rând, indice_coloană)</span>
+      <pre><code><span># Creează o matrice 3x4 în care elementele sunt (indice_rând, indice_coloană)</span>
 grilă = [[(r, c) for c in range(4)] for r in range(3)]
 print(grilă) <span>==> 
 [
@@ -1474,7 +1474,7 @@ print(type(grilă))  <span>==> &lt;class 'list'></span>
 print(type(grilă[0][-1])) <span>==> &lt;class 'tuple'></span>
 </code></pre>
 
-<pre><code><span># Transformarea unei liste multidimensionale existente</span>
+      <pre><code><span># Transformarea unei liste multidimensionale existente</span>
 prețuri = [[9, 10], [32, 46]]
 
 <span># Aplică taxa de  impozit fiecărui articol în parte</span>
@@ -1486,7 +1486,7 @@ print(prețurile_impozitate) <span>==>
 ]</span>
 </code></pre>
 
-<pre><code><span># Creează un tablou 2x3x4 (2 blocuri, 3 rânduri, 4 coloane)</span>
+      <pre><code><span># Creează un tablou 2x3x4 (2 blocuri, 3 rânduri, 4 coloane)</span>
 array_3d = [[[0 for col in range(4)] for rând in range(3)] for bloc in range(2)]
 print(array_3d) <span>==>
 [
@@ -1502,7 +1502,7 @@ print(array_3d) <span>==>
   ]
 ]</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="FM">Aplatizarea listelor multidimensionale - Flattening Multidimensional Lists</h2>
@@ -1518,7 +1518,7 @@ print(array_3d) <span>==>
       </div>
 
 
-<pre><code><span># Aplatizarea listei bidimensionale</span>
+      <pre><code><span># Aplatizarea listei bidimensionale</span>
 listă_nivel_2 = [[1, 2, 3], [4, 5, 6, 7, 8], 9, [10, 11]]
 listă_aplatizată = [număr for sublistă in listă_nivel_2 for număr in (sublistă if isinstance(sublistă, list) else [sublistă])]
 print(listă_aplatizată)
@@ -1536,7 +1536,7 @@ print(listă_aplatizată) <span>==> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]</span>
           statements.</p>
       </div>
 
-<pre><code>matrice_3d = [[[1, 2], [3]], [[4, 5, 6]], [[7]]]
+      <pre><code>matrice_3d = [[[1, 2], [3]], [[4, 5, 6]], [[7]]]
 
 # Adăugă un nivel suplimentar de buclă pentru datele aflate la cel mai mare nivel de profunzime.
 listă_plată = [elm for sublistă_2d in matrice_3d for sublistă_1d in sublistă_2d for elm in sublistă_1d]
@@ -1550,7 +1550,7 @@ print(listă_plată)  <span>==> [1, 2, 3, 4, 5, 6, 7]</span>
         <p>How to Remember the Loop Order: The easiest way to remember it is that the loops are written in the exact
           same order as standard, multi-line nested for loops.</p>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="SL">Împărțirea listelor în bucăți - Splitting Lists Into Chunks</h2>
@@ -1566,7 +1566,7 @@ print(listă_plată)  <span>==> [1, 2, 3, 4, 5, 6, 7]</span>
       </div>
 
 
-<pre><code>lista_mea = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      <pre><code>lista_mea = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 mărimea_bucății = 3
 bucăți = [lista_mea[i: i + mărimea_bucății] for i in range(0, len(lista_mea), mărimea_bucății)]
 print(bucăți)  <span>==> 
@@ -1610,7 +1610,7 @@ print(bucăți)  <span>==>
           </dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -1690,13 +1690,14 @@ print(bucăți)  <span>==>
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -1705,7 +1706,7 @@ print(bucăți)  <span>==>
   </div>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 

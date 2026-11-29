@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="CSS/main-style.css">
 
-    <link rel="icon" type="img/png" href="images/logo-title.png">
+    <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 5.3 Dictionar-if </title>
 </head>
 
@@ -18,10 +18,10 @@
                 <img src="images/logo-menu.svg" alt="Gazeta Python">
                 <nav>
                     <ul>
-                      <li><a href="index.html" target="_blank" rel="noopener">Cuprins</a></li>
-                      <li><a href="stiri.html" target="_blank" rel="noopener">Știri</a></li>
-                      <li><a href="despre.html" target="_blank" rel="noopener">Despre</a></li>
-                      <li><a href="donare.html" target="_blank" rel="noopener">Donație</a></li>
+                        <li><a href="index.html" target="_blank" rel="noopener">Cuprins</a></li>
+                        <li><a href="stiri.html" target="_blank" rel="noopener">Știri</a></li>
+                        <li><a href="despre.html" target="_blank" rel="noopener">Despre</a></li>
+                        <li><a href="donare.html" target="_blank" rel="noopener">Donație</a></li>
                     </ul>
                 </nav>
             </div>
@@ -31,7 +31,8 @@
             <div class="titlu-1-0">
                 <div class="grid-cell">
                     <img src="images/literaD.svg" alt="D" class="logo">
-                    <h1>5.0 Tipuri dicționare - Dictionary Types</h1>
+                    <h1>5.0 Tipuri dicționare - Dictionary Types</h1> <button id="theme-toggle" type="button">Dark
+                        Mode</button>
                 </div>
             </div>
 
@@ -108,7 +109,7 @@
                     This approach explicitly checks for the key's presence before attempting any operation.</p>
             </div>
 
-<pre><code><span># Află dacă cheia există (Verificare recursivă)</span>
+            <pre><code><span># Află dacă cheia există (Verificare recursivă)</span>
 def are_cheie_recursiv(dictionar, cheie):
     <span># Verifică dacă se află la nivelul curent</span>
     if cheie in dictionar:
@@ -134,7 +135,7 @@ else:
 </code></pre>
 
             <div class="grid-container">
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+                <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 if "nume" in persoana:
     print("Cheia 'nume' există în dicționar.")
@@ -143,7 +144,7 @@ else:
 <span>==&gt; Cheia 'nume' există în dicționar.</span>
 </code></pre>
 
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+                <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 if "tara" in persoana:
     print("Cheia 'tara' există în dicționar.")
@@ -154,7 +155,7 @@ else:
             </div>
 
             <div class="grid-container">
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+                <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 if "nume" in list(persoana.keys()):
     print("Cheia 'nume' există în dicționar.")
@@ -163,7 +164,7 @@ else:
 <span>==&gt; Cheia 'nume' există în dicționar.</span>
 </code></pre>
 
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+                <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 if "tara" in list(persoana.keys()):
     print("Cheia 'tara' există în dicționar.")
@@ -184,7 +185,7 @@ else:
             </div>
 
             <div class="grid-container">
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+                <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 try:
     <span># Încercăm să accesăm o cheie care nu există sau o sintaxă greșită</span>
@@ -195,7 +196,7 @@ except KeyError:
 <span>==&gt; Eroare: Ai încercat să accesezi o cheie care nu există în dicționar!</span>
 </code></pre>
 
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+                <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 try:
     cheie = "localitate"
@@ -221,7 +222,7 @@ finally:
 
 
             <div class="grid-container">
-<pre><code>fructe = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 15}
+                <pre><code>fructe = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 15}
 fruct_cheie = "prune"
 
 if fruct_cheie in fructe:
@@ -233,7 +234,7 @@ else:
 <span>==&gt; prune are valoarea: 35</span>
 </code></pre>
 
-<pre><code>fructe = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 15}
+                <pre><code>fructe = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 15}
 fruct_cheie = "gutuie"
 
 if fruct_cheie in fructe:
@@ -244,7 +245,7 @@ else:
     pass
 </code></pre>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="CDB">Verificarea existenței cheii folosind metoda get() - Checking for Key Existence using the get()
@@ -260,7 +261,7 @@ else:
                     whether the key exists.</p>
             </div>
 
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+            <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 if persoana.get("varsta") is not None:
     print("Cheia 'varsta' există în dictionar.")
@@ -277,7 +278,7 @@ else:
 
             <p>Folosind get() cu o valoare implicită - Using get() with a Default Value</p>
 
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+            <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 <span># Obține valoarea pentru nume sau None dacă nu este găsită</span>
 numele = persoana.get("nume")
@@ -305,7 +306,7 @@ else:
             </div>
 
             <div class="grid-container">
-<pre><code>fructe = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 15}
+                <pre><code>fructe = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 15}
 fruct_cheie = "caise"
 
 valoare = fructe.get(fruct_cheie)
@@ -320,7 +321,7 @@ else:
 </code></pre>
 
 
-<pre><code>fructe = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 15}
+                <pre><code>fructe = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 15}
 fruct_cheie = "gutuie"
 
 valoare = fructe.get(fruct_cheie)
@@ -333,7 +334,7 @@ else:
     pass
 </code></pre>
             </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="CDC">Verificarea existenței valorii - Checking for Value Existence</h2>
@@ -347,7 +348,7 @@ else:
                     values.</p>
             </div>
 
-<pre><code><span># Verificare simplă a existenței</span>
+            <pre><code><span># Verificare simplă a existenței</span>
 persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 <span># Verificarea existenței unei valori</span>
@@ -358,7 +359,7 @@ print(500 in persoana.values()) <span>==&gt; False</span>
 </code></pre>
 
             <div class="grid-container">
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+                <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 if "Cristina" in persoana.values():
     print(f"'Cristina' există in dicţionar")
@@ -367,7 +368,7 @@ else:
 <span>==&gt; Persoana 'Cristina' există in dicţionar</span>
 </code></pre>
 
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+                <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 if "Ioana" in persoana.values():
     print(f"'Ioana' există in dicţionar")
@@ -385,7 +386,7 @@ else:
                     data.</p>
             </div>
 
-<pre><code><span># Aplicație: Scanarea stocului unui magazin pentru alerte</span>
+            <pre><code><span># Aplicație: Scanarea stocului unui magazin pentru alerte</span>
 inventar = {
     "Caiete": "In stoc",
     "Creioane": "In stoc",
@@ -407,7 +408,7 @@ print(f"Articole epuizate: {articole_epuizate}")
 </code></pre>
 
             <div class="grid-container">
-<pre><code><span># Logică condițională bazată pe conținutul dicționarului</span>
+                <pre><code><span># Logică condițională bazată pe conținutul dicționarului</span>
 setare = {"stare": "noapte", "note": True}
 if setare["stare"] == "noapte":
     print("Aprinde lumina.")
@@ -424,7 +425,7 @@ else:
 <span>==&gt; Notificările sunt activate.</span>
 </code></pre>
 
-<pre><code><span># Logică condițională bazată pe conținutul dicționarului</span>
+                <pre><code><span># Logică condițională bazată pe conținutul dicționarului</span>
 setare = {"stare": "noapte", "note": True}
 if setare["stare"] == "furtuna":
     print("Aprinde lumina.")
@@ -444,7 +445,7 @@ else:
 
             <p>Folosind get() cu o valoare implicită - Using get() with a Default Value</p>
 
-<pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
+            <pre><code>persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
 <span># Obține valoarea pentru nume sau None dacă nu este găsită</span>
 numele = persoana.get("nume")
@@ -461,7 +462,7 @@ else:
 <span>==&gt; Numele persoanei este: Cristina</span>
 <span>==&gt; Țara persoanei este necunoscută</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="CDE">Verificarea existenței cheie-valoare - Checking for the existence of a key-value pair</h2>
@@ -481,7 +482,7 @@ else:
             </div>
 
             <div class="grid-container">
-<pre><code><span># Utilizarea operatorului in împreună cu .items()</span>
+                <pre><code><span># Utilizarea operatorului in împreună cu .items()</span>
 
 persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 
@@ -499,7 +500,7 @@ else:
 <span>==&gt; Perechea cheie-valore ("varsta", 30) nu există.</span>
 </code></pre>
 
-<pre><code><span># Utilizarea .get() (Verificarea în siguranță)</span>
+                <pre><code><span># Utilizarea .get() (Verificarea în siguranță)</span>
 
 persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 if persoana.get("nume") == "Cristina":
@@ -517,7 +518,7 @@ else:
 </code></pre>
             </div>
 
-<pre><code><span># Utilizarea operatorului in (cea mai rapidă metodă pentru logica în mai mulți pași)</span>
+            <pre><code><span># Utilizarea operatorului in (cea mai rapidă metodă pentru logica în mai mulți pași)</span>
 
 persoana = {"nume": "Cristina", "varsta": 50, "localitate": "Severin"}
 if "nume" in persoana and persoana["nume"] == "Cristina":
@@ -533,7 +534,7 @@ else:
 <span>==&gt; Perechea cheie-valore ("nume", "Cristina") există.</span>
 <span>==&gt; Perechea cheie-valore ("varsta", 30) nu există.</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
 
@@ -548,7 +549,7 @@ else:
                     meet the specific criteria.</p>
             </div>
 
-<pre><code>fruct_cantitate = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 14}
+            <pre><code>fruct_cantitate = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 14}
 fruct_cost = {"caise": 2.40, "prune": 2.12, "mere": 1.69, "pere": 1.50, "smochine": 1.70}
 
 <span># Selectează doar fructele cu o cantitate mai mică de 14</span>
@@ -564,7 +565,7 @@ print(cost_critic) <span>==&gt; {'mere': 1.69, 'pere': 1.5, 'smochine': 1.7}</sp
             <p>Utilizarea unei bucle for - Using a for Loop.</p>
 
             <div class="grid-container">
-<pre><code>fruct_cost = {"caise": 2.40, "prune": 2.12, "mere": 1.69, "pere": 1.50, "smochine": 1.70}
+                <pre><code>fruct_cost = {"caise": 2.40, "prune": 2.12, "mere": 1.69, "pere": 1.50, "smochine": 1.70}
 
 filtru_cost = {}
 
@@ -574,7 +575,7 @@ for cheie, valoare in fruct_cost.items():
 print(filtru_cost) <span>==&gt; {'mere': 1.69, 'pere': 1.5, 'smochine': 1.7}</span>
 </code></pre>
 
-<pre><code>fruct_cantitate = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 14}
+                <pre><code>fruct_cantitate = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 14}
 
 filtru_cantitate = {}
 
@@ -586,7 +587,7 @@ print(filtru_cantitate) <span>==&gt; {'caise': 25, 'smochine': 14}</span>
             </div>
 
             <div class="grid-container">
-<pre><code>fruct_cantitate = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 14}
+                <pre><code>fruct_cantitate = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 14}
 fruct_cost = {"caise": 2.40, "prune": 2.12, "mere": 1.69, "pere": 1.50, "smochine": 1.70}
 
 <span># Filtrarea fructelor cu cantitatea mai mare de 15 și prețul mai mare de $ 2.00</span>
@@ -600,7 +601,7 @@ print("Fructele care îndeplinesc condițiile:", filtrate)
 <span>==&gt; Fructele care îndeplinesc condițiile: ['prune', 'caise']</span>
 </code></pre>
 
-<pre><code>fruct_cantitate = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 14}
+                <pre><code>fruct_cantitate = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 14}
 fruct_cost = {"caise": 2.40, "prune": 2.12, "mere": 1.69, "pere": 1.50, "smochine": 1.70}
 
 rezultat = {
@@ -616,7 +617,7 @@ print(rezultat)
 
             <p>Filtrarea după un set de chei - Filtering by a set of keys.</p>
 
-<pre><code>fruct_cantitate = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 14}
+            <pre><code>fruct_cantitate = {"mere": 50, "pere": 30, "prune": 35, "caise": 25, "smochine": 14}
 fruct_cost = {"caise": 2.40, "prune": 2.12, "mere": 1.69, "pere": 1.50, "smochine": 1.70}
 
 <span># Filtrează pentru a păstra doar anumit set de fructe</span>
@@ -629,7 +630,7 @@ print(filtru_cost) <span>==&gt; {'caise': 2.4, 'mere': 1.69}</span>
 filtru_cantitate = {k: v for k, v in fruct_cantitate.items() if k in fructe}
 print(filtru_cantitate) <span>==&gt; {'mere': 50, 'caise': 25}</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
             <h2 id="CDG">Dicționare imbricate - Nested dictionaries</h2>
@@ -653,7 +654,7 @@ print(filtru_cantitate) <span>==&gt; {'mere': 50, 'caise': 25}</span>
             </div>
 
 
-<pre><code><span># dicționar imbricat</span>
+            <pre><code><span># dicționar imbricat</span>
 student_punctaje = {
     "id_a01": {"numele": "Angela", "varsta": 19, "punctaj": {"Matematica": 90, "Calculator": 85, "Engleza": 75}
     },
@@ -689,7 +690,7 @@ else:
     print(f"\nStudentul cu ID '{student_id_de_verificat_inexistent}' nu se găsește în înregistrări.")
 </code></pre>
 
-<pre><code><span># Rezultatele codului</span>
+            <pre><code><span># Rezultatele codului</span>
 Datele lui id_a01:
 {'numele': 'Angela', 'varsta': 19, 'punctaj': {'Matematica': 90, 'Calculator': 85, 'Engleza': 75}}
 
@@ -705,7 +706,7 @@ Studentul cu ID 'id_a04' nu se găsește în înregistrări.
 
             <p>Găsește o valoare specifică imbricată - Find a specific nested value.</p>
 
-<pre><code>personal = {
+            <pre><code>personal = {
     "id_001": {"nume": "Virgil","varsta": 54,"departament": "prezentator"},
     "id_002": {"nume": "Bobinsky","varsta": 39,"departament": "Filmări"},
     "id_003": {"nume": "Costel","varsta": 29,"departament": "Angajeri"}
@@ -725,7 +726,7 @@ if "departament" in personal["id_002"]:
 
             <p>Comparații de valori condiționate - Conditional Value Comparisons.</p>
 
-<pre><code>personal = {
+            <pre><code>personal = {
     "id_001": {"nume": "Virgil", "varsta": 54, "departament": "prezentator"},
     "id_002": {"nume": "Bobinsky", "varsta": 39, "departament": "Filmări"},
     "id_003": {"nume": "Costel", "varsta": 29,"departament": "Angajeri"}
@@ -743,7 +744,7 @@ for angajat_id, detalii in personal.items():
 <span>==&gt; Costel lucrează la departamentul de Angajeri</span>
 </code></pre>
 
-<pre><code>personal = {
+            <pre><code>personal = {
     "id_001": {"nume": "Virgil", "varsta_initiala": 54,"departament": "prezentator"},
     "id_002": {"nume": "Bobinsky", "varsta_initiala": 39,"departament": "Filmări"},
     "id_003": {"nume": "Costel", "varsta_initiala": 29,"departament": "Angajeri"}
@@ -761,7 +762,7 @@ for angajat_id, detalii in personal.items():
             <p>Verificarea unei căi imbricate cunoscute - Checking a known nested path.</p>
 
             <div class="grid-container">
-<pre><code><span># Chei în lanț</span>
+                <pre><code><span># Chei în lanț</span>
 utili = { 
     "util1": {"profil": {"varsta": 18}}, 
     "util2": {"profil": {"varsta": 25}}, 
@@ -783,7 +784,7 @@ except KeyError:
 <span>==&gt; Utilizatorul, profilul sau varsta lipsesc din dicționar.</span>
 </code></pre>
 
-<pre><code><span># Înlănțuirea metodelor .get() (Recomandat)</span>
+                <pre><code><span># Înlănțuirea metodelor .get() (Recomandat)</span>
 
 utili = {
     "util1": {"profil": {"varsta": 18}},
@@ -805,7 +806,7 @@ else:
 
             <p>Cel puțin un parametru lipsește - At least one parameter is missing.</p>
 
-<pre><code>utili = {
+            <pre><code>utili = {
     "util1": {"profil": {"varsta": 18}},
     "util2": {"profil": {"varsta": 25}},
     "util3": {"profil": {"varsta": 35}},
@@ -822,7 +823,7 @@ else:
 
             <p>Care parametru lipsește - Which parameter is missing?</p>
 
-<pre><code>utili = {
+            <pre><code>utili = {
     "util1": {"profil": {"varsta": 18}},
     "util2": {"profil": {"varsta": 25}},
     "util3": {"profil": {"varsta": 35}},
@@ -844,7 +845,7 @@ else:
             <p>Funcție reutilizabilă (Recomandată pentru cod curat) - Reusable function (Recommended for clean code).
             </p>
 
-<pre><code>utili = {
+            <pre><code>utili = {
     "util1": {"profil": {"varsta": 18}},
     "util2": {"profil": {"varsta": 25}},
     "util3": {"profil": {"varsta": 35}},
@@ -879,7 +880,7 @@ else:
 
             <p>Validarea vârstei - Age verification.</p>
 
-<pre><code>def verifica_valideaza_varsta(dictionar):
+            <pre><code>def verifica_valideaza_varsta(dictionar):
     <span># Verificăm dacă structura de chei există</span>
     utilizator = dictionar.get("utilizator1")
     if utilizator is None:
@@ -929,7 +930,7 @@ print(f"Test 3 -> Succes: {succes}, Rezultat/Mesaj: {mesaj}")
 
             <p>Vârsta maximă admisă - Maximum permitted age.</p>
 
-<pre><code>import json
+            <pre><code>import json
 
 date_utilizatori = { 
     "utilizator1": {"profil": {"varsta": "35"}},       
@@ -996,7 +997,7 @@ print("\n--- RAPORT PROCESARE ---")
 print(json.dumps(raport_final, indent=4))
 </code></pre>
 
-<pre><code><span># Rezultat</span>
+            <pre><code><span># Rezultat</span>
 --- BAZA DE DATE ACTUALIZATĂ ---
 {
     "utilizator1": {
@@ -1035,7 +1036,7 @@ print(json.dumps(raport_final, indent=4))
 
             <p>Conversia automată a textului în număr întreg - Automatic conversion of text to an integer.</p>
 
-<pre><code>def verifica_converteste_valideaza(dictionar):
+            <pre><code>def verifica_converteste_valideaza(dictionar):
     <span># Verificarea existenței structurii de chei</span>
     utilizator = dictionar.get("utilizator1")
     if utilizator is None:
@@ -1092,7 +1093,7 @@ print(f"Test 3 (Text invalid) -> Succes: {succes}, Mesaj eroare: {rezultat}")
             <p>Funcția pentru a salva valoarea corectată înapoi în dicționar - The function to save the corrected value
                 back to the dictionary.</p>
 
-<pre><code>def verifica_converteste_salveaza(dictionar):
+            <pre><code>def verifica_converteste_salveaza(dictionar):
     <span># Verificarea existenței structurii de chei</span>
     utilizator = dictionar.get("utilizator1")
     if utilizator is None:
@@ -1144,7 +1145,7 @@ print("După rulare (dicționar modificat):", date_utilizator)
             <p>Script pentru a procesa o listă întreagă de utilizatori - Script pentru a procesa o listă întreagă de
                 utilizatori.</p>
 
-<pre><code>def proceseaza_toti_utilizatorii(dictionar_date):
+            <pre><code>def proceseaza_toti_utilizatorii(dictionar_date):
     raport = {
         <span># Utilizatori corectați cu succes</span>
         "actualizati": [],
@@ -1218,7 +1219,7 @@ for ut, eroare in rezultat_raport["erori"].items():
     print(f"  - {ut}: {eroare}")
 </code></pre>
 
-<pre><code><span># Rezultat</span>
+            <pre><code><span># Rezultat</span>
 <span>--- Înainte de procesare ---</span>
 {'utilizator1': {'profil': {'varsta': '35'}}, 'utilizator2': {'profil': {'varsta': 20.9}}, 'utilizator3': {'profil': {'varsta': 'treizeci'}}, 'utilizator4': {'profil': {'varsta': -5}}, 'utilizator5': {'fara_profil': {}}, 'utilizator6': {'profil': {'varsta': 33}}}
 
@@ -1237,7 +1238,7 @@ Erori întâlnite:
                 invalid users from the dictionary.</p>
 
 
-<pre><code>def elimina_invalid(dictionar_date):
+            <pre><code>def elimina_invalid(dictionar_date):
     raport = {
         "actualizat": [],
         "eliminat": {}  <span># Schimbat din erori în eliminaţi pentru claritate</span>
@@ -1321,7 +1322,7 @@ for ut, cauza in raport_final["eliminat"].items():
     print(f"  - {ut}: {cauza}")
 </code></pre>
 
-<pre><code><span># Rezultat</span>
+            <pre><code><span># Rezultat</span>
 <span>--- Înainte de curățare: numărul de utilizatori ---</span>
 Total: 6
 
@@ -1340,7 +1341,7 @@ Utilizatori șterși din baza de date:
                 converts the data, and returns the new dictionary along with the report in JSON format.</p>
 
 
-<pre><code>import json
+            <pre><code>import json
 
 date_utilizatori = { 
     "utilizator1": {"profil": {"varsta": "35"}},       <span># Corect -> devine 35</span> 
@@ -1403,7 +1404,7 @@ print("\n--- RAPORT PROCESARE ---")
 print(json.dumps(raport_final, indent=4))
 </code></pre>
 
-<pre><code><span>Rezultat</span>
+            <pre><code><span>Rezultat</span>
 --- BAZA DE DATE ACTUALIZATĂ ---
 {
     "utilizator1": {
@@ -1440,7 +1441,7 @@ print(json.dumps(raport_final, indent=4))
 
             <p>Vârsta maximă admisă - Maximum permitted age</p>
 
-<pre><code>import json
+            <pre><code>import json
 
 date_utilizatori = { 
     "utilizator1": {"profil": {"varsta": "35"}},       
@@ -1507,7 +1508,7 @@ print("\n--- RAPORT PROCESARE ---")
 print(json.dumps(raport_final, indent=4))
 </code></pre>
 
-<pre><code><span># Rezultat</span>
+            <pre><code><span># Rezultat</span>
 --- BAZA DE DATE ACTUALIZATĂ ---
 {
     "utilizator1": {
@@ -1546,7 +1547,7 @@ print(json.dumps(raport_final, indent=4))
             <p>Validare numele utilizatorului (cratimă, lungime) - Username validation (hyphens, lenght).</p>
 
 
-<pre><code>import json
+            <pre><code>import json
 import re
 
 date_utilizatori = { 
@@ -1630,7 +1631,7 @@ print("\n--- RAPORT PROCESARE ---")
 print(json.dumps(raport_final, indent=4, ensure_ascii=False))
 </code></pre>
 
-<pre><code><span># Rezultat</span>
+            <pre><code><span># Rezultat</span>
 --- BAZA DE DATE ACTUALIZATĂ ---
 {
     "utilizator1": {
@@ -1679,13 +1680,15 @@ print(json.dumps(raport_final, indent=4, ensure_ascii=False))
 </code></pre>
 
 
-      <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+            <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style
+                sheet</p>
+            <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru
+                style sheet</p>
 
 
             <div class="footer footer-link">
                 <footer>
-                    &copy; <span id="year-picior"></span> Gazeta Python.
+                    &copy; <span id="current-year"></span> Gazeta Python.
                     <address><a href="https://gazetapython.wordpress.com/" target="_blank"
                             rel="noopener">www.gazetapython.com</a></address>
                 </footer>
@@ -1695,7 +1698,7 @@ print(json.dumps(raport_final, indent=4, ensure_ascii=False))
     <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
     <script src="JS/treileaGreeting.js"></script>
-    <script src="JS/update-year.js"></script>
+    <script src="JS/script.js"></script>
 
 </body>
 

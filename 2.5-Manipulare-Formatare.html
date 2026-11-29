@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="CSS/main-style.css">
 
-  <link rel="icon" type="img/png" href="images/logo-title.png">
+  <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 2.5 String Manipulation and Formatting</title>
 </head>
 
@@ -31,7 +31,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaT.svg" alt="T" class="logo">
-          <h1>2.0 Tipuri Text-Text Type</h1>
+          <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
         </div>
       </div>
 
@@ -114,7 +114,7 @@
         </div>
       </div>
 
-<pre><code><span># Eliminarea spațiilor albe (comportament implicit)</span>
+      <pre><code><span># Eliminarea spațiilor albe (comportament implicit)</span>
 șir = "  Salut, lumea lui Python!  "
 șir_curățat = șir.strip()
 print(șir_curățat) <span>==> Salut, lumea lui Python!</span>
@@ -145,7 +145,7 @@ print(text_corectat_v1) <span>==> Text corectat.</span>
 print(text_corectat_v2) <span>==> Text corectat.</span>
 </code></pre>
 
-<pre><code>text_multe_linii = """\n\t   Acest text este un șir dezordonat cu mai multe linii.
+      <pre><code>text_multe_linii = """\n\t   Acest text este un șir dezordonat cu mai multe linii.
 
             \t     """
 print(text_multe_linii)
@@ -195,7 +195,7 @@ print(f"Text ordonat: {text_ordonat}")
         </dl>
       </div>
 
-<pre><code>intrare_utilizator = " Salut, lume!"
+      <pre><code>intrare_utilizator = " Salut, lume!"
 curățat_și_minuscule = intrare_utilizator.strip().lower()
 print(curățat_și_minuscule)  <span>==> salut, lume!</span>
 </code></pre>
@@ -214,7 +214,7 @@ print(curățat_și_minuscule)  <span>==> salut, lume!</span>
         </dl>
       </div>
 
-<pre><code>şir_bani = " $1,234.56 "
+      <pre><code>şir_bani = " $1,234.56 "
 şir_curățat = şir_bani.strip().replace(",", "")
 print(şir_curățat) <span>==> $1234.56</span>
 </code></pre>
@@ -234,7 +234,7 @@ print(şir_curățat) <span>==> $1234.56</span>
       </div>
 
 
-<pre><code>propoziție = "   Care sunt câteva tehnici avansate de manipulare a șirurilor de caractere în Python?   "
+      <pre><code>propoziție = "   Care sunt câteva tehnici avansate de manipulare a șirurilor de caractere în Python?   "
 cuvinte = propoziție.strip().split()
 print(cuvinte) <span>==> ['Care', 'sunt', 'câteva', 'tehnici', 'avansate', 'de', 'manipulare', 'a', 'șirurilor', 'de', 'caractere', 'în', 'Python?']</span>
 </code></pre>
@@ -252,7 +252,7 @@ print(cuvinte) <span>==> ['Care', 'sunt', 'câteva', 'tehnici', 'avansate', 'de'
       </div>
 
 
-<pre><code>text = " Salut, lume!"
+      <pre><code>text = " Salut, lume!"
 text_curățat = text.strip() <span># Elimină spațiile albe de la început/sfârșit</span>
 print(text_curățat.startswith("Salut")) <span># Verifică dacă șirul curățat începe cu "Salut" ==> True</span>
 
@@ -273,7 +273,7 @@ if nume_fișier.strip().endswith(".html"):
         </dl>
       </div>
 
-<pre><code>șir_gol = "  "
+      <pre><code>șir_gol = "  "
 print(f"{șir_gol}.strip().isdigit(): {șir_gol.strip().isdigit()}") <span>==> .strip().isdigit(): False</span>
 print(f"{șir_gol}.strip().isalpha(): {șir_gol.strip().isalpha()}") <span>==> .strip().isalpha(): False</span>
 
@@ -286,12 +286,13 @@ print(f"{șir_alfabetic}.isalpha(): {șir_alfabetic.isalpha()}")                
 print(f"{șir_alfabetic}.strip().isalpha(): {șir_alfabetic.strip().isalpha()}") <span>==> SalutLume.strip().isalpha(): True</span>
 </code></pre>
 
-    <div class="grid-container">
-      <p>Aceste exemple demonstrează cum <b>înlănțuirea metodei strip()</b> cu alte metode de tip șir de caractere
-        permite curățarea și manipularea eficientă și concisă a datelor în Python.</p>
-      <p>These examples demonstrate how <b>chaining strip()</b> with other string methods enables efficient and concise
-        data cleaning and manipulation in Python.</p>
-    </div>
+      <div class="grid-container">
+        <p>Aceste exemple demonstrează cum <b>înlănțuirea metodei strip()</b> cu alte metode de tip șir de caractere
+          permite curățarea și manipularea eficientă și concisă a datelor în Python.</p>
+        <p>These examples demonstrate how <b>chaining strip()</b> with other string methods enables efficient and
+          concise
+          data cleaning and manipulation in Python.</p>
+      </div>
 
       <p>Sintaxă: şir.lstrip(characters)</p>
 
@@ -329,7 +330,7 @@ print(f"{șir_alfabetic}.strip().isalpha(): {șir_alfabetic.strip().isalpha()}")
         </dl>
       </div>
 
-<pre><code>șir = "  Salut, lume Python!  "
+      <pre><code>șir = "  Salut, lume Python!  "
 print(șir.lstrip())                       <span>==> Salut, lume Python!</span>  
 
 șirul_meu = "  salut lume  "
@@ -375,7 +376,7 @@ print(eliminare_începutul)                 <span>==> Python---></span>
         </dl>
       </div>
 
-<pre><code>șir = "  Salut, lume Python!  "
+      <pre><code>șir = "  Salut, lume Python!  "
 print(șir.rstrip())                      <span>==> Salut, lume Python!</span>
 
 șirul_meu = "  salut lume  "
@@ -405,7 +406,7 @@ print(eliminare_sfârşit)                 <span>==> &lt;---Python</span>
           <dd>For removing both leading and trailing characters, the strip() method can be used.</dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="RP">.removeprefix(prefix, /), .removesuffix(suffix, /)</h2>
 
@@ -427,7 +428,7 @@ print(eliminare_sfârşit)                 <span>==> &lt;---Python</span>
         </dl>
       </div>
 
-<pre><code>cale = "/home/utilizator/documente/fișier.txt"
+      <pre><code>cale = "/home/utilizator/documente/fișier.txt"
 cale_curățată = cale.removeprefix("/home/utilizator/")
 print(cale_curățată)    <span>==> documente/fișier.txt</span>
 
@@ -454,7 +455,7 @@ print(rezultat)         <span>==> lume</span>
         </dl>
       </div>
 
-<pre><code>nume_fișier = "raport.pdf"
+      <pre><code>nume_fișier = "raport.pdf"
 nume_doar = nume_fișier.removesuffix(".pdf")
 print(nume_doar)                                 <span>==> raport</span>
 
@@ -486,7 +487,7 @@ print(rezultat)                                   <span>==> măr</span>
             expressions for simple prefix/suffix removal.</dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="RE">.replace(old, new [, count])</h2>
 
@@ -522,7 +523,7 @@ print(rezultat)                                   <span>==> măr</span>
         </dl>
       </div>
 
-<pre><code><span># înlocuiți un singur cuvânt</span>
+      <pre><code><span># înlocuiți un singur cuvânt</span>
 șir = "Salut, lumea lui Python!"
 print(șir.replace("Python", "Programare"))                   <span>==> Salut, lumea lui Programare!</span>
 
@@ -552,9 +553,10 @@ text_nou_fără_modificare = text.replace("struguri", "portocală")
 print(f"Text fără modificare: {text_nou_fără_modificare}")      <span>==> Text fără modificare: măr banană cireșă</span>
 </code></pre>
 
-      <p>Utilizarea <b>expresiilor regulate</b> cu modulul "re." - Using<b> Regular Expressions</b> with the "re" module.</p>
+      <p>Utilizarea <b>expresiilor regulate</b> cu modulul "re." - Using<b> Regular Expressions</b> with the "re"
+        module.</p>
 
-<pre><code>import re
+      <pre><code>import re
 
 <span># Înlocuiește un cuvânt întreg folosind limite de cuvinte (\b)</span>
 la_mare = "Este minunat la mare. Este frumos, nu?."
@@ -573,7 +575,7 @@ urare = "Salut lume, acesta este un test."
 urare_nouă = înlocuiți_mai_multe_cuvinte(urare, înlocuitor)
 print(urare_nouă)  <span>==> Vă salut pe toți, acesta este un test.</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="CR">.center(width[, fillchar])</h2>
 
@@ -619,7 +621,7 @@ print(urare_nouă)  <span>==> Vă salut pe toți, acesta este un test.</span>
         </dl>
       </div>
 
-<pre><code>şir = "Salut"
+      <pre><code>şir = "Salut"
 
 <span># Centrare cu umplere implicită pentru spațiu</span>
 spații_de_șir_centrate = şir.center(15)
@@ -633,7 +635,7 @@ print(f"Centrat cu asteriscuri: '{șir_centrat_asterisks}'") <span>==> Centrat c
 șir_de_lățime_scurtă = şir.center(3)
 print(f"Lățime scurtă: '{șir_de_lățime_scurtă}'")            <span>==> Lățime scurtă: 'Salut'</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="LR">.ljust(width[, fillchar]), .rjust(width[, fillchar])</h2>
 
@@ -674,7 +676,7 @@ print(f"Lățime scurtă: '{șir_de_lățime_scurtă}'")            <span>==> L�
         </dl>
       </div>
 
-<pre><code>cuvânt = "salut"
+      <pre><code>cuvânt = "salut"
 
 <span># Ajustare la stânga cu umplere implicită a spațiului</span>
 resultat1 = cuvânt.ljust(10)
@@ -721,7 +723,7 @@ print(f"'{resultat3}'")          <span>==> 'salut'</span>
         </dl>
       </div>
 
-<pre><code>text = "Python"
+      <pre><code>text = "Python"
 
 <span># Ajustare la dreapta cu fillchar implicit (spațiu)</span>
 resultat_1 = text.rjust(10)
@@ -734,7 +736,7 @@ print(f"'{resultat_2}'")         <span>==> '******Python'</span>
 resultat_3 = text.rjust(4)
 print(f"'{resultat_3}'")         <span>==> 'Python'</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="ZF">.zfill(width)</h2>
 
@@ -778,7 +780,7 @@ print(f"'{resultat_3}'")         <span>==> 'Python'</span>
         </dl>
       </div>
 
-<pre><code><span># Utilizare de bază</span>
+      <pre><code><span># Utilizare de bază</span>
 text_număr = "48"
 text_umplut_număr = text_număr.zfill(5)
 print(f"'{text_număr}'.zfill(5) -> '{text_umplut_număr}'") <span>==> '48'.zfill(5) -> '00048'</span>
@@ -803,7 +805,7 @@ text_lung = "Salut Python"
 text_lung_umplut = text_lung.zfill(5)
 print(f"'{text_lung}'.zfill(5) -> '{text_lung_umplut}'")  <span>==> 'Salut Python'.zfill(5) -> 'Salut Python'</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="ET">.expandtabs(tabsize)</h2>
 
@@ -852,7 +854,7 @@ print(f"'{text_lung}'.zfill(5) -> '{text_lung_umplut}'")  <span>==> 'Salut Pytho
         </dl>
       </div>
 
-<pre><code>text = "Nume:\tIon Dindel\nVârstă:\t30"
+      <pre><code>text = "Nume:\tIon Dindel\nVârstă:\t30"
 
 text_extins_implicit = text.expandtabs()
 print(f"Dimensiune implicită (4):\n{text_extins_implicit}")
@@ -889,7 +891,7 @@ print(f'Nume:    Ion Dindel (4 spații create cu spacebar) dimensiune: {len("Num
             disallows mixing tabs and spaces for indentation within the same block. </dd>
         </dl>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="PT">% operator Formatting (Strings)</h2>
 
@@ -958,7 +960,7 @@ print(f'Nume:    Ion Dindel (4 spații create cu spacebar) dimensiune: {len("Num
         </dl>
       </div>
 
-<pre><code><span># Înlocuirea unui șir de caractere.</span>
+      <pre><code><span># Înlocuirea unui șir de caractere.</span>
 nume = "Anca"
 mesaj = "Bună, %s!" % nume
 print(mesaj)       <span>==> Bună, Anca!</span>
@@ -986,7 +988,7 @@ rezultat = "Am %d %s și trebuie sa le împart la %d persoane" % (cantitate, fru
 print(rezultat)     <span>==> Am 3 mere și trebuie sa le împart la 2 persoane</span>
 </code></pre>
 
-<pre><code>cheltuit = 250.00
+      <pre><code>cheltuit = 250.00
 disponibil = 450.00
 
 șablon = """
@@ -1004,7 +1006,7 @@ print(șablon % {"credit": disponibil, "debit": cheltuit, "balanță": disponibi
     Balanță: $200.00</span>
 </code></pre>
 
-<pre><code><span># Precizie număr cu virgulă mobilă: Rotunjește la 2 zecimale</span>
+      <pre><code><span># Precizie număr cu virgulă mobilă: Rotunjește la 2 zecimale</span>
 print("Pi: %.2f" % 3.14159)  <span>==> "Pi: 3.14"</span>
 <span># Umplutură la stânga: Setează o lățime minimă de 5 caractere, aliniată la dreapta în mod implicit</span>
 print("Score: %5d" % 42) <span>==> "Score:     42"</span> 
@@ -1027,7 +1029,7 @@ print("User %(username)s has an ID of %(id)06d." % user_profile) <span>==> "User
           string literals) are generally considered the more modern and preferred ways of string formatting in Python
           due to their readability and flexibility.</p>
       </div>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="MF">.format() method</h2>
 
@@ -1065,14 +1067,15 @@ print("User %(username)s has an ID of %(id)06d." % user_profile) <span>==> "User
         </dl>
       </div>
 
-    <div class="grid-container">
-      <p><b>Argumente poziționale:</b> Valorile sunt inserate în substituenți în ordinea în care sunt furnizate ca
-        argumente către format().</p>
-      <p><strong>Positional arguments:</strong> Values are inserted into placeholders in the order they are provided as
-        arguments to format().</p>
-    </div>
+      <div class="grid-container">
+        <p><b>Argumente poziționale:</b> Valorile sunt inserate în substituenți în ordinea în care sunt furnizate ca
+          argumente către format().</p>
+        <p><strong>Positional arguments:</strong> Values are inserted into placeholders in the order they are provided
+          as
+          arguments to format().</p>
+      </div>
 
-<pre><code><span># Create string and number variables</span>
+      <pre><code><span># Create string and number variables</span>
 oraş1 = "Turnu Severin"
 oraş2 = "Craiova"
 oraş3 = "București"
@@ -1088,14 +1091,14 @@ nume = "Bianca Teodora"
 print("Bine ai venit acasă {}.".format(nume)  <span>==> Bine ai venit acasă Bianca Teodora.</span> 
 </code></pre>
 
-    <div class="grid-container">
-      <p><b>Argumente indexate:</b> Puteți specifica indicele unui argument între acolade pentru a controla ce valoare
-        intră în ce substituent.<br>
-      <p><b>Indexed arguments:</b> You can specify the index of an argument within the curly braces to control which
-        value goes into which placeholder.</p>
-    </div>
+      <div class="grid-container">
+        <p><b>Argumente indexate:</b> Puteți specifica indicele unui argument între acolade pentru a controla ce valoare
+          intră în ce substituent.<br>
+        <p><b>Indexed arguments:</b> You can specify the index of an argument within the curly braces to control which
+          value goes into which placeholder.</p>
+      </div>
 
-<pre><code>"{1} {0}".format("Lume", "Salut") <span>==> 'Salut Lume'</span>
+      <pre><code>"{1} {0}".format("Lume", "Salut") <span>==> 'Salut Lume'</span>
 
 "{2} dă viață site-ului web în timp ce {0} construiește structura paginii, iar {1} se ocupă de stil".format("HTML", "CSS", "JavaScript")
 <span>==> JavaScript dă viață site-ului web în timp ce HTML construiește structura paginii, iar CSS se ocupă de stil.</span>
@@ -1104,15 +1107,16 @@ print("Bine ai venit acasă {}.".format(nume)  <span>==> Bine ai venit acasă Bi
 <span>==> "Python este mai bun decât JavaScript."</span>
 </code></pre>
 
-    <div class="grid-container">
-      <p><b>Argumente pentru cuvinte cheie:</b> Puteți utiliza argumente denumite între acolade și le puteți transmite
-        ca argumente pentru cuvinte cheie către format().</p>
-      <p><b>Keyword arguments:</b> You can use named arguments within the curly braces and pass them as keyword arguments
-        to format().</p>
-    </div>
+      <div class="grid-container">
+        <p><b>Argumente pentru cuvinte cheie:</b> Puteți utiliza argumente denumite între acolade și le puteți transmite
+          ca argumente pentru cuvinte cheie către format().</p>
+        <p><b>Keyword arguments:</b> You can use named arguments within the curly braces and pass them as keyword
+          arguments
+          to format().</p>
+      </div>
 
 
-<pre><code>"Nume: {nume}, Vârsta: {vârstă}".format(nume="Aneta", vârstă=44) <span>==> 'Nume: Aneta, Vârsta: 44'</span>
+      <pre><code>"Nume: {nume}, Vârsta: {vârstă}".format(nume="Aneta", vârstă=44) <span>==> 'Nume: Aneta, Vârsta: 44'</span>
 </code></pre>
 
       <p><b>Opțiuni avansate de formatare</b></p>
@@ -1164,7 +1168,7 @@ print("Bine ai venit acasă {}.".format(nume)  <span>==> Bine ai venit acasă Bi
         </tr>
       </table>
 
-<pre><code>"Valoare: {:>10.2f}".format(123.456) <span>==> 'Valoare:     123.46'</span>
+      <pre><code>"Valoare: {:>10.2f}".format(123.456) <span>==> 'Valoare:     123.46'</span>
 </code></pre>
 
       <div class="grid-container">
@@ -1189,7 +1193,7 @@ print("Bine ai venit acasă {}.".format(nume)  <span>==> Bine ai venit acasă Bi
         </dl>
       </div>
 
-<pre><code>cheltueli = 250.325
+      <pre><code>cheltueli = 250.325
 disponibil = 450
 
 șablon = """
@@ -1206,7 +1210,7 @@ print(șablon.format(credit=disponibil, debit=cheltueli, balanță=disponibil - 
 __________________
 Balanță: {$199.68}</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="AK">.format(*args, **kwargs)</h2>
@@ -1258,7 +1262,7 @@ Balanță: {$199.68}</span>
           used to fill placeholders based on their order or index.</p>
       </div>
 
-<pre><code>print("Numerele sunt {} și {}".format(10, 20))   <span># Completează substituenții în ordine   ==> 10 și 20</span>
+      <pre><code>print("Numerele sunt {} și {}".format(10, 20))   <span># Completează substituenții în ordine   ==> 10 și 20</span>
 print("Numerele sunt {1} și {0}".format(10, 20)) <span># Completează substituenții după indice ==> 20 și 10</span>
 </code></pre>
 
@@ -1273,7 +1277,7 @@ print("Numerele sunt {1} și {0}".format(10, 20)) <span># Completează substitue
       </div>
 
 
-<pre><code>"Numele este {nume} și vârsta este {vârstă}".format(nume="Anca", vârstă=30) <span>==> 'Numele este Anca și vârsta este 30'</span>
+      <pre><code>"Numele este {nume} și vârsta este {vârstă}".format(nume="Anca", vârstă=30) <span>==> 'Numele este Anca și vârsta este 30'</span>
 </code></pre>
 
       <div class="grid-container">
@@ -1284,10 +1288,10 @@ print("Numerele sunt {1} și {0}".format(10, 20)) <span># Completează substitue
           width, alignment, and precision using a mini-language similar to f-strings.</p>
       </div>
 
-<pre><code>"Valoare: {:>10.2f}".format(432.456)  <span># Aliniere la dreapta, precizie 2 zecimale ==> 'Valoare:     432.46'</span>
+      <pre><code>"Valoare: {:>10.2f}".format(432.456)  <span># Aliniere la dreapta, precizie 2 zecimale ==> 'Valoare:     432.46'</span>
 </code></pre>
 
-<pre><code><span># Definiți argumentele poziționale și de cuvinte cheie</span>
+      <pre><code><span># Definiți argumentele poziționale și de cuvinte cheie</span>
 pozițional_args = ["Regina", "Petre"]
 cuvântcheie_args = {"eveniment": "Real Python miting", "ziua": "miercuri"}
 
@@ -1299,7 +1303,7 @@ cuvântcheie_args = {"eveniment": "Real Python miting", "ziua": "miercuri"}
 print(șir_formatat)      <span>==> Salut Regina, salut Petre, Real Python miting este miercuri.</span>
 </code></pre>
 
-<pre><code><span># Definiți un șir de caractere de formatare cu substituenți poziționali și denumiți</span>
+      <pre><code><span># Definiți un șir de caractere de formatare cu substituenți poziționali și denumiți</span>
 șablon2 = "Felicitări, {}! Astăzi ai {} ani și îi sărbătorești în {oraş} la skii."
 
 <span># Argumente poziționale într-un tuplu</span>
@@ -1342,13 +1346,13 @@ print(șir_formatat2)      <span>==> Felicitări, Sheila! Astăzi ai 65 ani și 
         <dd>The result is a fully formatted string where the placeholders are replaced by the provided values.</dd>
       </dl>
 
-<pre><code>oraş_ţară = ["Turnu Severin", "România"]
+      <pre><code>oraş_ţară = ["Turnu Severin", "România"]
 detalii = {"populație": "110 mii", "stare: mare"}
 
 mesaj = "Oraş: {0}, Ţară: {1}, Populație: {populație}.".format(*oraş_ţară, **detalii)
 print(mesaj)  <span>==> Oraş: Turnu Severin, Ţară: România, Populație: 110 mii.</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
 
       <h2 id="FM">.format_map(mapping)</h2>
@@ -1395,7 +1399,7 @@ print(mesaj)  <span>==> Oraş: Turnu Severin, Ţară: România, Populație: 110 
         </dl>
       </div>
 
-<pre><code>date_persoană = {"nume": "Aneta", "vârstă": 30}
+      <pre><code>date_persoană = {"nume": "Aneta", "vârstă": 30}
 șir_formatat = "Nume: {nume}, Vârsta {vârstă}".format_map(date_persoană)
 print(șir_formatat)   <span>==> Nume: Aneta, Vârsta 30</span>
 </code></pre>
@@ -1439,7 +1443,7 @@ print(șir_formatat)   <span>==> Nume: Aneta, Vârsta 30</span>
         </dl>
       </div>
 
-<pre><code><span># formatare de bază</span>
+      <pre><code><span># formatare de bază</span>
 persoană = {"nume": "Ion", "vârstă": 77}
 salut = "Bună ziua, numele meu este {nume} și am {vârstă} ani."
 șir_formatat = salut.format_map(persoană)
@@ -1466,7 +1470,7 @@ programator = {"detalii": {"nume": "Florescu", "vârstă": 55}}
 șir_formatat3 = șir_informații.format_map(programator)
 print(șir_formatat3)  <span>==> Nume: Florescu, Vârsta: 55.</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="FS">F-strings</h2>
 
@@ -1507,7 +1511,7 @@ print(șir_formatat3)  <span>==> Nume: Florescu, Vârsta: 55.</span>
         </dl>
       </div>
 
-<pre><code><span># Înlocuirea variabilelor de bază:</span>
+      <pre><code><span># Înlocuirea variabilelor de bază:</span>
 nume = "Ion"
 vârstă = 77
 print(f"Numele meu este {nume} și am {vârstă} ani.") <span>==> Numele meu este Ion și am 77 ani.</span>
@@ -1533,20 +1537,22 @@ y = 5
 print(f"Valoarea lui x este {x=}")        <span>==> Valoarea lui x este x=15</span>
 print(f"Produsul lui x și y este {x*y=}") <span>==> Produsul lui x și y este x*y=75</span>
 </code></pre>
-<p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
       <h2 id="FT">format() function</h2>
 
       <div class="grid-container">
         <dl>
-          <dt><a href="https://realpython.com/ref/builtin-functions/format/" target="_blank" rel="noopener">Funcția format()</a></dt>
+          <dt><a href="https://realpython.com/ref/builtin-functions/format/" target="_blank" rel="noopener">Funcția
+              format()</a></dt>
           <dd>Funcția format() încorporată în Python oferă o modalitate versatilă de a formata valorile în reprezentări
             de tip șir de caractere. Aceasta primește două argumente principale: valoare și un format_spec opțional.
           </dd>
         </dl>
 
         <dl>
-          <dt><a href="https://realpython.com/ref/builtin-functions/format/" target="_blank" rel="noopener">format() function</a></dt>
+          <dt><a href="https://realpython.com/ref/builtin-functions/format/" target="_blank" rel="noopener">format()
+              function</a></dt>
           <dd>The built-in format() function in Python provides a versatile way to format values into string
             representations. It takes two main arguments: value and an optional format_spec.</dd>
         </dl>
@@ -1554,7 +1560,7 @@ print(f"Produsul lui x și y este {x*y=}") <span>==> Produsul lui x și y este x
 
       <p>Formatare de bază - Basic Formatting</p>
 
-<pre><code><span># Conversia unui număr întreg în reprezentarea sa binară</span>
+      <pre><code><span># Conversia unui număr întreg în reprezentarea sa binară</span>
 valoare_binară = format(10, 'b')
 print(f"Binar: {valoare_binară} / {type(valoare_binară)}")  <span>==> Binar: 1010 / &lt;class 'str'&gt;</span>
 
@@ -1567,7 +1573,7 @@ print(f"Doua zecimale: {valoare_fixă2} / {type(valoare_fixă2)}")  <span>==> Do
 
       <p>Formatarea numerelor cu separatori - Number Formatting with Separators</p>
 
-<pre><code><span># Adăugați o virgulă ca separator de mii</span>
+      <pre><code><span># Adăugați o virgulă ca separator de mii</span>
 virgulă_separate = format(1234567, ',d')   
 print(f"Mii separate: {virgulă_separate}") <span>==> Mii separate: 1,234,567</span>
 
@@ -1578,7 +1584,7 @@ print(f"Suliniere separată: {sub_separat}") <span>==> Suliniere separată: 9_87
 
       <p>Aliniere și umplere - Alignment and Padding</p>
 
-<pre><code><span># Aliniere la dreapta a unui șir cu o lățime de 10 caractere</span>
+      <pre><code><span># Aliniere la dreapta a unui șir cu o lățime de 10 caractere</span>
 aliniat_dreapta = format("salut", '>10')
 print(f"Aliniere la dreapta: '{aliniat_dreapta}'")  <span>==> Aliniere la dreapta: '     salut'</span>
 
@@ -1589,7 +1595,7 @@ print(f"Aliniere la centru: '{centru_aliniat}'")  <span>==> Aliniere la centru: 
 
       <p>Controlul semnelor - Sign Control:</p>
 
-<pre><code><span># Afișează un semn plus pentru numerele pozitive</span>
+      <pre><code><span># Afișează un semn plus pentru numerele pozitive</span>
 semn_positiv = format(7, '+d')
 print(f"Semn pozitiv: {semn_positiv}")   <span>==> Semn pozitiv: +7</span>
 
@@ -1600,7 +1606,7 @@ print(f"Spațiu pentru numere pozitive: '{spațiu_pentru_pozitiv}'") <span>==> S
 
       <p>Formatarea caracterelor - Character Formatting:</p>
 
-<pre><code><span># Convertește un număr întreg în caracterul Unicode corespunzător</span>
+      <pre><code><span># Convertește un număr întreg în caracterul Unicode corespunzător</span>
 valoare_caracter = format(65, 'c')
 print(f"Caracter: {valoare_caracter}")  <span>==> Caracter: A</span>
 </code></pre>
@@ -1649,7 +1655,7 @@ print(f"Caracter: {valoare_caracter}")  <span>==> Caracter: A</span>
         </dl>
       </div>
 
-<pre><code>import datetime
+      <pre><code>import datetime
 
 class AnulLunaZiua:
     def __init__(self, anul, luna, ziua):
@@ -1741,12 +1747,13 @@ print(data_formatata)  <span>==> June 30, 2026</span>
 
 
       <p class="other">Click <a href="CSS/main-style.css" target="_blank" rel="noopener">CSS</a> pentru style sheet</p>
-      <p class="other">Click <a href="JS/update-year.js" target="_blank" rel="noopener">JavaScript</a> pentru style sheet</p>
+      <p class="other">Click <a href="JS/script.js" target="_blank" rel="noopener">JavaScript</a> pentru style
+        sheet</p>
 
 
       <div class="footer footer-link">
         <footer>
-          &copy; <span id="year-picior"></span> Gazeta Python.
+          &copy; <span id="current-year"></span> Gazeta Python.
           <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
           </address>
         </footer>
@@ -1756,7 +1763,7 @@ print(data_formatata)  <span>==> June 30, 2026</span>
   <p class="go-to"><a href="#sus">Sus-Top</a></p>
 
   <script src="JS/treileaGreeting.js"></script>
-  <script src="JS/update-year.js"></script>
+  <script src="JS/script.js"></script>
 
 </body>
 
