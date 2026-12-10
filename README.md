@@ -24,7 +24,7 @@ If you are new to programming, understanding version control is just as importan
 * **`git status`** - Checks which HTML files have been modified or newly created.
 * **`git add <file_name>`** - Stages your updated files, preparing them to be saved.
 * **`git commit -m "Message"`** - Creates a permanent save point in your project's history.
-* **`git push origin main`** - Sends your committed changes straight to this GitHub repository, triggering an automatic live update via Netlify.
+* **`git push origin master`** - Sends your committed changes straight to this GitHub repository, triggering an automatic live update via Netlify.
 
 👉 **Explore the Live Project:** [://gazetapython.com](https://gazetapython.com)
 
@@ -50,6 +50,6 @@ Dacă sunteți la început de drum în programare, înțelegerea controlului ver
 * **`git status`** - Verifică ce fișiere HTML au fost modificate sau nou create.
 * **`git add <nume_fișier>`** - Pregătește modificările (staging) pentru a fi salvate.
 * **`git commit -m "Mesaj"`** - Creează un punct de salvare permanent în istoricul proiectului.
-* **`git push origin main`** - Trimite modificările direct pe GitHub, declanșând actualizarea automată pe Netlify în doar câteva secunde.
+* **`git push origin master`** - Trimite modificările direct pe GitHub, declanșând actualizarea automată pe Netlify în doar câteva secunde.
 
 👉 **Explorează proiectul live:** [://gazetapython.com](https://gazetapython.com)
