@@ -4,10 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="CSS/main-style.css">
   <link rel="icon" href="images/rectangleGPD.svg" type="image/svg+xml">
   <title>Gazeta Python Donare-Donation</title>
 
   <style>
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 1rem;
+    }
+
     h1 {
       font-size: 1.5rem;
     }
@@ -16,31 +24,41 @@
       max-width: 600px;
       margin: 0 auto 1.5rem auto;
       font-size: 1rem;
-      color: #555;
+      color: var(--text-color);
+      line-height: 1.5;
     }
 
     .category {
-      background: #fff;
-      padding: 2rem;
-      margin-top: 2rem;
+      background-color: var(--frame-bg);
+      border: 1px solid var(--frame-border);
+      max-width: 720px;
+      margin: .25rem auto;
+      padding: 1rem;
       border-radius: 8px;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
       text-align: center;
     }
 
     #donation {
       display: inline-block;
+      margin-top: 0.25rem;
+      margin-bottom: 0;
       background-color: #2cb67d;
-      color: white;
+      color: #ffffff;
       text-decoration: none;
-      padding: 0.85rem 2.5rem;
-      font-size: 1.2rem;
+      padding: 0.5rem 2rem;
+      font-size: 1.25rem;
       font-weight: bold;
       border-radius: 4px;
       box-shadow: 0 4px 6px rgba(44, 182, 125, 0.2);
-      transition: background 0.2s;
     }
   </style>
+</head>
+
+<body class="dark-mode">
+
+<button id="theme-toggle" type="button">Light Mode</button>
+
 
   <!-- Donation Section -->
   <section class="category">
@@ -52,11 +70,36 @@
     <p>Every contribution goes directly toward providing learning resources, tools, and financial support for young
       people who want to study technology but lack the financial means. Help us prove that education changes lives!</p>
 
-    
-    <a id="donation" href="https://ko-fi.com/ion78cuta/" target="_blank" rel="noopener">Fă o donație securizată<br>Make
-      a Secure Donation</a>
+    <!-- Instruction Banner -->
+    <p id="donation">Click Support me:<br>Fă o donație securizată<br>Make a Secure Donation</p>
   </section>
 
-  </body>
+  <!-- Dark Mode Toggle Script -->
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      document.body.classList.add('dark-mode');
+      themeToggle.textContent = 'Light Mode';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+    });
+  </script>
+
+  <!-- Official Ko-fi Floating Overlay Widget -->
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('ion78cuta', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Support me',
+      'floating-chat.donateButton.background-color': '#5cb85c',
+      'floating-chat.donateButton.text-color': '#fff'
+    });
+  </script>
+</body>
 
 </html>

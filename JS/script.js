@@ -19,7 +19,7 @@ if (themeToggle) {
     const isDark = body.classList.contains("dark-mode");
 
     localStorage.setItem("gazeta-theme", isDark ? "dark" : "light");
-    themeToggle.textContent = isDark ? "Light/Luminos" : "Dark/Întunecat";
+    themeToggle.textContent = isDark ? "Light/Albu" : "Dark/Negru";
   });
 }
 

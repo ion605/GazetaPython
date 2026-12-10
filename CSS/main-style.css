@@ -464,7 +464,7 @@ td {
 /* === Footer Style === */
 
 .footer {
-  width: 140px;
+  width: 120px;
   grid-column: 1 / -1;
   /* Spans all the way across */
   grid-row: -1 / -2;
@@ -474,8 +474,8 @@ td {
 
 footer {
   text-align: center;
-  font-size: .5em;
-  padding: .5em;
+  font-size: .75em;
+  padding: .25em;
   border: 2px solid var(--frame-border);
   border-radius: 5px;
   color: aquamarine;
