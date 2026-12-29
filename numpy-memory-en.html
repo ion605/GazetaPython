@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Memory Layout, Views & frombuffer - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy"></li>
+
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Light</button></li>
+          <li><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></li>
+          <li><a href="
+index.html" target="_blank" rel="noopener">Main Contents</a></li>
+          <li><a href="
+donare.html" target="_blank" rel="noopener">Support</a></li>
+          <li><a href="numpy-memory-ro.html" target="_blank" rel="noopener"
+              title="Schimbă în Română">RO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+<div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+    <ul>
+      <li>In this chapter, you will study:</li>
+      <li><a href="#MV">Memory Layout, Views vs. Copies and frombuffer</a></li>
+      <li><a href="#ML">Memory Layout</a>
+        <ul>
+        <li><a href="#MLA">strides, flags, and np.shares_memory()</a></li>
+        </ul>
+      </li>
+      <li><a href="#VC">Views vs. Copies</a></li>
+      <li><a href="#AR">Accessing Raw Bytes via arr.data (memoryview)</a></li>
+      <li><a href="#CM">Checking Memory Ownership & Contiguity</a></li>
+    </ul>
+  </div>
+
+  <main class="chapter-container">
+    <h1 id="MV">4. Memory Layout, Views vs. Copies &amp; <code>frombuffer</code></h1>
+
+<p>One of NumPy's greatest strengths is zero-copy memory sharing. Instead of duplicating data in RAM, multiple NumPy
+    arrays—and even Python's built-in <code>memoryview</code>—can point directly to the exact same underlying bytes in
+    memory.</p>
+
+<h2 id="ML">Memory Layout</h2>
+
+<p>In NumPy, memory layout describes how a multi-dimensional array's elements are arranged in a flat, 1D block of computer memory—and how NumPy jumps through that block using strides to read rows and columns.</p>
+
+<p>Here is a clear overview of the key memory layout concepts in NumPy:</p>
+
+<dl>
+  <dt>Contiguous Memory & Orders (C vs. F)</dt>
+    <dd>Computer RAM is 1-dimensional, so NumPy stores every array as a single continuous line of bytes:</dd>
+    <dd>C-order (Row-Major, Default): Stores elements row by row. Moving across columns changes memory addresses one element at a time (order='C').</dd>
+    <dd>Fortran-order (Column-Major): Stores elements column by column. Moving down rows changes memory addresses one element at a time (order='F').</dd>
+</dl>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Feature</th><th>C-Order (order='C')</th><th>Fortran-Order (order='F')</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Traversal</th><td>Row-by-row (last axis changes fastest)</td><td>Column-by-column (first axis changes fastest)</td></tr>
+    <tr><th>Default in</th><td>NumPy, C, C++</td><td>Fortran, MATLAB, R</td></tr>
+    <tr><th>Check Flag</th><td>arr.flags['C_CONTIGUOUS']</td><td>arr.flags['F_CONTIGUOUS']</td></tr>
+  </tbody>
+</table>
+
+<dl>
+  <dt>Strides arr.strides</dt>
+    <dd>Strides are a tuple of integers telling NumPy how many bytes it must jump in memory to move one step along each axis.</dd>
+</dl>
+
+<ul>
+  <li>For a 2D int64 (8 bytes per element) array of shape (3, 4) in C-order:
+    <ul>
+      <li>arr.strides is (32, 8) — jump 32 bytes (4 items × 8 bytes) to go down 1 row, and 8 bytes to go right 1 column.</li>
+    </ul>
+  </li>
+  <li>Transposing (arr.T) does not copy or move data in memory; NumPy simply swaps the shape to (4, 3) and the strides to (8, 32).</li>
+</ul>
+
+<dl>
+  <dt>Views vs. Copies (<a href="https://numpy.org/doc/stable/reference/generated/numpy.shares_memory.html" target="_blank" rel="noopener">np.shares_memory()</a>)</dt>
+    <dd>Understanding memory layout explains why some NumPy operations are instant and others allocate new memory:</dd>
+</dl>
+
+<ul>
+  <li>Views (Zero-Copy): Slicing (arr[::2]), .T, and .reshape() (when memory is contiguous) create a new array header pointing to the exact same data buffer with adjusted strides. Modifying a view modifies the original array.
+  <li>Copies: Fancy indexing (arr[[0, 2]]), boolean masking (arr[arr &gt; 5]), and .flatten() allocate a brand-new contiguous memory block.</li>
+  <li>Inspection tools: Use arr.flags (to check C_CONTIGUOUS, F_CONTIGUOUS, OWNDATA) and np.shares_memory(a, b) to verify whether two arrays share underlying bytes.</li>
+</ul>
+
+<dl>
+  <dt>Why Memory Layout Matters (Performance)</dt>
+    <dd>Cache Locality: Looping or summing along the contiguous axis (e.g., summing rows axis=1 on a C-order array) reads sequential memory addresses, which fits cleanly into CPU cache lines and runs much faster than striding across non-contiguous memory.</dd>
+    <dd>Fixing Non-Contiguous Arrays: Use np.ascontiguousarray(arr) (for C-order) or np.asfortranarray(arr) (for F-order) when passing sliced/transposed arrays to C/Fortran libraries or speeding up repeated operations.
+</dl>
+
+<p id="MLA"><strong>strides, flags, and np.shares_memory()</strong></p>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+<span># C-Order vs. Fortran-Order &amp; Strides</span>
+arr_c = np.arange(12, dtype=np.int64).reshape(3, 4)
+arr_f = np.asfortranarray(arr_c)
+
+print("C-order shape:", arr_c.shape, "| strides:", arr_c.strides)
+<span>==&gt; C-order shape: (3, 4) | strides: (32, 8)</span>
+print("F-order shape:", arr_f.shape, "| strides:", arr_f.strides)
+<span>==&gt; F-order shape: (3, 4) | strides: (8, 24)</span>
+
+<span># Transpose swaps shape and strides without copying</span>
+arr_t = arr_c.T
+print("Transposed strides:", arr_t.strides)
+<span>==&gt; Transposed strides: (8, 32)</span>
+print("C_CONTIGUOUS:", arr_t.flags['C_CONTIGUOUS'], "| F_CONTIGUOUS:", arr_t.flags['F_CONTIGUOUS'])
+<span>==&gt; C_CONTIGUOUS: False | F_CONTIGUOUS: True</span>
+
+<span># Checking shared memory (Views vs. Copies)</span>
+view_slice = arr_c[::2]          <span># View (zero-copy)</span>
+copy_fancy = arr_c[[0, 2]]       </span># Copy (new allocation)</span>
+
+print("Slice shares memory:", np.shares_memory(arr_c, view_slice), "| OWNDATA:", view_slice.flags['OWNDATA'])
+<span>==&gt; Slice shares memory: True | OWNDATA: False</span>
+print("Fancy shares memory:", np.shares_memory(arr_c, copy_fancy), "| OWNDATA:", copy_fancy.flags['OWNDATA'])
+<span>==&gt; Fancy shares memory: False | OWNDATA: True</span>
+</code></pre>
+</div>
+
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h2 id="VC">Views vs. Copies</h2>
+
+
+    When working with arrays, operations either create a
+    view
+    (a new array header pointing to the
+    same data buffer) or a
+    copy
+    (an independent duplicate in memory):
+
+
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>View (e.g., Slicing, <code>.view()</code>)</th>
+          <th>Copy (e.g., <code>.copy()</code>, Fancy Indexing)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Memory allocation</td>
+          <td>Shares the original data buffer (zero-copy)</td>
+          <td>Allocates a separate block of memory</td>
+        </tr>
+        <tr>
+          <td>Modifying elements</td>
+          <td>Updates the original array too</td>
+          <td>Leaves the original array untouched</td>
+        </tr>
+        <tr>
+          <td><code>arr.base</code> attribute</td>
+          <td>Points to the original owner array</td>
+          <td><code>None</code> (owns its own memory)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+original = np.array([10, 20, 30, 40])
+
+<span># Slicing creates a view (shares memory)</span>
+arr_view = original[1:3]
+arr_view[0] = 999
+
+<span># .copy() creates an independent duplicate</span>
+arr_copy = original.copy()
+arr_copy[0] = -1
+
+print("Original after view edit:", original)
+print("Independent copy:", arr_copy)
+print("Shares memory (view)?", np.shares_memory(original, arr_view))
+print("Shares memory (copy)?", np.shares_memory(original, arr_copy))</code></pre>
+
+
+    <div class="output-box">
+Original after view edit: [ 10 999 30 40]
+Independent copy: [-1 999 30 40]
+Shares memory (view)? True
+Shares memory (copy)? False</div>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="AR">Accessing Raw Bytes via <code>arr.data</code> (<code>memoryview</code>)</h2>
+
+
+    <p>Every NumPy array exposes its raw C memory buffer through the <code>.data</code> attribute, which returns a
+    Python <code>memoryview</code> object. Using <code>np.frombuffer()</code>, another array can reinterpret those
+    exact bytes with a different data type—without copying a single byte.</p>
+
+
+
+    <pre>import numpy as np
+
+<span># Create an int64 array (each element uses 8 bytes)</span>
+arr = np.array([1, 2], dtype=np.int64)
+
+<span># Reinterpret the same 16 bytes as four 32-bit integers (4 bytes each)</span>
+shared_view = np.frombuffer(arr.data, dtype=np.int32)
+
+print("Original int64 array:", arr)
+print("Shared int32 view:", shared_view)
+
+<span># Modify the upper 32 bits of the first int64 element (little-endian)</span>
+shared_view[1] = 1 <span># 1 in the upper 32 bits adds 2^32 (4,294,967,296) to the first int64!</span>
+
+print("Modified shared_view:", shared_view)
+print("Original int64 array now:", arr)</pre>
+
+    <div class="output-box">Original int64 array: [1 2]
+      Shared int32 view: [1 0 2 0]
+      Modified shared_view: [1 1 2 0]
+      Original int64 array now: [4294967297 2]</div>
+
+
+      <p><strong>Why did <code>arr[0]</code> become <code>4294967297</code>?</strong> On little-endian CPUs (x86/ARM),
+      the lower 4 bytes come first (<code>shared_view[0] = 1</code>) and the upper 4 bytes come second
+      (<code>shared_view[1] = 1</code>). Setting the upper 32-bit word to <code>1</code> adds
+      <code>1 &times; 2<sup>32</sup> = 4,294,967,296</code> to the existing <code>1</code>, producing
+      <code>4,294,967,297</code>.</p>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="CM">Checking Memory Ownership &amp; Contiguity</h2>
+
+
+    <p>You can inspect an array's low-level memory flags anytime using <code>arr.flags</code>:</p>
+
+
+<div class="grid-container">
+    <pre><code>import numpy as np
+
+x = np.arange(6).reshape(2, 3)
+print("Base object:", x.base)
+
+print("C-contiguous:", x.flags['C_CONTIGUOUS'])
+print("Writeable:", x.flags['WRITEABLE'])
+</code></pre>
+
+    <div class="output-box">
+Base object: [0 1 2 3 4 5]
+C-contiguous: True
+Writeable: True
+</div>
+</div>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-indexing-en.html" target="_blank" rel="noopener">Prev</a></div>
+      <div class="go-to"><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></div>
+      <div class="go-to"><a href="numpy-reshaping-en.html" target="_blank" rel="noopener">Next</a></div>
+    </div>
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

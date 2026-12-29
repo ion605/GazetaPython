@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Concatenarea și divizarea array-urilor - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy">
+          </li>
+
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Alb</button></li>
+          <li><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></li>
+          <li><a href="index.html" target="_top">Cuprins General</a></li>
+          <li><a href="donare.html" target="_blank" rel="noopener">Susține</a></li>
+          <li><a href="Array Concatenation and Splitting-en.html" target="_blank" rel="noopener"
+              title="Switch to English">EN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+  <div class="ro-en">
+    <ul>
+      <li>În acest capitol vei studia:</li>
+      <li><a href="#AC">Concatenarea array-urilor</a>
+        <ul>
+          <li><a href="#ACA">np.concatenate()</a></li>
+          <li><a href="#ACB">np.stack()</a></li>
+          <li><a href="#ACD">np.vstack() și np.hstack()</a></li>
+          <li><a href="#ACE">np.dstack()</a></li>
+          <li><a href="#ACF">np.column_stack() și np.hstack()</a></li>
+        </ul>
+      </li>
+      <li><a href="#AS">Divizarea array-urilor (Array Splitting)</a>
+        <ul>
+          <li><a href="#ASA">np.split() și np.array_split()</a></li>
+          <li><a href="#ASB">np.vsplit(), np.hsplit() și np.dsplit()</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+
+  <main class="chapter-container">
+    <h1>6. <a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.02-the-basics-of-numpy-arrays.html#Array-Concatenation-and-Splitting" target="_target" rel="noopener">Concatenarea și divizarea array-urilor</a></h1>
+
+    <p>Pentru a <a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.02-the-basics-of-numpy-arrays.html#Concatenation-of-arrays" target="_blank" rel="noopener">concatena (uni)</a> array-uri în NumPy, folosește np.concatenate() (sau
+      scurtături precum np.vstack(), np.hstack() și np.stack()). Pentru a diviza un array în sub-array-uri, folosește
+      np.split() (sau np.array_split() pentru divizări inegale).</p>
+
+    <h2 id="AC">Concatenarea array-urilor</h2>
+
+    <p>Când unești array-uri, toate array-urile de intrare trebuie să aibă exact aceeași formă (shape), cu excepția axei
+      de-a lungul căreia faci unirea.</p>
+
+
+    <dl id="ACA">
+      <dt><a href="https://numpy.org/doc/stable/reference/generated/numpy.concatenate.html" target="_blank"
+          rel="noopener">np.concatenate()</a> — Unire de-a lungul unei axe existente</dt>
+      <dd>Transmite un tuplu sau o listă de array-uri către numpy.concatenate și specifică axa (valoarea implicită este
+        0).</dd>
+      <dd>Sintaxă: numpy.concatenate(arrays, /, axis=0, out=None, *, dtype=None, casting='same_kind')</dd>
+    </dl>
+
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Array-uri 1-D</span>
+array_a = np.array([1, 2, 3])
+array_b = np.array([4, 5, 6])
+print(f"Concatenarea array-urilor 1-D:\n {np.concatenate([array_a, array_b])}")
+
+<span># Array-uri 2-D</span>
+array_1 = np.array([[1, 2], [3, 4]])
+array_2 = np.array([[5, 6], [7, 8]])
+
+<span># Unire pe verticală (pe rânduri, axis=0)</span>
+print(f"Unirea pe verticală a array-urilor 2D:\n {np.concatenate([array_1, array_2], axis=0)}")
+
+<span># Unire pe orizontală (pe coloane, axis=1)</span>
+print(f"Unirea pe orizontală a array-urilor 2D:\n {np.concatenate([array_1, array_2], axis=1)}")
+</code></pre>
+
+      <div class="output-box">
+        Concatenarea array-urilor 1-D:
+        [1 2 3 4 5 6]
+
+        Unirea pe verticală a array-urilor 2D:
+        [[1 2]
+        [3 4]
+        [5 6]
+        [7 8]]
+
+        Unirea pe orizontală a array-urilor 2D:
+        [[1 2 5 6]
+        [3 4 7 8]]
+      </div>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <dl id="ACB">
+      <dt><a href="https://numpy.org/doc/stable/reference/generated/numpy.stack.html" target="_blank"
+          rel="noopener">np.stack()</a> — Unire de-a lungul unei axe noi</dt>
+      <dd>Spre deosebire de concatenate, np.stack() creează o dimensiune complet nouă. Stivuirea a două array-uri 1-D de
+        lungime 3 produce un array 2-D:</dd>
+    </dl>
+
+    <p>numpy.stack(arrays, axis=0, out=None, *, dtype=None, casting='same_kind')</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+arr_a = np.array([1, 2, 3])
+arr_b = np.array([4, 5, 6])
+
+print(f"Rânduri:\n {np.stack([arr_a, arr_b], axis=0)}, Formă (Shape): {np.stack([arr_a, arr_b], axis=0).shape}")
+
+print(f"Coloane:\n {np.stack([arr_a, arr_b], axis=1)}, Formă (Shape): {np.stack([arr_a, arr_b], axis=1).shape}")
+</code></pre>
+      <div class="output-box">
+        Rânduri:
+        [[1 2 3]
+        [4, 5, 6]], Formă (Shape): (2, 3)
+        Coloane:
+        [[1 4]
+        [2 5]
+        [3 6]], Formă (Shape): (3, 2)
+      </div>
+    </div>
+
+    <dl>
+      <dt>Funcții ajutătoare pentru stivuire (Convenience Stacking Helpers)</dt>
+      <dd>NumPy oferă scurtături ușor de citit pentru axele uzuale:</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Funcție</th>
+          <th>Comportament</th>
+          <th>Echivalent cu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>np.vstack([a, b])</th>
+          <td>Stivuire pe verticală (pe rânduri)</td>
+          <td>np.concatenate([a, b], axis=0) (pentru &ge;2-D)</td>
+        </tr>
+        <tr>
+          <th>np.hstack([a, b])</th>
+          <td>Stivuire pe orizontală (pe coloane)</td>
+          <td>np.concatenate([a, b], axis=1) (pentru &ge;2-D)</td>
+        </tr>
+        <tr>
+          <th>np.dstack([a, b])</th>
+          <td>Stivuire în adâncime (de-a lungul celei de-a 3-a axe)</td>
+          <td>np.concatenate([a, b], axis=2) (pentru &ge;3-D)</td>
+        </tr>
+        <tr>
+          <th>np.column_stack([a, b])</th>
+          <td>Stivuirea array-urilor 1-D ca și coloane 2-D</td>
+          <td>np.stack([a, b], axis=1) (pentru 1-D)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <p>Sfat: np.vstack() și np.hstack() sunt deosebit de utile atunci când combini dimensiuni diferite — de exemplu,
+        stivuirea unui rând 1-D [1, 2, 3] peste o grilă 2-D (2, 3) fără a-i schimba mai întâi forma (reshape) manual.
+      </p>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <p id="ACD"><strong><a href="https://numpy.org/doc/stable/reference/generated/numpy.vstack.html" target="_blank"
+          rel="noopener">np.vstack([a, b])</a> și <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.hstack.html" target="_blank"
+          rel="noopener">np.hstack([a, b])</a></strong></p>
+
+    <dl>
+      <dt>np.vstack([a, b])</dt>
+      <dd>Stivuiește array-urile NumPy pe verticală (pe rânduri) de-a lungul primei axe (axis=0). Plasează a deasupra
+        lui b pentru a crea un singur array combinat.</dd>
+      <dd>Sintaxă: numpy.vstack(tup, *, dtype=None, casting='same_kind')</dd>
+
+      <dt>np.hstack([a, b])</dt>
+      <dd>Stivuiește array-urile NumPy pe orizontală (pe coloane) de-a lungul celei de-a doua axe (axis=1) pentru
+        array-uri 2D+, sau le concatenează cap la cap de-a lungul axis=0 pentru array-uri 1D.</dd>
+      <dd>Sintaxă: numpy.hstack(tup, *, dtype=None, casting='same_kind')</dd>
+    </dl>
+
+    <dl>
+      <dt>Cum funcționează în funcție de dimensiunea array-ului</dt>
+      <dd>Array-uri 1D. Redimensionează (reshape) fiecare array 1D de formă (N,) într-un rând 2D de formă (1, N), apoi
+        le stivuiește într-un array 2D de formă (2, N).</dd>
+      <dd>Array-uri 2D. Adaugă rândurile lui b direct sub rândurile lui a. Pentru array-uri de formă (R1, C) și (R2, C),
+        rezultatul are forma (R1 + R2, C).</dd>
+      <dd>Dimensiuni superioare. Funcționează identic cu np.concatenate([a, b], axis=0) pentru array-uri cu 2 sau mai
+        multe dimensiuni.</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+<span># Stivuirea array-urilor 1D -&gt; produce un array 2D</span>
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+res_1d = np.vstack([a, b])
+print(res_1d) <span>==&gt; 
+[[1 2 3]
+ [4 5 6]]</span>
+
+<span># Stivuirea array-urilor 2D -&gt; adaugă rânduri pe verticală</span>
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6]])
+
+res_2d = np.vstack([m1, m2])
+print(res_2d) <span>==&gt; 
+[[1 2]
+ [3 4]
+ [5 6]]</span>
+</code></pre>
+
+    <dl>
+      <dt>Reguli și detalii esențiale</dt>
+      <dd>Potrivirea dimensiunilor. Toate array-urile trebuie să aibă exact aceeași formă de-a lungul fiecărei axe, cu
+        excepția primei (axis=0) — ceea ce înseamnă că array-urile 1D trebuie să aibă aceeași lungime, iar array-urile
+        2D trebuie să aibă același număr de coloane. În caz contrar, NumPy generează o eroare ValueError.</dd>
+      <dd>Încapsularea într-o secvență. Trebuie să transmiți array-urile într-o singură listă ([a, b]) sau într-un tuplu
+        ((a, b)), nu ca argumente separate.</dd>
+      <dd>Returnează o copie nouă. np.vstack() alocă un array nou în memorie; modificarea rezultatului stivuit nu va
+        schimba a sau b.</dd>
+    </dl>
+
+    <p>np.vstack() unește array-urile pe verticală de-a lungul axei axis=0 (adăugând rânduri), np.hstack() unește
+      array-urile pe orizontală de-a lungul axei axis=1 pentru array-uri 2D+ sau axis=0 pentru array-uri 1D (adăugând
+      coloane sau extinzând un vector 1D), iar np.row_stack() a fost un alias identic pentru np.vstack(), declarat
+      depășit (deprecated) în NumPy 2.0 și eliminat complet în NumPy 2.5.</p>
+
+    <p><strong>Comparație paralelă (Side-by-Side Comparison)</strong></p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Caracteristică</th>
+          <th>np.vstack()</th>
+          <th>np.hstack()</th>
+          <th>np.row_stack()</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th>Direcție</th>
+          <td>Verticală (pe rânduri, de sus în jos)</td>
+          <td>Orizontală (pe coloane, alăturat)</td>
+          <td>Verticală (identic cu np.vstack())</td>
+        </tr>
+
+        <tr>
+          <th>Intrări 1D (N,)</th>
+          <td>Promovează la 2D (1, N) și stivuiește în (2, N)</td>
+          <td>Unește cap la cap într-un array 1D mai lung (2N,)</td>
+          <td>La fel ca np.vstack() (în NumPy &lt; 2.5)</td>
+        </tr>
+
+        <tr>
+          <th>Intrări 2D+</th>
+          <td>Concatenează de-a lungul axis=0</td>
+          <td>Concatenează de-a lungul axis=1</td>
+          <td>La fel ca np.vstack() (în NumPy &lt; 2.5)</td>
+        </tr>
+
+        <tr>
+          <th>Potrivire necesară</th>
+          <td>Toate axele cu excepția axis=0 (același număr de coloane pentru 2D)</td>
+          <td>Toate axele cu excepția axis=1 pentru 2D+ (același număr de rânduri); orice lungime pentru 1D</td>
+          <td>La fel ca np.vstack()</td>
+        </tr>
+
+        <tr>
+          <th>Stare curentă</th>
+          <td>Activ și recomandat</td>
+          <td>Activ și recomandat</td>
+          <td>Eliminat în NumPy 2.5 (generează AttributeError)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <dl>
+      <dt>Exemple de cod: Comportament 1D vs. 2D</dt>
+      <dd>Cea mai mare diferență dintre np.vstack() și np.hstack() apare atunci când transmiți array-uri 1D — vstack()
+        crește dimensiunea array-ului de la 1D la 2D, în timp ce hstack() îl păstrează 1D.</dd>
+    </dl>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Array-uri 1D</span>
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+print(np.vstack([a, b]))
+
+print(np.hstack([a, b]))
+
+<span># Array-uri 2D</span>
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6], [7, 8]])
+
+print(np.vstack([m1, m2]))
+
+print(np.hstack([m1, m2]))
+</code></pre>
+
+      <div class="output-box">
+        Vstack 1D:
+        (array([[1, 2, 3],
+        [4, 5, 6]]), (2, 3))
+        Hstack 1D:
+        (array([1, 2, 3, 4, 5, 6]), (6,))
+        Vstack 2D:
+        (array([[1, 2],
+        [3, 4],
+        [5, 6],
+        [7, 8]]), (4, 2))
+        Hstack 2D:
+        (array([[1, 2, 5, 6],
+        [3, 4, 7, 8]]), (2, 4))
+      </div>
+    </div>
+
+    <dl>
+      <dt>Ce s-a întâmplat cu np.row_stack()?</dt>
+      <dd>Scop istoric: np.row_stack() a existat strict ca un alias care trimitea direct către np.vstack(), astfel încât
+        utilizatorii să aibă un nume corespondent pentru np.column_stack().</dd>
+      <dd>Cronologia eliminării: Ca parte a curățării spațiului de nume NumPy (NEP 52) pentru a păstra un singur nume
+        canonic per funcție, np.row_stack() a emis un DeprecationWarning începând cu NumPy 2.0 și a fost eliminat
+        definitiv în NumPy 2.5.0. Folosește întotdeauna np.vstack() în schimb. (Notă: np.column_stack() a fost păstrat
+        deoarece comportamentul său pe array-uri 1D diferă ușor de cel al lui np.hstack().)</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <p id="ACE"><strong><a href="https://numpy.org/doc/stable/reference/generated/numpy.dstack.html" target="_blank"
+          rel="noopener">np.dstack([a, b])</a></strong> &mdash; Stivuire în adâncime (de-a lungul axei 2)</p>
+
+    <p><code>np.dstack()</code> stivuiește array-urile secvențial de-a lungul <strong>celei de-a treia axe (adâncime,
+        <code>axis=2</code>)</strong>. Este folosită cel mai frecvent în procesarea imaginilor pentru a combina canale
+      de culoare 2D separate (cum ar fi Roșu, Verde și Albastru) într-un singur array 3D cu forma
+      <code>(înălțime, lățime, canale)</code>.
+    </p>
+
+    <p>
+      Înainte de concatenarea de-a lungul <code>axis=2</code>, <code>np.dstack()</code> promovează automat intrările la
+      cel puțin <strong>3 dimensiuni</strong> folosind <code>np.atleast_3d()</code>:
+    </p>
+
+    <ul>
+      <li><strong>Array-urile 1D</strong> de formă <code>(N,)</code> sunt redimensionate la <code>(1, N, 1)</code>.</li>
+      <li><strong>Array-urile 2D</strong> de formă <code>(M, N)</code> sunt redimensionate la <code>(M, N, 1)</code>.
+      </li>
+      <li><strong>Array-urile 3D</strong> de formă <code>(M, N, P)</code> își păstrează forma existentă și se
+        concatenează de-a lungul ultimei axe.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Stivuirea a două array-uri 1D: (3,) -&gt; (1, 3, 1) fiecare -&gt; (1, 3, 2)</span>
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+d1 = np.dstack([a, b])
+print("Forma dstack 1D:", d1.shape)
+<span>==&gt; Forma dstack 1D: (1, 3, 2)</span>
+print(d1) <span>==&gt; 
+[[[1 4]
+ [2 5]
+ [3 6]]]</span>
+
+<span># Stivuirea a două array-uri 2D (ex. canale de culoare): (2, 2) -&gt; (2, 2, 1) fiecare -&gt; (2, 2, 2)</span>
+red = np.array([[255, 128],
+                [64, 0]])
+blue = np.array([[0, 50],
+                 [100, 200]])
+
+combined = np.dstack([red, blue])
+print("Forma dstack 2D:", combined.shape)
+<span>==&gt; Forma dstack 2D: (2, 2, 2)</span>
+print(combined)
+<span>==&gt; 
+[[[255   0]
+ [128  50]]
+
+ [[ 64 100]
+ [  0 200]]]</span>
+</code></pre>
+
+    <div class="note-box">
+      <p><strong>Sfat &mdash; <code>np.dstack([a, b])</code> vs. <code>np.stack([a, b], axis=-1)</code>:</strong><br>
+        Pentru array-urile 2D, <code>np.dstack([a, b])</code> produce exact același rezultat ca
+        <code>np.stack([a, b], axis=-1)</code> (sau <code>axis=2</code>). Totuși, pe array-uri 1D de formă
+        <code>(3,)</code>, <code>np.stack([a, b], axis=-1)</code> produce forma <code>(3, 2)</code>, în timp ce
+        <code>np.dstack([a, b])</code> promovează mai întâi la 3D și produce forma <code>(1, 3, 2)</code>.</p>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <p id="ACF"><strong><a href="https://numpy.org/doc/stable/reference/generated/numpy.column_stack.html"
+          target="_blank" rel="noopener">np.column_stack([a, b])</a> și <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.hstack.html" target="_blank"
+          rel="noopener">np.hstack([a, b])</a></strong></p>
+
+    <p>np.column_stack([a, b]) &mdash; Stivuirea array-urilor 1-D ca coloane</p>
+
+    <p><code>np.column_stack()</code> și <code>np.hstack()</code> se comportă identic pe array-urile 2D — unindu-le
+      alăturat de-a lungul axis=1 — dar diferă complet pe array-urile 1D: np.column_stack() transformă fiecare array 1D
+      de formă (N,) într-o coloană 2D de formă (N, 1) înainte de a le stivui într-o matrice 2D, în timp ce np.hstack()
+      pur și simplu lipește array-urile 1D cap la cap într-un singur vector 1D mai lung.</p>
+
+    <p><strong>Comparație paralelă (Side-by-Side Comparison)</strong></p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Tip de intrare</th>
+          <th>np.column_stack([a, b])</th>
+          <th>np.hstack([a, b])</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th>Array-uri 1D (N,) și (N,)</th>
+          <td>Array 2D de formă (N, 2) (fiecare intrare devine o coloană)</td>
+          <td>Array 1D de formă (2N,) (unite cap la cap)</td>
+        </tr>
+        <tr>
+          <th>Array-uri 1D de lungimi diferite (3,) și (4,)</th>
+          <td>Generează ValueError (coloanele trebuie să aibă același număr de rânduri)</td>
+          <td>Funcționează -&gt; array 1D de formă (7,)</td>
+        </tr>
+        <tr>
+          <th>Combinarea 2D (R, C) + 1D (R,)</th>
+          <td>Funcționează direct -&gt; array 2D de formă (R, C + 1)</td>
+          <td>Generează ValueError (nepotrivire a numărului de dimensiuni: 2D vs. 1D)</td>
+        </tr>
+        <tr>
+          <th>Array-uri 2D (R, C1) și (R, C2)</th>
+          <td>Array 2D de formă (R, C1 + C2)</td>
+          <td>Array 2D de formă (R, C1 + C2) (identic)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Pe array-uri 1D (unde diferă)</strong></p>
+
+    <pre><code>import numpy as np
+
+a = np.array([1, 2, 3])  <span># Formă (Shape): (3,)</span>
+b = np.array([4, 5, 6])  <span># Formă (Shape): (3,)</span>
+
+<span># column_stack() convertește fiecare array 1D la (3, 1) și le așază alăturat</span>
+print(np.column_stack([a, b]), np.column_stack([a, b]).shape) <span>==&gt; 
+[[1 4]
+ [2 5]
+ [3 6]] (3, 2)</span>
+
+<span># hstack() unește array-urile 1D cap la cap de-a lungul axis=0</span>
+print(np.hstack([a, b]), np.hstack([a, b]).shape) <span>==&gt; [1 2 3 4 5 6] (6,)</span>
+</code></pre>
+
+    <dl id="NA">
+      <dt>Combinarea unei matrice 2D și a unei coloane 1D (o scurtătură frecventă)</dt>
+      <dd>Deoarece np.column_stack() promovează automat array-urile 1D în coloane 2D, poți adăuga un vector 1D de
+        caracteristici direct la un tabel 2D fără a-i schimba mai întâi forma (reshape) manual.</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+matrix = np.array([[10, 20], [30, 40], [50, 60]])   <span># Formă (Shape): (3, 2)</span>
+new_col = np.array([70, 80, 90])  <span># Formă (Shape): (3,)</span>
+
+<span># Funcționează curat cu column_stack()</span>
+print(np.column_stack([matrix, new_col])) <span>==&gt; 
+[[10 20 70]
+ [30 40 80]
+ [50 60 90]]</span>
+
+<span># Eșuează cu hstack() dacă nu redimensionezi mai întâi: np.hstack([matrix, new_col[:, np.newaxis]])</span>
+</code></pre>
+
+    <dl>
+      <dt>Pe array-uri 2D (comportament identic)</dt>
+      <dd>Când ambele intrări sunt deja 2D, np.column_stack() delegă operația direct către np.hstack().</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6], [7, 8]])
+
+<span># Ambele produc exact același array (2, 4):</span>
+
+print(m1.shape) <span>==&gt; (2, 2)</span>
+
+print(m2.shape) <span>==&gt; (2, 2)</span>
+
+print(np.array_equal(np.column_stack([m1, m2]), np.hstack([m1, m2]))) <span>==&gt; True</span>
+
+</code></pre>
+
+    <p>Pentru detalii complete de referință, consultă <a
+        href="https://numpy.org/doc/stable/reference/generated/numpy.column_stack.html" target="_blank"
+        rel="noopener">Referința NumPy column_stack</a>.</p>
+
+    <p>Când folosești np.vstack() cu array-uri 3D, NumPy stivuiește de-a lungul primei axe (axis=0) — combinând loturi
+      (batches) sau blocuri — impunând în același timp ca toate dimensiunile următoare (axis=1 și axis=2) să se
+      potrivească. Majoritatea excepțiilor ValueError apar atunci când axele următoare diferă ca dimensiune sau când
+      combini array-uri cu un număr diferit de dimensiuni (cum ar fi un vector 1D și un tensor 3D).</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Două array-uri 3D: formă (blocuri, rânduri, coloane)</span>
+
+
+<span># 2 blocuri de 3x4</span>
+batch_1 = np.ones((2, 3, 4), dtype=int)
+
+<span># 1 bloc de 3x4</span>
+batch_2 = np.zeros((1, 3, 4), dtype=int)
+
+<span># Stivuiește de-a lungul axis=0 -&gt; (2 + 1, 3, 4)</span>
+combined_3d = np.vstack([batch_1, batch_2])
+print(combined_3d, combined_3d.shape)
+</code></pre>
+
+      <div class="output-box">
+        [[[1 1 1 1]
+        [1 1 1 1]
+        [1 1 1 1]]
+
+        [[1 1 1 1]
+        [1 1 1 1]
+        [1 1 1 1]]
+
+        [[0 0 0 0]
+        [0 0 0 0]
+        [0 0 0 0]]] (3, 3, 4)
+      </div>
+    </div>
+
+    <div class="note-box">
+      <p>Notă: Dacă vrei în schimb să stivuiești rânduri în interiorul fiecărui bloc 3D (de-a lungul axis=1),
+        np.vstack() nu va face acest lucru. Folosește în schimb np.concatenate([batch_1, batch_2], axis=1).</p>
+    </div>
+
+    <p><strong>Nepotriviri frecvente ValueError și cum să le rezolvi</strong></p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Cauza erorii</th>
+          <th>Exemple de forme</th>
+          <th>Soluție</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Axe următoare nepotrivite</th>
+          <td>(2, 3) și (2, 4)</td>
+          <td>Transpune (.T), extrage felii (slice) sau completează cu zerouri (pad) array-urile, astfel încât toate
+            axele de după axis=0 să se potrivească.</td>
+        </tr>
+        <tr>
+          <th>Combinarea array-urilor 1D și 3D</th>
+          <td>(4,) și (2, 3, 4)</td>
+          <td>Extinde array-ul 1D la 3D cu np.newaxis (sau None) înainte de stivuire.</td>
+        </tr>
+        <tr>
+          <th>Intrări 2D transpuse</th>
+          <td>(3, 2) și (2, 3)</td>
+          <td>Folosește .T sau .reshape() pentru a alinia numărul de coloane înainte de a apela np.vstack().</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <dl>
+      <dt>Combinarea unui array 1D cu un array 3D</dt>
+      <dd>np.vstack() promovează automat un array 1D de formă (N,) la 2D (1, N), ceea ce eșuează în continuare în
+        combinație cu un array 3D de formă (B, R, N), deoarece numărul total de dimensiuni (ndim) nu se potrivește.</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+arr_3d = np.zeros((2, 1, 4), dtype=int)  <span># Formă (Shape): (2, 1, 4)</span>
+row_1d = np.array([10, 20, 30, 40])      <span># Formă (Shape): (4,)</span>
+
+<span># Generează ValueError: toate array-urile de intrare trebuie să aibă același număr de dimensiuni</span>
+<span># np.vstack([arr_3d, row_1d])</span>
+
+<span># Soluție: Promovează row_1d de la (4,) la (1, 1, 4) folosind np.newaxis</span>
+row_3d = row_1d[np.newaxis, np.newaxis, :]
+fixed = np.vstack([arr_3d, row_3d])
+print(fixed.shape) <span>==&gt; (3, 1, 4)</span>
+</code></pre>
+
+    <dl>
+      <dt>Număr nepotrivit de coloane sau rânduri</dt>
+      <dd>Când două array-uri au același număr de dimensiuni (ndim), dar mărimi diferite de-a lungul axis=1 sau axis=2,
+        aliniază mai întâi forma.</dd>
+    </dl>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+a = np.ones((2, 3))   # 2 rânduri, 3 coloane
+b = np.zeros((3, 2))  # 3 rânduri, 2 coloane
+
+<span># Generează ValueError: toate dimensiunile array-urilor de intrare, cu excepția axei de concatenare, trebuie să se potrivească exact</span>
+<span># np.vstack([a, b])</span>
+
+<span># Soluție: Transpune b de la (3, 2) la (2, 3) dacă datele reprezintă coloane</span>
+fixed_transpose = np.vstack([a, b.T])
+print(f"{fixed_transpose, fixed_transpose.shape}")
+
+<span># Soluție: Completează (pad) b cu zerouri pentru a adăuga o a 3-a coloană dacă dimensiunile nu pot fi inversate</span>
+b_padded = np.pad(b, pad_width=((0, 0), (0, 1)), mode='constant')
+fixed_pad = np.vstack([a, b_padded])
+print(f"{fixed_pad, fixed_pad.shape}")
+</code></pre>
+      <div class="output-box">
+        Transpunere corectată (Fixed Transpose):
+        (array([[1., 1., 1.],
+        [1., 1., 1.],
+        [0., 0., 0.],
+        [0., 0., 0.]]), (4, 3))
+
+        Completare corectată (Fixed Pad):
+        (array([[1., 1., 1.],
+        [1., 1., 1.],
+        [0., 0., 0.],
+        [0., 0., 0.],
+        [0., 0., 0.]]), (5, 3))
+      </div>
+    </div>
+
+
+    <p>Pentru array-urile 3D, np.hstack() stivuiește de-a lungul celei de-a doua axe (axis=1), np.dstack() stivuiește
+      de-a lungul celei de-a treia axe (axis=2), iar np.stack() creează o a patra dimensiune complet nouă (implicit
+      axis=0) pentru a grupa array-urile împreună.</p>
+
+    <p>În timp ce np.vstack(), np.hstack() și np.dstack() unesc array-urile 3D de-a lungul axelor existente fără a
+      schimba numărul total de dimensiuni (ndim=3), np.stack() crește rangul rezultatului la un array 4D (ndim=4).</p>
+
+    <dl>
+      <dt>Comparație paralelă pentru array-uri 3D</dt>
+      <dd>Să presupunem că pornești de la două array-uri 3D, a și b, fiecare reprezentând (blocuri, rânduri, coloane) cu
+        forma (2, 3, 4):</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Funcție</th>
+          <th>Axa țintă</th>
+          <th>Forma ieșirii</th>
+          <th>Rangul ieșirii</th>
+          <th>Ce se întâmplă vizual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>np.vstack([a, b]) (menționat anterior)
+          </th>
+          <td>axis=0 (existentă)</td>
+          <td>(4, 3, 4)</td>
+          <td>3D</td>
+          <td>Adaugă mai multe blocuri (loturi) la secvență.</td>
+        </tr>
+        <tr>
+          <th>np.hstack([a, b])
+          </th>
+          <td>axis=1 (existentă)</td>
+          <td>(2, 6, 4)</td>
+          <td>3D</td>
+          <td>Adaugă mai multe rânduri în interiorul fiecărui bloc corespunzător.</td>
+        </tr>
+        <tr>
+          <th>np.dstack([a, b])
+          </th>
+          <td>axis=2 (existentă)</td>
+          <td>(2, 3, 8)</td>
+          <td>3D</td>
+          <td>Adaugă mai multe coloane (adâncime) în interiorul fiecărui rând din fiecare bloc.</td>
+        </tr>
+        <tr>
+          <th>np.stack([a, b], axis=0)
+          </th>
+          <td>axis=0 (nouă)</td>
+          <td>(2, 2, 3, 4)</td>
+          <td>4D</td>
+          <td>Încapsulează ambele array-uri 3D într-o nouă axă exterioară de tip container.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Exemple de cod cu array-uri (2, 3, 4)</strong></p>
+
+    <pre><code>import numpy as np
+
+<span># Două array-uri 3D: 2 blocuri, 3 rânduri, 4 coloane</span>
+a = np.ones((2, 3, 4), dtype=int)
+b = np.zeros((2, 3, 4), dtype=int)
+
+<span># np.hstack() -&gt; unește de-a lungul axis=1 (rânduri în interiorul fiecărui bloc)</span>
+h_res = np.hstack([a, b])
+print("forma hstack:", h_res.shape) <span>==&gt; forma hstack: (2, 6, 4)</span>
+
+<span># np.dstack() -&gt; unește de-a lungul axis=2 (coloane/adâncime în interiorul fiecărui rând)</span>
+d_res = np.dstack([a, b])
+print("forma dstack:", d_res.shape) <span>==&gt; forma dstack: (2, 3, 8)</span>
+
+<span># np.stack() -&gt; creează o axă NOUĂ (implicit axis=0 -&gt; array 4D)</span>
+s_res = np.stack([a, b])
+print("forma stack (axis=0):", s_res.shape) <span>==&gt; forma stack (axis=0): (2, 2, 3, 4)</span>
+
+<span># Poți plasa noua axă și la final (axis=-1)</span>
+s_last = np.stack([a, b], axis=-1)
+print("forma stack (axis=-1):", s_last.shape) <span>==&gt; forma stack (axis=-1): (2, 3, 4, 2)</span>
+</code></pre>
+
+    <dl>
+      <dt>Reguli esențiale și alegerea funcției potrivite</dt>
+      <dd>Folosește np.hstack() sau np.dstack() pentru a extinde o dimensiune existentă: Doar axa pe care se face unirea
+        (axis=1 pentru hstack, axis=2 pentru dstack) poate diferi ca lungime între a și b. Toate celelalte axe trebuie
+        să se potrivească exact.</dd>
+      <dd>Folosește np.stack() pentru a grupa array-uri 3D identice într-un lot (batch) 4D: Fiecare dimensiune a lui a
+        și b trebuie să se potrivească complet — de exemplu, combinarea a două imagini RGB 3D de formă (1080, 1920, 3)
+        într-un lot video 4D de formă (2, 1080, 1920, 3).</dd>
+      <dd>Evită np.dstack() pe array-uri 1D sau 2D dacă nu intenționezi acest lucru: Spre deosebire de np.hstack() și
+        np.vstack(), np.dstack() promovează automat intrările 1D și 2D la 3D înainte de a le concatena de-a lungul
+        axis=2, ceea ce poate modifica în mod neașteptat dimensiunile array-ului tău.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+
+    <h2 id="AS">Divizarea array-urilor</h2>
+
+
+    <p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.02-the-basics-of-numpy-arrays.html#Splitting-of-arrays" target="_blank" rel="noopener">Divizarea (Splitting)</a> primește un array și fie un număr întreg (numărul de
+      bucăți egale), fie o listă de indici de separare. Funcțiile returnează o listă Python de vizualizări (views) ale
+      array-ului (modificarea unei bucăți divizate modifică array-ul original).</p>
+
+    <dl id="ASA">
+      <dt>np.split() vs. np.array_split()</dt>
+      <dd><a href="https://numpy.org/doc/stable/reference/generated/numpy.split.html" target="_blank"
+          rel="noopener">np.split()</a> impune ca lungimea axei să se împartă exact la numărul de secțiuni; în caz
+        contrar, generează o eroare ValueError.</dd>
+      <dd>Sintaxă: numpy.split(ary, indices_or_sections, axis=0)</dd>
+      <dd><a href="https://numpy.org/doc/stable/reference/generated/numpy.array_split.html" target="_blank"
+          rel="noopener">np.array_split()</a> permite divizări inegale fără a genera o eroare (distribuind elementele
+        suplimentare către primele bucăți).</dd>
+      <dd>Sintaxă: numpy.array_split(ary, indices_or_sections, axis=0)</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+arr = np.arange(10)
+print(f"{arr, type(arr)}")  <span>==&gt; (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), &lt;class 'numpy.ndarray'&gt;)</span>
+
+<span># Divizare la poziții specifice de index: [:3], [3:7], [7:]</span>
+part1, part2, part3 = np.split(arr, [3, 7])
+print(part1, part2, part3) <span>==&gt; [0 1 2] [3 4 5 6] [7 8 9]</span>
+
+<span># Divizare inegală în 3 bucăți (np.split(arr, 3) ar eșua)</span>
+chunks = np.array_split(arr, 3)
+print(chunks)  <span>==&gt; [array([0, 1, 2, 3]), array([4, 5, 6]), array([7, 8, 9])]</span>
+</code></pre>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <p id="ASB"><code>np.vsplit(arr, N)</code>, <code>np.hsplit(arr, N)</code>
+      și <code>np.dsplit(arr, N)</code> &mdash; Scurtături pentru divizarea pe axe</p>
+
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Funcție</th>
+          <th>Comportament</th>
+          <th>Echivalent cu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>np.vsplit(arr, N)</th>
+          <td>Divizare pe verticală (pe rânduri)</td>
+          <td>np.split(arr, N, axis=0)</td>
+        </tr>
+        <tr>
+          <th>np.hsplit(arr, N)</th>
+          <td>Divizare pe orizontală (pe coloane)</td>
+          <td>np.split(arr, N, axis=1)</td>
+        </tr>
+        <tr>
+          <th>np.dsplit(arr, N)</th>
+          <td>Divizare în adâncime (array-uri 3D)</td>
+          <td>np.split(arr, N, axis=2)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+arr = np.arange(16).reshape(4, 4)
+print(type(arr), arr.shape)
+
+
+<span># Două array-uri (2, 4)</span>
+top, bottom = np.vsplit(arr, 2)
+print(f"Sus (Top):\n{top}\nJos (Bottom):\n{bottom}")
+
+
+<span># Două array-uri (4, 2)</span>
+left, right = np.hsplit(arr, 2)
+print(f"Stânga (Left):\n{left}\nDreapta (Right):\n{right}")
+
+
+<span># Array 3D: formă (2, 2, 4) -&gt; divizat de-a lungul axis=2 în două array-uri (2, 2, 2)</span>
+arr_3d = np.arange(16).reshape(2, 2, 4)
+
+front, back = np.dsplit(arr_3d, 2)
+print(f"Forma față (Front shape): {front.shape}\n{front}")
+print(f"Forma spate (Back shape): {back.shape}\n{back}")
+</code></pre>
+
+      <div class="output-box">
+        &lt;class 'numpy.ndarray'&gt; (4, 4)
+        Sus (Top):
+        [[0 1 2 3]
+        [4 5 6 7]]
+        Jos (Bottom):
+        [[ 8 9 10 11]
+        [12 13 14 15]]
+        Stânga (Left):
+        [[ 0 1]
+        [ 4 5]
+        [ 8 9]
+        [12 13]]
+        Dreapta (Right):
+        [[ 2 3]
+        [ 6 7]
+        [10 11]
+        [14 15]]
+        Forma față (Front shape): (2, 2, 2)
+        [[[ 0 1]
+        [ 4 5]]
+
+        [[ 8 9]
+        [12 13]]]
+        Forma spate (Back shape): (2, 2, 2)
+        [[[ 2 3]
+        [ 6 7]]
+
+        [[10 11]
+        [14 15]]]
+      </div>
+    </div>
+
+
+    <dl>
+      <dt>Rezumat rapid al capcanelor frecvente</dt>
+      <dd>Copii în memorie vs. vizualizări (views): Concatenarea (concatenate, stack, vstack, hstack) alocă întotdeauna
+        o copie nouă a array-ului, în timp ce divizarea (split, hsplit, vsplit) returnează vizualizări (views) ale
+        array-ului original.</dd>
+      <dd>Argument de tip tuplu: Transmite întotdeauna array-urile de concatenat ca o singură secvență
+        (np.concatenate((a, b))), nu ca argumente poziționale separate (np.concatenate(a, b) va eșua deoarece al doilea
+        argument este axis).</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+
+
+
+
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-reshaping-ro.html" target="_blank" rel="noopener">Înapoi</a></div>
+      <div class="go-to"><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></div>
+      <div class="go-to"><a href="rng.spawn(n)-ro.html" target="_blank" rel="noopener">Înainte</a></div>
+    </div>
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+
+
+</body>
+
+</html>

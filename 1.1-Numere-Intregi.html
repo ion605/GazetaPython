@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="CSS/main-style.css">
+  <link rel="stylesheet" href="CSS/styles.css">
 
   <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 1.1 Numere-Intregi</title>
@@ -32,7 +32,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaN.svg" alt="N" class="logo">
-          <h1>1.0 Tipuri numerice - Numeric Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
+          <h1>1.0 Tipuri numerice - Numeric Types</h1> <button id="theme-toggle" type="button">Alb</button>
         </div>
       </div>
 
@@ -96,7 +96,7 @@ y = -50
 z = 0
 print(type(x)) <span>==> &lt;class 'int'&gt;</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="IL">Numere întregi literale - Integer literals</h2>
 
@@ -198,7 +198,7 @@ print(număr_întreg_negativ)
           the legacy octal literal format from Python 2. For instance, 010 is an invalid literal in Python 3, but 0o10
           is a valid octal literal.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="IM">Metodele numerelor întregi - Integer methods</h2>
@@ -295,7 +295,7 @@ print(valoare_întreagă) <span>==> 258</span>
 date_octeți = număr.to_bytes(2, byteorder='big')
 print(date_octeți) <span>==> b'\x01\x02'</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="AM">Verificare dacă un număr este întreg - Checking if a number is an integer</h2>
@@ -368,7 +368,7 @@ print(f"Numărul {număr2} este întreg: ", este_valoare_întreagă(număr2))   
 print(f"Numărul {număr3} este întreg: ", este_valoare_întreagă(număr3))   <span>==> Fals</span>
 print(f'Numărul "{număr4}" este întreg:' , este_valoare_întreagă(număr4)) <span>==> Fals</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="FI">Funcția int() încorporată - The Built-in int() Function</h2>
@@ -483,7 +483,7 @@ print(f'Numărul "{număr4}" este întreg:' , este_valoare_întreagă(număr4)) 
         </dl>
 
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="FT">Conversia numerelor cu virgulă în numere întregi - Converting floats to integers</h2>
 
@@ -558,7 +558,7 @@ print(math.ceil(5.1))    <span>==> 6</span>
 print(math.ceil(-5.9))   <span>==> -5</span>
 </code></pre>
 
-      <p class="smooth go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="SI">Conversia șirurilor numerice în numere întregi - Converting numeric strings to integers</h2>
@@ -622,7 +622,7 @@ except Exception as e:
             your program can handle unforeseen issues.</dd>
         </dl>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="CD">Convertirea unui șir de caractere cu zecimale - Convert a string with a decimal</h2>
@@ -653,7 +653,7 @@ try:
 except ValueError:
     print(f"Eroare: '{șir_număr}' nu este un număr valid și nu poate fi convertit.")
 </code></pre>
-      <p class="smooth go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="CN">Conversia numerelor din alte baze - Converting numbers from other bases</h2>
@@ -693,7 +693,7 @@ print(int("A", 16)) <span>==> 10</span>
 <span># De asemenea, puteți utiliza prefixe standard precum '0x' sau '0b'</span>
 print(int("0xa", 16)) <span>==> 10</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="CB">Conversia valorilor booleene în numere întregi - Converting booleans to integers</h2>
@@ -725,15 +725,14 @@ print(int(False)) <span>==> 0</span>
       <div class="footer footer-link">
         <footer>
           &copy; <span id="current-year"></span> Gazeta Python.
-          <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
-          </address>
+<address>www.gazetapython.com</address>
         </footer>
       </div>
     </div>
   </div>
-  <p class="go-to"><a href="#sus">Sus-Top</a></p>
+  <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
-  <script src="JS/treileaGreeting.js"></script>
+  
   <script src="JS/script.js"></script>
 </body>
 

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="ro">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="CSS/main-style.css">
+  <link rel="stylesheet" href="CSS/styles.css">
   <link rel="icon" href="images/rectangleGPD.svg" type="image/svg+xml">
   <title>Gazeta Python Donare-Donation</title>
-
   <style>
     body {
       background-color: var(--bg-color);
@@ -52,31 +50,57 @@
       border-radius: 4px;
       box-shadow: 0 4px 6px rgba(44, 182, 125, 0.2);
     }
+
+    /* Keep the Ko-fi button inside the green box instead of bottom-left */
+    #kofi-box-target {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+    }
+
+    #kofi-box-target .floatingchat-container-wrap,
+    #kofi-box-target .floatingchat-container-wrap-mobi {
+      position: relative !important;
+      bottom: auto !important;
+      left: auto !important;
+      right: auto !important;
+      height: 55px !important;
+      width: 170px !important;
+      opacity: 1 !important;
+    }
+
+    #kofi-box-target .floatingchat-container,
+    #kofi-box-target .floatingchat-container-mobi {
+      height: 55px !important;
+      width: 200px !important;
+      opacity: 1 !important;
+    }
   </style>
 </head>
-
 <body class="dark-mode">
 
-<button id="theme-toggle" type="button">Light Mode</button>
-
+  <button id="theme-toggle" type="button">Light Mode</button>
 
   <!-- Donation Section -->
   <section class="category">
     <h1>🎁 Sprijină tinerii programatori - Support Young Coders</h1>
 
-    <p>Fiecare contribuție este direcționată direct către oferirea de resurse de învățare, instrumente și sprijin
-      financiar pentru tinerii care doresc să studieze tehnologia, dar nu dispun de mijloacele financiare necesare.
-      Ajută-ne să demonstrăm că educația schimbă vieți!</p>
-    <p>Every contribution goes directly toward providing learning resources, tools, and financial support for young
-      people who want to study technology but lack the financial means. Help us prove that education changes lives!</p>
+    <p>Fiecare contribuție este direcționată direct către oferirea de resurse de învățare, instrumente și sprijin financiar pentru tinerii care doresc să studieze tehnologia, dar nu dispun de mijloacele financiare necesare. Ajută-ne să demonstrăm că educația schimbă vieți!</p>
 
-    <!-- Instruction Banner -->
-    <p id="donation">Click Support me:<br>Fă o donație securizată<br>Make a Secure Donation</p>
+    <p>Every contribution goes directly toward providing learning resources, tools, and financial support for young people who want to study technology but lack the financial means. Help us prove that education changes lives!</p>
+
+    <!-- Green Box with Ko-fi Widget Inside -->
+    <div id="donation">
+      <div id="kofi-box-target"></div>
+      Fă o donație securizată<br>
+      Make a Secure Donation
+    </div>
   </section>
 
   <!-- Dark Mode Toggle Script -->
   <script>
     const themeToggle = document.getElementById('theme-toggle');
+
     if (localStorage.getItem('darkMode') === 'enabled') {
       document.body.classList.add('dark-mode');
       themeToggle.textContent = 'Light Mode';
@@ -90,16 +114,13 @@
     });
   </script>
 
-  <!-- Official Ko-fi Floating Overlay Widget -->
+  <!-- Official Ko-fi Overlay Widget Mounted Inside #kofi-box-target -->
   <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
   <script>
     kofiWidgetOverlay.draw('ion78cuta', {
       'type': 'floating-chat',
       'floating-chat.donateButton.text': 'Support me',
-      'floating-chat.donateButton.background-color': '#5cb85c',
+      'floating-chat.donateButton.background-color': '#FFD700',
       'floating-chat.donateButton.text-color': '#fff'
-    });
+    }, 'kofi-box-target');
   </script>
-</body>
-
-</html>

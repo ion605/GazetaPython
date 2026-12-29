@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Atribute - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy">
+          </li>
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Alb</button></li>
+          <li><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></li>
+          <li><a href="index.html" target="_blank" rel="noopener">Cuprins General</a></li>
+          <li><a href="donare.html" target="_blank" rel="noopener">Susține</a></li>
+          <li><a href="numpy-attributes-en.html" target="_blank" rel="noopener"
+              title="Switch to English">EN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+
+  <div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+
+    <ul>
+      <li>În acest capitol vei studia:</li>
+      <li><a href="#IA">Inspectarea atributelor array-ului</a>
+        <ul>
+          <li><a href="#SH">ndarray.shape</a></li>
+          <li><a href="#ND">ndarray.ndim și ndarray.size</a></li>
+          <li><a href="#DT">ndarray.dtype</a></li>
+          <li><a href="#TS">ndarray.itemsize și ndarray.nbytes</a></li>
+          <li><a href="#TR">ndarray.T și ndarray.strides</a></li>
+          <li><a href="#FS">ndarray.flags și ndarray.flat</a></li>
+          <li><a href="#RI">ndarray.real și ndarray.imag</a></li>
+          <li><a href="#DA">ndarray.data</a></li>
+          <li><a href="#BA">ndarray.base</a></li>
+        </ul>
+      </li>
+      <li><a href="#CDT">Tipuri de date NumPy uzuale (dtype)</a></li>
+      <li><a href="#SCD">Setarea și conversia tipurilor de date (.astype())</a></li>
+    </ul>
+  </div>
+
+  <main class="chapter-container">
+    <h1>2. Atributele Array-urilor NumPy</h1>
+
+    <ul class="menu">
+      <li><a
+          href="https://jakevdp.github.io/PythonDataScienceHandbook/02.02-the-basics-of-numpy-arrays.html#NumPy-Array-Attributes"
+          target="_blank">Atribute de array</a></li>
+    </ul>
+
+    <p>Fiecare array NumPy (<code>ndarray</code>) este omogen — ceea ce înseamnă că toate elementele din interiorul
+      array-ului au exact același
+      tip de date cu dimensiune fixă (<code>dtype</code>). Cunoașterea modului în care poți inspecta forma, dimensiunile
+      și dimensiunea în bytes a unui array te ajută să scrii cod rapid și eficient din punct de vedere al memoriei.</p>
+
+    <p>Atributele de bază ale array-ului</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 5, 6]]) <span># dtype implicit</span>
+print("Dimensiuni (ndim):", arr.ndim) <span>==&gt; Dimensiuni (ndim): 2</span>
+print("Formă (shape):", arr.shape)    <span>==&gt; Formă (shape): (2, 3)</span> 
+print("Număr total de elemente (size):", arr.size) <span>==&gt; Număr total de elemente (size): 6</span>
+print("Tip de date (dtype):", arr.dtype)           <span>==&gt; Tip de date (dtype): int64</span>
+print("Bytes per element (itemsize):", arr.itemsize) <span>==&gt; Bytes per element (itemsize): 8</span>
+print("Memorie consumată în bytes (nbytes):", arr.nbytes) <span>==&gt; Memorie consumată în bytes (nbytes): 48</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int32)
+print("Dimensiuni (ndim):", arr.ndim) <span>==&gt; Dimensiuni (ndim): 2</span>
+print("Formă (shape):", arr.shape)    <span>==&gt; Formă (shape): (2, 3)</span> 
+print("Număr total de elemente (size):", arr.size) <span>==&gt; Număr total de elemente (size): 6</span>
+print("Tip de date (dtype):", arr.dtype)           <span>==&gt; Tip de date (dtype): int32</span>
+print("Bytes per element (itemsize):", arr.itemsize) <span>==&gt; Bytes per element (itemsize): 4</span>
+print("Memorie consumată în bytes (nbytes):", arr.nbytes) <span>==&gt; Memorie consumată în bytes (nbytes): 24</span>
+</code></pre>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <h2 id="IA">Inspectarea atributelor array-ului</h2>
+    <p>După ce un array este creat, îi poți verifica structura folosind atributele încorporate (fără paranteze):</p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Atribut</th>
+          <th>Semnificație</th>
+          <th>Rezultat exemplu (<code>2×3 int64</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>arr.shape</code></td>
+          <td>Tuplu care arată dimensiunea de-a lungul fiecărei axe (rânduri, coloane)</td>
+          <td><code>(2, 3)</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.ndim</code></td>
+          <td>Numărul de dimensiuni (axe)</td>
+          <td><code>2</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.size</code></td>
+          <td>Numărul total de elemente din array</td>
+          <td><code>6</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.dtype</code></td>
+          <td>Tipul de date al elementelor stocate</td>
+          <td><code>int64</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.itemsize</code></td>
+          <td>Dimensiunea în memorie (în bytes) a unui singur element</td>
+          <td><code>8</code> (bytes)</td>
+        </tr>
+        <tr>
+          <td><code>arr.nbytes</code></td>
+          <td>Numărul total de bytes consumați de array (<code>size × itemsize</code>)</td>
+          <td><code>48</code> (bytes)</td>
+        </tr>
+        <tr>
+          <td><code>arr.T</code></td>
+          <td>Vizualizare transpusă cu axele inversate</td>
+          <td>Vizualizare <code>(3, 2)</code> (<code>[[1, 4], [2, 5], [3, 6]]</code>)</td>
+        </tr>
+        <tr>
+          <td><code>arr.strides</code></td>
+          <td>Pasul în bytes necesar pentru a trece la următorul element pe fiecare axă</td>
+          <td><code>(24, 8)</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.flags</code></td>
+          <td>Indicatori (flag-uri) privind organizarea memoriei și permisiunile</td>
+          <td><code>C_CONTIGUOUS, OWNDATA, WRITEABLE</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.flat</code></td>
+          <td>Iterator 1D în ordine C peste toate elementele array-ului</td>
+          <td><code>&lt;numpy.flatiter object&gt;</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.real</code> / <code>arr.imag</code></td>
+          <td>Partea reală și partea imaginară a fiecărui element</td>
+          <td><code>[[1, 2, 3], [4, 5, 6]]</code> / zerouri</td>
+        </tr>
+        <tr>
+          <td><code>arr.data</code></td>
+          <td>Buffer Python <code>memoryview</code> către datele subiacente</td>
+          <td><code>&lt;memory at 0x...&gt;</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.base</code></td>
+          <td>Obiectul părinte dacă array-ul este o vizualizare, sau <code>None</code> dacă își deține propria memorie
+          </td>
+          <td><code>None</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <p id="SH"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.shape.html"
+        target="_blank">ndarray.shape</a>.</p>
+
+    <p>În NumPy, ndarray.shape este un atribut de citire și scriere care returnează un tuplu de numere întregi
+      reprezentând dimensiunea unui array de-a lungul fiecărei axe. Deoarece este un atribut și nu o metodă, îl accesezi
+      fără paranteze (arr.shape, nu arr.shape()).</p>
+
+    <dl>
+      <dt>Citirea formei array-ului pe dimensiuni</dt>
+      <dd>Lungimea tuplului returnat îți arată numărul de dimensiuni (ndarray.ndim), în timp ce fiecare număr întreg din
+        interior
+        arată câte elemente există de-a lungul acelei axe:</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Tip array</th>
+          <th>Cod exemplu</th>
+          <th>Rezultat .shape</th>
+          <th>Semnificație</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0D (Scalar)</td>
+          <td>np.array(42)</td>
+          <td>()</td>
+          <td>Tuplu gol; zero axe</td>
+        </tr>
+        <tr>
+          <td>1D (Vector)</td>
+          <td>np.array([10, 20, 30, 40])</td>
+          <td>(4,)</td>
+          <td>1 axă cu 4 elemente (virgula finală marchează un tuplu cu 1 element)</td>
+        </tr>
+        <tr>
+          <td>2D (Matrice)</td>
+          <td>np.zeros((2, 3))</td>
+          <td>(2, 3)</td>
+          <td>2 rânduri, 3 coloane</td>
+        </tr>
+        <tr>
+          <td>3D (Tensor)</td>
+          <td>np.zeros((2, 3, 4))</td>
+          <td>(2, 3, 4)</td>
+          <td>2 blocuri, fiecare cu 3 rânduri și 4 coloane</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+<span># Array 1D</span>
+arr_1d = np.array([1, 2, 3, 4])
+print(arr_1d.shape)  <span>==&gt; (4,)</span> 
+
+<span># Array 2D</span>
+arr_2d = np.array([[1, 2, 3], [4, 5, 6]])
+print(arr_2d.shape)  <span>==&gt; (2, 3)</span>
+
+<span># Accesarea dimensiunilor individuale prin indexarea tuplului</span>
+rows, cols = arr_2d.shape
+print(f"Rânduri: {rows}, Coloane: {cols}")
+<span>==&gt; Rânduri: 2, Coloane: 3</span>
+</code></pre>
+
+    <p>Poți inspecta dimensiunile individuale prin indexarea tuplului, le poți despacheta în variabile sau poți atribui
+      un nou tuplu pentru a redimensiona un array pe loc — atât timp cât numărul total de elemente rămâne identic:</p>
+
+    <pre><code>import numpy as np
+
+<span># Inspectarea și despachetarea unui array 2D</span>
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+print("Formă:", matrix.shape) <span>==&gt; Formă: (2, 3)</span>
+
+rows, cols = matrix.shape   <span># Despachetarea dimensiunilor</span>
+print(f"Rânduri: {rows}, Coloane: {cols}") <span>==&gt; Rânduri: 2, Coloane: 3</span>
+
+<span># Redimensionare pe loc prin atribuirea către .shape</span>
+matrix.shape = (3, 2)  <span># Schimbă organizarea fără a copia datele</span>
+print("Formă nouă:", matrix.shape) <span>==&gt; Formă nouă: (3, 2)</span>
+
+<span># Folosirea lui -1 pentru a deduce automat o dimensiune</span>
+matrix.shape = (-1, 1)  <span># NumPy calculează 6 rânduri</span>
+print("Vector coloană:", matrix.shape)  <span>==&gt; Vector coloană: (6, 1)</span>
+</code></pre>
+
+    <dl>
+      <dt>Aspecte importante de reținut</dt>
+      <dd>Fără paranteze. Apelarea arr.shape() generează o eroare TypeError: 'tuple' object is not callable.</dd>
+      <dd>Dimensiunea totală trebuie să coincidă. Atribuirea unei forme cu un număr total diferit de elemente (de
+        exemplu, schimbarea unui array (2, 3)
+        în (3, 3)) generează o eroare ValueError.</dd>
+      <dd>Array-uri necontigue. Atribuirea directă către .shape modifică array-ul pe loc și eșuează cu
+        AttributeError pe felii necontigue (cum ar fi arr[::2]). În aceste cazuri, folosește metoda .reshape(),
+        așa cum este detaliat în documentația oficială NumPy ndarray.shape.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <p id="ND"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.ndim.html"
+        target="_blank">ndarray.ndim</a> și <a
+        href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.size.html" target="_blank">ndarray.size</a>
+    </p>
+
+    <p>ndarray.ndim și ndarray.size sunt două atribute întregi doar-citire care măsoară rangul unui array (numărul de
+      axe) și numărul total de elemente. La fel ca .shape, ambele sunt accesate fără paranteze.</p>
+
+    <dl>
+      <dt>Compararea .ndim și .size</dt>
+      <dd>Aceste două atribute sunt direct legate de .shape: .ndim este egal cu len(arr.shape), iar .size este egal cu
+        produsul
+        tuturor numerelor întregi din arr.shape.</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Atribut</th>
+          <th>Tip returnat</th>
+          <th>Ce măsoară</th>
+          <th>Relația cu .shape</th>
+          <th>Doar-citire?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ndarray.ndim</td>
+          <td>int</td>
+          <td>Numărul de dimensiuni (axe)</td>
+          <td>len(arr.shape)</td>
+          <td>Da</td>
+        </tr>
+        <tr>
+          <td>ndarray.size</td>
+          <td>int</td>
+          <td>Numărul total de elemente</td>
+          <td>Produsul tuturor valorilor din .shape (1 dacă tuplul este gol ())</td>
+          <td>Da</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Pe diferite dimensiuni</p>
+
+    <p>Iată cum se comportă .ndim și .size de la un scalar 0D până la un array 3D, inclusiv pentru array-uri goale:</p>
+
+    <p><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.ndim.html"
+        target="_blank">ndarray.ndim</a>. Returnează un număr întreg care reprezintă numărul de dimensiuni (axe) ale
+      array-ului.</p>
+
+    <pre><code>import numpy as np
+
+<span># Scalar 0D</span>
+scalar = np.array(42)
+print("0D -> ndim:", scalar.ndim, "| size:", scalar.size)
+<span>==&gt; 0D -> ndim: 0 | size: 1</span>
+
+<span># Vector 1D</span>
+vector = np.array([10, 20, 30, 40])
+print("1D -> ndim:", vector.ndim, "| size:", vector.size)
+<span>==&gt; 1D -> ndim: 1 | size: 4</span>
+
+<span># Matrice 2D</span>
+matrix = np.zeros((2, 3))
+print("2D -> ndim:", matrix.ndim, "| size:", matrix.size)
+<span>==&gt; 2D -> ndim: 2 | size: 6</span>
+
+<span># Tensor 3D</span>
+tensor = np.ones((2, 3, 4))
+print("3D -> ndim:", tensor.ndim, "| size:", tensor.size)
+<span>==&gt; 3D -> ndim: 3 | size: 24</span>
+
+<span># Array gol (are dimensiuni, zero elemente)</span>
+empty_2d = np.empty((0, 5))
+print("2D gol -> ndim:", empty_2d.ndim, "| size:", empty_2d.size)
+<span>==&gt; 2D gol -> ndim: 2 | size: 0</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># Array 0D (scalar)</span>
+scalar = np.array(42)
+print(scalar.ndim) <span>==&gt; 0</span>
+
+<span># Array 1D (vector)</span>
+vector = np.array([1, 2, 3])
+print(vector.ndim) <span>==&gt; 1</span>
+
+<span># Array 2D</span>
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+print(matrix.ndim) <span>==&gt; 2</span>
+
+<span># Array 3D (tensor)</span>
+tensor = np.zeros((2, 3, 4))
+print(tensor.ndim) <span>==&gt; 3</span>
+</code></pre>
+
+
+    <p><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.size.html"
+        target="_blank">ndarray.size</a> Returnează numărul total de elemente din array, care este egal cu produsul
+      elementelor din shape (np.prod(arr.shape)).</p>
+
+    <pre><code>import numpy as np
+
+<span># Scalar 0D</span>
+scalar = np.array(42)
+print("0D -> size:", scalar.size, "| ndim:", scalar.ndim)
+<span>==&gt; 0D -> size: 1 | ndim: 0</span>
+
+<span># Vector 1D</span>
+vector = np.array([10, 20, 30, 40])
+print("1D -> size:", vector.size, "| ndim:", vector.ndim )
+<span>==&gt; 1D -> size: 4 | ndim: 1</span>
+
+<span># Matrice 2D</span>
+matrix = np.zeros((2, 3))
+print("2D -> size:", matrix.size, " |ndim:", matrix.ndim)
+<span>==&gt; 2D -> size: 6  |ndim: 2</span>
+
+<span># Tensor 3D</span>
+tensor = np.ones((2, 3, 4))
+print("3D -> size:", tensor.size, "| ndim:", tensor.ndim)
+<span>==&gt; 3D -> size: 24 | ndim: 3</span>
+
+<span># Array gol (are dimensiuni, zero elemente)</span>
+empty_2d = np.empty((0, 5))
+print("2D gol -> size:", empty_2d.size, "| ndim:",  empty_2d.ndim)
+<span>==&gt; 2D gol -> size: 0 | ndim: 2</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># size este un atribut, nu o metodă; accesează-l fără paranteze</span>
+<span># Array 1D</span>
+arr_1d = np.array([10, 20, 30, 40])
+print(arr_1d.size) <span>==&gt; 4</span>
+
+<span># Array 2D (2 rânduri x 3 coloane)</span>
+arr_2d = np.array([[1, 2, 3], [4, 5, 6]])
+print(arr_2d.size)  <span>==&gt; 6</span>
+
+<span># Array 3D (2 blocuri x 3 rânduri x 4 coloane)</span>
+arr_3d = np.zeros((2, 3, 4))
+print(arr_3d.size)  <span>==&gt; 24</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+
+<span># Numărarea de-a lungul unei axe specifice</span>
+print(f"Total elemente: {np.size(arr)}")            <span>==&gt; Total elemente: 6</span>  
+print(f"Număr de rânduri: {np.size(arr, axis=0)}")    <span>==&gt; Număr de rânduri: 2</span>  
+print(f"Număr de coloane: {np.size(arr, axis=1)}") <span>==&gt; Număr de coloane: 3</span> 
+</code></pre>
+
+    <dl>
+      <dt>Aspecte importante de reținut</dt>
+      <dd>Ambele sunt strict doar-citire. Spre deosebire de .shape, încercarea de a atribui arr.ndim = 3 sau arr.size =
+        10 generează o
+        eroare AttributeError.</dd>
+      <dd>Scalarii 0D au un .size egal cu 1. Chiar dacă un scalar are 0 dimensiuni (ndim == 0), acesta conține totuși o
+        valoare, deci
+        scalar.size returnează 1.</dd>
+      <dd>Funcția Python len() vs. .size. Apelarea funcției încorporate len(arr) returnează doar dimensiunea primei axe
+        (arr.shape[0]) și generează o eroare <code>TypeError</code> pe scalari 0D. Folosește întotdeauna
+        <code>arr.size</code> atunci când ai nevoie de numărul total de elemente.
+      </dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <p id="DT"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.dtype.html"
+        target="_blank">ndarray.dtype</a> Returnează un obiect de tip de date care descrie tipul uniform al elementelor
+      stocate în array, cum ar fi int64 sau float32.</p>
+
+    <p>În NumPy, ndarray.dtype este un atribut care returnează un obiect numpy.dtype ce descrie tipul exact de date și
+      dimensiunea în bytes a fiecărui element stocat în array. Spre deosebire de listele standard din Python, care pot
+      amesteca numere întregi, șiruri de caractere și numere zecimale, un array NumPy este omogen — fiecare element are
+      exact același dtype, permițând NumPy să stocheze datele în blocuri contigue de memorie pentru calcule rapide.</p>
+
+
+    <p>Setarea arr.dtype este descurajată și ar putea fi eliminată în viitor. Setarea va înlocui tipul dtype fără a
+      modifica memoria (vezi și ndarray.view și ndarray.astype).</p>
+
+    <dl>
+      <dt>Tipuri de date NumPy uzuale</dt>
+      <dd>Poți inspecta direct .dtype sau îl poți specifica la crearea array-ului folosind fie obiecte de tip NumPy
+        (precum
+        np.float32), fie aliasuri tip șir de caractere (precum 'f4'):</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Categorie</th>
+          <th>dtype NumPy</th>
+          <th>Alias șir</th>
+          <th>Bytes per element</th>
+          <th>Descriere și interval</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Întreg</th>
+          <td>np.int32</td>
+          <td>'i4'</td>
+          <td>4 bytes</td>
+          <td>Întreg cu semn pe 32 de biți (-2³¹ până la 2³¹-1)</td>
+        </tr>
+        <tr>
+          <th>Întreg
+          </th>
+          <td>np.int64</td>
+          <td>'i8'</td>
+          <td>8 bytes</td>
+          <td>Întreg cu semn pe 64 de biți (valoare implicită pe sisteme pe 64 de biți)</td>
+        </tr>
+        <tr>
+          <th>Întreg fără semn
+          </th>
+          <td>np.uint8</td>
+          <td>'u1'</td>
+          <td>1 byte</td>
+          <td>Întreg fără semn pe 8 biți (0 până la 255; standard pentru imagini)</td>
+        </tr>
+        <tr>
+          <th>Virgulă mobilă
+          </th>
+          <td>np.float32</td>
+          <td>'f4'</td>
+          <td>4 bytes</td>
+          <td>Număr în virgulă mobilă cu precizie simplă</td>
+        </tr>
+        <tr>
+          <th>Virgulă mobilă
+          </th>
+          <td>np.float64</td>
+          <td>'f8'</td>
+          <td>8 bytes</td>
+          <td>Număr în virgulă mobilă cu precizie dublă (implicit în NumPy pentru numere zecimale)</td>
+        </tr>
+        <tr>
+          <th>Boolean
+          </th>
+          <td>np.bool_</td>
+          <td>'?'</td>
+          <td>1 byte</td>
+          <td>True sau False</td>
+        </tr>
+        <tr>
+          <th>Șir Unicode
+          </th>
+          <td>np.str_</td>
+          <td>'&lt;U...'</td>
+          <td>4 bytes/caracter</td>
+          <td>Text Unicode de lungime fixă (de ex., &lt;U5 reține până la 5 caractere)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Observă cum NumPy promovează automat tipurile mixte la un dtype comun la creare și cum folosești
+      .astype() — în locul atribuirii directe — pentru a converti tipurile în siguranță:</p>
+
+    <pre><code>import numpy as np
+
+<span># Deducerea și promovarea automată a tipului</span>
+ints = np.array([1, 2, 3])
+print("dtype întregi:", ints.dtype)
+<span>==&gt; dtype întregi: int64</span>
+
+mixed = np.array([1, 2.5, 3])      <span># Promovat la float64 pentru a păstra zecimalele</span>
+print("dtype mixt:", mixed.dtype)
+<span>==&gt; dtype mixt: float64</span>
+
+<span># Specificarea explicită a dtype la creare</span>
+pixels = np.array([0, 128, 255], dtype=np.uint8)
+print("dtype pixeli:", pixels.dtype, "| Nume:", pixels.dtype.name)
+<span>==&gt; dtype pixeli: uint8 | Nume: uint8</span>
+
+<span># Conversia sigură a tipurilor cu .astype() (creează o copie)</span>
+floats = np.array([1.7, 2.9, 3.1])
+truncated = floats.astype(np.int32)
+print("Convertit:", truncated, "| dtype:", truncated.dtype)
+<span>==&gt; Convertit: [1 2 3] | dtype: int32</span>
+</code></pre>
+
+    <dl>
+      <dt>Aspecte importante de reținut</dt>
+      <dd>Nu atribui niciodată direct către arr.dtype pentru a converti date. Setarea arr.dtype = np.float32 nu
+        convertește numerele;
+        în schimb, reinterpretează bytes bruți existenți în memorie ca fiind noul tip, producând valori eronate (sau
+        generând
+        o eroare ValueError dacă dimensiunile în bytes nu se aliniază). Folosește întotdeauna arr.astype(new_dtype)
+        pentru a converti datele în siguranță.</dd>
+      <dd>Șirurile de lungime fixă sunt trunchiate silențios. Dacă un array are dtype='&lt;U3' (șiruri Unicode de 3
+        caractere) și
+        atribui 'Python' unui element, NumPy îl trunchiază silențios la 'Pyt'.</dd>
+      <dd>Depășirea intervalului (overflow) la întregii cu lățime fixă. Spre deosebire de obiectele standard int din
+        Python — care pot crește oricât — întregii din NumPy
+        revin la începutul intervalului la depășire (de exemplu, np.array([255], dtype=np.uint8) + 1 devine 0), așa cum
+        este explicat în <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.dtype.html"
+          target="_blank">documentația NumPy privind tipurile
+          de date</a>.</dd>
+    </dl>
+
+<div class="grid-container">
+    <pre><code>import numpy as np
+
+print("int64 (sau int32, în funcție de sistemul de operare)")
+arr = np.array([1, 2, 3])
+print(arr.dtype)
+
+print("Folosirea tipurilor scalare NumPy, a șirurilor sau a codurilor de caractere")
+a_scalar = np.array([1, 2, 3], dtype=np.float32)
+print(a_scalar)
+b_char = np.zeros((2, 2), dtype='uint8')
+print(b_char)
+
+print("Combinarea mai multor nume de câmpuri și tipuri într-un singur dtype")
+dt_combined = np.dtype([("name", 'U10'), ("score", "f4")])
+students = np.array([("Alina", 95.5), ("Costel", 88.0)], dtype=dt_combined)
+print(students)
+</code></pre>
+
+<div class="output-box">
+int64 (sau int32, în funcție de sistemul de operare)
+int64
+
+Folosirea tipurilor scalare NumPy, a șirurilor sau a codurilor de caractere
+[1. 2. 3.]
+[[0 0]
+ [0 0]]
+
+Combinarea mai multor nume de câmpuri și tipuri într-un singur dtype
+[('Alina', 95.5) ('Costel', 88. )]
+</div>
+</div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <p id="TS"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.itemsize.html"
+        target="_blank">ndarray.itemsize</a> și <a
+        href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.nbytes.html"
+        target="_blank">ndarray.nbytes</a>.</p>
+
+    <p>ndarray.itemsize și ndarray.nbytes sunt două atribute întregi doar-citire care raportează dimensiunea în bytes a
+      unui singur element și memoria totală consumată de toate elementele din array. Ambele sunt accesate fără
+      paranteze.</p>
+
+    <dl>
+      <dt>Compararea .itemsize și .nbytes</dt>
+      <dd>Aceste două atribute de memorie se leagă direct de .dtype și .size: .itemsize este egal cu arr.dtype.itemsize,
+        iar
+        .nbytes este întotdeauna egal cu arr.size * arr.itemsize.</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Atribut</th>
+          <th>Tip returnat</th>
+          <th>Ce măsoară</th>
+          <th>Relația cu alte atribute</th>
+          <th>Doar-citire?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>ndarray.itemsize</code></td>
+          <td><code>int</code></td>
+          <td>Dimensiunea în bytes a unui singur element</td>
+          <td>Egal cu <code>arr.dtype.itemsize</code></td>
+          <td>Da</td>
+        </tr>
+        <tr>
+          <td><code>ndarray.nbytes</code></td>
+          <td><code>int</code></td>
+          <td>Totalul de bytes consumați de <strong>toate</strong> elementele</td>
+          <td>Egal cu <code>arr.size * arr.itemsize</code></td>
+          <td>Da</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+<span># Array implicit float pe 64 de biți (8 bytes per element)</span>
+arr_f64 = np.zeros((100, 100), dtype=np.float64)
+print("float64 -> itemsize:", arr_f64.itemsize, "bytes | nbytes:", arr_f64.nbytes, "bytes")
+<span>==&gt; float64 -> itemsize: 8 bytes | nbytes: 80000 bytes</span>
+
+<span># Conversie la float pe 32 de biți (4 bytes per element -> jumătate din memorie)</span>
+arr_f32 = arr_f64.astype(np.float32)
+print("float32 -> itemsize:", arr_f32.itemsize, "bytes | nbytes:", arr_f32.nbytes, "bytes")
+<span>==&gt; float32 -> itemsize: 4 bytes | nbytes: 40000 bytes</span>
+
+<span># Array întreg fără semn pe 8 biți (1 byte per element)</span>
+arr_u8 = np.ones((100, 100), dtype=np.uint8)
+print("uint8   -> itemsize:", arr_u8.itemsize, "bytes | nbytes:", arr_u8.nbytes, "bytes")
+<span>==&gt; uint8   -> itemsize: 1 bytes | nbytes: 10000 bytes</span>
+
+<span># Array de șiruri Unicode de lungime fixă (4 bytes per caracter)</span>
+words = np.array(["cat", "horse"], dtype="&lt;U5")
+print("Unicode -> itemsize:", words.itemsize, "bytes | nbytes:", words.nbytes, "bytes")
+<span>==&gt;  Unicode -> itemsize: 20 bytes | nbytes: 40 bytes</span>
+</code></pre>
+
+
+    <dl>
+      <dt>Aspecte importante de reținut</dt>
+      <dd>.nbytes exclude memoria suplimentară (overhead) a obiectului Python. arr.nbytes numără doar bufferul brut de
+        date care stochează elementele
+        array-ului. Apelarea funcției Python sys.getsizeof(arr) include un mic antet fix (de obicei în jur de 112–128 de
+        bytes) peste arr.nbytes.</dd>
+      <dd>Vizualizările partajează memoria fără a aloca bytes noi pentru .nbytes. Dacă creezi o felie sau o vizualizare
+        (precum view = arr[:50]),
+        view.nbytes raportează amprenta în bytes a elementelor vizibile în acea vizualizare, chiar dacă nu s-a copiat
+        memorie
+        nouă.</dd>
+      <dd>Array-urile dtype=object numără doar dimensiunea pointerilor. Pentru un array de obiecte Python
+        (dtype=object), .itemsize este
+        dimensiunea unui pointer de memorie (8 bytes pe un sistem pe 64 de biți), deci .nbytes nu include memoria
+        obiectelor
+        Python în sine, așa cum este menționat în <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.nbytes.html" target="_blank">documentația
+          NumPy
+          ndarray.nbytes.</a></dd>
+    </dl>
+
+
+    <p><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.itemsize.html"
+        target="_blank">ndarray.itemsize</a>. Returnează dimensiunea în bytes a unui singur element din array, pe baza
+      tipului său dtype.</p>
+
+    <pre><code>import numpy as np
+
+a = np.array([1, 2, 3], dtype=np.int8)
+b = np.array([1.0, 2.0, 3.0], dtype=np.float64)
+c = np.array([1 + 2j, 3 + 4j], dtype=np.complex128)
+
+print(a.itemsize) <span>==&gt; 1</span>
+print(b.itemsize) <span>==&gt; 8</span>
+print(c.itemsize) <span>==&gt; 16</span>
+</code></pre>
+
+    <ul>
+      <li>Depinde de dtype, nu de formă: Modificarea formei sau a dimensiunilor unui array nu schimbă itemsize — doar
+        tipul său de date o face.</li>
+      <li>Coincide cu dtype.itemsize: arr.itemsize este egal cu arr.dtype.itemsize.</li>
+      <li>Totalul bytes-ilor de date: Înmulțește arr.itemsize * arr.size (sau verifică arr.nbytes) pentru a obține
+        dimensiunea totală în bytes a elementelor array-ului.</li>
+    </ul>
+
+    <p><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.nbytes.html"
+        target="_blank">ndarray.nbytes</a>. Returnează numărul total de bytes consumați de <strong>toate</strong>
+      elementele array-ului
+      (size * itemsize).</p>
+
+    <pre><code>import numpy as np
+
+<span># Crearea unui array 2D cu 6 elemente, folosind întregi pe 64 de biți (8 bytes fiecare)</span>
+arr = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int64)
+
+print(f"Total elemente: {arr.size}")                         <span>==&gt; Total elemente: 6</span>
+print(f"Bytes per element: {arr.itemsize}")                 <span>==&gt; Bytes per element: 8</span>
+print(f"{arr.nbytes} (total elemente * bytes per element)") <span>==&gt; 48 (total elemente * bytes per element)</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># Crearea unui array 2D cu 6 elemente, folosind întregi pe 32 de biți (4 bytes fiecare)</span>
+arr = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int32)
+
+print(f"Total elemente: {arr.size}")                         <span>==&gt; Total elemente: 6</span>
+print(f"Bytes per element: {arr.itemsize}")                 <span>==&gt; Bytes per element: 4</span>
+print(f"{arr.nbytes} (total elemente * bytes per element)") <span>==&gt; 24 (total elemente * bytes per element)</span>
+</code></pre>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <p id="TR"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.T.html"
+        target="_blank">ndarray.T</a> și <a
+        href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html"
+        target="_blank">ndarray.strides</a>.</p>
+
+    <p>ndarray.T returnează o vizualizare transpusă a unui array prin inversarea axelor sale, în timp ce
+      ndarray.strides returnează un tuplu de numere întregi care arată câți bytes trebuie să sară NumPy în memorie
+      pentru a trece la următorul element de-a lungul fiecărei axe. Aceste două atribute lucrează împreună: .T
+      realizează o transpunere instantanee, fără copiere (zero-copy), pur și simplu inversând atât .shape, cât și
+      .strides.</p>
+
+    <dl>
+      <dt>Cum se conectează .T și .strides</dt>
+      <dd>Memoria fizică a calculatorului este o singură bandă 1D de bytes. NumPy mapează coordonatele
+        multidimensionale pe acel bloc de memorie 1D folosind .strides:</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Atribut</th>
+          <th>Tip returnat</th>
+          <th>Ce face</th>
+          <th>Copiază datele?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>ndarray.T</th>
+          <td>ndarray (vizualizare)</td>
+          <td>Inversează axele array-ului (identic cu arr.transpose())</td>
+          <td>Nu (returnează o vizualizare)</td>
+        </tr>
+        <tr>
+          <th>ndarray.strides</th>
+          <td>tuple de int</td>
+          <td>Raportează pasul în bytes necesar pentru a avansa cu 1 index pe fiecare axă</td>
+          <td>Metadate doar-citire</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Pentru un array 2D standard în ordine C (row-major) de tip int64 (itemsize = 8 bytes) cu forma (2, 3):</p>
+
+    <ul>
+      <li>Deplasarea de-a lungul unei coloane (axa 1) trece la elementul imediat următor în memorie: 8 bytes.</li>
+      <li>Deplasarea în jos pe un rând (axa 0) sare peste toate cele 3 elemente din rândul curent: 3 * 8 = 24 bytes.
+      </li>
+      <li>Rezultatul .strides: (24, 8). Când accesezi arr.T, NumPy schimbă forma în (3, 2) și inversează pașii în (8,
+        24) fără a muta niciun byte în RAM.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Matrice 2D int64 (fiecare int64 ocupă 8 bytes)</span>
+matrix = np.array([[10, 20, 30],
+                   [40, 50, 60]], dtype=np.int64)
+
+print("Formă inițială:  ", matrix.shape)
+<span>==&gt; Formă inițială:   (2, 3)</span>
+print("Pași inițiali:   ", matrix.strides)
+<span>==&gt; Pași inițiali:    (24, 8)</span>
+
+<span># Transpunere cu .T (vizualizare instantanee fără copiere)</span>
+transposed = matrix.T
+print("Formă transpusă: ", transposed.shape)
+<span>==&gt; Formă transpusă:  (3, 2)</span> 
+print("Pași transpuși:  ", transposed.strides)
+<span>==&gt; Pași transpuși:   (8, 24)</span>
+
+<span># Comportamentul array-ului 1D cu .T</span>
+vec = np.array([1, 2, 3, 4], dtype=np.int32)
+print("Formă 1D:", vec.shape, "| Formă 1D.T:", vec.T.shape)
+<span>==&gt; Formă 1D: (4,) | Formă 1D.T: (4,)</span>
+
+<span># Felierea cu un pas dublează stride-ul fără a copia datele</span>
+stepped = vec[::2]
+print("Pași după feliere:", stepped.strides)
+<span>==&gt; Pași după feliere: (8,)</span>
+</code></pre>
+
+    <dl>
+      <dt>Aspecte importante de reținut</dt>
+      <dd>.T nu are niciun efect asupra array-urilor 1D. Deoarece inversarea unui tuplu de formă cu 1 element (4,)
+        produce tot (4,), vec.T returnează exact același array 1D. Pentru a transforma un vector 1D într-un vector
+        coloană 2D, folosește vec[:,np.newaxis] sau vec.reshape(-1,1).</dd>
+      <dd>.T returnează o vizualizare, nu o copie. Modificarea unui element din matrix.T modifică și matricea originală
+        matrix, deoarece ambele
+        partajează același buffer de date subiacent.</dd>
+      <dd>În 3D sau dimensiuni mai mari, .T inversează toate axele. Pe un array 3D cu forma (2, 3, 4), arr.T produce
+        forma (4, 3, 2) — nu
+        (2, 4, 3). Dacă dorești doar să interschimbi ultimele două axe, folosește arr.swapaxes(-1, -2) sau
+        np.matrix_transpose(arr).</dd>
+      <dd>Evită modificarea directă a .strides. Atribuirea directă către arr.strides este depreciată/nesigură;
+        dacă ai nevoie vreodată de vizualizări cu pași personalizați (cum ar fi ferestrele glisante), folosește
+        funcțiile sigure din <a href="https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.html"
+          target="_blank">numpy.lib.stride_tricks</a> și consultă <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.T.html" target="_blank">documentația
+          oficială NumPy ndarray.T</a> și <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html"
+          target="_blank">documentația NumPy
+          ndarray.strides</a> pentru cazuri speciale.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <p id="FS"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.flags.html"
+        target="_blank">ndarray.flags</a> și <a
+        href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.flat.html" target="_blank">ndarray.flat</a>
+    </p>
+
+    <p>ndarray.flags returnează un obiect care indică modul în care bufferul de date al unui array este organizat și
+      protejat în memorie, în timp ce ndarray.flat returnează un iterator 1D care îți permite să parcurgi sau să
+      indexezi orice array multidimensional ca și cum ar fi aplatizat.</p>
+
+    <dl>
+      <dt>Compararea .flags și .flat</dt>
+      <dd>Ambele atribute îți oferă vizibilitate la nivel scăzut și acces direct la elemente fără a copia datele în
+        memorie:</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Atribut</th>
+          <th>Tip returnat</th>
+          <th>Ce face</th>
+          <th>Modifică array-ul original?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>ndarray.flags</th>
+          <td>numpy.flagsobj</td>
+          <td>Afișează indicatorii de organizare și permisiuni ale memoriei (C_CONTIGUOUS, F_CONTIGUOUS, OWNDATA,
+            WRITEABLE etc.)</td>
+          <td>Poți comuta .writeable (ex. arr.flags.writeable = False)</td>
+        </tr>
+        <tr>
+          <th>ndarray.flat</th>
+          <td>numpy.flatiter</td>
+          <td>Oferă un iterator 1D în ordine C și un indexator plat peste toate elementele, indiferent de .ndim</td>
+          <td>Da, atribuirea prin arr.flat[...] = ... actualizează arr pe loc</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Proprietățile uzuale din .flags explicate.</p>
+
+    <dl>
+      <dt>Când afișezi arr.flags, NumPy listează mai multe stări booleene:</dt>
+      <dd>C_CONTIGUOUS (C): True dacă elementele sunt stocate contiguu în ordine pe rânduri (C / row-major).
+      </dd>
+      <dd>F_CONTIGUOUS (F): True dacă elementele sunt stocate contiguu în ordine pe coloane (Fortran / column-major).
+      </dd>
+      <dd>OWNDATA (O): True dacă array-ul își deține propriul buffer de memorie, sau False dacă este o vizualizare/felie
+        care partajează memoria cu un alt array.</dd>
+      <dd>WRITEABLE (W): True dacă elementele pot fi modificate pe loc. Setarea arr.flags.writeable = False
+        blochează array-ul împotriva modificărilor accidentale.</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+<span># Inspectarea indicatorilor de memorie pe un array original vs. o vizualizare transpusă</span>
+matrix = np.array([[10, 20, 30],
+                   [40, 50, 60]])
+print("Original OWNDATA:", matrix.flags.owndata, "| C_CONTIGUOUS:", matrix.flags.c_contiguous)
+<span>==&gt; Original OWNDATA: True | C_CONTIGUOUS: True</span>
+
+view = matrix.T
+print("View OWNDATA:    ", view.flags.owndata, "| C_CONTIGUOUS:", view.flags.c_contiguous)
+<span>==&gt; View OWNDATA:     False | C_CONTIGUOUS: False</span>
+
+<span># Folosirea .flat pentru a indexa și actualiza un array 2D în ordine 1D C</span>
+print("Elementul la indexul plat 4:", matrix.flat[4])
+<span>==&gt; Elementul la indexul plat 4: 50</span>
+
+matrix.flat[[0, 5]] = [99, 88]
+print("Matrice actualizată:\n", matrix)
+<span>==&gt; 
+Matrice actualizată:
+ [[99 20 30]
+ [40 50 88]]</span>
+
+<span># Transformarea unui array în doar-citire prin .flags</span>
+matrix.flags.writeable = False
+print("Poate fi modificat acum:", matrix.flags.writeable)
+<span>==&gt; Poate fi modificat acum: False</span>
+</code></pre>
+
+    <dl>
+      <dt>Aspecte importante de reținut</dt>
+      <dd>arr.flat vs. arr.flatten() vs. arr.ravel(). arr.flat este un obiect iterator 1D (flatiter), nu un
+        ndarray — apelarea arr.flat.shape generează AttributeError. Folosește arr.ravel() când dorești o
+        vizualizare ndarray 1D, sau
+        arr.flatten() când dorești o copie ndarray 1D.</dd>
+      <dd>.flat iterează întotdeauna în ordine C (pe rânduri). Chiar dacă un array este contiguu Fortran (order='F') sau
+        transpus, arr.flat parcurge elementele în ordinea logică a indecșilor pe rânduri.</dd>
+      <dd>Blocarea unui array de bază nu blochează automat vizualizările existente. Setarea matrix.flags.writeable =
+        False
+        împiedică scrierile prin matrix (generând ValueError: assignment destination is read-only), însă vizualizările
+        create anterior își păstrează propria stare a indicatorilor. Consultă <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.flags.html" target="_blank">documentația
+          oficială NumPy ndarray.flags</a> și <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.flat.html" target="_blank">documentația
+          NumPy ndarray.flat</a> pentru lista completă de indicatori.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <p id="RI"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.real.html"
+        target="_blank">ndarray.real</a> și <a
+        href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.imag.html" target="_blank">ndarray.imag</a>
+    </p>
+
+    <p>ndarray.real și ndarray.imag sunt două atribute care extrag sau modifică componentele reale și imaginare ale
+      fiecărui
+      element dintr-un array. Ambele funcționează atât pe array-uri complexe (complex64, complex128), cât și pe
+      array-uri
+      standard cu valori reale
+      (int, float).</p>
+
+    <dl>
+      <dt>Cum se comportă .real și .imag în funcție de tipul array-ului</dt>
+      <dd>Pentru array-urile complexe, ambele atribute returnează o vizualizare directă către bufferul de memorie
+        subiacent — ceea ce înseamnă că poți
+        citi și suprascrie oricare componentă pe loc.</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Atribut</th>
+          <th>Pe array-uri complexe (complex128)</th>
+          <th>Pe array-uri reale (int64, float64)</th>
+          <th>Modifică array-ul original?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>ndarray.real</th>
+          <td>Returnează o vizualizare float a părților reale </td>
+          <td>Returnează o vizualizare a array-ului însuși</td>
+          <td>Da, atribuirea arr.real = ... actualizează arr pe loc</td>
+        </tr>
+        <tr>
+          <th>ndarray.imag</th>
+          <td>Returnează o vizualizare float a părților imaginare</td>
+          <td>Returnează un array doar-citire de zerouri cu același arr.dtype</td>
+          <td>Da pe array-uri complexe (arr.imag = ... actualizează arr pe loc)</td>
+        </tr>
+      </tbody>
+    </table>
+
+
+    <pre><code>import numpy as np
+
+<span># Extragerea părților reale și imaginare dintr-un array complex</span>
+z = np.array([1 + 2j, 3 - 4j, 5 + 0j])
+print("dtype:", z.dtype)
+<span>==&gt; dtype: complex128</span>
+
+print("Partea reală:", z.real, "| dtype:", z.real.dtype)
+<span>==&gt; Partea reală: [1. 3. 5.] | dtype: float64</span>
+
+print("Partea imaginară:", z.imag, "| dtype:", z.imag.dtype)
+<span>==&gt; Partea imaginară: [ 2. -4.  0.] | dtype: float64</span>
+
+<span># Modificarea componentelor pe loc (funcționează deoarece sunt vizualizări)</span>
+z.real = [10, 30, 50]
+z.imag = 9
+print("z actualizat:", z)
+<span>==&gt; z actualizat: [10.+9.j 30.+9.j 50.+9.j]</span>
+
+<span># Comportamentul pe un array standard cu numere întregi reale</span>
+nums = np.array([7, 8, 9])
+print("Real pe array int:", nums.real)
+<span>==&gt; Real pe array int: [7 8 9]</span>
+
+print("Imag pe array int:", nums.imag)
+<span>==&gt; Imag pe array int: [0 0 0]</span>
+</code></pre>
+
+
+    <dl>
+      <dt>Aspecte importante de reținut</dt>
+      <dd>Atribuirea către .imag pe un array necomplex generează o eroare. Deoarece array-urile reale (int64, float64)
+        nu
+        alocă memorie pentru părți imaginare, încercarea nums.imag = 5 generează ValueError: array does not have
+        imaginary part to set.</dd>
+      <dd>Modificarea .real sau .imag pe un array complex modifică originalul. Deoarece ambele returnează vizualizări
+        cu pași (strided views) în
+        bufferul complex, editarea view = z.real; view[0] = 99 schimbă și z[0].</dd>
+      <dd>Există funcții la nivel superior pentru numere Python simple. Dacă datele tale de intrare ar putea fi un
+        scalar sau o listă Python obișnuită
+        în loc de un ndarray, folosește np.real(x) și np.imag(x) în locul atributelor .real și .imag. Consultă
+        documentația oficială NumPy
+        ndarray.real și documentația NumPy ndarray.imag pentru detalii complete.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <p id="DA"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.data.html"
+        target="_blank">ndarray.data</a></p>
+
+    <p>ndarray.data este un atribut încorporat. Acesta returnează un obiect Python memoryview (buffer) care indică
+      direct către începutul datelor subiacente ale array-ului în memorie.</p>
+
+    <p>Cum funcționează ndarray.data</p>
+
+    <p>În programarea de zi cu zi în Python și NumPy, rareori trebuie să accesezi direct .data, deoarece indexarea
+      standard, felierea
+      și metode precum .tobytes() sunt mult mai sigure și mai ușor de utilizat. Totuși, .data este util atunci când
+      interfațezi codul cu
+      biblioteci C/C++ de nivel scăzut sau când verifici dacă două array-uri indică exact același buffer de memorie:</p>
+
+    <pre><code>import numpy as np
+
+arr = np.array([10, 20, 30], dtype=np.int64)
+print("Buffer de date:", arr.data)
+<span>==&gt; Buffer de date: &lt;memory at 0x00000164B9D9BAC0&gt;</span>
+
+<span># Verifică dacă o vizualizare partajează exact același obiect buffer de memorie</span>
+view = arr[1:]
+print("Același obiect buffer?", arr.data == view.data)
+<span>==&gt; Același obiect buffer? False</span>
+print("Partajează memoria?", np.shares_memory(arr, view))
+<span>==&gt; Partajează memoria? True</span>
+</code></pre>
+
+    <p>(Notă: Alături de ndarray.data, <a href="https://numpy.org/doc/2.5/reference/arrays.ndarray.html"
+        target="_blank">documentația oficială NumPy privind atributele de organizare a memoriei</a> listează și
+      ndarray.base — care indică spre array-ul original dacă array-ul curent este o vizualizare, sau None dacă își
+      deține propria memorie — precum și ndarray.ctypes, utilizat pentru apelarea bibliotecilor C.)</p>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <p id="BA"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.base.html"
+        target="_blank">ndarray.base</a></p>
+
+    <p>În NumPy, ndarray.base este un atribut doar-citire care returnează obiectul părinte original dacă memoria
+      array-ului
+      provine dintr-un alt obiect (făcându-l o vizualizare), sau None dacă array-ul își deține propria memorie.
+      Funcționează direct împreună cu ndarray.flags.owndata pentru a te ajuta să îți dai seama dacă o operație a creat o
+      vizualizare fără copiere (zero-copy view) sau o copie independentă.</p>
+
+    <dl>
+      <dt>Cum se comportă ndarray.base în funcție de operație</dt>
+      <dd>Verificarea arr.base is None este metoda standard de a confirma că un array are propriul buffer de memorie
+        dedicat:
+      </dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Tip operație</th>
+          <th>Cod exemplu</th>
+          <th>Valoare .base</th>
+          <th>.flags.owndata</th>
+          <th>Relația de memorie</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Array nou</th>
+          <td>x = np.array([1, 2, 3, 4])</td>
+          <td>None</td>
+          <td>True</td>
+          <td>Își deține propria memorie</td>
+        </tr>
+        <tr>
+          <th>Feliere de bază</th>
+          <td>y = x[1:3]</td>
+          <td>x</td>
+          <td>False</td>
+          <td>Vizualizare care partajează memoria cu x</td>
+        </tr>
+        <tr>
+          <th>Transpunere / Redimensionare</th>
+          <td>z = x.reshape(2, 2)</td>
+          <td>x</td>
+          <td>False</td>
+          <td>Vizualizare care partajează memoria cu x</td>
+        </tr>
+        <tr>
+          <th>Copiere explicită</th>
+          <td>c = x.copy()</td>
+          <td>None</td>
+          <td>True</td>
+          <td>Copie independentă cu memorie nouă</td>
+        </tr>
+        <tr>
+          <th>Indexare avansată (Fancy)</th>
+          <td>f = x[[0, 2]]</td>
+          <td>None</td>
+          <td>True</td>
+          <td>Copie independentă cu memorie nouă</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+<span># Un array original își deține memoria (.base este None)</span>
+x = np.array([10, 20, 30, 40])
+print("x.base is None:", x.base is None)
+<span>==&gt; x.base is None: True</span>
+
+<span># O felie creează o vizualizare (.base indică înapoi spre x)</span>
+view = x[1:3]
+print("view.base is x:", view.base is x)
+<span>==&gt; view.base is x: True</span>
+
+<span># Vizualizările înlănțuite indică tot spre proprietarul rădăcină al memoriei (x)</span>
+sub_view = view[::2]
+print("sub_view.base is x:", sub_view.base is x)
+<span>==&gt; sub_view.base is x: True</span>
+
+<span># Indexarea avansată sau .copy() creează un array independent (.base este None)</span>
+copy_arr = x.copy()
+fancy_arr = x[[0, 3]]
+print("copy_arr.base is None: ", copy_arr.base is None)
+<span>==&gt; copy_arr.base is None:  True</span>
+print("fancy_arr.base is None:", fancy_arr.base is None)
+<span>==&gt; fancy_arr.base is None: True</span>
+</code></pre>
+
+    <dl>
+      <dt>Aspecte importante de reținut</dt>
+      <dd>Folosește is None în loc de == None. Deoarece arr.base returnează un array NumPy ori de câte ori arr este o
+        vizualizare, compararea arr.base == None efectuează o comparație element cu element în loc să verifice
+        identitatea obiectului. Scrie întotdeauna arr.base is None sau arr.base is x.</dd>
+      <dd>Vizualizările înlănțuite indică spre proprietarul final. Dacă b este o vizualizare a lui a, iar c este o
+        vizualizare a lui b, c.base indică direct spre a (obiectul care deține efectiv memoria), nu spre b.</dd>
+      <dd>Cazul special al transpunerii/indexării avansate interne. Anumite operații — precum indexarea avansată urmată
+        de o transpunere (de ex., arr[:, [1, 3]]) — creează un array intern temporar al cărui .base este un buffer
+        transpus în loc de None, chiar dacă nu partajează memoria cu arr. Când verifici dacă două array-uri partajează
+        memoria, np.shares_memory(a, b) este cea mai sigură metodă. Consultă <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.base.html" target="_blank">documentația
+          oficială NumPy ndarray.base</a> pentru detalii.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <h2 id="CDT">Tipuri de date NumPy uzuale (<code>dtype</code>)</h2>
+    <p>Spre deosebire de întregii standard din Python care cresc dinamic, NumPy îți oferă control explicit asupra
+      lățimii în biți și a preciziei:</p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Tip NumPy</th>
+          <th>bytes</th>
+          <th>Descriere</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>np.int8</code> / <code>np.int16</code></td>
+          <td>1 / 2</td>
+          <td>Întregi mici cu semn (stocare compactă)</td>
+        </tr>
+        <tr>
+          <td><code>np.int32</code> / <code>np.int64</code></td>
+          <td>4 / 8</td>
+          <td>Întregi standard cu semn pe 32 și 64 de biți</td>
+        </tr>
+        <tr>
+          <td><code>np.uint8</code></td>
+          <td>1</td>
+          <td>Întreg fără semn de la <code>0</code> la <code>255</code> (uzual pentru pixelii imaginilor)</td>
+        </tr>
+        <tr>
+          <td><code>np.float32</code> / <code>np.float64</code></td>
+          <td>4 / 8</td>
+          <td>Numere în virgulă mobilă cu precizie simplă și dublă</td>
+        </tr>
+        <tr>
+          <td><code>np.bool_</code></td>
+          <td>1</td>
+          <td>Valori booleene (<code>True</code> sau <code>False</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h2 id="SCD">Setarea și conversia tipurilor de date (<code>.astype()</code>)</h2>
+    <p>Poți specifica <code>dtype</code> atunci când creezi un array sau poți converti un array existent la un nou tip
+      cu <code>.astype()</code>:</p>
+
+<div class="grid-container">
+    <pre><code>import numpy as np
+
+<span># Setarea dtype la momentul creării</span>
+a = np.array([1, 2, 3], dtype=np.float32)
+print("Creat ca float32:", a, a.dtype)
+
+<span># Conversia numerelor în virgulă mobilă la întregi (trunchiază partea zecimală)</span>
+prices = np.array([19.99, 5.50, 12.75])
+whole_dollars = prices.astype(np.int32)
+print("Convertit cu astype:", whole_dollars, whole_dollars.dtype)
+</code></pre>
+
+
+<div class="output-box">
+Creat ca float32: [1. 2. 3.] float32
+
+
+Convertit cu astype: [19 5 12] int32
+</div>
+</div>
+
+    <div class="note-box">
+      <p>Important: Apelarea <code>.astype()</code> alocă și returnează întotdeauna o nouă
+        copie a array-ului în memorie, chiar dacă îi transmiți același <code>dtype</code> pe care îl are deja.</p>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+
+
+
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-array-uri-ro.html" target="_blank" rel="noopener">Înapoi</a></div>
+      <div class="go-to"><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></div>
+      <div class="go-to"><a href="numpy-indexing-ro.html" target="_blank" rel="noopener">Înainte</a></div>
+    </div>
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

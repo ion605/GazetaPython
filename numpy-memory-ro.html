@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Organizarea memoriei, Views și frombuffer - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy">
+          </li>
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Alb</button></li>
+          <li><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></li>
+          <li><a href="index.html" target="_blank" rel="noopener">Cuprins General</a></li>
+          <li><a href="donare.html" target="_blank" rel="noopener">Susține</a></li>
+          <li><a href="numpy-memory-en.html" target="_blank" rel="noopener"
+              title="Switch to English">EN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+    <ul>
+      <li>În acest capitol, vei studia:</li>
+      <li><a href="#MV">Organizarea memoriei, Views vs. Copies și frombuffer</a></li>
+      <li><a href="#ML">Organizarea memoriei (Memory Layout)</a>
+        <ul>
+          <li><a href="#MLA">strides, flags și np.shares_memory()</a></li>
+        </ul>
+      </li>
+      <li><a href="#VC">Vizualizări (Views) vs. Copii (Copies)</a></li>
+      <li><a href="#AR">Accesarea bytes-ilor bruți prin arr.data (memoryview)</a></li>
+      <li><a href="#CM">Verificarea proprietății memoriei și a contiguității</a>
+    </ul>
+  </div>
+
+  <main class="chapter-container">
+    <h1 id="MV">4. Organizarea memoriei, Views vs. Copies &amp; <code>frombuffer</code></h1>
+
+    <p>Unul dintre cele mai mari puncte forte ale bibliotecii NumPy este partajarea memoriei fără copiere (zero-copy).
+      În loc să duplice datele în RAM, mai multe array-uri NumPy — și chiar obiectul încorporat <code>memoryview</code>
+      din Python — pot indica direct către exact aceiași bytes din memorie.</p>
+
+    <h2 id="ML">Organizarea memoriei (Memory Layout)</h2>
+
+    <p>În NumPy, organizarea memoriei (memory layout) descrie modul în care elementele unui array multidimensional sunt
+      aranjate într-un bloc plat, 1D, din memoria calculatorului — și modul în care NumPy sare prin acel bloc folosind
+      pași (strides) pentru a citi rândurile și coloanele.</p>
+
+    <p>Iată o prezentare clară a conceptelor esențiale despre organizarea memoriei în NumPy:</p>
+
+    <dl>
+      <dt>Memorie contiguă și ordinea elementelor (C vs. F)</dt>
+      <dd>Memoria RAM a calculatorului este unidimensională, așa că NumPy stochează fiecare array ca o singură linie
+        continuă de bytes:</dd>
+      <dd>Ordinea C (Row-Major, implicită): Stochează elementele rând cu rând. Deplasarea de-a lungul coloanelor
+        modifică adresele de memorie câte un element pe rând (<code>order='C'</code>).</dd>
+      <dd>Ordinea Fortran (Column-Major): Stochează elementele coloană cu coloană. Deplasarea în jos pe rânduri modifică
+        adresele de memorie câte un element pe rând (<code>order='F'</code>).</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Caracteristică</th>
+          <th>Ordinea C (order='C')</th>
+          <th>Ordinea Fortran (order='F')</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Parcurgere</th>
+          <td>Rând cu rând (ultima axă se schimbă cel mai repede)</td>
+          <td>Coloană cu coloană (prima axă se schimbă cel mai repede)</td>
+        </tr>
+        <tr>
+          <th>Implicită în</th>
+          <td>NumPy, C, C++</td>
+          <td>Fortran, MATLAB, R</td>
+        </tr>
+        <tr>
+          <th>Indicator de verificare</th>
+          <td>arr.flags['C_CONTIGUOUS']</td>
+          <td>arr.flags['F_CONTIGUOUS']</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <dl>
+      <dt>Pași în memorie arr.strides</dt>
+      <dd>Pașii (strides) reprezintă un tuplu de numere întregi care îi spun lui NumPy câți bytes trebuie să sară în
+        memorie pentru a face un pas de-a lungul fiecărei axe.</dd>
+    </dl>
+
+    <ul>
+      <li>Pentru un array 2D de tip <code>int64</code> (8 bytes per element) cu forma <code>(3, 4)</code> în ordinea C:
+        <ul>
+          <li><code>arr.strides</code> este <code>(32, 8)</code> — sare 32 de bytes (4 elemente × 8 bytes) pentru a
+            coborî 1 rând și 8 bytes pentru a merge la dreapta cu 1 coloană.</li>
+        </ul>
+      </li>
+      <li>Transpunerea (<code>arr.T</code>) nu copiază și nu mută datele în memorie; NumPy doar inversează forma în
+        <code>(4, 3)</code> și pașii în <code>(8, 32)</code>.</li>
+    </ul>
+
+    <dl>
+      <dt>Views vs. Copies (<a href="https://numpy.org/doc/stable/reference/generated/numpy.shares_memory.html"
+          target="_blank" rel="noopener">np.shares_memory()</a>)</dt>
+      <dd>Înțelegerea organizării memoriei explică de ce unele operații NumPy sunt instantanee, iar altele alocă memorie
+        nouă:</dd>
+    </dl>
+
+    <ul>
+      <li>Views (fără copiere / Zero-Copy): Felierea (<code>arr[::2]</code>), <code>.T</code> și <code>.reshape()</code>
+        (când memoria este contiguă) creează un nou antet de array care indică spre exact același buffer de date, cu
+        pași (strides) ajustați. Modificarea unui view modifică array-ul original.</li>
+      <li>Copies (copii): Indexarea avansată (<code>arr[[0, 2]]</code>), mascarea booleană
+        (<code>arr[arr &gt; 5]</code>) și <code>.flatten()</code> alocă un bloc de memorie contiguă complet nou.</li>
+      <li>Instrumente de inspectare: Folosește <code>arr.flags</code> (pentru a verifica <code>C_CONTIGUOUS</code>,
+        <code>F_CONTIGUOUS</code>, <code>OWNDATA</code>) și <code>np.shares_memory(a, b)</code> pentru a verifica dacă
+        două array-uri partajează aceiași bytes în memorie.</li>
+    </ul>
+
+    <dl>
+      <dt>De ce contează organizarea memoriei (Performanță)</dt>
+      <dd>Localitatea cache (Cache Locality): Iterarea sau însumarea de-a lungul axei contigue (de ex., însumarea
+        rândurilor <code>axis=1</code> pe un array în ordinea C) citește adrese de memorie secvențiale, care încap
+        eficient în liniile cache ale procesorului și rulează mult mai rapid decât salturile prin memorie necontiguă.
+      </dd>
+      <dd>Corectarea array-urilor necontigue: Folosește <code>np.ascontiguousarray(arr)</code> (pentru ordinea C) sau
+        <code>np.asfortranarray(arr)</code> (pentru ordinea F) atunci când transmiți array-uri feliate/transpuse către
+        biblioteci C/Fortran sau când vrei să accelerezi operații repetate.</dd>
+    </dl>
+
+    <p id="MLA"><strong>strides, flags și np.shares_memory()</strong></p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Ordinea C vs. Ordinea Fortran și pașii (strides)</span>
+arr_c = np.arange(12, dtype=np.int64).reshape(3, 4)
+arr_f = np.asfortranarray(arr_c)
+
+print("Ordinea C shape:", arr_c.shape, "| strides:", arr_c.strides)
+<span>==&gt; Ordinea C shape: (3, 4) | strides: (32, 8)</span>
+print("Ordinea F shape:", arr_f.shape, "| strides:", arr_f.strides)
+<span>==&gt; Ordinea F shape: (3, 4) | strides: (8, 24)</span>
+
+<span># Transpunerea inversează forma și pașii fără copiere</span>
+arr_t = arr_c.T
+print("Pași după transpunere:", arr_t.strides)
+<span>==&gt; Pași după transpunere: (8, 32)</span>
+print("C_CONTIGUOUS:", arr_t.flags['C_CONTIGUOUS'], "| F_CONTIGUOUS:", arr_t.flags['F_CONTIGUOUS'])
+<span>==&gt; C_CONTIGUOUS: False | F_CONTIGUOUS: True</span>
+
+<span># Verificarea memoriei partajate (Views vs. Copies)</span>
+view_slice = arr_c[::2]          <span># View (fără copiere)</span>
+copy_fancy = arr_c[[0, 2]]       <span># Copie (alocare nouă)</span>
+
+print("Felierea partajează memoria:", np.shares_memory(arr_c, view_slice), "| OWNDATA:", view_slice.flags['OWNDATA'])
+<span>==&gt; Felierea partajează memoria: True | OWNDATA: False</span>
+print("Indexarea avansată partajează memoria:", np.shares_memory(arr_c, copy_fancy), "| OWNDATA:", copy_fancy.flags['OWNDATA'])
+<span>==&gt; Indexarea avansată partajează memoria: False | OWNDATA: True</span>
+</code></pre>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+
+
+
+
+    <h2 id="VC">Vizualizări (Views) vs. Copii (Copies)</h2>
+    <p>Când lucrezi cu array-uri, operațiile creează fie o <strong>vizualizare (view)</strong> (un nou antet de array
+      care indică spre același buffer de date), fie o <strong>copie (copy)</strong> (un duplicat independent în
+      memorie):</p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Caracteristică</th>
+          <th>Vizualizare / View (ex. Slicing, <code>.view()</code>)</th>
+          <th>Copie / Copy (ex.  .copy(), Fancy Indexing)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Alocare memorie</td>
+          <td>Partajează bufferul original de date (zero-copy)</td>
+          <td>Alocă un bloc separat de memorie</td>
+        </tr>
+        <tr>
+          <td>Modificarea elementelor</td>
+          <td>Actualizează și array-ul original</td>
+          <td>Lasă array-ul original neatins</td>
+        </tr>
+        <tr>
+          <td>Atributul <code>arr.base</code></td>
+          <td>Indică spre array-ul proprietar original</td>
+          <td><code>None</code> (deține propria memorie)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+original = np.array([10, 20, 30, 40])
+
+<span># Felierea creează un view (partajează memoria)</span>
+arr_view = original[1:3]
+arr_view[0] = 999
+
+<span># .copy() creează un duplicat independent</span>
+arr_copy = original.copy()
+arr_copy[0] = -1
+
+print("Original după modificarea view-ului:", original)
+print("Copie independentă:", arr_copy)
+print("Partajează memoria (view)?", np.shares_memory(original, arr_view))
+print("Partajează memoria (copie)?", np.shares_memory(original, arr_copy))
+</code></pre>
+
+    <div class="output-box">
+      Original după modificarea view-ului: [ 10 999 30 40]
+      Copie independentă: [-1 999 30 40]
+      Partajează memoria (view)? True
+      Partajează memoria (copie)? False
+    </div>
+
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <h2 id="AR">Accesarea bytes-ilor bruți prin <code>arr.data</code> (<code>memoryview</code>)</h2>
+
+    <p>Fiecare array NumPy își expune bufferul brut de memorie C prin atributul <code>.data</code>, care returnează un
+      obiect Python <code>memoryview</code>. Folosind <code>np.frombuffer()</code>, un alt array poate reinterpreta
+      exact aceiași bytes cu un alt tip de date — fără a copia niciun byte.</p>
+
+    <pre><code>import numpy as np
+<span># Creează un array int64 (fiecare element folosește 8 bytes)</span>
+arr = np.array([1, 2], dtype=np.int64)
+
+<span># Reinterpretează aceiași 16 bytes ca patru întregi pe 32 de biți (4 bytes fiecare)</span>
+shared_view = np.frombuffer(arr.data, dtype=np.int32)
+
+print("Array int64 original:", arr)
+print("View int32 partajat:", shared_view)
+
+<span># Modifică cei 32 de biți superiori ai primului element int64 (little-endian)</span>
+shared_view[1] = 1  <span># 1 în biții superiori adaugă 2^32 (4.294.967.296) la primul int64!</span>
+
+print("View partajat modificat:", shared_view)
+print("Array int64 original acum:", arr)
+</code></pre>
+
+    <div class="output-box">Array int64 original: [1 2]
+      View int32 partajat: [1 0 2 0]
+      View partajat modificat: [1 1 2 0]
+      Array int64 original acum: [4294967297 2]</div>
+
+    <p><strong>De ce a devenit <code>arr[0]</code> egal cu <code>4294967297</code>?</strong> Pe procesoarele
+      little-endian (x86/ARM), primii 4 bytes inferiori vin primii (<code>shared_view[0] = 1</code>), iar cei 4 bytes
+      superiori vin pe poziția a doua (<code>shared_view[1] = 1</code>). Setarea cuvântului superior pe 32 de biți la
+      <code>1</code> adaugă <code>1 &times; 2<sup>32</sup> = 4.294.967.296</code> la valoarea existentă
+      <code>1</code>, rezultând <code>4294967297</code>.
+    </p>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <h2 id="CM">Verificarea proprietății memoriei și a contiguității</h2>
+    <p>Poți inspecta oricând indicatorii de memorie de nivel jos ai unui array folosind <code>arr.flags</code>:</p>
+
+<div class="grid-container">
+    <pre><code>import numpy as np
+x = np.arange(6).reshape(2, 3)
+print("Obiect de bază (base):", x.base)
+
+print("Contiguu în ordinea C:", x.flags['C_CONTIGUOUS'])
+print("Inscriptibil (writeable):", x.flags['WRITEABLE'])</code></pre>
+
+    <div class="output-box">
+Obiect de bază (base): [0 1 2 3 4 5]
+Contiguu în ordinea C: True
+Inscriptibil (writeable): True
+</div>
+</div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-indexing-ro.html" target="_blank" rel="noopener">Înapoi</a></div>
+      <div class="go-to"><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></div>
+      <div class="go-to"><a href="numpy-reshaping-ro.html" target="_blank" rel="noopener">Înainte</a></div>
+    </div>
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

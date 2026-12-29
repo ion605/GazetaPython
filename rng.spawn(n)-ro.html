@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy rng.spawn(n) - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy"></li>
+
+<li><button id="theme-toggle" type="button"
+    style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Alb</button></li>
+
+          <li><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></li>
+          <li><a href="index.html" target="_blank" rel="noopener">Cuprins General</a></li>
+          <li><a href="donare.html" target="_blank" rel="noopener">Susține</a></li>
+          <li><a href="rng.spawn(n)-en.html" target="_blank" rel="noopener"
+              title="Switch to English">EN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+    <ul>
+      <li>În acest capitol, vei studia:</li>
+      <li><a href="#NS">rng.spawn(n)</a></li>
+      <li><a href="#SP">Simulare Monte Carlo paralelă (concurrent.futures)</a></li>
+      <li><a href="#ND">Distribuția normală (Gaussiană): rng.normal()</a></li>
+      <li><a href="#BD">Distribuția binomială: rng.binomial()</a></li>
+      <li><a href="#DS">Eșantionare discretă: rng.choice()</a></li>
+      <li><a href="#CUD">Distribuția uniformă continuă: rng.uniform()</a></li>
+      <li><a href="#PD">Distribuția Poisson: rng.poisson()</a></li>
+      <li><a href="#ED">Distribuția exponențială: rng.exponential()</a></li>
+      <li><a href="#QC">Comparație rapidă: Distribuții NumPy Generator</a></li>
+    </ul>
+  </div>
+
+  <main class="chapter-container">
+    <h1 id="NS">7. rng.spawn(n)</h1>
+
+
+<ul class="menu">
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.spawn.html"
+target="_blank">numpy.random.Generator.spawn</a></li>
+  <li><a href="https://numpy.org/doc/2.5/reference/random/parallel.html" target="_blank">Generarea paralelă a numerelor
+aleatorii</a></li>
+</ul>
+
+    <dl>
+      <dt>Câteva mini-experimente interesante de încercat în timpul exersării</dt>
+      <dd>Verifică determinismul funcției <code>rng.spawn()</code>: rulează din nou celula care conține
+        <code>ThreadPoolExecutor</code> de mai multe ori și confirmă că valoarea <code>pi_estimate</code> rămâne
+        identică, până la ultima zecimală, la fiecare rulare.
+      </dd>
+      <dd>Observă "Legea numerelor mari" în acțiune: crește valoarea parametrului <code>samples_per_worker</code> de la
+        250.000 la 2.500.000 și urmărește cum <code>pi_estimate</code> se apropie tot mai mult de 3,141593.</dd>
+      <dd>Testează <code>importlib.reload()</code>: modifică un calcul în interiorul fișierului
+        <code>pi_worker.py</code> (de exemplu, estimează aria unei elipse în loc de cea a unui cerc) și reîncarcă
+        modulul în jupyter notebook, fără a reporni kernel-ul.
+      </dd>
+    </dl>
+
+    <p>rng.spawn(n) divide un singur generator "părinte" în n generatoare "copil" statistic independente, asigurându-se
+      că procesele care rulează în paralel nu generează niciodată numere aleatorii care să se suprapună sau să fie
+      corelate.</p>
+
+    <p>Introdusă în NumPy 1.25, metoda .spawn() utilizează o schemă internă de hashing de tip arbore, bazată pe
+      SeedSequence. Fiecare generator "copil" primește o poziție unică, combinată cu valoarea inițială de start
+      (seed-ul) originală; astfel, întreaga simulare paralelă rămâne 100% reproductibilă pornind de la o singură valoare
+      de start principală. Pentru detalii complete, poți consulta ghidul oficial NumPy privind generarea paralelă de
+      numere aleatorii sau documentația API pentru Generator.spawn.</p>
+
+    <dl>
+      <dt>1. Generare de bază și structuri arborescente imbricate</dt>
+      <dd>Poți crea fluxuri secundare (fluxuri de copii) dintr-un generator părinte — și poți chiar crea fluxuri de nivel
+        următor ("nepoți") din acele fluxuri secundare, fără a fi necesară o coordonare între procese.</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+<span># Generator principal cu o valoare inițială (seed) fixă</span>
+parent_rng = np.random.default_rng(seed=2026)
+
+<span># Crearea a 3 generatoare secundare independente</span>
+copil_1, copil_2, copil_3 = parent_rng.spawn(3)
+
+print("Părinte:", parent_rng.random(2)) <span>==&gt; 
+Părinte: [0.17893481 0.63991317]</span>
+print("Copil 1:", copil_1.random(2)) <span>==&gt; 
+Copil 1: [0.38269118 0.02044061]</span>
+print("Copil 2:", copil_2.random(2)) <span>==&gt; 
+Copil 2: [0.67111281 0.15799921]</span>
+
+<span># Generatoarele secundare pot crea, la rândul lor, propriile fluxuri derivate</span>
+nepot_a, nepot_b = copil_1.spawn(2)
+print("Nepot A:", nepot_a.random(2)) <span>==&gt; 
+Nepot A: [0.32840665 0.78867533]</span>
+</code></pre>
+
+    <p>Deoarece seed=2026 este fixat, fiecare rulare produce exact acele perechi de numere — fiecare pereche având 2
+      valori, datorită .random(2).</p>
+
+    <dl>
+      <dt>Iată cum ilustrează aceste numere ceea ce face spawn():</dt>
+      <dd>Fluxuri independente: Deși Copil 1 și Copil 2 au fost generate din parent_rng, array-urile lor
+        ([0.38269118, 0.02044061] și [0.67111281, 0.15799921]) sunt complet diferite atât de cel al părintelui, cât și
+        între ele.</dd>
+      <dd>Înlănțuire sigură: Nepot A a fost generat din Copil 1 și primește propriul său flux distinct
+        ([0.32840665, 0.78867533]), fără a interfera cu Copil 1 sau Copil 2.</dd>
+      <dd>Reproductibilitate: Oricine rulează acest exemplu cu seed=2026 va obține exact acest rezultat, de fiecare
+        dată.</dd>
+    </dl>
+
+    <div class="note-box">
+      <p><strong>De ce să folosești <code>spawn()</code>?</strong><br>
+        În calculul paralel sau în simulările cu mai multe etape, utilizarea unui singur generator de numere aleatorii
+        de către mai multe fire de execuție (threads) sau sarcini (tasks) poate duce la condiții de cursă (race
+        conditions) sau la suprapunerea secvențelor. Utilizarea <code>spawn()</code> oferă fiecărui proces de lucru
+        propriul flux de numere aleatorii, independent din punct de vedere matematic, menținând în același timp întreaga
+        simulare 100% reproductibilă pornind de la o singură valoare inițială (seed) principală.
+      </p>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+<h2 id="SP">Simulare Monte Carlo paralelă (concurrent.futures)</h2>
+
+<p>În cazul sarcinilor de lucru care utilizează mai multe procese sau fire de execuție (threads), transmiterea aceluiași obiect generator de numere aleatorii (RNG) către fiecare unitate de execuție (worker) poate duce la condiții de cursă (race conditions) sau la generarea unor rezultate identice. Transmiterea unui generator dedicat, creat special pentru fiecare unitate de execuție, rezolvă ambele probleme.
+Deoarece NumPy eliberează "Global Interpreter Lock" (GIL) din Python în timpul calculelor intensive pe array-uri, poți utiliza rng.spawn() împreună cu modulul concurrent.futures din Python pentru a rula simulări paralele rapide și reproductibile, distribuite pe mai multe nuclee ale procesorului CPU (central processing unit).</p>
+
+<p><strong>Greșeli frecvente de evitat</strong></p>
+
+<ul>
+  <li>Nu transmite manual o combinație de seed și worker_id. Adăugarea simplă a valorilor 1, 2, 3 la o valoare seed de tip întreg poate duce la stări corelate ale biților; metoda .spawn() aplică o funcție hash asupra poziției în arbore, garantând astfel independența statistică.</li>
+  <li>Nu apela default_rng(seed) în interiorul unei bucle de procesare (worker loop). Inițializarea unui generator cu aceeași valoare seed în interiorul unei bucle va determina fiecare proces să genereze exact aceeași secvență de numere.</li>
+  <li>Verificarea versiunii. Apelarea metodei .spawn() direct pe un obiect Generator necesită NumPy 1.25 sau o versiune ulterioară. În cazul versiunilor mai vechi, trebuie să folosești np.random.SeedSequence(seed).spawn(n) pentru a genera sub-secvențe și să transmiți fiecare seed rezultat către default_rng(child_seed).</li>
+</ul>
+
+<p><strong>Cea mai bună soluție pentru Jupyter: ThreadPoolExecutor</strong></p>
+
+<p>Pentru operațiunile NumPy, <code>ThreadPoolExecutor</code> este, de fapt, mai rapid și mai elegant în Jupyter, deoarece NumPy eliberează "Global Interpreter Lock" (GIL) din Python în timpul calculelor complexe cu array-uri și al generării de numere aleatorii. Rulează exact acest cod într-o celulă Jupyter (nu este necesară condiția if __name__ == "__main__"):</p>
+
+<pre><code>import numpy as np
+from concurrent.futures import ThreadPoolExecutor
+
+def estimate_pi_worker(worker_rng, n_samples):
+    points = worker_rng.random((n_samples, 2))
+    return np.sum(np.sum(points**2, axis=1) &lt;= 1.0)
+
+n_workers = 4
+samples_per_worker = 250_000
+
+master_rng = np.random.default_rng(seed=42)
+worker_rngs = master_rng.spawn(n_workers)
+
+with ThreadPoolExecutor(max_workers=n_workers) as executor:
+    futures = [
+        executor.submit(estimate_pi_worker, rng, samples_per_worker)
+        for rng in worker_rngs
+    ]
+    total_inside = sum(f.result() for f in futures)
+
+pi_estimate = 4 * total_inside / (n_workers * samples_per_worker)
+print(f"Estimare pentru Pi: {pi_estimate:.6f}")
+
+<span>==&gt; Estimare pentru Pi: 3.142232</span>
+</code></pre>
+
+<p><strong>Utilizarea exclusivă a ProcessPoolExecutor în Jupyter</strong></p>
+
+<p>Dacă rulezi vreodată cod Python pur (nu NumPy) în Jupyter care necesită cu adevărat procese separate pe Windows, trebuie să scrii funcția de lucru într-un fișier <code>.py</code> extern folosind comanda magică <code>%%writefile</code> din Jupyter, astfel încât procesele secundare să o poată importa.</p>
+
+<p>Salvează funcția de lucru într-un fișier <code>.py</code> propriu-zis (scrie <code>pi_worker.py</code> direct în folderul de lucru):</p>
+
+<pre><code>%%writefile pi_worker.py
+import numpy as np
+
+def estimate_pi_worker(worker_rng, n_samples):
+    points = worker_rng.random((n_samples, 2))
+    return np.sum(np.sum(points**2, axis=1) &lt;= 1.0)
+<span>==&gt; Writing pi_worker.py</span>
+</code></pre>
+
+<p><strong>Importă worker-ul și rulează ProcessPoolExecutor:</strong></p>
+
+<pre><code>import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+from pi_worker import estimate_pi_worker
+
+n_workers = 4
+samples_per_worker = 250_000
+
+master_rng = np.random.default_rng(seed=42)
+worker_rngs = master_rng.spawn(n_workers)
+
+with ProcessPoolExecutor(max_workers=n_workers) as executor:
+    futures = [
+        executor.submit(estimate_pi_worker, rng, samples_per_worker)
+        for rng in worker_rngs
+    ]
+    total_inside = sum(f.result() for f in futures)
+
+pi_estimate = 4 * total_inside / (n_workers * samples_per_worker)
+print(f"Valoarea estimată a lui Pi: {pi_estimate:.6f}")
+<span>==&gt; Valoarea estimată a lui Pi: 3.142232</span>
+</code></pre>
+
+<dl>
+  <dt>Pentru Jupyter Notebooks sau shell-uri interactive</dt>
+    <dd>Dacă execuți acest cod în Jupyter Notebook, VS Code Interactive sau IDLE, <code>ProcessPoolExecutor</code> eșuează adesea, deoarece celulele interactive nu dispun de un modul <code>.py</code> real pe care procesele copil să îl poată importa.</dd>
+    <dd>Folosește în schimb <code>ThreadPoolExecutor</code> — generarea de numere aleatorii în NumPy eliberează GIL-ul (Global Interpreter Lock) din Python, astfel încât firele de execuție (threads) rulează cu adevărat în paralel, fără a fi necesară crearea unor procese separate:</dd>
+</dl>
+
+<dl>
+  <dt>Regulă practică pentru Jupyter</dt>
+    <dd>Utilizează <code>ThreadPoolExecutor</code> atunci când sarcina de lucru petrece cea mai mare parte a timpului în NumPy, SciPy sau Pandas – aceste biblioteci, care au la bază cod C, eliberează GIL-ul (Global Interpreter Lock) din Python, permițând o execuție reală pe mai multe nuclee, fără fișiere suplimentare sau costuri suplimentare legate de copierea memoriei.</dd>
+    <dd>Utilizează <code>%%writefile</code> împreună cu <code>ProcessPoolExecutor</code> atunci când procesul de lucru se bazează pe bucle scrise în Python pur, pe parsarea textului sau pe biblioteci care rețin GIL-ul; procesele separate ocolesc complet GIL-ul.</dd>
+</dl>
+
+<div class="note-box">
+<p>(Sfat: Dacă modifici ulterior fișierul pi_worker.py în cadrul aceleiași sesiuni Jupyter, nu uita să repornești kernelul sau să folosești importlib.reload(pi_worker), astfel încât Jupyter să preia fișierul .py actualizat, în locul versiunii stocate în cache.)</p>
+</div>
+
+<p>Adaugă un test rapid de performanță folosind %%time pentru a compara viteza de execuție dintre ThreadPoolExecutor și ProcessPoolExecutor</p>
+
+<p>Poți măsura și compara viteza de execuție direct în Jupyter, plasând comanda magică %%time chiar pe prima linie a fiecărei celule (înainte de orice comentarii sau importuri) și mărind valoarea samples_per_worker la 2.500.000 (în total 10 milioane de puncte), astfel încât diferențele de timp de execuție să fie clar vizibile.</p>
+
+<p><strong>Benchmark pentru ThreadPoolExecutor</strong></p>
+
+<pre><code>%%time
+import numpy as np
+from concurrent.futures import ThreadPoolExecutor
+
+def estimate_pi_worker(worker_rng, n_samples):
+    points = worker_rng.random((n_samples, 2))
+    return np.sum(np.sum(points**2, axis=1) &lt;= 1.0)
+
+n_workers = 4
+samples_per_worker = 2_500_000  # 10 milioane de eșantioane în total
+
+master_rng = np.random.default_rng(seed=42)
+worker_rngs = master_rng.spawn(n_workers)
+
+with ThreadPoolExecutor(max_workers=n_workers) as executor:
+    futures = [
+        executor.submit(estimate_pi_worker, rng, samples_per_worker)
+        for rng in worker_rngs
+    ]
+    total_inside = sum(f.result() for f in futures)
+
+pi_estimate = 4 * total_inside / (n_workers * samples_per_worker)
+print(f"ThreadPool Pi: {pi_estimate:.6f}") <span>==&gt; 
+ThreadPool Pi: 3.141432
+Timp CPU: total: 734 ms
+Timp scurs (Wall time): 401 ms</span>
+</code></pre>
+
+<p><strong>Test de performanță pentru ProcessPoolExecutor</strong></p>
+
+<p>(Utilizează fișierul pi_worker.py pe care l-ai creat deja)</p>
+
+<pre><code>%%time
+import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+from pi_worker import estimate_pi_worker
+
+n_workers = 4
+samples_per_worker = 2_500_000  # 10 milioane de eșantioane în total
+
+master_rng = np.random.default_rng(seed=42)
+worker_rngs = master_rng.spawn(n_workers)
+
+with ProcessPoolExecutor(max_workers=n_workers) as executor:
+    futures = [
+        executor.submit(estimate_pi_worker, rng, samples_per_worker)
+        for rng in worker_rngs
+    ]
+    total_inside = sum(f.result() for f in futures)
+
+pi_estimate = 4 * total_inside / (n_workers * samples_per_worker)
+print(f"ProcessPool Pi: {pi_estimate:.6f}") <span>==&gt; 
+ProcessPool Pi: 3.141432
+Timp CPU: total: 46.9 ms
+Timp scurs (Wall time): 562 ms</span>
+</code></pre>
+
+<dl>
+  <dt>La ce să fii atent în rezultate</dt>
+    <dd><strong>Wall time (timpul real scurs):</strong> Pentru sarcinile de lucru NumPy pe Windows, <code>ThreadPoolExecutor</code> câștigă aproape întotdeauna, deoarece <code>ProcessPoolExecutor</code> trebuie să pornească de la zero 4 procese Python separate și să serializeze (pickle) datele înainte și înapoi.</dd>
+    <dd><strong><code>%%time</code> vs. <code>%%timeit</code>:</strong> <code>%%time</code> rulează celula o singură dată și raportează timpul exact (ideal pentru cod multi-proces). Evită <code>%%timeit</code> cu <code>ProcessPoolExecutor</code>, deoarece crearea repetată a proceselor într-o buclă adaugă un cost uriaș de inițializare.</dd>
+</dl>
+
+<dl>
+  <dt>Explicația acestor cifre</dt>
+    <dd><strong>ThreadPoolExecutor (timp scurs: 401 ms):</strong> Firele de execuție (threads) partajează același spațiu de memorie, fără costuri suplimentare de inițializare, iar NumPy eliberează GIL-ul (Global Interpreter Lock), permițând celor 4 fire de execuție să proceseze array-urile simultan. Observă timpii CPU: valoarea de 734 ms este mai mare decât timpul scurs de 401 ms — acest lucru demonstrează că mai multe nuclee CPU au lucrat în paralel!</dd>
+  <dd><strong>ProcessPoolExecutor (timp scurs: 562 ms):</strong> Crearea a 4 procese Python complet noi pe Windows a necesitat aproximativ 160 ms pentru inițializare și comunicarea între procese (IPC). Observă timpii CPU: valoarea de 46,9 ms reflectă doar activitatea procesorului pentru procesul principal Jupyter, deoarece procesarea intensivă a avut loc în interiorul proceselor secundare (child processes) separate.</dd>
+</dl>
+
+<p>Obiectul Generator din NumPy oferă metode integrate pentru a extrage eșantioane direct din distribuții statistice — inclusiv rng.normal(), rng.binomial(), rng.choice(), rng.uniform(), rng.poisson() sau rng.exponential() — facilitând modelarea incertitudinii din lumea reală în simulări.</p>
+<div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h2 id="ND">Distribuția normală (Gaussiană): rng.normal()</h2>
+
+<ul class="menu">
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.normal.html" target="_blank" rel="noopener">rng.normal()</a></li>
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.normal.html" target="_blank" rel="noopener">numpy.random.normal</a></li>
+</ul>
+
+    <p>Modelează măsurători continue care se grupează în jurul unei medii (curba în formă de clopot), cum ar fi zgomotul senzorilor, înălțimea umană sau randamentele zilnice ale acțiunilor.</p>
+
+    <p>În NumPy, rng.normal(loc=0.0, scale=1.0, size=None) extrage eșantioane aleatorii în virgulă mobilă dintr-o distribuție normală (Gaussiană) folosind o instanță modernă Generator (np.random.default_rng()).</p>
+
+    <ul>
+      <li>loc (float sau array_like, implicit 0.0). Setează media (μ), care determină vârful central al curbei în formă de clopot.
+      </li>
+      <li>scale (float sau array_like, implicit 1.0). Setează deviația standard (σ), controlând dispersia sau lățimea distribuției (trebuie să fie nenegativă).</li>
+      <li>size (int sau tuplu de int, opțional). Definește forma rezultatului (de ex., 5 pentru un array 1D sau (2, 3) pentru o matrice 2D). Dacă este omis (None), returnează un singur scalar float atunci când loc și scale sunt scalari.</li>
+    </ul>
+
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulează 5 citiri zilnice ale temperaturii: media = 75°F, deviația standard = 3.5°F</span>
+temps = rng.normal(loc=75.0, scale=3.5, size=5)
+print(np.round(temps, 2)) <span>==&gt; [76.07 71.36 77.63 78.29 68.17]</span>
+
+<span># Notă: Pentru o distribuție normală standard (media=0, deviația standard=1),</span>
+<span># rng.standard_normal((2, 3)) este o scurtătură puțin mai rapidă.</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+<span># Inițializează generatorul PCG64 cu o valoare seed fixă</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Distribuție normală standard (media = 0.0, deviația standard = 1.0)</span>
+std_samples = rng.normal(size=5)
+print("Normală standard:", np.round(std_samples, 4))
+<span>==&gt; Normală standard: [ 0.0235  0.3512 -0.6143  1.1204 -0.2891]</span>
+
+<span># Distribuție personalizată (de ex., scoruri IQ: media = 100, deviația standard = 15)</span>
+iq_scores = rng.normal(loc=100, scale=15, size=(2, 3))
+print("Matrice IQ:\n", np.round(iq_scores, 1)) <span>==&gt; 
+Matrice IQ:
+ [[ 95.6  95.3 104.6]
+ [ 96.   96.6 110.8]]</span>
+
+<span># Verifică statisticile eșantionului pe o extragere mare</span>
+large_draw = rng.normal(loc=50, scale=5, size=100_000)
+print(f"Media eșantionului: {np.mean(large_draw):.2f}, Deviația std a eșantionului: {np.std(large_draw):.2f}")
+<span>==&gt; Media eșantionului: 50.00, Deviația std a eșantionului: 4.99</span>
+</code></pre>
+
+<dl>
+  <dt>Referință rapidă și note cheie</dt>
+    <dd>Regula 68–95–99,7. Aproximativ 68% dintre eșantioanele extrase se încadrează în intervalul ± 1σ față de loc, 95% în ± 2σ și 99,7% în ± 3σ.</dd>
+    <dd>Difuzarea (broadcasting) parametrilor loc și scale. Poți transmite array-uri pentru loc sau scale pentru a extrage din mai multe distribuții normale într-un singur apel vectorizat (de ex., rng.normal(loc=[0, 10, 100], scale=[1, 2, 5]) returnează 3 eșantioane, câte unul din fiecare distribuție).</dd>
+    <dd>API modern vs. vechi (Legacy). Folosește rng.normal() din <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.normal.html" target="_blank" rel="noopener">documentația NumPy Generator</a> în locul vechilor funcții np.random.normal() sau np.random.randn(), deoarece Generator folosește algoritmul PCG64, mai rapid și superior din punct de vedere statistic, și izolează starea aleatorie.</dd>
+</dl>
+<div class="go-to"><a href="#sus">Sus</a></div>
+
+
+<h2 id="BD">Distribuția binomială: rng.binomial()</h2>
+
+<ul class="menu">
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.binomial.html" target="_blank" rel="noopener">rng.binomial()</a></li>
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.binomial.html" target="_blank" rel="noopener">numpy.random.binomial</a></li>
+</ul>
+
+<p>Modelează numărul de succese dintr-un număr fix de încercări independente de tip da/nu (Bernoulli), cum ar fi aruncările cu moneda, piesele defecte dintr-un lot sau conversiile prin clic din e-mailuri.</p>
+
+<p>În NumPy, rng.binomial(n, p, size=None) extrage eșantioane aleatorii de tip întreg dintr-o distribuție binomială folosind o instanță modernă Generator (np.random.default_rng()).</p>
+
+<ul>
+  <li>n (int sau array_like de int). Setează numărul de încercări independente per experiment (trebuie să fie nenegativ, n &gt;= 0).</li>
+  <li>p (float sau array_like de float). Setează probabilitatea de succes la fiecare încercare individuală (trebuie să se afle în intervalul [0, 1]).</li>
+  <li>size (int sau tuplu de int, opțional). Definește numărul de experimente de rulat și forma rezultatului (de ex., 5 pentru un array 1D sau (2, 3) pentru o matrice 2D). Dacă este omis (None), returnează un singur număr întreg atunci când n și p sunt scalari.</li>
+</ul>
+
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulează 6 zile de campanii prin e-mail:</span>
+<span># În fiecare zi se trimit n=100 de e-mailuri cu o rată de clic p=0.15 (15%)</span>
+clicks_per_day = rng.binomial(n=100, p=0.15, size=6)
+print("Clicuri zilnice:", clicks_per_day) <span>==&gt; Clicuri zilnice: [18 14 19 17 10 22]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulează 5 seturi de câte 10 aruncări cu o monedă echilibrată (n=10 încercări, p=0.5 probabilitatea de cap)</span>
+heads = rng.binomial(n=10, p=0.5, size=5)
+print(heads) <span>==&gt; [6 5 7 6 3]</span>
+
+<span># Notă: Fiecare valoare reprezintă de câte ori a căzut capul din 10 aruncări.</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+<span># Inițializează generatorul PCG64 cu o valoare seed fixă</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># O singură aruncare de monedă repetată de 8 ori (încercări Bernoulli: n = 1, p = 0.5)</span>
+coin_flips = rng.binomial(n=1, p=0.5, size=8)
+print("Aruncări de monedă (1=Cap):", coin_flips)
+<span>==&gt; Aruncări de monedă (1=Cap): [0 1 0 0 0 1 1 0]</span>
+
+<span># Controlul calității: piese defecte în 6 loturi de câte 50 de articole (rata defectelor p = 0.04)</span>
+defects = rng.binomial(n=50, p=0.04, size=(2, 3))
+print("Defecte per lot:\n", defects) <span>==&gt; 
+Defecte per lot:
+ [[2 1 5]
+ [4 2 3]]</span>
+
+<span># Verifică media teoretică (n * p) și varianța (n * p * (1 - p)) pe o extragere mare</span>
+large_draw = rng.binomial(n=20, p=0.3, size=100_000)
+print(f"Media eșantionului: {np.mean(large_draw):.2f} (Așteptată: 6.00), Varianța eșantionului: {np.var(large_draw):.2f} (Așteptată: 4.20)")
+<span>==&gt; Media eșantionului: 5.99 (Așteptată: 6.00), Varianța eșantionului: 4.20 (Așteptată: 4.20)</span>
+</code></pre>
+
+<dl>
+  <dt>Referință rapidă și note cheie</dt>
+    <dd>Media și varianța teoretică. Pentru o distribuție binomială, media așteptată este μ = n · p, iar varianța așteptată este σ² = n · p · (1 - p).</dd>
+    <dd>Difuzarea (broadcasting) parametrilor n și p. Poți transmite array-uri pentru n sau p pentru a simula mai multe scenarii binomiale într-un singur apel vectorizat (de ex., rng.binomial(n=[10, 100], p=[0.2, 0.8]) returnează 2 eșantioane, câte unul pentru fiecare scenariu).</dd>
+    <dd>API modern vs. vechi (Legacy). Folosește rng.binomial() din <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.binomial.html" target="_blank" rel="noopener">documentația NumPy Generator</a> în locul vechii funcții np.random.binomial(), deoarece Generator folosește algoritmul PCG64, mai rapid și superior din punct de vedere statistic, și izolează starea aleatorie.</dd>
+</dl>
+<div class="go-to"><a href="#sus">Sus</a></div>
+
+
+<h2 id="DS">Eșantionare discretă: rng.choice()</h2>
+
+<ul class="menu">
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.choice.html" target="_blank" rel="noopener">rng.choice()</a></li>
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.choice.html" target="_blank" rel="noopener">numpy.random.choice</a></li>
+</ul>
+
+<p>Selectează elemente aleatorii dintr-un array 1-D dat, o listă sau un interval de numere întregi, fiind ideal pentru extrageri la loterie, eșantionarea sondajelor, împărțirea aleatorie a cărților de joc și simulări categoriale ponderate.</p>
+
+<p>În NumPy, rng.choice(a, size=None, replace=True, p=None, axis=0, shuffle=True) extrage eșantioane aleatorii dintr-o colecție discretă folosind o instanță modernă Generator (np.random.default_rng()).</p>
+
+<ul>
+  <li>a (array_like 1-D sau int). Mulțimea de intrare din care se face extragerea. Dacă se transmite un număr întreg <em>n</em>, eșantioanele sunt extrase din <code>np.arange(n)</code>.</li>
+  <li>size (int sau tuplu de int, opțional). Definește forma rezultatului (de ex., 4 pentru un array 1D sau (2, 3) pentru o matrice 2D). Dacă este omis (None), returnează o singură valoare scalară.</li>
+  <li>replace (bool, implicit True). Indică dacă eșantionarea se face cu repunere (cu revenire). Setează <code>replace=False</code> pentru a extrage elemente unice, fără duplicate.</li>
+  <li>p (array_like 1-D, opțional). Probabilitățile asociate fiecărui element din <code>a</code> (suma lor trebuie să fie 1). Dacă este omis, se presupune o distribuție uniformă pentru toate elementele.</li>
+  <li>axis (int, implicit 0). Axa de-a lungul căreia se efectuează selecția atunci când <code>a</code> este multidimensional.</li>
+</ul>
+
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Eșantionare ponderată (cu repunere): Prioritățile tichetelor de asistență clienți</span>
+priorities = ["Low", "Medium", "High", "Critical"]
+weights = [0.50, 0.30, 0.15, 0.05]
+
+tickets = rng.choice(priorities, size=6, replace=True, p=weights)
+print("Tichete primite:", tickets) <span>==&gt; 
+Tichete primite: ['Medium' 'Low' 'High' 'Medium' 'Low' 'Critical']</span>
+
+<span># Eșantionare fără repunere: Împarte o mână de 5 cărți dintr-un pachet de 52</span>
+deck = np.arange(52)
+hand = rng.choice(deck, size=5, replace=False)
+print("Indicii cărților:", hand)  <span>==&gt; Indicii cărților: [26 49 37 40 35]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Extrage 5 numere unice de loterie de la 1 la 49 (fără repunere)</span>
+lottery = rng.choice(np.arange(1, 50), size=5, replace=False)
+print("Numere loterie:", np.sort(lottery))
+<span>==&gt; Numere loterie: [ 5 22 31 36 49]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+<span># Inițializează generatorul PCG64 cu o valoare seed fixă</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Eșantionare aleatorie uniformă cu repunere (de ex., aruncarea unui zar cu 6 fețe de 8 ori)</span>
+die_rolls = rng.choice([1, 2, 3, 4, 5, 6], size=8)
+print("Aruncări de zar:", die_rolls)
+<span>==&gt; Aruncări de zar: [6 2 1 4 3 3 1 3]</span>
+
+<span># Eșantionare ponderată folosind probabilități personalizate (de ex., prognoza meteo)</span>
+weather = ["Sunny", "Cloudy", "Rainy"]
+forecast = rng.choice(weather, size=(2, 3), p=[0.6, 0.25, 0.15])
+print("Prognoza pe 6 zile:\n", forecast) <span>==&gt; 
+Prognoza pe 6 zile:
+ [['Sunny' 'Cloudy' 'Rainy']
+ ['Sunny' 'Cloudy' 'Sunny']]</span>
+
+<span># Verifică frecvența ponderată pe o extragere mare</span>
+large_draw = rng.choice(["A", "B", "C"], size=100_000, p=[0.5, 0.3, 0.2])
+values, counts = np.unique(large_draw, return_counts=True)
+print("Proporții:", dict(zip(values, np.round(counts / 100_000, 3))))
+<span>==&gt; Proporții: {np.str_('A'): np.float64(0.503), np.str_('B'): np.float64(0.298), np.str_('C'): np.float64(0.199)}</span>
+</code></pre>
+
+<dl>
+  <dt>Referință rapidă și note cheie</dt>
+    <dd>Eșantionare fără repunere. Când <code>replace=False</code>, <code>size</code> nu poate depăși numărul de elemente din <code>a</code> (sau valoarea întreagă a lui <code>a</code>), altfel NumPy va genera o eroare <code>ValueError</code>.</dd>
+    <dd>Array-uri multidimensionale. Spre deosebire de vechea funcție <code>np.random.choice()</code>, <code>Generator.choice()</code> suportă direct array-uri multidimensionale prin parametrul <code>axis</code> (de ex., extragerea de rânduri aleatorii dintr-un set de date 2D cu <code>axis=0</code>).</dd>
+    <dd>API modern vs. vechi (Legacy). Folosește rng.choice() din <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.choice.html" target="_blank" rel="noopener">documentația NumPy Generator</a> în locul vechii funcții np.random.choice(), deoarece Generator folosește algoritmul PCG64, mai rapid și superior din punct de vedere statistic, și izolează starea aleatorie.</dd>
+</dl>
+<div class="go-to"><a href="#sus">Sus</a></div>
+
+
+<h2 id="CUD">Distribuția uniformă continuă: rng.uniform()</h2>
+
+<ul class="menu">
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.uniform.html" target="_blank" rel="noopener">rng.uniform()</a></li>
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.uniform.html" target="_blank" rel="noopener">numpy.random.uniform</a></li>
+</ul>
+
+<p>Modelează valori continue în care fiecare număr dintr-un interval semideschis specificat <code>[low, high)</code> are o probabilitate egală de apariție, cum ar fi coordonatele aleatorii, zgomotul de simulare sau timpii de așteptare aleatorii.</p>
+
+<p>În NumPy, rng.uniform(low=0.0, high=1.0, size=None) extrage eșantioane aleatorii în virgulă mobilă distribuite uniform pe <code>[low, high)</code> folosind o instanță modernă Generator (np.random.default_rng()).</p>
+
+<ul>
+  <li>low (float sau array_like de float, implicit 0.0). Limita inferioară a intervalului de ieșire. Toate valorile generate sunt mai mari sau egale cu <code>low</code>.</li>
+  <li>high (float sau array_like de float, implicit 1.0). Limita superioară a intervalului de ieșire. Toate valorile generate sunt strict mai mici decât <code>high</code> (cu rare excepții cauzate de rotunjirea în virgulă mobilă).</li>
+  <li>size (int sau tuplu de int, opțional). Definește forma rezultatului (de ex., 5 pentru un array 1D sau (2, 3) pentru o matrice 2D). Dacă este omis (None), returnează un singur scalar float atunci când <code>low</code> și <code>high</code> sunt scalari.</li>
+</ul>
+
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulează 5 întârzieri aleatorii de livrare între 2.0 și 7.5 zile</span>
+delays = rng.uniform(low=2.0, high=7.5, size=5)
+print(np.round(delays, 2)) <span>==&gt; [6.26 4.41 6.72 5.84 2.52]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulează 5 citiri aleatorii de tensiune între 4.8V și 5.2V</span>
+voltages = rng.uniform(low=4.8, high=5.2, size=5)
+print("Citiri tensiune (V):", np.round(voltages, 3))
+<span>==&gt; Citiri tensiune (V): [5.11  4.976 5.143 5.079 4.838]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+<span># Inițializează generatorul PCG64 cu o valoare seed fixă</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Distribuție uniformă standard pe [0.0, 1.0)</span>
+std_uniform = rng.uniform(size=5)
+print("Uniformă standard:", np.round(std_uniform, 4))
+<span>==&gt; Uniformă standard: [0.1789 0.6399 0.4673 0.3705 0.3549]</span>
+
+<span># Interval personalizat: matrice 2x3 de prețuri aleatorii între 10.00$ și 50.00$</span>
+prices = rng.uniform(low=10.0, high=50.0, size=(2, 3))
+print("Prețuri aleatorii ($):\n", np.round(prices, 2)) <span>==&gt; 
+Prețuri aleatorii ($):
+ [[41.62 46.21 17.09]
+ [36.11 21.93 48.68]]</span>
+
+<span># Verifică media teoretică ((low + high) / 2) și varianța ((high - low)**2 / 12)</span>
+large_draw = rng.uniform(low=0.0, high=12.0, size=100_000)
+print(f"Media eșantionului: {np.mean(large_draw):.2f} (Așteptată: 6.00), Varianța eșantionului: {np.var(large_draw):.2f} (Așteptată: 12.00)")
+<span>==&gt; Media eșantionului: 5.98 (Așteptată: 6.00), Varianța eșantionului: 12.00 (Așteptată: 12.00)</span>
+</code></pre>
+
+<dl>
+  <dt>Referință rapidă și note cheie</dt>
+    <dd>Interval semideschis [low, high). Spre deosebire de numerele întregi, <code>low</code> este inclus, în timp ce <code>high</code> este exclus, deși rotunjirea în virgulă mobilă din <code>low + (high - low) * random()</code> poate atinge ocazional valoarea <code>high</code>.</dd>
+    <dd>Media și varianța teoretică. Pentru o distribuție uniformă continuă pe [a, b), media așteptată este μ = (a + b) / 2, iar varianța așteptată este σ² = (b - a)² / 12.</dd>
+    <dd>API modern vs. vechi (Legacy). Folosește rng.uniform() din <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.uniform.html" target="_blank" rel="noopener">documentația NumPy Generator</a> în locul vechii funcții np.random.uniform(), deoarece Generator folosește algoritmul PCG64, mai rapid și superior din punct de vedere statistic, și izolează starea aleatorie.</dd>
+</dl>
+<div class="go-to"><a href="#sus">Sus</a></div>
+
+
+<h2 id="PD">Distribuția Poisson: rng.poisson()</h2>
+
+<ul class="menu">
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.poisson.html" target="_blank" rel="noopener">rng.poisson()</a></li>
+  <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.poisson.html" target="_blank" rel="noopener">numpy.random.poisson</a></li>
+</ul>
+
+<p>Modelează numărul de evenimente independente care au loc într-un interval fix de timp sau spațiu, având o rată medie cunoscută (λ), cum ar fi vizitele pe un site web pe minut, apelurile primite într-un call center pe oră sau erorile de server pe zi.</p>
+
+<p>În NumPy, rng.poisson(lam=1.0, size=None) extrage eșantioane aleatorii de tip întreg dintr-o distribuție Poisson folosind o instanță modernă Generator (np.random.default_rng()).</p>
+
+<ul>
+  <li>lam (float sau array_like de float, implicit 1.0). Numărul așteptat de evenimente (parametrul de rată λ) care au loc într-un interval fix de timp sau spațiu (trebuie să fie nenegativ, <code>lam &gt;= 0</code>).</li>
+  <li>size (int sau tuplu de int, opțional). Definește forma rezultatului (de ex., 5 pentru un array 1D sau (2, 3) pentru o matrice 2D). Dacă este omis (None), returnează un singur număr întreg atunci când <code>lam</code> este un scalar.</li>
+</ul>
+
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulează 8 ore ale unui birou de asistență care primește în medie 4.5 apeluri pe oră</span>
+calls_per_hour = rng.poisson(lam=4.5, size=8)
+print("Apeluri pe oră:", calls_per_hour)
+<span>==&gt; Apeluri pe oră: [8 6 5 5 5 3 6 4]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulează sosirile clienților pe oră într-un magazin (rata medie lam = 4.5)</span>
+arrivals = rng.poisson(lam=4.5, size=6)
+print("Sosiri pe oră:", arrivals)
+<span>==&gt; Sosiri pe oră: [8 6 5 5 5 3]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+<span># Inițializează generatorul PCG64 cu o valoare seed fixă</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Distribuție Poisson standard (lam = 1.0)</span>
+std_poisson = rng.poisson(size=8)
+print("Poisson standard (lam=1.0):", std_poisson)
+<span>==&gt; Poisson standard (lam=1.0): [0 1 1 2 1 4 2 0]</span>
+
+<span># Cereri pe secundă către server în 2 clustere pe parcursul a 3 intervale (lam = 12.0)</span>
+requests = rng.poisson(lam=12.0, size=(2, 3))
+print("Cereri pe secundă:\n", requests) <span>==&gt; 
+Cereri pe secundă:
+[[ 9 11 10]
+ [13 10 13]]</span>
+
+<span># Verifică media teoretică (lam) și varianța (lam) pe o extragere mare</span>
+large_draw = rng.poisson(lam=7.5, size=100_000)
+print(f"Media eșantionului: {np.mean(large_draw):.2f} (Așteptată: 7.50), Varianța eșantionului: {np.var(large_draw):.2f} (Așteptată: 7.50)")
+<span>==&gt; Media eșantionului: 7.49 (Așteptată: 7.50), Varianța eșantionului: 7.45 (Așteptată: 7.50)</span>
+</code></pre>
+
+<dl>
+  <dt>Referință rapidă și note cheie</dt>
+    <dd>Medie și varianță egale. O proprietate definitorie a distribuției Poisson este că atât media așteptată, cât și varianța așteptată sunt egale cu λ (μ = σ² = lam).</dd>
+    <dd>Difuzarea (broadcasting) parametrului lam. Poți transmite un array de rate de sosire către <code>lam</code> pentru a simula mai multe perioade de timp sau niveluri de trafic într-un singur apel vectorizat (de ex., <code>rng.poisson(lam=[2.0, 10.0, 50.0])</code>).</dd>
+    <dd>API modern vs. vechi (Legacy). Folosește rng.poisson() din <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.poisson.html" target="_blank" rel="noopener">documentația NumPy Generator</a> în locul vechii funcții np.random.poisson(), deoarece Generator folosește algoritmul PCG64, mai rapid și superior din punct de vedere statistic, și izolează starea aleatorie.</dd>
+</dl>
+<div class="go-to"><a href="#sus">Sus</a></div>
+
+
+<h2 id="ED">Distribuția exponențială: rng.exponential()</h2>
+
+    <ul class="menu">
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.exponential.html"
+          target="_blank" rel="noopener">rng.exponential()</a></li>
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.exponential.html"
+          target="_blank" rel="noopener">numpy.random.exponential</a></li>
+    </ul>
+
+<p>Modelează timpul continuu de așteptare dintre evenimente independente care au loc la o rată medie constantă (cum ar fi într-un proces Poisson), inclusiv timpul dintre sosirile clienților, intervalele de dezintegrare radioactivă sau durata de viață a componentelor hardware.</p>
+
+<p>În NumPy, rng.exponential(scale=1.0, size=None) extrage eșantioane aleatorii în virgulă mobilă dintr-o distribuție exponențială folosind o instanță modernă Generator (np.random.default_rng()).</p>
+
+<ul>
+  <li>scale (float sau array_like de float, implicit 1.0). Parametrul de scară β = 1 / λ, reprezentând timpul mediu de așteptare între evenimente (trebuie să fie nenegativ, <code>scale &gt;= 0</code>).</li>
+  <li>size (int sau tuplu de int, opțional). Definește forma rezultatului (de ex., 5 pentru un array 1D sau (2, 3) pentru o matrice 2D). Dacă este omis (None), returnează un singur scalar float atunci când <code>scale</code> este un scalar.</li>
+</ul>
+
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulează timpii de așteptare (în minute) între tichetele de asistență (așteptare medie = 12.0 min)</span>
+wait_times = rng.exponential(scale=12.0, size=6)
+print("Timpi de așteptare (min):", np.round(wait_times, 2))
+<span>==&gt; Timpi de așteptare (min): [28.85 28.04 28.62  3.36  1.04 11.71]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+<span># Inițializează generatorul PCG64 cu o valoare seed fixă</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Distribuție exponențială standard (scale = 1.0)</span>
+std_exp = rng.exponential(size=5)
+print("Exponențială standard:", np.round(std_exp, 4))
+<span>==&gt; Exponențială standard: [0.1971 1.0214 0.6298 0.4628 0.4383]</span>
+
+<span># Durata de viață a componentelor (în ore) în 2 loturi de câte 3 unități (durată medie = 500 ore)</span>
+lifetimes = rng.exponential(scale=500.0, size=(2, 3))
+print("Durate de viață componente (ore):\n", np.round(lifetimes, 1)) <span>==&gt; 
+Durate de viață componente (ore):
+ [[588.9 711.8 189.2]
+ [446.5 234.1 812.4]]</span>
+
+<span># Verifică media teoretică (scale) și varianța (scale**2) pe o extragere mare</span>
+large_draw = rng.exponential(scale=4.0, size=100_000)
+print(f"Media eșantionului: {np.mean(large_draw):.2f} (Așteptată: 4.00), Varianța eșantionului: {np.var(large_draw):.2f} (Așteptată: 16.00)")
+<span>==&gt; Media eșantionului: 4.00 (Așteptată: 4.00), Varianța eșantionului: 16.01 (Așteptată: 16.00)</span>
+</code></pre>
+
+<dl>
+  <dt>Referință rapidă și note cheie</dt>
+    <dd>Scară vs. rată (β = 1 / λ). NumPy parametrizează distribuția exponențială prin parametrul de scară β (timpul mediu de așteptare), nu prin parametrul de rată λ (evenimente pe unitatea de timp). Dacă evenimentele au loc la o rată λ = 5 pe oră, transmite <code>scale = 1 / 5 = 0.2</code>.</dd>
+    <dd>Proprietatea lipsei de memorie. Distribuția exponențială este lipsită de memorie: probabilitatea de a aștepta un timp suplimentar <em>t</em> nu depinde de cât timp a trecut deja.</dd>
+    <dd>API modern vs. vechi (Legacy). Folosește rng.exponential() din <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.exponential.html" target="_blank" rel="noopener">documentația NumPy Generator</a> în locul vechii funcții np.random.exponential(), deoarece Generator folosește algoritmul PCG64, mai rapid și superior din punct de vedere statistic, și izolează starea aleatorie.</dd>
+</dl>
+<div class="go-to"><a href="#sus">Sus</a></div>
+
+<h2 id="QC">Comparație rapidă: Distribuții NumPy Generator</h2>
+
+<table class="outer-hidden">
+  <thead>
+    <tr>
+      <th>Metodă</th>
+      <th>Tip distribuție</th>
+      <th>Tip și interval valori</th>
+      <th>Parametri cheie</th>
+      <th>Cazuri frecvente de utilizare</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>rng.normal()</code></td>
+      <td>Continuă (Gaussiană)</td>
+      <td><code>float</code> în <code>(-∞, +∞)</code></td>
+      <td><code>loc</code> (media μ), <code>scale</code> (deviația std σ)</td>
+      <td>Zgomot senzori, înălțimi, scoruri la teste, randamente zilnice</td>
+    </tr>
+    <tr>
+      <td><code>rng.binomial()</code></td>
+      <td>Discretă</td>
+      <td><code>int</code> în <code>[0, n]</code></td>
+      <td><code>n</code> (încercări), <code>p</code> (prob. succes)</td>
+      <td>Aruncări cu moneda, piese defecte per lot, conversii e-mail</td>
+    </tr>
+    <tr>
+      <td><code>rng.choice()</code></td>
+      <td>Discretă (Categorială)</td>
+      <td>Elemente din <code>a</code> (sau <code>int</code>)</td>
+      <td><code>a</code> (mulțime), <code>replace</code>, <code>p</code> (ponderi)</td>
+      <td>Extrageri loterie, cărți de joc, sondaje, categorii ponderate</td>
+    </tr>
+    <tr>
+      <td><code>rng.uniform()</code></td>
+      <td>Uniformă continuă</td>
+      <td><code>float</code> în <code>[low, high)</code></td>
+      <td><code>low</code> (minim), <code>high</code> (maxim)</td>
+      <td>Coordonate aleatorii, zgomot limitat în simulări, timpi de așteptare</td>
+    </tr>
+    <tr>
+      <td><code>rng.poisson()</code></td>
+      <td>Discretă</td>
+      <td><code>int</code> în <code>[0, +∞)</code></td>
+      <td><code>lam</code> (rata medie λ)</td>
+      <td>Vizite web pe minut, apeluri call center, erori de server</td>
+    </tr>
+    <tr>
+      <td><code>rng.exponential()</code></td>
+      <td>Continuă</td>
+      <td><code>float</code> în <code>[0, +∞)</code></td>
+      <td><code>scale</code> (așteptare medie β = 1/λ)</td>
+      <td>Timpul dintre sosiri, durata de viață hardware, dezintegrare</td>
+    </tr>
+  </tbody>
+</table>
+<div class="go-to"><a href="#sus">Sus</a></div>
+
+
+
+    <div class="chapter-nav">
+      <div class="go-to"><a href="Concatenarea și divizarea array-urilor-ro.html" target="_blank" rel="noopener">Înapoi</a></div>
+      <div class="go-to"><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></div>
+    </div>
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

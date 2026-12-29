@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <style>
+    /* Prevents the floating Ko-fi button from covering the footer text */
+    body {
+      padding-bottom: 95px;
+    }
+
+    /* Optional: Moves the floating "Support me" button to the bottom-right corner */
+    .floatingchat-container-wrap,
+    .floatingchat-container-wrap-mobi {
+      left: auto !important;
+      right: 12px !important;
+      bottom: 12px !important;
+    }
+  </style>
+
+  <style>
+    ul li a {
+      color: #dc2626;
+    }
+
+    ul li a:hover {
+      color: #991b1b !important;
+      /* Slightly darker red on hover */
+      text-decoration: underline;
+    }
+  </style>
+
+  <style>
+    #footer {
+      width: fit-content;
+      grid-column: 1 / -1;
+      grid-row: -1 / -2;
+    }
+  </style>
+
+  <link rel="icon" href="
+images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Chapter II: Table of Contents - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy"></li>
+
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Light</button></li>
+          <li><a href="
+index.html" target="_blank" rel="noopener">Main Contents</a></li>
+          <li><a href="
+donare.html" target="_blank" rel="noopener">Support</a></li>
+          <li><a href="numpy-index-ro.html" target="_blank" rel="noopener"
+              title="Schimbă în Română">RO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+
+  <main class="chapter-container">
+    <h1>Chapter II: NumPy — Numerical Python</h1>
+
+    
+<div class="note-box">
+  <p>Explore the core building blocks of high-performance numerical computing in Python—from creating arrays and inspecting raw memory buffers to broadcasting, statistics, and linear algebra.</p>
+</div>
+
+
+    <h2>Table of Contents</h2>
+    <ul class="chapter-list">
+      <li><a href="numpy-arrays-en.html" target="_blank" rel="noopener">Array Creation &amp; Basics</a> — ndarray,
+        zeros, ones, arange, linspace, and random initialization</li>
+      <li><a href="numpy-attributes-en.html" target="_blank" rel="noopener">Data Types &amp; Array Attributes</a> —
+        dtype, shape, ndim, size, itemsize, and .astype()</li>
+      <li><a href="numpy-indexing-en.html" target="_blank" rel="noopener">Indexing, Slicing &amp; Flat Iteration</a>
+        — 2D slicing, boolean masks, fancy indexing, and ndarray.flat</li>
+      <li><a href="numpy-memory-en.html" target="_blank" rel="noopener">Memory Layout, Views vs. Copies &amp;
+          frombuffer</a> — zero-copy views, arr.data (memoryview), and byte reinterpretation</li>
+      <li><a href="numpy-reshaping-en.html" target="_blank" rel="noopener">Reshaping, Flattening &amp; Stacking
+          Arrays</a> — .reshape(), .ravel() vs.  .flatten(), .T, vstack, and hstack</li>
+      <li><a href="Array Concatenation and Splitting-en.html" target="_blank"  rel="noopener">Array Concatenation and Splitting</a> — np.concatenate(), np.stack(), np.vstack(), np.column_stack(), np.dstack(), np.split(), np.array_split(), np.vsplit(), np.hsplit() and np.dsplit()</li>
+      <li><a href="rng.spawn(n)-en.html" target="_blank" rel="noopener">rng.spawn(n)</a> — concurrent.futures, rng.normal,    rng.binomial, rng.choice, rng.uniform, rng.poisson, rng.exponential, Generator Distributions</li>
+    </ul>
+
+
+
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-arrays-en.html" target="_blank" rel="noopener">Next</a></div>
+    </div>
+
+    <footer id="footer">
+      &copy; <span id="current-year"></span> Gazeta Python.
+      <address>www.gazetapython.com</address>
+      <div class="visitor-counter">
+        Vizite: <span id="visitor-count">1</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      let visits = localStorage.getItem("gazeta_python_visits");
+      visits = visits ? parseInt(visits, 10) + 1 : 1;
+      localStorage.setItem("gazeta_python_visits", visits);
+      document.getElementById("visitor-count").textContent = visits;
+    })();
+  </script>
+
+  <!-- Official Ko-fi Floating Overlay Widget -->
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('ion78cuta', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Support me',
+      'floating-chat.donateButton.background-color': '#5cb85c',
+      'floating-chat.donateButton.text-color': '#fff'
+    });
+  </script>
+  <script src="JS/script.js"></script>
+
+</body>
+
+
+</html>

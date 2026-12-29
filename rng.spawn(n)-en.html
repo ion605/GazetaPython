@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy rng.spawn(n) - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy"></li>
+
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Light</button></li>
+
+          <li><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></li>
+          <li><a href="
+index.html" target="_blank" rel="noopener">Main Contents</a></li>
+          <li><a href="
+donare.html" target="_blank" rel="noopener">Support</a></li>
+          <li><a href="rng.spawn(n)-ro.html" target="_blank" rel="noopener"
+              title="Schimbă în Română">RO</a>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+    <ul>
+      <li>In this chapter, you will study:</li>
+      <li><a href="#SN">rng.spawn(n)</a></li>
+      <li><a href="#PS">Parallel Monte Carlo Simulation (concurrent.futures)</a></li>
+      <li><a href="#ND">Normal (Gaussian) Distribution: rng.normal()</a></li>
+      <li><a href="#BD">Binomial Distribution: rng.binomial()</a></li>
+      <li><a href="#DS">Discrete Sampling: rng.choice()</a></li>
+      <li><a href="#CUD">Continuous Uniform Distribution: rng.uniform()</a></li>
+      <li><a href="#PD">Poisson Distribution: rng.poisson()</a></li>
+      <li><a href="#ED">Exponential Distribution: rng.exponential()</a></li>
+      <li><a href="#QC">Quick Comparison: NumPy Generator Distributions</a></li>
+    </ul>
+  </div>
+
+  <main class="chapter-container">
+
+    <h1 id="SN">7. rng.spawn(n)</h1>
+
+    <ul class="menu">
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.spawn.html"
+          target="_blank">numpy.random.Generator.spawn</a></li>
+      <li><a href="https://numpy.org/doc/2.5/reference/random/parallel.html" target="_blank">Parallel random number
+          generation</a></li>
+    </ul>
+
+    <dl>
+      <dt>A Few Fun Mini-Experiments to Try While Practicing</dt>
+      <dd>Verify rng.spawn() determinism: Re-run your ThreadPoolExecutor cell multiple times and confirm pi_estimate
+        stays identical to the last decimal place every single run.</dd>
+      <dd>Watch the Law of Large Numbers in action: Increase samples_per_worker from 250_000 to 2_500_000 and see
+        pi_estimate tighten closer to 3.141593.</dd>
+      <dd>Test importlib.reload(): Tweak a calculation inside pi_worker.py (like estimating the area of an ellipse
+        instead of a circle) and reload it in jupyter notebook without restarting the kernel.</dd>
+    </dl>
+
+    <p>rng.spawn(n) splits a single parent Generator into n statistically independent child generators, ensuring
+    parallel workers never produce overlapping or correlated random numbers.</p>
+
+    <p>Introduced in NumPy 1.25, .spawn() uses an internal SeedSequence tree-hashing scheme. Each child gets a unique
+    position mixed with your original seed, meaning your entire parallel simulation remains 100% reproducible from a
+    single master seed. You can explore the official NumPy Parallel Random Number Generation Guide or the
+    Generator.spawn API Reference for full details.</p>
+
+    <dl>
+      <dt>1. Basic Spawning & Nested Trees</dt>
+      <dd>You can spawn child streams from a parent generator—and even spawn "grandchildren" from those children without
+        coordinating between processes.</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+<span># Master generator with a fixed seed</span>
+parent_rng = np.random.default_rng(seed=2026)
+
+<span># Spawn 3 independent child generators</span>
+child_1, child_2, child_3 = parent_rng.spawn(3)
+
+print("Parent:", parent_rng.random(2)) <span>==&gt; 
+Parent: [0.17893481 0.63991317]</span>
+print("Child 1:", child_1.random(2)) <span>==&gt; 
+Child 1: [0.38269118 0.02044061]</span>
+print("Child 2:", child_2.random(2)) <span>==&gt; 
+Child 2: [0.67111281 0.15799921]</span>
+
+<span># Children can safely spawn their own sub-streams</span>
+grandchild_a, grandchild_b = child_1.spawn(2)
+print("Grandchild A:", grandchild_a.random(2)) <span>==&gt; 
+Grandchild A: [0.32840665 0.78867533]</span>
+</code></pre>
+
+    <p>Because seed=2026 is fixed, every run produces those exact pairs of numbers—each pair having 2 values because of
+    .random(2).</p>
+
+    <dl>
+      <dt>Here is how those numbers illustrate what spawn() is doing:</dt>
+      <dd>Independent streams: Even though Child 1 and Child 2 came from parent_rng, their arrays ([0.38269118,
+        0.02044061] and [0.67111281, 0.15799921]) are completely different from the parent's and from each other's.</dd>
+      <dd>Safe nesting: Grandchild A was spawned from Child 1 and gets its own distinct stream ([0.32840665,
+        0.78867533]) without interfering with Child 1 or Child 2.</dd>
+      <dd>Reproducibility: Anyone running this example with seed=2026 will get this exact output every time.</dd>
+    </dl>
+
+    <div class="note-box">
+      <p><strong>Why use <code>spawn()</code>?</strong><br>
+      In parallel computing or multi-step simulations, sharing a single random generator across multiple threads or
+      tasks can cause race conditions or overlapping sequences. Using <code>spawn()</code> gives each worker its own
+      mathematically independent random stream while keeping the entire simulation 100% reproducible from a single
+      master seed.
+    </div>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="PS">Parallel Monte Carlo Simulation (concurrent.futures)</h2>
+
+    <p>In multi-process or multi-threaded workloads, passing the same rng object to every worker causes race conditions
+    or duplicate outputs. Passing a dedicated spawned generator to each worker solves both issues.
+    Because NumPy releases Python's Global Interpreter Lock (GIL) during heavy array computations, you can combine
+    rng.spawn() with Python's concurrent.futures module to run fast, reproducible parallel simulations across multiple
+    CPU (central processing unit) cores.</p>
+
+    <p><strong>Common Pitfalls to Avoid</strong></p>
+
+    <ul>
+      <li>Do not pass seed and worker_id manually. Simply adding 1, 2, 3 to an integer seed can produce correlated bit
+        states; .spawn() hashes the tree position properly to guarantee statistical independence.</li>
+      <li>Do not call default_rng(seed) inside a worker loop. Initializing a generator with the same seed inside a loop
+        forces every worker to generate the exact same sequence of numbers.</li>
+      <li>Version check. Calling .spawn() directly on a Generator requires NumPy 1.25+. On older versions, you must
+        spawn from np.random.SeedSequence(seed).spawn(n) and wrap each child seed in default_rng(child_seed)</li>
+    </ul>
+
+    <p><strong>Best Solution for Jupyter: ThreadPoolExecutor</strong></p>
+
+    <p>For NumPy operations, <code>ThreadPoolExecutor</code> is actually faster and cleaner in Jupyter because NumPy
+    releases Python's Global Interpreter Lock (GIL) during heavy array calculations and random number generation. Run
+    this exact code in your Jupyter cell (no <code>if __name__ == "__main__"</code> needed):</p>
+
+
+
+    <pre><code>import numpy as np
+from concurrent.futures import ThreadPoolExecutor
+
+def estimate_pi_worker(worker_rng, n_samples):
+    points = worker_rng.random((n_samples, 2))
+    return np.sum(np.sum(points**2, axis=1) &lt;= 1.0)
+
+n_workers = 4
+samples_per_worker = 250_000
+
+master_rng = np.random.default_rng(seed=42)
+worker_rngs = master_rng.spawn(n_workers)
+
+with ThreadPoolExecutor(max_workers=n_workers) as executor:
+    futures = [
+        executor.submit(estimate_pi_worker, rng, samples_per_worker)
+        for rng in worker_rngs
+    ]
+    total_inside = sum(f.result() for f in futures)
+
+pi_estimate = 4 * total_inside / (n_workers * samples_per_worker)
+print(f"Estimated Pi: {pi_estimate:.6f}")
+
+<span>==&gt; Estimated Pi: 3.142232</span>
+</code></pre>
+
+    <p><strong>Strictly ProcessPoolExecutor in Jupyter</strong></p>
+
+    <p>If you ever run pure-Python code (not NumPy) in Jupyter that truly requires separate processes on Windows, you
+    must write the worker function to an external <code>.py</code> file using Jupyter's <code>%%writefile</code> magic
+    command so child processes can import it.</p>
+
+    <p>Save the worker to a real <code>.py</code> file (writes <code>pi_worker.py</code> directly into your working
+    folder):</p>
+
+
+    <pre><code>%%writefile pi_worker.py
+import numpy as np
+
+def estimate_pi_worker(worker_rng, n_samples):
+    points = worker_rng.random((n_samples, 2))
+    return np.sum(np.sum(points**2, axis=1) &lt;= 1.0)
+<span>==&gt; Writing pi_worker.py</span>
+</code></pre>
+
+    <p><strong>Import the worker and run ProcessPoolExecutor:</strong></p>
+
+    <pre><code>import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+from pi_worker import estimate_pi_worker
+
+n_workers = 4
+samples_per_worker = 250_000
+
+master_rng = np.random.default_rng(seed=42)
+worker_rngs = master_rng.spawn(n_workers)
+
+with ProcessPoolExecutor(max_workers=n_workers) as executor:
+    futures = [
+        executor.submit(estimate_pi_worker, rng, samples_per_worker)
+        for rng in worker_rngs
+    ]
+    total_inside = sum(f.result() for f in futures)
+
+pi_estimate = 4 * total_inside / (n_workers * samples_per_worker)
+print(f"Estimated Pi: {pi_estimate:.6f}")
+<span>==&gt; Estimated Pi: 3.142232</span>
+</code></pre>
+
+    <dl>
+      <dt>For Jupyter Notebooks or Interactive Shells</dt>
+      <dd>If you are running this inside Jupyter Notebook, VS Code Interactive, or IDLE, ProcessPoolExecutor often fails
+        because interactive cells don't have a real .py module for child processes to import.</dd>
+      <dd>Use ThreadPoolExecutor instead—NumPy's random generation releases Python's GIL (Global Interpreter Lock), so
+        threads still run truly in parallel without spawning separate processes:</dd>
+    </dl>
+
+    <dl>
+      <dt>Quick Rule of Thumb for Jupyter</dt>
+      <dd>Use ThreadPoolExecutor whenever your workload spends most of its time inside NumPy, SciPy, or Pandas—these
+        C-backed libraries release Python's GIL, giving you true multi-core speed with zero extra files or memory-copy
+        overhead.</dd>
+      <dd>Use %%writefile + ProcessPoolExecutor whenever your worker relies on pure Python loops, text parsing, or
+        libraries that hold the GIL, since separate processes bypass the GIL completely.</dd>
+    </dl>
+
+
+    <div class="note-box">
+    <p>(Tip: If you ever edit pi_worker.py later in the same Jupyter session, remember to restart your kernel or use
+    importlib.reload(pi_worker) so Jupyter picks up the updated .py file instead of the cached version.)</p>
+    </div>
+
+    <p>Add a quick %%time benchmark to compare the execution speed of ThreadPoolExecutor vs. ProcessPoolExecutor</p>
+
+    <p>You can measure and compare the execution speed directly in Jupyter by placing the %%time cell magic at the very
+    top line of each cell (before any comments or imports) and increasing samples_per_worker to 2_500_000 (10 million
+    total points) so the runtime differences are clearly visible.<p>
+
+    <p><strong>Benchmark ThreadPoolExecutor</strong></p>
+
+    <pre><code>%%time
+import numpy as np
+from concurrent.futures import ThreadPoolExecutor
+
+def estimate_pi_worker(worker_rng, n_samples):
+    points = worker_rng.random((n_samples, 2))
+    return np.sum(np.sum(points**2, axis=1) &lt;= 1.0)
+
+n_workers = 4
+samples_per_worker = 2_500_000  # 10 million total samples
+
+master_rng = np.random.default_rng(seed=42)
+worker_rngs = master_rng.spawn(n_workers)
+
+with ThreadPoolExecutor(max_workers=n_workers) as executor:
+    futures = [
+        executor.submit(estimate_pi_worker, rng, samples_per_worker)
+        for rng in worker_rngs
+    ]
+    total_inside = sum(f.result() for f in futures)
+
+pi_estimate = 4 * total_inside / (n_workers * samples_per_worker)
+print(f"ThreadPool Pi: {pi_estimate:.6f}") <span>==&gt; 
+ThreadPool Pi: 3.141432
+CPU times: total: 734 ms
+Wall time: 401 ms</span>
+</code></pre>
+
+    <p><strong>Performance test for ProcessPoolExecutor</strong></p>
+
+    <p>(Uses the pi_worker.py file you already created)</p>
+
+    <pre><code>%%time
+import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+from pi_worker import estimate_pi_worker
+
+n_workers = 4
+samples_per_worker = 2_500_000  # 10 million total samples
+
+master_rng = np.random.default_rng(seed=42)
+worker_rngs = master_rng.spawn(n_workers)
+
+with ProcessPoolExecutor(max_workers=n_workers) as executor:
+    futures = [
+        executor.submit(estimate_pi_worker, rng, samples_per_worker)
+        for rng in worker_rngs
+    ]
+    total_inside = sum(f.result() for f in futures)
+
+pi_estimate = 4 * total_inside / (n_workers * samples_per_worker)
+print(f"ProcessPool Pi: {pi_estimate:.6f}") <span>==&gt; 
+ProcessPool Pi: 3.141432
+CPU times: total: 46.9 ms
+Wall time: 562 ms</span>
+</code></pre>
+
+    <dl>
+      <dt>What to Look For in the Output</dt>
+      <dd>Wall time (the actual real-world clock time): For NumPy workloads on Windows, ThreadPoolExecutor almost always
+        wins, because ProcessPoolExecutor has to spawn 4 separate Python processes from scratch and serialize (pickle)
+        data back and forth.</dd>
+      <dd>%%time vs. %%timeit: %%time runs the cell once and reports the exact time (ideal for multi-process code).
+        Avoid %%timeit with ProcessPoolExecutor, as running process creation in a repeated loop adds heavy startup
+        overhead.</dd>
+    </dl>
+
+
+    <dl>
+      <dt>Why Those Numbers Look Like That</dt>
+      <dd>
+        ThreadPoolExecutor (401 ms Wall time):
+        Threads share the same memory space with zero startup
+        overhead, and NumPy releases the GIL so all 4 threads crunch arrays simultaneously. Notice
+        <code>CPU times: 734 ms</code> is higher than <code>Wall time: 401 ms</code>—that proves multiple CPU cores
+        worked in parallel!
+      </dd>
+      <dd>
+        ProcessPoolExecutor (562 ms Wall time):
+        Spawning 4 brand-new Python processes on Windows took
+        ~160 ms of startup and IPC (inter-process communication) overhead. Notice <code>CPU times: 46.9 ms</code> only
+        counts the main Jupyter process's CPU work, because the heavy work happened inside the separate child processes.
+      </dd>
+    </dl>
+
+    <p>NumPy's Generator object provides built-in methods to sample directly from statistical distributions—including
+    rng.normal(), rng.binomial(), rng.choice(), rng.uniform(), rng.poisson(), or rng.exponential()—making it easy to
+    model real-world uncertainty in simulations.</p>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="ND">Normal (Gaussian) Distribution: rng.normal()</h2>
+
+    <ul class="menu">
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.normal.html"
+          target="_blank" rel="noopener">rng.normal()</a></li>
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.normal.html" target="_blank"
+          rel="noopener">numpy.random.normal</a></li>
+    </ul>
+
+    <p>Models continuous measurements that cluster around an average (bell curve), such as sensor noise, human heights,
+    or daily stock returns.</p>
+
+    <p>In NumPy, rng.normal(loc=0.0, scale=1.0, size=None) draws random floating-point samples from a normal (Gaussian)
+    bell-curve distribution using a modern Generator instance (np.random.default_rng()).</p>
+
+    <ul>
+      <li>loc (float or array_like, default 0.0). Sets the mean (μ), which determines the center peak of the bell curve.
+      </li>
+      <li>scale (float or array_like, default 1.0). Sets the standard deviation (σ), controlling the spread or width of
+        the distribution (must be non-negative).</li>
+      <li>size (int or tuple of ints, optional). Defines the output shape (e.g., 5 for a 1D array or (2, 3) for a 2D
+        matrix). If omitted (None), it returns a single scalar float when loc and scale are scalars.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulate 5 daily temperature readings: mean = 75°F, std dev = 3.5°F</span>
+temps = rng.normal(loc=75.0, scale=3.5, size=5)
+print(np.round(temps, 2)) <span>==&gt; [76.07 71.36 77.63 78.29 68.17]</span>
+
+<span># Note: For a standard normal distribution (mean=0, std=1),</span>
+<span># rng.standard_normal((2, 3)) is a slightly faster shortcut.</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># Initialize the PCG64 Generator with a fixed seed</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Standard normal distribution (mean = 0.0, std = 1.0)</span>
+std_samples = rng.normal(size=5)
+print("Standard normal:", np.round(std_samples, 4))
+<span>==&gt; Standard normal: [ 0.0235  0.3512 -0.6143  1.1204 -0.2891]</span>
+
+<span># Custom distribution (e.g., IQ scores: mean = 100, std = 15)</span>
+iq_scores = rng.normal(loc=100, scale=15, size=(2, 3))
+print("IQ matrix:\n", np.round(iq_scores, 1)) <span>==&gt; 
+IQ matrix:
+ [[ 95.6  95.3 104.6]
+ [ 96.   96.6 110.8]]</span>
+
+<span># Verify sample statistics on a large draw</span>
+large_draw = rng.normal(loc=50, scale=5, size=100_000)
+print(f"Sample Mean: {np.mean(large_draw):.2f}, Sample Std: {np.std(large_draw):.2f}")
+<span>==&gt; Sample Mean: 50.00, Sample Std: 4.99</span>
+</code></pre>
+
+    <dl>
+      <dt>Quick Reference & Key Notes</dt>
+      <dd>68–95–99.7 Rule. Approximately 68% of drawn samples fall within ± 1σ of loc, 95% within ± 2σ, and 99.7% within
+        ± 3σ.</dd>
+      <dd>Broadcasting loc and scale. You can pass arrays for loc or scale to draw from multiple normal distributions in
+        a single vectorized call (e.g., rng.normal(loc=[0, 10, 100], scale=[1, 2, 5]) returns 3 samples, one from each
+        distribution).</dd>
+      <dd>Modern API vs. Legacy. Use rng.normal() from the <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.normal.html"
+          target="_blank" rel="noopener">NumPy Generator documentation</a> instead of legacy
+        np.random.normal() or np.random.randn(), as Generator uses the faster, statistically superior PCG64 algorithm
+        and isolates random state.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h2 id="BD">Binomial Distribution: rng.binomial()</h2>
+
+    <ul class="menu">
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.binomial.html"
+          target="_blank" rel="noopener">rng.binomial()</a></li>
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.binomial.html" target="_blank"
+          rel="noopener">numpy.random.binomial</a></li>
+    </ul>
+
+    <p>Models the number of successes in a fixed number of independent yes/no (Bernoulli) trials, such as coin flips,
+    defective items in a batch, or email click-through conversions.</p>
+
+    <p>In NumPy, rng.binomial(n, p, size=None) draws random integer samples from a binomial distribution using a modern
+    Generator instance (np.random.default_rng()).</p>
+
+    <ul>
+      <li>n (int or array_like of ints). Sets the number of independent trials per experiment (must be non-negative, n
+        &gt;= 0).</li>
+      <li>p (float or array_like of floats). Sets the probability of success on each individual trial (must be in the
+        interval [0, 1]).</li>
+      <li>size (int or tuple of ints, optional). Defines the number of experiments to run and the output shape (e.g., 5
+        for a 1D array or (2, 3) for a 2D matrix). If omitted (None), it returns a single integer when n and p are
+        scalars.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulate 6 days of email campaigns:</span>
+<span># Each day sends n=100 emails with a p=0.15 (15%) click-through rate</span>
+clicks_per_day = rng.binomial(n=100, p=0.15, size=6)
+print("Daily clicks:", clicks_per_day) <span>==&gt; Daily clicks: [18 14 19 17 10 22]</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulate 5 sets of 10 fair coin flips (n=10 trials, p=0.5 probability of heads)</span>
+heads = rng.binomial(n=10, p=0.5, size=5)
+print(heads) <span>==&gt; [6 5 7 6 3]</span>
+
+<span># Note: Each value represents how many heads occurred out of 10 flips.</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># Initialize the PCG64 Generator with a fixed seed</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Single coin flip repeated 8 times (Bernoulli trials: n = 1, p = 0.5)</span>
+coin_flips = rng.binomial(n=1, p=0.5, size=8)
+print("Coin flips (1=Heads):", coin_flips)
+<span>==&gt; Coin flips (1=Heads): [0 1 0 0 0 1 1 0]</span>
+
+<span># Quality control: defective parts in 6 batches of 50 items (defect rate p = 0.04)</span>
+defects = rng.binomial(n=50, p=0.04, size=(2, 3))
+print("Defects per batch:\n", defects) <span>==&gt; 
+Defects per batch:
+ [[2 1 5]
+ [4 2 3]]</span>
+
+<span># Verify theoretical mean (n * p) and variance (n * p * (1 - p)) on a large draw</span>
+large_draw = rng.binomial(n=20, p=0.3, size=100_000)
+print(f"Sample Mean: {np.mean(large_draw):.2f} (Expected: 6.00), Sample Var: {np.var(large_draw):.2f} (Expected: 4.20)")
+<span>==&gt; Sample Mean: 5.99 (Expected: 6.00), Sample Var: 4.20 (Expected: 4.20)</span>
+</code></pre>
+
+    <dl>
+      <dt>Quick Reference &amp; Key Notes</dt>
+      <dd>Theoretical Mean and Variance. For a binomial distribution, the expected mean is μ = n · p and the expected
+        variance is σ² = n · p · (1 - p).</dd>
+      <dd>Broadcasting n and p. You can pass arrays for n or p to simulate multiple binomial scenarios in a single
+        vectorized call (e.g., rng.binomial(n=[10, 100], p=[0.2, 0.8]) returns 2 samples, one for each scenario).</dd>
+      <dd>Modern API vs. Legacy. Use rng.binomial() from the <a
+          href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.binomial.html"
+          target="_blank" rel="noopener">NumPy Generator documentation</a> instead of legacy np.random.binomial(), as
+        Generator uses the faster, statistically superior PCG64 algorithm and isolates random state.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h2 id="DS">Discrete Sampling: rng.choice()</h2>
+
+    <ul class="menu">
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.choice.html"
+          target="_blank" rel="noopener">rng.choice()</a></li>
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.choice.html" target="_blank"
+          rel="noopener">numpy.random.choice</a></li>
+    </ul>
+
+    <p>Selects random elements from a given 1-D array, list, or integer range, making it ideal for lottery draws, survey
+    sampling, random card deals, and weighted categorical simulations.</p>
+
+    <p>In NumPy, rng.choice(a, size=None, replace=True, p=None, axis=0, shuffle=True) draws random samples from a
+    discrete collection using a modern Generator instance (np.random.default_rng()).</p>
+
+    <ul>
+      <li>a (1-D array_like or int). The input pool to sample from. If an integer <em>n</em> is passed, samples are
+        drawn from <code>np.arange(n)</code>.</li>
+      <li>size (int or tuple of ints, optional). Defines the output shape (e.g., 4 for a 1D array or (2, 3) for a 2D
+        matrix). If omitted (None), returns a single scalar value.</li>
+      <li>replace (bool, default True). Whether sampling is with replacement. Set <code>replace=False</code> to draw
+        unique items without duplicates.</li>
+      <li>p (1-D array_like, optional). The probabilities associated with each entry in <code>a</code> (must sum to 1).
+        If omitted, assumes a uniform distribution across all elements.</li>
+      <li>axis (int, default 0). The axis along which the selection is performed when <code>a</code> is
+        multi-dimensional.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Weighted sampling (with replacement): Customer support ticket priorities</span>
+priorities = ["Low", "Medium", "High", "Critical"]
+weights = [0.50, 0.30, 0.15, 0.05]
+
+tickets = rng.choice(priorities, size=6, replace=True, p=weights)
+print("Incoming tickets:", tickets) <span>==&gt; 
+Incoming tickets: ['Medium' 'Low' 'High' 'Medium' 'Low' 'Critical']</span>
+
+<span># Sampling without replacement: Deal a 5-card hand from a 52-card deck</span>
+deck = np.arange(52)
+hand = rng.choice(deck, size=5, replace=False)
+print("Card indices:", hand)  <span>==&gt; Card indices: [26 49 37 40 35]</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Draw 5 unique lottery numbers from 1 to 49 (without replacement)</span>
+lottery = rng.choice(np.arange(1, 50), size=5, replace=False)
+print("Lottery numbers:", np.sort(lottery))
+<span>==&gt; Lottery numbers: [ 5 22 31 36 49]</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># Initialize the PCG64 Generator with a fixed seed</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Uniform random sampling with replacement (e.g., rolling a 6-sided die 8 times)</span>
+die_rolls = rng.choice([1, 2, 3, 4, 5, 6], size=8)
+print("Die rolls:", die_rolls)
+<span>==&gt; Die rolls: [6 2 1 4 3 3 1 3]</span>
+
+<span># Weighted sampling using custom probabilities (e.g., weather forecast)</span>
+weather = ["Sunny", "Cloudy", "Rainy"]
+forecast = rng.choice(weather, size=(2, 3), p=[0.6, 0.25, 0.15])
+print("6-day forecast:\n", forecast) <span>==&gt; 
+6-day forecast:
+ [['Sunny' 'Cloudy' 'Rainy']
+ ['Sunny' 'Cloudy' 'Sunny']]</span>
+
+<span># Verify weighted frequency on a large draw</span>
+large_draw = rng.choice(["A", "B", "C"], size=100_000, p=[0.5, 0.3, 0.2])
+values, counts = np.unique(large_draw, return_counts=True)
+print("Proportions:", dict(zip(values, np.round(counts / 100_000, 3))))
+<span>==&gt; Proportions: {np.str_('A'): np.float64(0.503), np.str_('B'): np.float64(0.298), np.str_('C'): np.float64(0.199)}</span>
+</code></pre>
+
+    <dl>
+      <dt>Quick Reference &amp; Key Notes</dt>
+      <dd>Sampling Without Replacement. When <code>replace=False</code>, <code>size</code> cannot exceed the number of
+        elements in <code>a</code> (or the integer value of <code>a</code>), otherwise NumPy raises a
+        <code>ValueError</code>.
+      </dd>
+      <dd>Multi-Dimensional Arrays. Unlike legacy <code>np.random.choice()</code>, <code>Generator.choice()</code>
+        supports multi-dimensional arrays directly via the <code>axis</code> parameter (e.g., sampling random rows from
+        a 2D dataset with <code>axis=0</code>).</dd>
+      <dd>Modern API vs. Legacy. Use rng.choice() from the <a
+          href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.choice.html"
+          target="_blank" rel="noopener">NumPy Generator documentation</a> instead of legacy np.random.choice(), as
+        Generator uses the faster, statistically superior PCG64 algorithm and isolates random state.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h2 id="CUD">Continuous Uniform Distribution: rng.uniform()</h2>
+
+    <ul class="menu">
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.uniform.html"
+          target="_blank" rel="noopener">rng.uniform()</a></li>
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.uniform.html" target="_blank"
+          rel="noopener">numpy.random.uniform</a></li>
+    </ul>
+
+    <p>Models continuous values where every number within a specified half-open interval <code>[low, high)</code> has an
+    equal probability of occurring, such as random coordinates, simulation noise, or randomized wait times.</p>
+
+    <p>In NumPy, rng.uniform(low=0.0, high=1.0, size=None) draws random floating-point samples uniformly distributed over
+    <code>[low, high)</code> using a modern Generator instance (np.random.default_rng()).</p>
+
+
+
+    <ul>
+      <li>low (float or array_like of floats, default 0.0). Lower boundary of the output interval. All generated values
+        are greater than or equal to <code>low</code>.</li>
+      <li>high (float or array_like of floats, default 1.0). Upper boundary of the output interval. All generated values
+        are strictly less than <code>high</code> (with rare floating-point rounding exceptions).</li>
+      <li>size (int or tuple of ints, optional). Defines the output shape (e.g., 5 for a 1D array or (2, 3) for a 2D
+        matrix). If omitted (None), returns a single scalar float when <code>low</code> and <code>high</code> are
+        scalars.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulate 5 random shipping delays between 2.0 and 7.5 days</span>
+delays = rng.uniform(low=2.0, high=7.5, size=5)
+print(np.round(delays, 2)) <span>==&gt; [6.26 4.41 6.72 5.84 2.52]</span>
+</code></pre>
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulate 5 random voltage readings between 4.8V and 5.2V</span>
+voltages = rng.uniform(low=4.8, high=5.2, size=5)
+print("Voltage readings (V):", np.round(voltages, 3))
+<span>==&gt; Voltage readings (V): [5.11  4.976 5.143 5.079 4.838]</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># Initialize the PCG64 Generator with a fixed seed</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Standard uniform distribution over [0.0, 1.0)</span>
+std_uniform = rng.uniform(size=5)
+print("Standard uniform:", np.round(std_uniform, 4))
+<span>==&gt; Standard uniform: [0.1789 0.6399 0.4673 0.3705 0.3549]</span>
+
+<span># Custom range: 2x3 matrix of random prices between $10.00 and $50.00</span>
+prices = rng.uniform(low=10.0, high=50.0, size=(2, 3))
+print("Random prices ($):\n", np.round(prices, 2)) <span>==&gt; 
+Random prices ($):
+ [[41.62 46.21 17.09]
+ [36.11 21.93 48.68]]</span>
+
+<span># Verify theoretical mean ((low + high) / 2) and variance ((high - low)**2 / 12)</span>
+large_draw = rng.uniform(low=0.0, high=12.0, size=100_000)
+print(f"Sample Mean: {np.mean(large_draw):.2f} (Expected: 6.00), Sample Var: {np.var(large_draw):.2f} (Expected: 12.00)")
+<span>==&gt; Sample Mean: 5.98 (Expected: 6.00), Sample Var: 12.00 (Expected: 12.00)</span>
+</code></pre>
+
+    <dl>
+      <dt>Quick Reference &amp; Key Notes</dt>
+      <dd>Half-Open Interval [low, high). Unlike integers, <code>low</code> is inclusive while <code>high</code> is
+        exclusive, though floating-point rounding in <code>low + (high - low) * random()</code> can occasionally reach
+        <code>high</code>.
+      </dd>
+      <dd>Theoretical Mean and Variance. For a continuous uniform distribution over [a, b), the expected mean is μ = (a
+        + b) / 2 and the expected variance is σ² = (b - a)² / 12.</dd>
+      <dd>Modern API vs. Legacy. Use rng.uniform() from the <a
+          href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.uniform.html"
+          target="_blank" rel="noopener">NumPy Generator documentation</a> instead of legacy np.random.uniform(), as
+        Generator uses the faster, statistically superior PCG64 algorithm and isolates random state.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h2 id="PD">Poisson Distribution: rng.poisson()</h2>
+
+    <ul class="menu">
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.poisson.html"
+          target="_blank" rel="noopener">rng.poisson()</a></li>
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.poisson.html" target="_blank"
+          rel="noopener">numpy.random.poisson</a></li>
+    </ul>
+
+    <p>Models the number of independent events occurring within a fixed interval of time or space given a known average
+    rate (λ), such as website visits per minute, call center arrivals per hour, or server errors per day.</p>
+
+    <p>In NumPy, rng.poisson(lam=1.0, size=None) draws random integer samples from a Poisson distribution using a modern
+    Generator instance (np.random.default_rng()).</p>
+
+    <ul>
+      <li>lam (float or array_like of floats, default 1.0). Expected number of events (rate parameter λ) occurring in a
+        fixed time or space interval (must be non-negative, <code>lam &gt;= 0</code>).</li>
+      <li>size (int or tuple of ints, optional). Defines the output shape (e.g., 5 for a 1D array or (2, 3) for a 2D
+        matrix). If omitted (None), returns a single integer when <code>lam</code> is a scalar.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulate 8 hours of a help desk receiving an average of 4.5 calls per hour</span>
+calls_per_hour = rng.poisson(lam=4.5, size=8)
+print("Hourly calls:", calls_per_hour)
+<span>==&gt; Hourly calls: [8 6 5 5 5 3 6 4]</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulate customer arrivals per hour at a store (average rate lam = 4.5)</span>
+arrivals = rng.poisson(lam=4.5, size=6)
+print("Hourly arrivals:", arrivals)
+<span>==&gt; Hourly arrivals: [8 6 5 5 5 3]</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># Initialize the PCG64 Generator with a fixed seed</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Standard Poisson distribution (lam = 1.0)</span>
+std_poisson = rng.poisson(size=8)
+print("Standard Poisson (lam=1.0):", std_poisson)
+<span>==&gt; Standard Poisson (lam=1.0): [0 1 1 2 1 4 2 0]</span>
+
+<span># Server requests per second across 2 clusters over 3 intervals (lam = 12.0)</span>
+requests = rng.poisson(lam=12.0, size=(2, 3))
+print("Requests per second:\n", requests) <span>==&gt; 
+Requests per second:
+[[ 9 11 10]
+ [13 10 13]]</span>
+
+<span># Verify theoretical mean (lam) and variance (lam) on a large draw</span>
+large_draw = rng.poisson(lam=7.5, size=100_000)
+print(f"Sample Mean: {np.mean(large_draw):.2f} (Expected: 7.50), Sample Var: {np.var(large_draw):.2f} (Expected: 7.50)")
+<span>==&gt; Sample Mean: 7.49 (Expected: 7.50), Sample Var: 7.45 (Expected: 7.50)</span>
+</code></pre>
+
+    <dl>
+      <dt>Quick Reference &amp; Key Notes</dt>
+      <dd>Equal Mean and Variance. A defining property of the Poisson distribution is that both its expected mean and
+        expected variance equal λ (μ = σ² = lam).</dd>
+      <dd>Broadcasting lam. You can pass an array of arrival rates to <code>lam</code> to simulate multiple time periods
+        or traffic tiers in one vectorized call (e.g., <code>rng.poisson(lam=[2.0, 10.0, 50.0])</code>).</dd>
+      <dd>Modern API vs. Legacy. Use rng.poisson() from the <a
+          href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.poisson.html"
+          target="_blank" rel="noopener">NumPy Generator documentation</a> instead of legacy np.random.poisson(), as
+        Generator uses the faster, statistically superior PCG64 algorithm and isolates random state.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h2 id="ED">Exponential Distribution: rng.exponential()</h2>
+
+    <ul class="menu">
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.exponential.html"
+          target="_blank" rel="noopener">rng.exponential()</a></li>
+      <li><a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.exponential.html"
+          target="_blank" rel="noopener">numpy.random.exponential</a></li>
+    </ul>
+
+    <p?Models the continuous waiting time between independent events occurring at a constant average rate (such as in a
+    Poisson process), including time between customer arrivals, radioactive decay intervals, or hardware component
+    lifetimes.</p>
+
+    <p><p>Models the continuous waiting time between independent events occurring at a constant average rate (such as in a Poisson process), including time between customer arrivals, radioactive decay intervals, or hardware component lifetimes.</p>
+
+    <p>In NumPy, rng.exponential(scale=1.0, size=None) draws random floating-point samples from an exponential distribution
+    using a modern Generator instance (np.random.default_rng()).</p>
+
+    <ul>
+      <li>scale (float or array_like of floats, default 1.0). The scale parameter β = 1 / λ, representing the mean
+        waiting time between events (must be non-negative, <code>scale &gt;= 0</code>).</li>
+      <li>size (int or tuple of ints, optional). Defines the output shape (e.g., 5 for a 1D array or (2, 3) for a 2D
+        matrix). If omitted (None), returns a single scalar float when <code>scale</code> is a scalar.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(seed=42)
+
+<span># Simulate waiting times (in minutes) between support tickets (average wait = 12.0 min)</span>
+wait_times = rng.exponential(scale=12.0, size=6)
+print("Wait times (min):", np.round(wait_times, 2))
+<span>==&gt; Wait times (min): [28.85 28.04 28.62  3.36  1.04 11.71]</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># Initialize the PCG64 Generator with a fixed seed</span>
+rng = np.random.default_rng(seed=2026)
+
+<span># Standard exponential distribution (scale = 1.0)</span>
+std_exp = rng.exponential(size=5)
+print("Standard exponential:", np.round(std_exp, 4))
+<span>==&gt; Standard exponential: [0.1971 1.0214 0.6298 0.4628 0.4383]</span>
+
+<span># Component lifetimes (in hours) across 2 batches of 3 units (mean life = 500 hours)</span>
+lifetimes = rng.exponential(scale=500.0, size=(2, 3))
+print("Component lifetimes (hrs):\n", np.round(lifetimes, 1)) <span>==&gt; 
+Component lifetimes (hrs):
+ [[588.9 711.8 189.2]
+ [446.5 234.1 812.4]]</span>
+
+<span># Verify theoretical mean (scale) and variance (scale**2) on a large draw</span>
+large_draw = rng.exponential(scale=4.0, size=100_000)
+print(f"Sample Mean: {np.mean(large_draw):.2f} (Expected: 4.00), Sample Var: {np.var(large_draw):.2f} (Expected: 16.00)")
+<span>==&gt; Sample Mean: 4.00 (Expected: 4.00), Sample Var: 16.01 (Expected: 16.00)</span>
+</code></pre>
+
+    <dl>
+      <dt>Quick Reference &amp; Key Notes</dt>
+      <dd>Scale vs. Rate (β = 1 / λ). NumPy parameterizes the exponential distribution by the scale parameter β (mean
+        waiting time), not the rate parameter λ (events per unit time). If events occur at rate λ = 5 per hour, pass
+        <code>scale = 1 / 5 = 0.2</code>.
+      </dd>
+      <dd>Memoryless Property. The exponential distribution is memoryless: the probability of waiting an additional time
+        <em>t</em> does not depend on how much time has already elapsed.
+      </dd>
+      <dd>Modern API vs. Legacy. Use rng.exponential() from the <a href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.exponential.html" target="_blank"
+          rel="noopener">NumPy Generator documentation</a> instead of legacy np.random.exponential(), as Generator uses
+        the faster, statistically superior PCG64 algorithm and isolates random state.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="QC">Quick Comparison: NumPy Generator Distributions</h2>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Distribution Type</th>
+          <th>Output Type &amp; Range</th>
+          <th>Key Parameters</th>
+          <th>Common Use Cases</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>rng.normal()</code></td>
+          <td>Continuous (Gaussian)</td>
+          <td><code>float</code> in <code>(-∞, +∞)</code></td>
+          <td><code>loc</code> (mean μ), <code>scale</code> (std σ)</td>
+          <td>Sensor noise, heights, test scores, daily stock returns</td>
+        </tr>
+        <tr>
+          <td><code>rng.binomial()</code></td>
+          <td>Discrete</td>
+          <td><code>int</code> in <code>[0, n]</code></td>
+          <td><code>n</code> (trials), <code>p</code> (success prob.)</td>
+          <td>Coin flips, defective items per batch, email click conversions</td>
+        </tr>
+        <tr>
+          <td><code>rng.choice()</code></td>
+          <td>Discrete (Categorical)</td>
+          <td>Elements from <code>a</code> (or <code>int</code>)</td>
+          <td><code>a</code> (pool), <code>replace</code>, <code>p</code> (weights)</td>
+          <td>Lottery draws, card deals, survey sampling, weighted categories</td>
+        </tr>
+        <tr>
+          <td><code>rng.uniform()</code></td>
+          <td>Continuous Uniform</td>
+          <td><code>float</code> in <code>[low, high)</code></td>
+          <td><code>low</code> (min), <code>high</code> (max)</td>
+          <td>Random coordinates, bounded simulation noise, wait times</td>
+        </tr>
+        <tr>
+          <td><code>rng.poisson()</code></td>
+          <td>Discrete</td>
+          <td><code>int</code> in <code>[0, +∞)</code></td>
+          <td><code>lam</code> (average rate λ)</td>
+          <td>Website visits per minute, call center arrivals, server errors</td>
+        </tr>
+        <tr>
+          <td><code>rng.exponential()</code></td>
+          <td>Continuous</td>
+          <td><code>float</code> in <code>[0, +∞)</code></td>
+          <td><code>scale</code> (mean wait β = 1/λ)</td>
+          <td>Time between arrivals, hardware lifetimes, decay intervals</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+
+ 
+    <div class="chapter-nav">
+      <div class="go-to"><a href="Array Concatenation and Splitting-en.html" target="_blank" rel="noopener">Prev</a></div>
+      <div class="go-to"><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></div>
+    </div>
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

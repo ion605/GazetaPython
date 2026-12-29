@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Reshaping and Stacking Arrays - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy"></li>
+
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Light</button></li>
+          <li><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></li>
+          <li><a href="
+index.html" target="_blank" rel="noopener">Main Contents</a></li>
+          <li><a href="
+donare.html" target="_blank" rel="noopener">Support</a></li>
+          <li><a href="numpy-reshaping-ro.html" target="_blank" rel="noopener"
+              title="Schimbă în Română">RO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+<div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+    <ul>
+      <li>In this chapter, you will study:</li>
+      <li><a href="#RFS">Reshaping, Flattening and Stacking Arrays</a></li>
+      <li><a href="#US">Understand the Shape of NumPy Arrays</a></li>
+      <li><a href="#CD">Changing Dimensions with .reshape()</a>
+        <ul>
+          <li><a href="#CDA">Reduce an Array's Number of Dimensions</a></li>
+          <li><a href="#CDB">Increase an Array’s Number of Dimensions</a></li>
+          <li><a href="#CDC">New Array Is Compatible With the Original Array</a></li>
+          <li><a href="#CDE">How the Data Is Rearranged Using order</a></li>
+        </ul>
+      </li>
+      <li><a href="#TA">Transposing Axes (.T)</a></li>
+      <li><a href="#CA">Combining Arrays: concatenate, vstack and hstack</a></li>
+    </ul>
+  </div>
+
+  <main class="chapter-container">
+    <h1 id="RFS">5. Reshaping, Flattening and Stacking Arrays</h1>
+
+
+    <p>Changing an array's shape or combining multiple datasets into a single matrix are everyday tasks in data analysis
+    and scientific computing. NumPy lets you reorganize dimensions instantly—often without copying the underlying data
+    in memory.</p>
+
+    <h2 id="US">Understand the Shape of NumPy Arrays</h2>
+
+<p>You'll use NumPy's <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html" target="_blank" rel="noopener">ndarray</a>, review the key features of this data structure, including an array's overall <a href="https://numpy.org/doc/stable/glossary.html#term-scalar" target="_blank" rel="noopener">shape</a> and number of <a href="https://numpy.org/doc/stable/glossary.html#term-array-scalar" target="_blank" rel="noopener">dimensions-axis</a>.</p>
+
+<p>An array object represents a multidimensional, homogeneous array of fixed-size items. An associated data-type object describes the format of each element in the array (its byte-order, how many bytes it occupies in memory, whether it is an integer, a floating point number, or something else, etc.)</p>
+
+<ul>
+  <li>Shape a tuple showing the length of each dimension of an ndarray. The length of the tuple itself is the number of dimensions (numpy.ndim). The product of the tuple elements is the number of elements in the array. For details, see numpy.ndarray.shape.</li>
+  <li>Axis another term for an array _dimension_. Axes are numbered left to right; axis 0 is the first element in the shape tuple.</li>
+</ul>
+
+<p>The function <a href="https://numpy.org/doc/stable/reference/generated/numpy.array.html" target="_blank" rel="noopener">np.array()</a> returns an object of type <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html" target="_blank" rel="noopener">np.ndarray</a>. This data structure is the main data type in NumPy.</p>
+
+<ul>
+  <li>numpy.array(object, dtype=None, *, copy=True, order='K', subok=False, ndmin=0, like=None)</li>
+  <li>class numpy.ndarray(shape, dtype=float, buffer=None, offset=0, strides=None, order=None)</li>
+</ul>
+
+
+<p>You can create an array from a list of lists:</p>
+
+<pre><code>import numpy as np
+
+matrix = np.array([[1, 2, 3, 4], [5, 6, 7, 8]])
+print("Matrix shape", matrix.shape) <span>==&gt; Matrix shape (2, 4)</span>
+
+<span># Get rows and columns from .shape</span>
+rows, cols = matrix.shape
+print("Number of rows:", rows)    <span>==&gt; Number of rows: 2</span>
+print("Number of columns:", cols) <span>==&gt; Number of columns: 4</span>
+
+<span># Get total elements in the entire matrix</span>
+total_elements = matrix.size
+print("Total elements:", total_elements) <span>==&gt; Total elements: 8</span>
+</code></pre>
+
+<p><strong>Quick Summary of Attributes</strong></p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>What you want to count</th><th>NumPy Syntax</th><th>Result for shape (2, 4)</th></tr>
+  </thead>
+  <tbody>  
+    <tr><th>Rows (Axis 0)</th><td>matrix.shape[0]</td><td>2</td></tr>
+    <tr><th>Columns (Axis 1)</th><td>matrix.shape[1]</td><td>4</td></tr>
+    <tr><th>Elements in one row</th><td>matrix.shape[1] or len(matrix[0])</td><td>4</td></tr>
+    <tr><th>Elements in one column</th><td>matrix.shape[0] or len(matrix[:, 0])</td><td>2</td></tr>
+    <tr><th>All elements in matrix</th><td>matrix.size</td><td>8</td></tr>
+  </tbody>
+</table>
+
+<pre><code>import numpy as np
+
+<span># represent the same data using a different shape</span>
+numbers_2rows = np.array([[1, 2, 3, 4,], [5, 6, 7, 8]])
+numbers_4rows = np.array([[1, 2], [3, 4,], [5, 6], [7, 8]])
+
+print(f"2 Rows 4 Columns: {numbers_2rows.shape}") <span>==&gt; 2 Rows 4 Columns: (2, 4)</span>
+print(f"4 Rows 2 Columns: {numbers_4rows.shape}") <span>==&gt; 4 Rows 2 Columns: (4, 2)</span>
+
+<span># dimension of the arrays same data</span>
+print(f"Dimension 2rows-4cols: {numbers_2rows.ndim}") <span>==&gt; Dimension 2rows-4cols: 2</span>
+print(f"Dimension 4rows-2cols: {numbers_4rows.ndim}") <span>==&gt; Dimension 4rows-2cols: 2</span>
+</code></pre>
+
+<div class="note-box">
+  <p>(Note: Since every row in a standard NumPy matrix has the same length, the number of elements in a single row is equal to the total number of columns, and the number of elements in a single column is equal to the total number of rows.)</p>
+  <p>In Python, <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.ndim.html" target="_blank" rel="noopener">ndim</a> is an attribute of NumPy arrays that returns the number of dimensions (axes) of the array.</p>
+</div>
+
+<dl>
+  <dt>Quick Summary of Attributes (3D)</dt>
+    <dd>Suppose you have a 3D array arr_3d with shape (2, 3, 4) (2 blocks, each containing a 3×4 matrix):</dd>
+</dl>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>What you want to count</th><th>NumPy Syntax</th><th>Result for (2, 3, 4)</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Blocks (Axis 0)</th><td>arr_3d.shape[0]</td><td>2</td></tr>
+    <tr><th>Rows per block (Axis 1)</th><td>arr_3d.shape[1]</td><td>3</td></tr>
+    <tr><th>Columns per row (Axis 2)</th><td>arr_3d.shape[2]</td><td>4</td></tr>
+    <tr><th>Elements in one block</th><td>arr_3d[0].size (or rows * cols)</td><td>12</td></tr>
+    <tr><th>Elements in one row</th><td>arr_3d.shape[2] (or arr_3d[0, 0].size)</td><td>4</td></tr>
+    <tr><th>Elements in one column</th><td>arr_3d.shape[1] (or arr_3d[0, :, 0].size)</td><td>3</td></tr>
+    <tr><th>All elements in 3D array</th><td>arr_3d.size</td><td>24</td></tr>
+  </tbody>
+</table>
+
+<pre><code>import numpy as np
+
+<span># Create a 3D array: 2 blocks, 3 rows, 4 columns</span>
+arr_3d = np.arange(24).reshape(2, 3, 4)
+
+<span># Unpack blocks, rows, and columns from .shape</span>
+blocks, rows, cols = arr_3d.shape
+print(f"Blocks: {blocks}, Rows: {rows}, Columns: {cols}") <span>==&gt; Blocks: 2, Rows: 3, Columns: 4</span>
+
+<span># Elements inside a single 2D block (matrix)</span>
+elements_per_block = arr_3d[0].size
+print("Elements in one block:", elements_per_block) <span>==&gt; Elements in one block: 12</span>
+
+<span># Elements inside a single row or column</span>
+print("Elements in one row:", arr_3d[0, 0].size)       <span>==&gt; Elements in one row: 4</span>
+print("Elements in one column:", arr_3d[0, :, 0].size) <span>==&gt; Elements in one column: 3</span>
+
+<span># Total elements in the entire 3D array</span>
+print("Total elements:", arr_3d.size) <span>==&gt; Total elements: 24</span>
+</code></pre>
+
+<dl>
+  <dt>Key Takeaway</dt>
+    <dd>.shape gives you the dimensions along each axis (axis=0 is blocks, axis=1 is rows, axis=2 is columns).</dd>
+    <dd>.size works on any slice—whether it is the whole 3D array (arr_3d.size), one block (arr_3d[0].size), or one row (arr_3d[0, 0].size).</dd>
+</dl>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="CD">Changing Dimensions with .reshape</h2>
+
+<ul>
+  <li>Use <code><a href="https://numpy.org/doc/stable/reference/generated/numpy.reshape.html" target="_blank" rel="noopener">arr.reshape(new_shape)</a></code> to give an array a new shape as long as the total number of elements (<code>arr.size</code>) stays identical.</li> 
+  <li>Syntax: numpy.reshape(a, /, shape, order='C', *, copy=None)
+    <ul>
+      <li>a is the original array</li>
+      <li>newshape is a tuple or an integer with the shape of the new array. When newshape is an integer, the new array will have one dimension.</li>
+      <li>order enables you to determine how the data is configured in the new array.</li>
+    </ul>
+  </li>
+</ul>
+
+
+<p>When using <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.reshape.html#numpy-ndarray-reshape" target="_blank" rel="noopener">reshape() as a method</a> of np.ndarray, you no longer need to use the first parameter, a, since the object is always passed to the method as its first argument.</p>
+
+<p>Syntax: ndarray.reshape(shape, /, *, order='C', copy=None)</p>
+
+<p>You call reshape() as a function using np.reshape(a, newshape). The equivalent method call is a.reshape(newshape).</p>
+
+  <p>Passing <code>-1</code> for one dimension tells NumPy to calculate that size automatically:</p>
+<div class="grid-container">
+<pre><code>import numpy as np
+
+<span># 1D array with 12 elements</span>
+arr_12 = np.arange(1, 13)
+print(type(arr_12), "|", arr_12.shape)
+
+<span># Reshape into a 3x4 matrix (3 * 4 = 12)</span>
+matrix = arr_12.reshape(3, 4)
+
+<span># Use -1 to infer the number of columns automatically (2 rows -&gt; 6 columns)</span>
+matrix_auto = arr_12.reshape(2, -1)
+
+print(f"{matrix.shape[0]}x{matrix.shape[1]} matrix:\n {matrix}")
+print(f"{matrix_auto.shape[0]}x{matrix_auto.shape[1]} matrix:\n {matrix_auto}")
+</code></pre>
+
+<div class="output-box">
+&lt;class 'numpy.ndarray'&gt; | (12,)
+3x4 matrix:
+ [[ 1  2  3  4]
+ [ 5  6  7  8]
+ [ 9 10 11 12]]
+2x6 matrix:
+ [[ 1  2  3  4  5  6]
+ [ 7  8  9 10 11 12]]
+</div>
+</div>
+
+
+    <div class="note-box">
+      <p>Zero-Copy View: Whenever possible, <code>.reshape()</code> returns a view sharing the original array's memory buffer rather than making a copy.</p>
+    </div>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+<h2 id="CDA">Reduce an Array's Number of Dimensions</h2>
+
+<p>To reduce the number of dimensions (ndim) of a NumPy array, use <code>np.squeeze()</code> to drop axes of size 1, <code>flatten()</code> or <code>ravel()</code> to collapse an array down to 1D, or <code>integer indexing / reshape()</code> to remove specific axes.</p>
+
+<p><strong>Comparison of Dimension-Reduction Methods</strong></p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Method</th><th>Target Result</th><th>Memory Behavior</th><th>Best Used When</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>np.squeeze(arr, axis=None)</th><td>Removes axes with length 1</td><td>Returns a <strong>view</strong> (no copy)</td><td>Cleaning up singleton dimensions like (1, 3, 1) → (3,)</td></tr>
+    <tr><th>arr.ravel()</th><td>Flattens any shape to 1D (N,)</td><td>Returns a <strong>view</strong> when possible</td><td>Fast 1D flattening without extra memory overhead</td></tr>
+    <tr><th>arr.flatten()</th><td>Flattens any shape to 1D (N,)</td><td>Always returns a <strong>copy</strong></td><td>You need an independent 1D copy that won't alter the original</td></tr>
+    <tr><th>arr.reshape(...)</th><td>Custom lower-dimensional shape</td><td>Returns a <strong>view</strong> when possible</td><td>Merging two axes together, e.g., (2, 3, 4) → (6, 4)</td></tr>
+    <tr><th>Integer Indexing (arr[0])</th><td>Drops the indexed axis</td><td>Returns a <strong>view</strong></td><td>Selecting a single slice along a specific axis</td></tr>
+  </tbody>
+</table>
+
+<dl>
+  <dt>Remove Size-1 Dimensions with np.squeeze()</dt>
+    <dd>np.squeeze() drops axes whose shape is 1. You can remove all singleton axes at once or target a specific axis with the axis parameter.</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+arr = np.zeros((1, 3, 1, 4))
+print(arr.shape)  <span>==&gt; (1, 3, 1, 4)</span>
+
+<span># Remove all axes of size 1</span>
+squeezed_all = np.squeeze(arr)
+print(squeezed_all.shape)  <span>==&gt; (3, 4)</span>
+
+<span># Remove only axis 0 (must have size 1, otherwise raises ValueError)</span>
+squeezed_one = np.squeeze(arr, axis=0)
+print(squeezed_one.shape)  <span>==&gt; (3, 1, 4)</span>
+</code></pre>
+
+<dl>
+  <dt>Collapse to 1D with ravel() and flatten()</dt>
+    <dd>Both methods reduce an array of any dimension down to a 1D vector, differing only in memory handling:</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+
+<span># ravel() returns a view (modifying it affects the original array)</span>
+r = matrix.ravel()
+print(r, r.shape)    <span>==&gt; [1 2 3 4 5 6] (6,)</span>
+
+<span># flatten() returns an independent copy</span>
+f = matrix.flatten()
+print(f, f.shape)    <span>==&gt; [1 2 3 4 5 6] (6,)</span>
+</code></pre>
+
+<div class="grid-container">
+    <pre><code>import numpy as np
+
+mat = np.array([[10, 20],
+                [30, 40]])
+
+r = mat.ravel()
+f = mat.flatten()
+
+r[0] = 999  <span># Modifies mat[0, 0] as well!</span>
+f[1] = 888  <span># Only modifies the copy f</span>
+
+print("Original mat after ravel edit:\n", mat)
+print("Flattened copy f:", f)</code></pre>
+
+    <div class="output-box">
+Original mat after ravel edit:
+ [[999  20]
+ [ 30  40]]
+
+Flattened copy f: [ 10 888  30  40]
+</div>
+</div>
+
+<dl>
+  <dt>Merge Axes or Drop Slices with reshape() and Indexing</dt>
+    <dd>When axes do not have size 1 and you do not want a flat 1D array, use reshape() to combine dimensions or integer indexing to select a single slice:</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+arr_3d = np.arange(24).reshape(2, 3, 4)
+
+<span># Merge the first two axes (2 * 3 = 6) -&gt; reduces 3D to 2D</span>
+merged_2d = arr_3d.reshape(6, 4)
+print(merged_2d.shape) <span>==&gt; (6, 4)</span>
+
+<span># Index a single block along axis 0 -&gt; reduces 3D to 2D</span>
+slice_2d = arr_3d[0]
+print(slice_2d.shape) <span>==&gt; (3, 4)</span>
+</code></pre>
+
+<div class="note-box">
+  <p>Reduction functions (sum, mean, max): Calling arr.sum(axis=0) also reduces dimensions by collapsing the specified axis unless you pass keepdims=True.</p>
+</div>
+
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+<h2 id="CDB">Increase an Array’s Number of Dimensions</h2>
+
+<p>To add a new dimension (axis of length <code>1</code>) to an existing NumPy array, use <code>np.newaxis</code> (an alias for <code>None</code>), <code>np.expand_dims()</code>, or <code>reshape()</code>. All three return a <strong>zero-copy view</strong> of the original data.</p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Method</th><th>How It Works</th><th>Example on <code>(3,)</code></th><th>Resulting Shape</th></tr>
+  </thead>
+  <tbody>
+    <tr><th><code>arr[np.newaxis, :]</code></th><td>Inserts a length-1 axis at the <code>np.newaxis</code> position</td><td><code>arr[np.newaxis, :]</code></td><td><code>(1, 3)</code> (row vector)</td></tr>
+    <tr><th><code>arr[:, np.newaxis]</code></th><td>Inserts a length-1 column axis</td><td><code>arr[:, np.newaxis]</code></td><td><code>(3, 1)</code> (column vector)</td></tr>
+    <tr><th><code>np.expand_dims(arr, axis)</code></th><td>Inserts a new axis at the specified integer index</td><td><code>np.expand_dims(arr, axis=0)</code></td><td><code>(1, 3)</code></td></tr>
+    <tr><th><code>arr.reshape(...)</code></th><td>Explicitly specifies the new shape with <code>1</code>s</td><td><code>arr.reshape(1, 3, 1)</code></td><td><code>(1, 3, 1)</code></td></tr>
+  </tbody>
+</table>
+
+<dl>
+  <dt>Using <code>np.newaxis</code> and <code>np.expand_dims()</code></dt>
+  <dd>Adding dimensions is commonly used to prepare 1D vectors for 2D matrix operations or NumPy broadcasting.</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+arr = np.array([10, 20, 30])
+print("Original shape:", arr.shape)  <span>==&gt; Original shape: (3,)</span>
+
+<span># Convert 1D array into a 2D row vector (1, 3)</span>
+row_vec = arr[np.newaxis, :]
+print("Row vector shape:", row_vec.shape)  <span>==&gt; Row vector shape: (1, 3)</span>
+
+<span># Convert 1D array into a 2D column vector (3, 1)</span>
+col_vec = arr[:, np.newaxis]
+print("Column vector shape:", col_vec.shape)  <span>==&gt; Column vector shape: (3, 1)</span>
+
+<span># Using np.expand_dims() to add an axis at position 1</span>
+expanded = np.expand_dims(arr, axis=1)
+print("Expanded shape:", expanded.shape)  <span>==&gt; Expanded shape: (3, 1)</span>
+</code></pre>
+
+<div class="note-box">
+  <p><strong>Tip:</strong> Because <code>np.newaxis</code> is literally <code>None</code> in Python (<code>np.newaxis is None</code> evaluates to <code>True</code>), writing <code>arr[None, :]</code> works identically to <code>arr[np.newaxis, :]</code>, though <code>np.newaxis</code> makes your intent clearer.</p>
+</div>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+<h2 id="CDC">New Array Is Compatible With the Original Array</h2>
+
+<p>For <code>reshape()</code> to succeed, the target shape must be <strong>compatible</strong> with the original array—meaning the product of the new dimensions must equal the exact total number of elements (<code>arr.size</code>). NumPy cannot invent or discard elements during a reshape.</p>
+
+<dl>
+  <dt>Checking Shape Compatibility &amp; Handling <code>ValueError</code></dt>
+  <dd>If an array has 12 elements, valid 2D shapes include <code>(1, 12)</code>, <code>(2, 6)</code>, <code>(3, 4)</code>, <code>(4, 3)</code>, <code>(6, 2)</code>, and <code>(12, 1)</code>. Requesting a shape like <code>(3, 5)</code> (15 elements) raises a <code>ValueError</code>.</dd>
+</dl>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+arr = np.arange(12)  <span># Total elements: arr.size == 12</span>
+
+<span># Compatible shapes (product equals 12)</span>
+valid_2d = arr.reshape(3, 4)
+valid_3d = arr.reshape(2, 2, 3)
+print("2D shape:", valid_2d.shape, "| Size:", valid_2d.size)
+print("3D shape:", valid_3d.shape, "| Size:", valid_3d.size)
+
+<span># Incompatible shape (3 * 5 = 15 != 12)</span>
+try:
+    invalid = arr.reshape(3, 5)
+except ValueError as err:
+    print("Error:", err)
+</code></pre>
+
+<div class="output-box">
+2D shape: (3, 4) | Size: 12
+3D shape: (2, 2, 3) | Size: 12
+Error: cannot reshape array of size 12 into shape (3,5)
+</div>
+</div>
+
+<div class="note-box">
+  <p><strong>Need to change the element count?</strong> Unlike <code>arr.reshape()</code>, the <code>np.resize(arr, new_shape)</code> function allows changing the total number of elements by repeating existing values (or truncating if smaller), while the in-place method <code>arr.resize(new_shape)</code> fills extra slots with zeros.</p>
+</div>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+
+<h2 id="CDE">How the Data Is Rearranged Using order</h2>
+
+<p>The <code>order</code> parameter in <code>reshape()</code>, <code>ravel()</code>, and <code>flatten()</code> controls the sequence in which elements are read from memory and placed into the new shape.</p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Order Flag</th><th>Full Name</th><th>Traversal Direction</th><th>Memory Copy Behavior</th></tr>
+  </thead>
+  <tbody>
+    <tr><th><code>order='C'</code> (Default)</th><td>C-style (Row-major)</td><td>Reads and fills <strong>row by row</strong> (last axis changes fastest)</td><td>Usually returns a <strong>view</strong> on standard C-contiguous arrays</td></tr>
+    <tr><th><code>order='F'</code></th><td>Fortran-style (Column-major)</td><td>Reads and fills <strong>column by column</strong> (first axis changes fastest)</td><td>Often requires a <strong>copy</strong> when reshaping C-contiguous arrays</td></tr>
+    <tr><th><code>order='A'</code></th><td>Any</td><td>Preserves Fortran order if input is F-contiguous; otherwise uses C order</td><td>Minimizes copies based on existing memory layout</td></tr>
+  </tbody>
+</table>
+
+<dl>
+  <dt>Comparing <code>order='C'</code> vs. <code>order='F'</code></dt>
+  <dd>Watch how the same 1D array <code>[1, 2, 3, 4, 5, 6]</code> fills a <code>(2, 3)</code> matrix differently depending on <code>order</code>:</dd>
+</dl>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+<span># C-order (default): fills across rows first</span>
+c_mat = arr.reshape((2, 3), order='C')
+print("Row-major (order='C'):\n", c_mat)
+
+<span># F-order: fills down columns first</span>
+f_mat = arr.reshape((2, 3), order='F')
+print("Column-major (order='F'):\n", f_mat)
+
+<span># Check whether reshape returned a view or a copy</span>
+print("c_mat shares memory:", np.shares_memory(arr, c_mat))
+print("f_mat shares memory:", np.shares_memory(arr, f_mat))
+</code></pre>
+
+<div class="output-box">
+Row-major (order='C'):
+ [[1 2 3]
+ [4 5 6]]
+Column-major (order='F'):
+ [[1 3 5]
+ [2 4 6]]
+c_mat shares memory: True
+f_mat shares memory: False
+</div>
+</div>
+
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h2 id="TA">Transposing Axes (.T)</h2>
+
+
+<p>Reshaping with .T (transposing) swaps the axes of a NumPy array—turning rows into columns and columns into rows—without copying the underlying data. Unlike .reshape(), which keeps elements in their original memory order and simply re-wraps them into a new grid, .T reorders how elements are read across dimensions (for 2D arrays, an element at [i, j] moves to [j, i]).</p>
+
+<dl>
+  <dt>How .T Works Across Dimensions</dt>
+    <dd>2D Arrays (Matrices): Swaps rows and columns, changing shape (rows, cols) to (cols, rows).</dd>
+    <dd>1D Arrays (Vectors): Has no effect because a 1D array only has one axis—shape (N,) stays (N,). To convert a 1D array into a column vector (N, 1), use arr[:, np.newaxis] or arr.reshape(-1, 1) first.</dd>
+    <dd>3D+ Arrays (Tensors): Reverses the order of all axes completely, turning shape (A, B, C) into (C, B, A). For custom axis permutations (such as swapping only two specific axes), use np.transpose(arr, axes=(...)) or arr.swapaxes().</dd>
+</dl>
+
+<dl>
+  <dt>.T vs.  .reshape() in Action</dt>
+    <dd>Both .T and .reshape() can turn a (2, 3) array into a (3, 2) array, but they produce different element arrangements:</dd>
+</dl>
+
+
+    <p>In 2D matrices, <code>arr.T</code> swaps rows and columns (converting an <code>M &times; N</code> array into an
+    <code>N &times; M</code> view):</p>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+print("Original shape:", arr.shape)
+
+<span># Transpose (.T): swaps rows and columns</span>
+transposed = arr.T
+print("Transposed (.T):\n", transposed)
+
+<span># Reshape (.reshape): reads row-by-row and fills the new shape</span>
+reshaped = arr.reshape(3, 2)
+print("Reshaped (.reshape(3, 2)):\n", reshaped)
+</code></pre>
+
+<div class="output-box">
+Original shape: (2, 3)
+Transposed (.T):
+ [[1 4]
+ [2 5]
+ [3 6]]
+Reshaped (.reshape(3, 2)):
+ [[1 2]
+ [3 4]
+ [5 6]]
+</div>
+</div>
+
+<p><strong>Memory Behavior & Key Rules</strong></p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Property</th><th>.T (Transpose)</th><th>.reshape()</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Axis behavior</th><td>Reverses axis order ((2, 3) --&gt; (3, 2))</td><td>Re-wraps flat elements into a new shape</td></tr>
+    <tr><th>Memory copy</th><td>Always returns a view (zero copy, changes strides)</td><td>Returns a view when possible, or a copy if non-contiguous</td></tr>
+    <tr><th>Contiguity</th><td>Turns a C-contiguous array into an F-contiguous (column-major) view</td><td>Preserves C-contiguous layout by default</td></tr>
+    <tr><th>1D array effect</th><td>No change ((5,) --&gt; (5,))</td><td>Can add dimensions ((5,) --&gt; (5, 1))</td></tr>
+  </tbody>
+</table>
+
+<p>Views share memory: Because arr.T returns a view, modifying arr.T[0, 1] = 99 also changes arr[1, 0] to 99 in the original array.</p>
+
+<p>NumPy 2.0+ Matrix Transpose (.mT): If you work with batches of 2D matrices (e.g., shape (batch, rows, cols)), NumPy 2.0 introduced .mT to transpose only the last two axes ((batch, cols, rows)), whereas .T reverses every axis including the batch dimension.</p>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="CA">Combining Arrays: concatenate, vstack and hstack</h2>
+
+
+    <p>You can join multiple arrays along an existing axis using <code>np.concatenate()</code>, or use the convenient
+    vertical and horizontal stack helpers:</p>
+
+<p>In NumPy, np.concatenate(), np.vstack(), and np.hstack() all join existing arrays along existing axes without adding a new dimension, differing only in which axis they target and how they handle 1D arrays.
+All three functions return a new array copy in memory and require you to pass the arrays inside a single sequence (a list [a, b] or tuple (a, b)).</p>
+
+<p><strong>Quick Comparison</strong></p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Function</th><th>Target Axis</th><th>1D Inputs (N,)</th><th>2D Inputs (R, C)</th><th>Shape Match Requirement</th></tr>
+  </thead>
+
+  <tbody>
+    <tr><th>np.concatenate([a, b], axis=0)</th><td>Any specified axis (default 0)</td><td>Joins end-to-end into (2N,)</td><td>Joins along specified axis (axis=0 adds rows, axis=1 adds columns)</td><td>All axes except the target axis must match; arrays must have the same number of dimensions (ndim)</td></tr>
+    <tr><th>np.vstack([a, b])</th><td>Vertical (axis=0)</td><td>Promotes each to 2D (1, N) and stacks into (2, N)</td><td>Appends rows vertically into (R1 + R2, C)</td><td>All axes except axis=0 must match</td></tr>
+    <tr><th>np.hstack([a, b])</th><td>Horizontal (axis=1 for 2D+, axis=0 for 1D)</td><td>Joins end-to-end into (2N,)</td><td>Appends columns side-by-side into (R, C1 + C2)</td><td>All axes except axis=1 must match for 2D+; any length works for 1D</td></tr>
+  </tbody>
+</table>
+
+<dl>
+  <dt>np.concatenate()</dt>
+    <dd>np.concatenate() is the general-purpose joining function. You control the exact direction using the axis parameter (axis=0 by default). Unlike vstack and hstack, it never promotes 1D arrays to 2D—every input array must already have the exact same number of dimensions.</dd>
+</dl>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+<span># Join vertically (along axis=0, adds rows) -&gt; shape (4, 2)</span>
+res_axis0 = np.concatenate((a, b), axis=0)
+print(f"Join vertically:\n {res_axis0}")
+
+<span># Join horizontally (along axis=1, adds columns) -&gt; shape (2, 4)</span>
+res_axis1 = np.concatenate((a, b), axis=1)
+print(f"Join horizontally:\n {res_axis1}")
+</code></pre>
+
+<div class="output-box">
+Join vertically:
+ [[1 2]
+ [3 4]
+ [5 6]
+ [7 8]]
+Join horizontally:
+ [[1 2 5 6]
+ [3 4 7 8]]
+</div>
+</div>
+
+<dl>
+  <dt>np.vstack() (Vertical Stack)</dt>
+    <dd>np.vstack() stacks arrays top-to-bottom (row-wise).</dd>
+</dl>
+
+<ul>
+  <li>On 1D arrays: It reshapes each (N,) vector into a (1, N) row before stacking, turning two 1D arrays into a 2D matrix.</li>
+  <li>On 2D+ arrays: It behaves identically to np.concatenate([a, b], axis=0).</li>
+</ul>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+<span># 1D arrays -&gt; produces a 2D array of shape (2, 3)</span>
+v1 = np.array([1, 2, 3])
+v2 = np.array([4, 5, 6])
+print(f"1D Arrays Vertical:\n {np.vstack([v1, v2])}")
+
+<span># 2D arrays -&gt; produces shape (3, 2)</span>
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6]])
+print(f"2D Arrays Vertical:\n {np.vstack([m1, m2])}")
+</code></pre>
+
+<div class="output-box">
+1D Arrays Vertical:
+ [[1 2 3]
+ [4 5 6]]
+2D Arrays Vertical:
+ [[1 2]
+ [3 4]
+ [5 6]]
+</div>
+</div>
+
+<dl>
+  <dt>np.hstack() (Horizontal Stack)</dt>
+    <dd>np.hstack() stacks arrays side-by-side (column-wise).</dd>
+</dl>
+
+<ul>
+  <li>On 1D arrays: It glues them end-to-end into a single longer 1D array (identical to np.concatenate([v1, v2], axis=0)). If you want 1D arrays to become side-by-side columns in a 2D matrix, use <a href="Array Concatenation and Splitting-en.html#ACF" target="_blank" rel="noopener">np.column_stack()</a> instead.</li>
+  <li>On 2D+ arrays: It behaves identically to np.concatenate([a, b], axis=1).</li>
+</ul>
+
+<dl>
+  <dt>Common Mistakes to Avoid
+    <dd>Passing separate arguments: Writing np.concatenate(a, b) raises a TypeError because NumPy treats the second argument as the axis integer. Always wrap your arrays in brackets or parentheses: np.concatenate([a, b]).</dd>
+    <dd>Dimension mismatches: Mixing a 1D array (3,) with a 2D array (2, 3) raises a ValueError in concatenate, vstack, and hstack. Reshape the 1D array first using <a href="Array Concatenation and Splitting-en.html#NA" target="_blank" rel="noopener">np.newaxis</a> (e.g., v[np.newaxis, :] for vstack).</dd>
+</dl>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+<span># 1D arrays -&gt; stays 1D with shape (6,)</span>
+v1 = np.array([1, 2, 3])
+v2 = np.array([4, 5, 6])
+print(f"1D Arrays Horizontal:\n {np.hstack([v1, v2])}")
+
+<span># 2D arrays -&gt; produces shape (2, 4)</span>
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6], [7, 8]])
+print(f"2D Arrays Horizontal:\n {np.hstack([m1, m2])}")
+</code></pre>
+
+<div class="output-box">
+1D Arrays Horizontal:
+ [1 2 3 4 5 6]
+2D Arrays Horizontal:
+ [[1 2 5 6]
+ [3 4 7 8]]
+</div>
+</div>
+
+<p>For 3D arrays with shape (blocks, rows, columns), np.vstack() joins along axis=0 (adding blocks), np.hstack() joins along axis=1 (adding rows inside each block), and np.concatenate() lets you join along axis=0, axis=1, or axis=2 (adding depth/columns).</p>
+
+<p>None of these three functions add a new fourth dimension—they all return a 3D array.</p>
+
+<dl>
+  <dt>Quick Comparison on (2, 3, 4) Inputs</dt>
+    <dd>Suppose a and b both have shape (2, 3, 4)—meaning 2 blocks, 3 rows per block, and 4 columns per row:</dd>
+</dl>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Function</th><th>Axis Joined</th><th>Output Shape</th><th>What Happens Visually</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>np.vstack([a, b])
+	</th><td>axis=0</td><td>(4, 3, 4)</td><td>Stacks b's blocks underneath a's blocks (2 + 2 = 4 blocks)</td></tr>
+    <tr><th>np.hstack([a, b])
+	</th><td>axis=1</td><td>(2, 6, 4)</td><td>Appends rows inside each matching block (3 + 3 = 6 rows per block)</td></tr>
+    <tr><th>np.concatenate([a, b], axis=0)
+	</th><td>axis=0</td><td>(4, 3, 4)</td><td>Identical to np.vstack([a, b])</td></tr>
+    <tr><th>np.concatenate([a, b], axis=1)
+	</th><td>axis=1</td><td>(2, 6, 4)</td><td>Identical to np.hstack([a, b])</td></tr>
+    <tr><th>np.concatenate([a, b], axis=2)
+	</th><td>axis=2</td><td>(2, 3, 8)</td><td>Appends columns/depth inside every row (4 + 4 = 8 columns; same as np.dstack())</td></tr>
+  </tbody>
+</table>
+
+<pre><code>import numpy as np
+
+<span># Two 3D arrays of shape (2, 3, 4): 2 blocks, 3 rows, 4 columns</span>
+a = np.ones((2, 3, 4), dtype=int)
+b = np.zeros((2, 3, 4), dtype=int)
+
+<span># np.vstack() -&gt; joins along axis=0 (adds more blocks)</span>
+v_res = np.vstack([a, b])
+print("Vstack Shape:", v_res.shape) <span>==&gt; Vstack Shape: (4, 3, 4)</span>
+
+<span># np.hstack() -&gt; joins along axis=1 (adds rows inside each block)</span>
+h_res = np.hstack([a, b])
+print("Hstack Shape:", h_res.shape) <span>==&gt; Hstack Shape: (2, 6, 4)</span>
+
+<span># np.concatenate() -&gt; works on any axis (0, 1, or 2)</span>
+c_ax0 = np.concatenate([a, b], axis=0)
+c_ax1 = np.concatenate([a, b], axis=1)
+c_ax2 = np.concatenate([a, b], axis=2)
+
+print("Concatenate Axis=2 shape:", c_ax2.shape) <span>==&gt; Concatenate Axis=2 shape: (2, 3, 8)</span>
+</code></pre>
+
+<p>Using smaller (2, 2, 2) arrays makes the visual difference between vstack, hstack, and concatenate(..., axis=2) easy to see:</p>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+a = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+b = np.array([[[10, 20], [30, 40]], [[50, 60], [70, 80]]])
+
+<span># vstack (axis=0): 4 blocks of 2x2</span>
+print(f"Vstack:\n {np.vstack([a, b]).shape}")
+
+<span># hstack (axis=1): 2 blocks of 4x2 (rows combined inside each block)</span>
+print(f"Hstack (axis=1):\n {np.hstack([a, b])}")
+
+<span># concatenate(axis=2): 2 blocks of 2x4 (columns combined inside each row)</span>
+print(f"Concatenate(axis=2):\n {np.concatenate([a, b], axis=2)}")
+</code></pre>
+
+<div class="output-box">
+Vstack:
+ (4, 2, 2)
+Hstack (axis=1):
+[[[ 1  2]
+  [ 3  4]
+  [10 20]
+  [30 40]]
+
+ [[ 5  6]
+  [ 7  8]
+  [50 60]
+  [70 80]]]
+Concatenate(axis=2):
+[[[ 1  2 10 20]
+ [ 3  4 30 40]]
+
+[[ 5  6 50 60]
+ [ 7  8 70 80]]]
+</div>
+</div>
+
+<dl>
+  <dt>Key Rule for 3D Shapes</dt>
+    <dd>Only the target axis can differ in length between a and b—the other two axes must match:</dd>
+    <dd>vstack (axis=0): (2, 3, 4) + (5, 3, 4) works -&gt; (7, 3, 4)</dd>
+    <dd>hstack (axis=1): (2, 3, 4) + (2, 1, 4) works -&gt; (2, 4, 4)</dd>
+    <dd>concatenate(..., axis=2): (2, 3, 4) + (2, 3, 9) works -&gt; (2, 3, 13)</dd>
+</dl>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+
+
+   
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-memory-en.html" target="_blank" rel="noopener">Prev</a></div>
+      <div class="go-to"><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></div>
+      <div class="go-to"><a href="Array Concatenation and Splitting-en.html" target="_blank" rel="noopener">Next</a></div>
+    </div>
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

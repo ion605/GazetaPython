@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="CSS/main-style.css">
+  <link rel="stylesheet" href="CSS/styles.css">
 
   <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 5.4 Dictionar-Manipularea</title>
@@ -31,7 +31,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaD.svg" alt="D" class="logo">
-          <h1>5.0 Tipuri dicționare - Dictionary Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
+          <h1>5.0 Tipuri dicționare - Dictionary Types</h1> <button id="theme-toggle" type="button">Alb</button>
         </div>
       </div>
 
@@ -290,7 +290,7 @@ print(f"Elimină ultimul articol: {elimina_articol} \nrezultat: {dict_cu_valoare
 <span>==&gt; Elimină ultimul articol: ('scorul', [90, 85, 92]) 
 rezultat: {'nume': 'Alexa', 'varsta': 21, 'greutatea': None, 'localitate': 'Herculane'}</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="DS">Diferență simetrică ^ dicționare - Symmetric difference ^ dictionaries</h2>
@@ -338,7 +338,7 @@ dictionar_nou = dict(elemente_unice)
 print(dictionar_nou) 
 <span>==&gt; {'a': 77, 'd': 44, 'b': 6} sau {'b': 2, 'd': 44, 'a': 77}, ordinea în set este aleatorie!</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="KN">Schimbarea numelui unei chei într-un dicționar - Change a key name in a dictionary</h2>
@@ -443,7 +443,7 @@ print(persoana)
           return the value of a key if it exists, or to insert the key with a specified default value if it does not
           exist, and then return that default value.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="DV">Modificarea valorilor dicționarului - Changing Dictionary Values</h2>
@@ -520,7 +520,7 @@ fructe_cost_actualizat = {k: (round(fructe_cost[k] * 1.5, 2) if v &lt; 2 else v)
 
 print(fructe_cost_actualizat) <span>==&gt; {'caise': 2.4, 'prune': 2.12, 'mere': 2.54, 'pere': 2.25, 'smochine': 2.55}</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="SK">Inversarea cheilor și valorilor într-un dicționar - Swap keys and values in a dictionary</h2>
@@ -652,7 +652,7 @@ dict_values([50, 30, 35, 25, 15]) dict_keys(['mere', 'pere', 'prune', 'caise', '
             swap will result in a TypeError.</p>
         </div>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="VK">maxim minim pentru valori și chei în dicționare - max min for values and keys in dictionaries</h2>
@@ -842,7 +842,7 @@ print(toate_cheile) <span>==&gt; ['mere', 'smochine']</span>
           TypeError because it cannot compare strings to numbers. Ensure your dictionary values are entirely numbers or
           entirely strings.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="EP">Extindeți și transmiteți un dicționar ca argumente - Expand and pass a dictionary as arguments</h2>
@@ -899,7 +899,7 @@ localitate: Severin</span>
         <p>Exact Matches: The keys in your dictionary must match the function's parameter names exactly. No Extra Keys:
           If your dictionary contains a key that isn't a parameter in the function, Python will raise a TypeError.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -996,7 +996,7 @@ Informatii suplimentare:
   ocupatia: fizician
   email: utilizator2@exemplu.ro
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1131,7 +1131,7 @@ banane: 6
 ananas: 3
 gutui: 7
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1225,7 +1225,7 @@ gutui: 7
           </p>
         </div>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="SDA">Sortează o listă de dicționare - Sort a list of dictionaries</h3>
@@ -1423,7 +1423,7 @@ Sortat după localitate, apoi după varsta:
           <dd>reverse argument: Set reverse=True for descending order.</dd>
         </dl>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="SDB">Sortarea dicționarului imbricat - Sorting the nested dictionary</h3>
@@ -1645,7 +1645,7 @@ print(ids)
             this purpose due to their conciseness.</dd>
         </dl>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="SDC">Conversia înapoi într-un dicționar - Converting back to a dictionary</h3>
@@ -1802,7 +1802,7 @@ Listă sortată de tupluri după al doilea element:
 Listă sortată de tupluri după al doilea element convertită înapoi în dicționar
 {'Cristi': 1, 'Costel': 2, 'Carol': 3, 'Corina': 4}
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1928,7 +1928,7 @@ prune -&gt; 35
 smochine -&gt; 15
 </code></pre>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1989,7 +1989,7 @@ print(dict(map(lambda articol: reducere(articol, 0.18), fructe_cost.items())))
 <span>{'pere': 1.27, 'caise': 2.04, 'mere': 1.44, 'prune': 1.8, 'smochine': 1.44}</span>
 <span>{'pere': 1.23, 'caise': 1.97, 'mere': 1.39, 'prune': 1.74, 'smochine': 1.39}</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -2067,7 +2067,7 @@ print(dict(filter(lambda fruct: cost_mic(fruct, 2.0), fructe_cost.items())))
 <span>==&gt; {'pere': 1.5, 'mere': 1.69, 'smochine': 1.7}</span>
 <span>==&gt; {'pere': 1.5, 'mere': 1.69, 'smochine': 1.7}</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -2110,7 +2110,7 @@ print(dict(filter(lambda fruct: cost_mic(fruct, 2.0), fructe_cost.items())))
           <td>Nu creează copie; furnizează elementele "din mers" (on-the-fly)</td>
         </tr>
       </table>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="CNA">collections.ChainMap</h3>
@@ -2209,7 +2209,7 @@ Cheie -> caise, Valoare: 3
             key was initially found.</p>
         </div>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -2299,15 +2299,14 @@ Cheie -> spanac, Valoare: 2
       <div class="footer footer-link">
         <footer>
           &copy; <span id="current-year"></span> Gazeta Python.
-          <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
-          </address>
+<address>www.gazetapython.com</address>
         </footer>
       </div>
     </div>
   </div>
-  <p class="go-to"><a href="#sus">Sus-Top</a></p>
+  <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
-  <script src="JS/treileaGreeting.js"></script>
+  
   <script src="JS/script.js"></script>
 
 </body>

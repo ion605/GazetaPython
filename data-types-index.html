@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="CSS/frame-style.css">
+  <link rel="stylesheet" href="CSS/styles.css">
 
-<style>
+  <style>
     /* Prevents the floating Ko-fi button from covering the footer text */
     body {
       padding-bottom: 95px;
@@ -21,12 +21,20 @@
     }
   </style>
 
+<style>
+#footer {
+  width: fit-content;
+  grid-column: 1 / -1;
+  grid-row: -1 / -2;
+}
+</style>
+
   <link rel="icon" href="images/rectangleGPT.svg" type="image/svg+xml">
   <title>Gazeta Python - Data Types Index</title>
 </head>
 
 <body>
-  <h1>GAZETA PYTHON</h1> <button id="theme-toggle" type="button">Dark Mode</button>
+  <h1>GAZETA PYTHON</h1> <button id="theme-toggle" type="button">Alb</button>
 
   <p><a href="index.html">&larr; Înapoi la Cuprinsul General</a></p>
 
@@ -194,11 +202,9 @@
 
 
 
-  <footer>
+  <footer id="footer">
     &copy; <span id="current-year"></span> Gazeta Python.
-    <address>
-      <a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
-    </address>
+    <address>www.gazetapython.com</address>
     <div class="visitor-counter">
       Vizite: <span id="visitor-count">1</span>
     </div>
@@ -211,22 +217,6 @@
       localStorage.setItem("gazeta_python_visits", visits);
       document.getElementById("visitor-count").textContent = visits;
     })();
-  </script>
-
-<!-- Dark Mode Toggle Script -->
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
-    if (localStorage.getItem('darkMode') === 'enabled') {
-      document.body.classList.add('dark-mode');
-      themeToggle.textContent = 'Light Mode';
-    }
-
-    themeToggle.addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-      const isDark = document.body.classList.contains('dark-mode');
-      themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
-      localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
-    });
   </script>
 
   <!-- Official Ko-fi Floating Overlay Widget -->

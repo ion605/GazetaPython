@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="CSS/main-style.css">
+    <link rel="stylesheet" href="CSS/styles.css">
 
     <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 2.3 Searcing and Checking</title>
@@ -31,7 +31,7 @@
             <div class="titlu-1-0">
                 <div class="grid-cell">
                     <img src="images/literaT.svg" alt="T" class="logo">
-                    <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
+                    <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Alb</button>
                 </div>
             </div>
 
@@ -159,7 +159,7 @@ rezultat = nume_fișier.endswith((".jpg", ".gif", ".png"))
 
 print(f"Se termină cu oricare dintre extensiile de imagine: {rezultat}") <span>==> True</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="SW">.startswith(prefix[, start[, end]])</h2>
 
@@ -230,7 +230,7 @@ print(șir.startswith(("Salve", "Salut"))) <span>==> True</span>
 print(șir.startswith("lume", 7, 12))    <span># True (verifică lume în lume)</span>
 print(șir.startswith("lume", 0, 5))     <span># False (verifică Salut în Salut)</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="AN">.isalnum()</h2>
 
@@ -281,7 +281,7 @@ print("abc".isalnum())
 print("!@#".isalnum())        <span># Fals (din cauza caracterelor speciale)</span>
 print("".isalnum())           <span># Fals (șir gol)</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="AL">.isalpha()</h2>
@@ -330,7 +330,7 @@ print(şir5.isalpha()) <span># Fals</span>
 şir6 = "résumé"
 print(şir6.isalpha()) <span># Adevărat</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="AS">.isascii()</h2>
 
@@ -385,7 +385,7 @@ print(f"'{şir_3}'.isascii(): {şir_3.isascii()}") <span>==> True</span>
 şir_4 = "Linia1\nLinia2\tTabbed"
 print(f"'{şir_4}'.isascii(): {şir_4.isascii()}") <span>==> True</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="DL">.isdecimal()</h2>
@@ -467,7 +467,7 @@ print(s4.isdecimal()) <span>==> False</span>
 s5 = "123 456"
 print(s5.isdecimal()) <span>==> False</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="DT">.isdigit()</h2>
@@ -542,7 +542,7 @@ print(șir6.isdigit())
 print(șir7.isdigit())
 print(șir8.isdigit())
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="DF">.isidentifier()</h2>
 
@@ -611,7 +611,7 @@ print("variabila mea".isidentifier()) <span># Fals (conține un spațiu)</span>
                     the string is a Python keyword. To check for keywords, you would typically use the
                     keyword.iskeyword() function from the keyword module in conjunction with isidentifier()</p>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="KW">Funcția keyword.iskeyword() în Python:<br>keyword.iskeyword() function in Python:<br></h2>
 
@@ -647,7 +647,7 @@ print(keyword.iskeyword('variabila_mea')) <span>==> False</span>
 print(keyword.iskeyword('None'))          <span>==> True</span>
 print(keyword.iskeyword('none'))          <span>==> False</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="LR">.islower()</h2>
@@ -722,7 +722,7 @@ print("123!@#".islower())
 <span># False deoarece șirul este gol</span>
 print("".islower())
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="UR">.isupper()</h2>
 
@@ -812,7 +812,7 @@ print("123!".isupper())
 <span># Returnează False pentru un șir gol</span>
 print("".isupper())
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="NC">.isnumeric()</h2>
 
@@ -879,7 +879,7 @@ print("1 2 3".isnumeric())
 print("".isnumeric())
 print("-123".isnumeric())
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="PE">.isprintable()</h2>
@@ -947,7 +947,7 @@ print(s3.isprintable())  <span>==> True</span>
 s4 = "Salut\tlume!"
 print(s4.isprintable())  <span>==> False</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="SE">.isspace()</h2>
 
@@ -1088,7 +1088,7 @@ print(f"'{șir5}'.este spațiu: {șir5.isspace()}") <span>==> True</span>
                     </dl>
                 </div>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="TE">.istitle()</h2>
 
@@ -1152,9 +1152,9 @@ print("".istitle()) <span># Fals (șir gol)</span>
             </div>
         </div>
     </div>
-    <p class="go-to"><a href="#sus">Sus-Top</a></p>
+    <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
-    <script src="JS/treileaGreeting.js"></script>
+    
     <script src="JS/script.js"></script>
 
 </body>

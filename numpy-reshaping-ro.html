@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Redimensionarea și stivuirea array-urilor - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy">
+          </li>
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Alb</button></li>
+          <li><a href="numpy-index-ro.html">Cuprins</a></li>
+          <li><a href="index.html" target="_blank" rel="noopener">Cuprins General</a></li>
+          <li><a href="donare.html" target="_blank" rel="noopener">Susține</a></li>
+          <li><a href="numpy-reshaping-en.html" target="_blank" rel="noopener"
+              title="Switch to English">EN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+    <ul>
+      <li>În acest capitol, vei studia:</li>
+      <li><a href="#RFS">Redimensionarea, aplatizarea și stivuirea array-urilor</a></li>
+      <li><a href="#US">Înțelegerea formei array-urilor NumPy</a></li>
+      <li><a href="#CD">Schimbarea dimensiunilor cu reshape</a>
+        <ul>
+          <li><a href="#CDA">Reducerea numărului de dimensiuni ale unui array</a></li>
+          <li><a href="#CDB">Creșterea numărului de dimensiuni ale unui array</a></li>
+          <li><a href="#CDC">Noul array este compatibil cu array-ul original</a></li>
+          <li><a href="#CDE">Cum sunt rearanjate datele folosind parametrul order</a></li>
+        </ul>
+      </li>
+      <li><a href="#TA">Transpunerea axelor (.T)</a></li>
+      <li><a href="#CA">Combinarea array-urilor: concatenate, vstack și hstack</a></li>
+    </ul>
+  </div>
+
+  <main class="chapter-container">
+    <h1 id="RFS">5. Redimensionarea, aplatizarea și stivuirea array-urilor</h1>
+
+    <p>Schimbarea formei unui array sau combinarea mai multor seturi de date într-o singură matrice sunt sarcini de zi
+      cu zi în analiza datelor și calculul științific. NumPy îți permite să reorganizezi dimensiunile instantaneu —
+      adesea fără a copia datele subiacente în memorie.</p>
+
+    <h2 id="US">Înțelegerea formei array-urilor NumPy</h2>
+
+    <p>Vei folosi <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html" target="_blank"
+        rel="noopener">ndarray</a> din NumPy și vei recapitula caracteristicile cheie ale acestei structuri de date,
+      inclusiv <a href="https://numpy.org/doc/stable/glossary.html#term-scalar" target="_blank" rel="noopener">forma</a>
+      generală (shape) a unui array și numărul de <a href="https://numpy.org/doc/stable/glossary.html#term-array-scalar"
+        target="_blank" rel="noopener">dimensiuni-axe</a>.</p>
+
+    <p>Un obiect de tip array reprezintă un array multidimensional, omogen, format din elemente de dimensiune fixă. Un
+      obiect asociat pentru tipul de date descrie formatul fiecărui element din array (ordinea bytes-ilor, câți bytes
+      ocupă în memorie, dacă este un număr întreg, un număr în virgulă mobilă sau altceva etc.).</p>
+
+    <ul>
+      <li>Shape — un tuplu care arată lungimea fiecărei dimensiuni a unui ndarray. Lungimea tuplului în sine este
+        numărul de dimensiuni (numpy.ndim). Produsul elementelor tuplului este numărul de elemente din array. Pentru
+        detalii, consultă numpy.ndarray.shape.</li>
+      <li>Axis — un alt termen pentru o <em>dimensiune</em> a array-ului. Axele sunt numerotate de la stânga la dreapta;
+        axa 0 este primul element din tuplul shape.</li>
+    </ul>
+
+    <p>Funcția <a href="https://numpy.org/doc/stable/reference/generated/numpy.array.html" target="_blank"
+        rel="noopener">np.array()</a> returnează un obiect de tip <a
+        href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html" target="_blank"
+        rel="noopener">np.ndarray</a>. Această structură de date este principalul tip de date din NumPy.</p>
+
+    <ul>
+      <li>numpy.array(object, dtype=None, *, copy=True, order='K', subok=False, ndmin=0, like=None)</li>
+      <li>class numpy.ndarray(shape, dtype=float, buffer=None, offset=0, strides=None, order=None)</li>
+    </ul>
+
+    <p>Poți crea un array dintr-o listă de liste:</p>
+
+    <pre><code>import numpy as np
+
+matrix = np.array([[1, 2, 3, 4], [5, 6, 7, 8]])
+print("Formă matrice", matrix.shape) <span>==&gt; Formă matrice (2, 4)</span>
+
+<span># Obține rândurile și coloanele din .shape</span>
+rows, cols = matrix.shape
+print("Număr de rânduri:", rows)    <span>==&gt; Număr de rânduri: 2</span>
+print("Număr de coloane:", cols)    <span>==&gt; Număr de coloane: 4</span>
+
+<span># Obține numărul total de elemente din întreaga matrice</span>
+total_elements = matrix.size
+print("Total elemente:", total_elements) <span>==&gt; Total elemente: 8</span>
+</code></pre>
+
+    <p><strong>Rezumat rapid al atributelor</strong></p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Ce vrei să numeri</th>
+          <th>Sintaxă NumPy</th>
+          <th>Rezultat pentru forma (2, 4)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Rânduri (Axa 0)</th>
+          <td>matrix.shape[0]</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <th>Coloane (Axa 1)</th>
+          <td>matrix.shape[1]</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <th>Elemente într-un rând</th>
+          <td>matrix.shape[1] sau len(matrix[0])</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <th>Elemente într-o coloană</th>
+          <td>matrix.shape[0] sau len(matrix[:, 0])</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <th>Toate elementele din matrice</th>
+          <td>matrix.size</td>
+          <td>8</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+<span># reprezentarea acelorași date folosind o formă diferită</span>
+numbers_2rows = np.array([[1, 2, 3, 4,], [5, 6, 7, 8]])
+numbers_4rows = np.array([[1, 2], [3, 4,], [5, 6], [7, 8]])
+
+print(f"2 rânduri, 4 coloane: {numbers_2rows.shape}") <span>==&gt; 2 rânduri, 4 coloane: (2, 4)</span>
+print(f"4 rânduri, 2 coloane: {numbers_4rows.shape}") <span>==&gt; 4 rânduri, 2 coloane: (4, 2)</span>
+
+<span># dimensiunea array-urilor (cu aceleași date)</span>
+print(f"Dimensiune 2 rânduri-4 coloane: {numbers_2rows.ndim}") <span>==&gt; Dimensiune 2 rânduri-4 coloane: 2</span>
+print(f"Dimensiune 4 rânduri-2 coloane: {numbers_4rows.ndim}") <span>==&gt; Dimensiune 4 rânduri-2 coloane: 2</span>
+</code></pre>
+
+    <div class="note-box">
+      <p>(Notă: Deoarece fiecare rând dintr-o matrice NumPy standard are aceeași lungime, numărul de elemente dintr-un
+        singur rând este egal cu numărul total de coloane, iar numărul de elemente dintr-o singură coloană este egal cu
+        numărul total de rânduri.)</p>
+      <p>În Python, <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.ndim.html" target="_blank"
+          rel="noopener">ndim</a> este un atribut al array-urilor NumPy care returnează numărul de dimensiuni (axe) ale
+        array-ului.</p>
+    </div>
+
+    <dl>
+      <dt>Rezumat rapid al atributelor (3D)</dt>
+      <dd>Să presupunem că ai un array 3D arr_3d cu forma (2, 3, 4) (2 blocuri, fiecare conținând o matrice 3×4):</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Ce vrei să numeri</th>
+          <th>Sintaxă NumPy</th>
+          <th>Rezultat pentru (2, 3, 4)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Blocuri (Axa 0)</th>
+          <td>arr_3d.shape[0]</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <th>Rânduri pe bloc (Axa 1)</th>
+          <td>arr_3d.shape[1]</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <th>Coloane pe rând (Axa 2)</th>
+          <td>arr_3d.shape[2]</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <th>Elemente într-un bloc</th>
+          <td>arr_3d[0].size (sau rows * cols)</td>
+          <td>12</td>
+        </tr>
+        <tr>
+          <th>Elemente într-un rând</th>
+          <td>arr_3d.shape[2] (sau arr_3d[0, 0].size)</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <th>Elemente într-o coloană</th>
+          <td>arr_3d.shape[1] (sau arr_3d[0, :, 0].size)</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <th>Toate elementele din array-ul 3D</th>
+          <td>arr_3d.size</td>
+          <td>24</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+<span># Creează un array 3D: 2 blocuri, 3 rânduri, 4 coloane</span>
+arr_3d = np.arange(24).reshape(2, 3, 4)
+
+<span># Extrage blocurile, rândurile și coloanele din .shape</span>
+blocuri, rânduri, coloane = arr_3d.shape
+print(f"Blocuri: {blocuri}, Rânduri: {rânduri}, Coloane: {coloane}") <span>==> Blocuri: 2, Rânduri: 3, Coloane: 4</span>
+
+<span># Elemente dintr-un singur bloc 2D (matrice)</span>
+elemente_per_bloc = arr_3d[0].size
+print("Elemente într-un bloc:", elemente_per_bloc) <span>==&gt; Elemente într-un bloc: 12</span>
+
+<span># Elemente dintr-un singur rând sau o singură coloană</span>
+print("Elemente într-un rând:", arr_3d[0, 0].size)       <span>==&gt; Elemente într-un rând: 4</span>
+print("Elemente într-o coloană:", arr_3d[0, :, 0].size) <span>==&gt; Elemente într-o coloană: 3</span>
+
+<span># Numărul total de elemente din întregul array 3D</span>
+print("Total elemente:", arr_3d.size) <span>==&gt; Total elemente: 24</span>
+</code></pre>
+
+    <dl>
+      <dt>Idee principală</dt>
+      <dd>.shape îți oferă dimensiunile de-a lungul fiecărei axe (axis=0 reprezintă blocurile, axis=1 reprezintă
+        rândurile, axis=2 reprezintă coloanele).</dd>
+      <dd>.size funcționează pe orice felie (slice) — fie că este vorba de întregul array 3D (arr_3d.size), un singur
+        bloc (arr_3d[0].size) sau un singur rând (arr_3d[0, 0].size).</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h2 id="CD">Schimbarea dimensiunilor cu <code>reshape</code></h2>
+
+    <ul>
+      <li>Folosește <code>arr.reshape(new_shape)</code> pentru a da unui array o nouă formă, atâta timp cât numărul
+        total de elemente (<code>arr.size</code>) rămâne identic.</li>
+      <li>Sintaxă: <code>numpy.reshape(a, /, shape, order='C', *, copy=None)</code>
+        <ul>
+          <li><code>a</code> este array-ul original</li>
+          <li><code>shape</code> este un tuplu sau un număr întreg care reprezintă forma noului array. Atunci când
+            <code>shape</code> este un număr întreg, noul array va avea o singură dimensiune.</li>
+          <li><code>order</code> îți permite să stabilești modul în care sunt organizate datele în noul array.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <p>Atunci când folosești <code>reshape()</code> ca metodă a <code>np.ndarray</code>, nu mai este necesar să
+      specifici primul parametru, <code>a</code>, deoarece obiectul este întotdeauna transmis metodei ca prim argument.
+    </p>
+
+    <p>Sintaxă: <code>ndarray.reshape(shape, /, *, order='C', copy=None)</code></p>
+
+    <p>Apelezi <code>reshape()</code> ca funcție folosind <code>np.reshape(a, newshape)</code>. Apelul echivalent sub
+      formă de metodă este <code>a.reshape(newshape)</code>.</p>
+
+    <p>Transmiterea valorii <code>-1</code> pentru o dimensiune îi indică lui NumPy să calculeze automat acea mărime:
+    </p>
+
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Array 1D cu 12 elemente</span>
+arr_12 = np.arange(1, 13)
+print(type(arr_12), "|", arr_12.shape)
+
+<span># Redimensionează într-o matrice 3x4 (3 * 4 = 12)</span>
+matrix = arr_12.reshape(3, 4)
+
+<span># Folosește -1 pentru a deduce automat numărul de coloane (2 rânduri -> 6 coloane)</span>
+matrix_auto = arr_12.reshape(2, -1)
+
+print(f"{matrix.shape[0]}x{matrix.shape[1]} matrix:\n {matrix}")
+print(f"{matrix_auto.shape[0]}x{matrix_auto.shape[1]} matrix:\n {matrix_auto}")
+</code></pre>
+
+      <div class="output-box">
+        &lt;class 'numpy.ndarray'&gt; | (12,)
+        3x4 matrix:
+        [[ 1 2 3 4]
+        [ 5 6 7 8]
+        [ 9 10 11 12]]
+        2x6 matrix:
+        [[ 1 2 3 4 5 6]
+        [ 7 8 9 10 11 12]]
+      </div>
+    </div>
+
+    <div class="note-box">
+      <p>Vizualizare Zero-Copy: Ori de câte ori este posibil, <code>.reshape()</code> returnează o vizualizare (view)
+        care partajează bufferul de memorie al array-ului original, în loc să facă o copie.</p>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h2 id="CDA">Reducerea numărului de dimensiuni ale unui array</h2>
+
+    <p>Pentru a reduce numărul de dimensiuni (ndim) ale unui array NumPy, folosește <code>np.squeeze()</code> pentru a
+      elimina axele de dimensiune 1, <code>flatten()</code> sau <code>ravel()</code> pentru a aplatiza un array la 1D,
+      sau <code>indexarea cu numere întregi / reshape()</code> pentru a elimina axe specifice.</p>
+
+    <p><strong>Comparația metodelor de reducere a dimensiunilor</strong></p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Metodă</th>
+          <th>Rezultat țintă</th>
+          <th>Comportament în memorie</th>
+          <th>Cel mai potrivit când</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>np.squeeze(arr, axis=None)</th>
+          <td>Elimină axele cu lungimea 1</td>
+          <td>Returnează un <strong>view</strong> (fără copie)</td>
+          <td>Cureți dimensiunile singleton, precum (1, 3, 1) → (3,)</td>
+        </tr>
+        <tr>
+          <th>arr.ravel()</th>
+          <td>Aplatizează orice formă la 1D (N,)</td>
+          <td>Returnează un <strong>view</strong> când este posibil</td>
+          <td>Aplatizare 1D rapidă, fără consum suplimentar de memorie</td>
+        </tr>
+        <tr>
+          <th>arr.flatten()</th>
+          <td>Aplatizează orice formă la 1D (N,)</td>
+          <td>Returnează întotdeauna o <strong>copie</strong></td>
+          <td>Ai nevoie de o copie 1D independentă care să nu modifice originalul</td>
+        </tr>
+        <tr>
+          <th>arr.reshape(...)</th>
+          <td>Formă personalizată cu mai puține dimensiuni</td>
+          <td>Returnează un <strong>view</strong> când este posibil</td>
+          <td>Îmbini două axe, de ex. (2, 3, 4) → (6, 4)</td>
+        </tr>
+        <tr>
+          <th>Indexare cu numere întregi (arr[0])</th>
+          <td>Elimină axa indexată</td>
+          <td>Returnează un <strong>view</strong></td>
+          <td>Selectezi o singură felie de-a lungul unei axe specifice</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <dl>
+      <dt>Eliminarea dimensiunilor de mărime 1 cu np.squeeze()</dt>
+      <dd>np.squeeze() elimină axele a căror formă este 1. Poți elimina toate axele singleton simultan sau poți viza o
+        axă specifică folosind parametrul axis.</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+arr = np.zeros((1, 3, 1, 4))
+print(arr.shape)  <span>==&gt; (1, 3, 1, 4)</span>
+
+<span># Elimină toate axele de dimensiune 1</span>
+squeezed_all = np.squeeze(arr)
+print(squeezed_all.shape)  <span>==&gt; (3, 4)</span>
+
+<span># Elimină doar axa 0 (trebuie să aibă dimensiunea 1, altfel generează ValueError)</span>
+squeezed_one = np.squeeze(arr, axis=0)
+print(squeezed_one.shape)  <span>==&gt; (3, 1, 4)</span>
+</code></pre>
+
+    <dl>
+      <dt>Aplatizarea la 1D cu ravel() și flatten()</dt>
+      <dd>Ambele metode reduc un array de orice dimensiune la un vector 1D, diferind doar prin modul de gestionare a
+        memoriei:</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+
+<span># ravel() returnează un view (modificarea lui afectează array-ul original)</span>
+r = matrix.ravel()
+print(r, r.shape)    <span>==&gt; [1 2 3 4 5 6] (6,)</span>
+
+<span># flatten() returnează o copie independentă</span>
+f = matrix.flatten()
+print(f, f.shape)    <span>==&gt; [1 2 3 4 5 6] (6,)</span>
+</code></pre>
+
+<div class="grid-container">
+    <pre><code>import numpy as np
+
+mat = np.array([[10, 20],
+                [30, 40]])
+
+r = mat.ravel()
+f = mat.flatten()
+
+r[0] = 999  <span># Modifică și mat[0, 0]!</span>
+f[1] = 888  <span># Modifică doar copia f</span>
+
+print("Original mat după ravel modificat:\n", mat)
+print("Copie aplatizată f:", f)</code></pre>
+
+    <div class="output-box">
+      Original mat după ravel modificat:
+      [[999 20]
+      [ 30 40]]
+
+      Copie aplatizată f: [ 10 888 30 40]
+    </div>
+</div>
+    <dl>
+      <dt>Îmbinarea axelor sau eliminarea feliilor cu reshape() și indexare</dt>
+      <dd>Când axele nu au dimensiunea 1 și nu dorești un array 1D plat, folosește reshape() pentru a combina
+        dimensiunile sau indexarea cu numere întregi pentru a selecta o singură felie:</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+arr_3d = np.arange(24).reshape(2, 3, 4)
+
+<span># Îmbină primele două axe (2 * 3 = 6) -> reduce 3D la 2D</span>
+merged_2d = arr_3d.reshape(6, 4)
+print(merged_2d.shape) <span>==&gt; (6, 4)</span>
+
+<span># Indexează un singur bloc de-a lungul axei 0 -> reduce 3D la 2D</span>
+slice_2d = arr_3d[0]
+print(slice_2d.shape) <span>==&gt; (3, 4)</span>
+</code></pre>
+
+    <div class="note-box">
+      <p>Funcții de reducere (sum, mean, max): Apelarea arr.sum(axis=0) reduce, de asemenea, dimensiunile prin
+        restrângerea axei specificate, cu excepția cazului în care transmiți keepdims=True.</p>
+    </div>
+
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h2 id="CDB">Creșterea numărului de dimensiuni ale unui array</h2>
+
+    <p>Pentru a adăuga o dimensiune nouă (o axă de lungime <code>1</code>) unui array NumPy existent, folosește
+      <code>np.newaxis</code> (un alias pentru <code>None</code>), <code>np.expand_dims()</code> sau
+      <code>reshape()</code>. Toate cele trei returnează un <strong>view fără copiere</strong> (zero-copy) al datelor
+      originale.</p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Metodă</th>
+          <th>Cum funcționează</th>
+          <th>Exemplu pe <code>(3,)</code></th>
+          <th>Forma rezultată</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th><code>arr[np.newaxis, :]</code></th>
+          <td>Inserează o axă de lungime 1 la poziția <code>np.newaxis</code></td>
+          <td><code>arr[np.newaxis, :]</code></td>
+          <td><code>(1, 3)</code> (vector linie)</td>
+        </tr>
+        <tr>
+          <th><code>arr[:, np.newaxis]</code></th>
+          <td>Inserează o axă coloană de lungime 1</td>
+          <td><code>arr[:, np.newaxis]</code></td>
+          <td><code>(3, 1)</code> (vector coloană)</td>
+        </tr>
+        <tr>
+          <th><code>np.expand_dims(arr, axis)</code></th>
+          <td>Inserează o axă nouă la indexul întreg specificat</td>
+          <td><code>np.expand_dims(arr, axis=0)</code></td>
+          <td><code>(1, 3)</code></td>
+        </tr>
+        <tr>
+          <th><code>arr.reshape(...)</code></th>
+          <td>Specifică explicit noua formă folosind valori de <code>1</code></td>
+          <td><code>arr.reshape(1, 3, 1)</code></td>
+          <td><code>(1, 3, 1)</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <dl>
+      <dt>Folosirea <code>np.newaxis</code> și <code>np.expand_dims()</code></dt>
+      <dd>Adăugarea dimensiunilor este folosită frecvent pentru a pregăti vectorii 1D pentru operații cu matrice 2D sau
+        pentru broadcasting în NumPy.</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+arr = np.array([10, 20, 30])
+print("Original shape:", arr.shape)  <span>==&gt; Original shape: (3,)</span>
+
+<span># Convertește array-ul 1D într-un vector linie 2D (1, 3)</span>
+row_vec = arr[np.newaxis, :]
+print("Row vector shape:", row_vec.shape)  <span>==&gt; Row vector shape: (1, 3)</span>
+
+<span># Convertește array-ul 1D într-un vector coloană 2D (3, 1)</span>
+col_vec = arr[:, np.newaxis]
+print("Column vector shape:", col_vec.shape)  <span>==&gt; Column vector shape: (3, 1)</span>
+
+<span># Folosirea np.expand_dims() pentru a adăuga o axă la poziția 1</span>
+expanded = np.expand_dims(arr, axis=1)
+print("Expanded shape:", expanded.shape)  <span>==&gt; Expanded shape: (3, 1)</span>
+</code></pre>
+
+    <div class="note-box">
+      <p><strong>Sfat:</strong> Deoarece <code>np.newaxis</code> este literalmente <code>None</code> în Python
+        (<code>np.newaxis is None</code> se evaluează la <code>True</code>), scrierea <code>arr[None, :]</code>
+        funcționează identic cu <code>arr[np.newaxis, :]</code>, însă <code>np.newaxis</code> îți face intenția mult mai
+        clară.</p>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h2 id="CDC">Noul array este compatibil cu array-ul original</h2>
+
+    <p>Pentru ca <code>reshape()</code> să reușească, forma țintă trebuie să fie <strong>compatibilă</strong> cu
+      array-ul original — adică produsul noilor dimensiuni trebuie să fie egal cu numărul total exact de elemente
+      (<code>arr.size</code>). NumPy nu poate inventa sau elimina elemente în timpul unei redimensionări.</p>
+
+    <dl>
+      <dt>Verificarea compatibilității formei și gestionarea <code>ValueError</code></dt>
+      <dd>Dacă un array are 12 elemente, formele 2D valide includ <code>(1, 12)</code>, <code>(2, 6)</code>,
+        <code>(3, 4)</code>, <code>(4, 3)</code>, <code>(6, 2)</code> și <code>(12, 1)</code>. Solicitarea unei forme
+        precum <code>(3, 5)</code> (15 elemente) generează o eroare <code>ValueError</code>.</dd>
+    </dl>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+arr = np.arange(12)  <span># Total elemente: arr.size == 12</span>
+
+<span># Forme compatibile (produsul este egal cu 12)</span>
+valid_2d = arr.reshape(3, 4)
+valid_3d = arr.reshape(2, 2, 3)
+print("2D shape:", valid_2d.shape, "| Size:", valid_2d.size)
+print("3D shape:", valid_3d.shape, "| Size:", valid_3d.size)
+
+<span># Formă incompatibilă (3 * 5 = 15 != 12)</span>
+try:
+    invalid = arr.reshape(3, 5)
+except ValueError as err:
+    print("Error:", err)
+</code></pre>
+
+      <div class="output-box">
+        2D shape: (3, 4) | Size: 12
+        3D shape: (2, 2, 3) | Size: 12
+        Error: cannot reshape array of size 12 into shape (3,5)
+      </div>
+    </div>
+
+    <div class="note-box">
+      <p><strong>Ai nevoie să schimbi numărul de elemente?</strong> Spre deosebire de <code>arr.reshape()</code>,
+        funcția <code>np.resize(arr, new_shape)</code> permite modificarea numărului total de elemente prin repetarea
+        valorilor existente (sau trunchierea lor dacă noua formă este mai mică), în timp ce metoda in-place
+        <code>arr.resize(new_shape)</code> completează pozițiile suplimentare cu zerouri.</p>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+
+    <h2 id="CDE">Cum sunt rearanjate datele folosind parametrul <code>order</code></h2>
+
+    <p>Parametrul <code>order</code> din <code>reshape()</code>, <code>ravel()</code> și <code>flatten()</code>
+      controlează ordinea în care elementele sunt citite din memorie și plasate în noua formă.</p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Valoare <code>order</code></th>
+          <th>Denumire completă</th>
+          <th>Direcția de parcurgere</th>
+          <th>Comportament la copierea în memorie</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th><code>order='C'</code> (Implicit)</th>
+          <td>Stil C (Row-major)</td>
+          <td>Citește și completează <strong>linie cu linie</strong> (ultima axă se schimbă cel mai rapid)</td>
+          <td>Returnează de obicei un <strong>view</strong> pe array-urile standard C-contiguous</td>
+        </tr>
+        <tr>
+          <th><code>order='F'</code></th>
+          <td>Stil Fortran (Column-major)</td>
+          <td>Citește și completează <strong>coloană cu coloană</strong> (prima axă se schimbă cel mai rapid)</td>
+          <td>Necesită adesea o <strong>copie</strong> la redimensionarea array-urilor C-contiguous</td>
+        </tr>
+        <tr>
+          <th><code>order='A'</code></th>
+          <td>Any (Oricare)</td>
+          <td>Păstrează ordinea Fortran dacă intrarea este F-contiguous; altfel folosește ordinea C</td>
+          <td>Minimizează copiile pe baza structurii existente din memorie</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <dl>
+      <dt>Compararea <code>order='C'</code> vs. <code>order='F'</code></dt>
+      <dd>Observă cum același array 1D <code>[1, 2, 3, 4, 5, 6]</code> completează diferit o matrice <code>(2, 3)</code>
+        în funcție de parametrul <code>order</code>:</dd>
+    </dl>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+<span># Ordine C (implicit): completează mai întâi pe linii</span>
+c_mat = arr.reshape((2, 3), order='C')
+print("Row-major (order='C'):\n", c_mat)
+
+<span># Ordine F: completează mai întâi pe coloane</span>
+f_mat = arr.reshape((2, 3), order='F')
+print("Column-major (order='F'):\n", f_mat)
+
+<span># Verifică dacă reshape a returnat un view sau o copie</span>
+print("c_mat shares memory:", np.shares_memory(arr, c_mat))
+print("f_mat shares memory:", np.shares_memory(arr, f_mat))
+</code></pre>
+
+      <div class="output-box">
+        Row-major (order='C'):
+        [[1 2 3]
+        [4 5 6]]
+        Column-major (order='F'):
+        [[1 3 5]
+        [2 4 6]]
+        c_mat shares memory: True
+        f_mat shares memory: False
+      </div>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h2 id="TA">Transpunerea axelor (<code>.T</code>)</h2>
+   <p>Redimensionarea cu .T (transpunerea) inversează axele unui array NumPy — transformând rândurile în coloane și coloanele în rânduri — fără a copia datele de bază. Spre deosebire de .reshape(), care păstrează elementele în ordinea lor inițială din memorie și doar le reîmpachetează într-o nouă grilă, .T reordonează modul în care elementele sunt citite de-a lungul dimensiunilor (pentru array-uri 2D, un element de la poziția [i, j] se mută la [j, i]).</p>
+
+<dl>
+  <dt>Cum funcționează .T în funcție de dimensiuni</dt>
+    <dd>Array-uri 2D (Matrice): Inversează rândurile și coloanele, schimbând forma (rows, cols) în (cols, rows).</dd>
+    <dd>Array-uri 1D (Vectori): Nu are niciun efect, deoarece un array 1D are o singură axă — forma (N,) rămâne (N,). Pentru a converti un array 1D într-un vector coloană (N, 1), folosește mai întâi arr[:, np.newaxis] sau arr.reshape(-1, 1).</dd>
+    <dd>Array-uri 3D+ (Tensori): Inversează complet ordinea tuturor axelor, transformând forma (A, B, C) în (C, B, A). Pentru permutări personalizate ale axelor (cum ar fi inversarea a doar două axe specifice), folosește np.transpose(arr, axes=(...)) sau arr.swapaxes().</dd>
+</dl>
+
+<dl>
+  <dt>.T vs.   .reshape() în acțiune</dt>
+    <dd>Atât .T, cât și .reshape() pot transforma un array (2, 3) într-un array (3, 2), dar produc aranjamente diferite ale elementelor:</dd>
+</dl>
+
+
+    <p>În matricele 2D, <code>arr.T</code> inversează rândurile și coloanele (convertind un array <code>M &times; N</code> într-un
+    view <code>N &times; M</code>):</p>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+print("Original shape:", arr.shape)
+
+<span># Transpunere (.T): inversează rândurile și coloanele</span>
+transposed = arr.T
+print("Transposed (.T):\n", transposed)
+
+<span># Redimensionare (.reshape): citește rând cu rând și umple noua formă</span>
+reshaped = arr.reshape(3, 2)
+print("Reshaped (.reshape(3, 2)):\n", reshaped)
+</code></pre>
+
+<div class="output-box">
+Original shape: (2, 3)
+Transposed (.T):
+ [[1 4]
+ [2 5]
+ [3 6]]
+Reshaped (.reshape(3, 2)):
+ [[1 2]
+ [3 4]
+ [5 6]]
+</div>
+</div>
+
+<p><strong>Comportamentul memoriei și reguli cheie</strong></p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Proprietate</th><th>.T (Transpunere)</th><th>.reshape()</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Comportamentul axelor</th><td>Inversează ordinea axelor ((2, 3) --&gt; (3, 2))</td><td>Reîmpachetează elementele liniarizate într-o nouă formă</td></tr>
+    <tr><th>Copiere în memorie</th><td>Returnează întotdeauna un view (fără copiere, modifică pașii/strides)</td><td>Returnează un view când este posibil, sau o copie dacă nu este contiguu</td></tr>
+    <tr><th>Contiguitate</th><td>Transformă un array C-contiguu într-un view F-contiguu (pe coloane)</td><td>Păstrează implicit aspectul C-contiguu</td></tr>
+    <tr><th>Efect asupra array-urilor 1D</th><td>Nicio schimbare ((5,) --&gt; (5,))</td><td>Poate adăuga dimensiuni ((5,) --&gt; (5, 1))</td></tr>
+  </tbody>
+</table>
+
+<p>View-urile partajează memoria: Deoarece arr.T returnează un view, modificarea arr.T[0, 1] = 99 schimbă și arr[1, 0] la 99 în array-ul original.</p>
+
+<p>Transpunerea matricelor în NumPy 2.0+ (.mT): Dacă lucrezi cu loturi (batches) de matrice 2D (de ex., forma (batch, rows, cols)), NumPy 2.0 a introdus .mT pentru a transpune doar ultimele două axe ((batch, cols, rows)), în timp ce .T inversează fiecare axă, inclusiv dimensiunea batch.</p>
+
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <h2 id="CA">Combinarea array-urilor: <code>concatenate</code>, <code>vstack</code> și <code>hstack</code></h2>
+
+    <p>Poți uni mai multe array-uri de-a lungul unei axe existente folosind <code>np.concatenate()</code>, sau poți
+      folosi funcțiile ajutătoare convenabile pentru stivuire verticală și orizontală:</p>
+
+    <p>În NumPy, np.concatenate(), np.vstack() și np.hstack() unesc toate array-uri existente de-a lungul axelor
+      existente fără a adăuga o dimensiune nouă, diferind doar prin axa pe care o vizează și prin modul în care
+      gestionează array-urile 1D.
+      Toate cele trei funcții returnează o nouă copie a array-ului în memorie și îți cer să transmiți array-urile într-o
+      singură secvență (o listă [a, b] sau un tuplu (a, b)).</p>
+
+    <p><strong>Comparație rapidă</strong></p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Funcție</th>
+          <th>Axa vizată</th>
+          <th>Intrări 1D (N,)</th>
+          <th>Intrări 2D (R, C)</th>
+          <th>Cerința de potrivire a formei (shape)</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th>np.concatenate([a, b], axis=0)</th>
+          <td>Orice axă specificată (implicit 0)</td>
+          <td>Le unește cap la cap într-un array (2N,)</td>
+          <td>Le unește de-a lungul axei specificate (axis=0 adaugă rânduri, axis=1 adaugă coloane)</td>
+          <td>Toate axele, cu excepția axei vizate, trebuie să se potrivească; array-urile trebuie să aibă același număr
+            de dimensiuni (ndim)</td>
+        </tr>
+        <tr>
+          <th>np.vstack([a, b])</th>
+          <td>Verticală (axis=0)</td>
+          <td>Promovează fiecare array la 2D (1, N) și le stivuiește în (2, N)</td>
+          <td>Adaugă rânduri vertical în (R1 + R2, C)</td>
+          <td>Toate axele, cu excepția axis=0, trebuie să se potrivească</td>
+        </tr>
+        <tr>
+          <th>np.hstack([a, b])</th>
+          <td>Orizontală (axis=1 pentru 2D+, axis=0 pentru 1D)</td>
+          <td>Le unește cap la cap într-un array (2N,)</td>
+          <td>Adaugă coloane una lângă alta în (R, C1 + C2)</td>
+          <td>Toate axele, cu excepția axis=1, trebuie să se potrivească pentru 2D+; orice lungime funcționează pentru
+            1D</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <dl>
+      <dt>np.concatenate()</dt>
+      <dd>np.concatenate() este funcția generală de unire. Controlezi direcția exactă folosind parametrul axis (implicit
+        axis=0). Spre deosebire de vstack și hstack, aceasta nu promovează niciodată array-urile 1D la 2D — fiecare
+        array de intrare trebuie să aibă deja exact același număr de dimensiuni.</dd>
+    </dl>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+<span># Unește vertical (de-a lungul axis=0, adaugă rânduri) -&gt; forma (4, 2)</span>
+res_axis0 = np.concatenate((a, b), axis=0)
+print(f"Unește vertical:\n {res_axis0}")
+
+<span># Unește orizontal (de-a lungul axis=1, adaugă coloane) -&gt; forma (2, 4)</span>
+res_axis1 = np.concatenate((a, b), axis=1)
+print(f"Unește orizontal:\n {res_axis1}")
+</code></pre>
+
+      <div class="output-box">
+        Unește vertical:
+        [[1 2]
+        [3 4]
+        [5 6]
+        [7 8]]
+        Unește orizontal:
+        [[1 2 5 6]
+        [3 4 7 8]]
+      </div>
+    </div>
+
+    <dl>
+      <dt>np.vstack() (Stivuire verticală)</dt>
+      <dd>np.vstack() stivuiește array-urile de sus în jos (pe rânduri).</dd>
+    </dl>
+
+    <ul>
+      <li>Pe array-uri 1D: Redimensionează fiecare vector (N,) într-un rând (1, N) înainte de stivuire, transformând
+        două array-uri 1D într-o matrice 2D.</li>
+      <li>Pe array-uri 2D+: Se comportă identic cu np.concatenate([a, b], axis=0).</li>
+    </ul>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Array-uri 1D -&gt; produce un array 2D cu forma (2, 3)</span>
+v1 = np.array([1, 2, 3])
+v2 = np.array([4, 5, 6])
+print(f"Array-uri 1D vertical:\n {np.vstack([v1, v2])}")
+
+<span># Array-uri 2D -&gt; produce forma (3, 2)</span>
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6]])
+print(f"Array-uri 2D vertical:\n {np.vstack([m1, m2])}")
+</code></pre>
+
+      <div class="output-box">
+        Array-uri 1D vertical:
+        [[1 2 3]
+        [4 5 6]]
+        Array-uri 2D vertical:
+        [[1 2]
+        [3 4]
+        [5 6]]
+      </div>
+    </div>
+
+    <dl>
+      <dt>np.hstack() (Stivuire orizontală)</dt>
+      <dd>np.hstack() stivuiește array-urile unul lângă altul (pe coloane).</dd>
+    </dl>
+
+    <ul>
+      <li>Pe array-uri 1D: Le lipește cap la cap într-un singur array 1D mai lung (identic cu np.concatenate([v1, v2],
+        axis=0)). Dacă vrei ca array-urile 1D să devină coloane alăturate într-o matrice 2D, folosește în schimb <a
+          href="Concatenarea și divizarea array-urilor-ro.html#ACF" target="_blank"
+          rel="noopener">np.column_stack()</a>.</li>
+      <li>Pe array-uri 2D+: Se comportă identic cu np.concatenate([a, b], axis=1).</li>
+    </ul>
+
+    <dl>
+      <dt>Greșeli frecvente de evitat</dt>
+      <dd>Transmiterea argumentelor separate: Scrierea np.concatenate(a, b) generează o eroare TypeError deoarece NumPy
+        tratează al doilea argument ca fiind numărul întreg pentru axis. Înfășoară întotdeauna array-urile în paranteze
+        drepte sau rotunde: np.concatenate([a, b]).</dd>
+      <dd>Nepotriviri de dimensiuni: Combinarea unui array 1D (3,) cu un array 2D (2, 3) generează o eroare ValueError
+        în concatenate, vstack și hstack. Redimensionează mai întâi array-ul 1D folosind <a
+          href="Concatenarea și divizarea array-urilor-ro.html#NA" target="_blank" rel="noopener">np.newaxis</a> (de
+        ex., v[np.newaxis, :] pentru vstack).</dd>
+    </dl>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Array-uri 1D -&gt; rămâne 1D cu forma (6,)</span>
+v1 = np.array([1, 2, 3])
+v2 = np.array([4, 5, 6])
+print(f"Array-uri 1D orizontal:\n {np.hstack([v1, v2])}")
+
+<span># Array-uri 2D -&gt; produce forma (2, 4)</span>
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6], [7, 8]])
+print(f"Array-uri 2D orizontal:\n {np.hstack([m1, m2])}")
+</code></pre>
+
+      <div class="output-box">
+        Array-uri 1D orizontal:
+        [1 2 3 4 5 6]
+        Array-uri 2D orizontal:
+        [[1 2 5 6]
+        [3 4 7 8]]
+      </div>
+    </div>
+
+    <p>Pentru array-urile 3D cu forma (blocuri, rânduri, coloane), np.vstack() le unește de-a lungul axis=0 (adăugând
+      blocuri), np.hstack() le unește de-a lungul axis=1 (adăugând rânduri în interiorul fiecărui bloc), iar
+      np.concatenate() îți permite să le unești de-a lungul axis=0, axis=1 sau axis=2 (adăugând adâncime/coloane).</p>
+
+    <p>Niciuna dintre aceste trei funcții nu adaugă o a patra dimensiune nouă — toate returnează un array 3D.</p>
+
+    <dl>
+      <dt>Comparație rapidă pe intrări (2, 3, 4)</dt>
+      <dd>Să presupunem că a și b au ambele forma (2, 3, 4) — adică 2 blocuri, 3 rânduri pe bloc și 4 coloane pe rând:
+      </dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Funcție</th>
+          <th>Axa unită</th>
+          <th>Forma rezultată</th>
+          <th>Ce se întâmplă vizual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>np.vstack([a, b])</th>
+          <td>axis=0</td>
+          <td>(4, 3, 4)</td>
+          <td>Stivuiește blocurile lui b sub blocurile lui a (2 + 2 = 4 blocuri)</td>
+        </tr>
+        <tr>
+          <th>np.hstack([a, b])</th>
+          <td>axis=1</td>
+          <td>(2, 6, 4)</td>
+          <td>Adaugă rânduri în interiorul fiecărui bloc corespunzător (3 + 3 = 6 rânduri pe bloc)</td>
+        </tr>
+        <tr>
+          <th>np.concatenate([a, b], axis=0)</th>
+          <td>axis=0</td>
+          <td>(4, 3, 4)</td>
+          <td>Identic cu np.vstack([a, b])</td>
+        </tr>
+        <tr>
+          <th>np.concatenate([a, b], axis=1)</th>
+          <td>axis=1</td>
+          <td>(2, 6, 4)</td>
+          <td>Identic cu np.hstack([a, b])</td>
+        </tr>
+        <tr>
+          <th>np.concatenate([a, b], axis=2)</th>
+          <td>axis=2</td>
+          <td>(2, 3, 8)</td>
+          <td>Adaugă coloane/adâncime în interiorul fiecărui rând (4 + 4 = 8 coloane; la fel ca np.dstack())</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+<span># Două array-uri 3D cu forma (2, 3, 4): 2 blocuri, 3 rânduri, 4 coloane</span>
+a = np.ones((2, 3, 4), dtype=int)
+b = np.zeros((2, 3, 4), dtype=int)
+
+<span># np.vstack() -&gt; unește de-a lungul axis=0 (adaugă mai multe blocuri)</span>
+v_res = np.vstack([a, b])
+print("Forma Vstack:", v_res.shape) <span>==&gt; Forma Vstack: (4, 3, 4)</span>
+
+<span># np.hstack() -&gt; unește de-a lungul axis=1 (adaugă rânduri în interiorul fiecărui bloc)</span>
+h_res = np.hstack([a, b])
+print("Forma Hstack:", h_res.shape) <span>==&gt; Forma Hstack: (2, 6, 4)</span>
+
+<span># np.concatenate() -&gt; funcționează pe orice axă (0, 1 sau 2)</span>
+c_ax0 = np.concatenate([a, b], axis=0)
+c_ax1 = np.concatenate([a, b], axis=1)
+c_ax2 = np.concatenate([a, b], axis=2)
+
+print("Forma Concatenate Axis=2:", c_ax2.shape) <span>==&gt; Forma Concatenate Axis=2: (2, 3, 8)</span>
+</code></pre>
+
+    <p>Folosirea unor array-uri mai mici (2, 2, 2) face ușor de observat diferența vizuală dintre vstack, hstack și
+      concatenate(..., axis=2):</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+a = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+b = np.array([[[10, 20], [30, 40]], [[50, 60], [70, 80]]])
+
+<span># vstack (axis=0): 4 blocuri de 2x2</span>
+print(f"Vstack:\n {np.vstack([a, b]).shape}")
+
+<span># hstack (axis=1): 2 blocuri de 4x2 (rânduri combinate în interiorul fiecărui bloc)</span>
+print(f"Hstack (axis=1):\n{np.hstack([a, b])}")
+
+<span># concatenate(axis=2): 2 blocuri de 2x4 (coloane combinate în interiorul fiecărui rând)</span>
+print(f"Concatenate(axis=2):\n{np.concatenate([a, b], axis=2)}")
+</code></pre>
+
+      <div class="output-box">
+        Vstack:
+        (4, 2, 2)
+        Hstack (axis=1):
+        [[[ 1 2]
+        [ 3 4]
+        [10 20]
+        [30 40]]
+
+        [[ 5 6]
+        [ 7 8]
+        [50 60]
+        [70 80]]]
+        Concatenate(axis=2):
+        [[[ 1 2 10 20]
+        [ 3 4 30 40]]
+
+        [[ 5 6 50 60]
+        [ 7 8 70 80]]]
+      </div>
+    </div>
+
+    <dl>
+      <dt>Regula cheie pentru formele 3D</dt>
+      <dd>Doar axa vizată poate diferi ca lungime între a și b — celelalte două axe trebuie să se potrivească:</dd>
+      <dd>vstack (axis=0): (2, 3, 4) + (5, 3, 4) funcționează -&gt; (7, 3, 4)</dd>
+      <dd>hstack (axis=1): (2, 3, 4) + (2, 1, 4) funcționează -&gt; (2, 4, 4)</dd>
+      <dd>concatenate(..., axis=2): (2, 3, 4) + (2, 3, 9) funcționează -&gt; (2, 3, 13)</dd>
+    </dl>
+
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-memory-ro.html" target="_blank" rel="noopener">Înapoi</a></div>
+      <div class="go-to"><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></div>
+      <div class="go-to"><a href="Concatenarea și divizarea array-urilor-ro.html" target="_blank" rel="noopener">Înainte</a></div>
+    </div>
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

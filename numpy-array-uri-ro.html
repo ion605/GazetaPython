@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Crearea array-urilor și noțiuni de bază - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy">
+          </li>
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Alb</button></li>
+          <li><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></li>
+          <li><a href="index.html" target="_blank" rel="noopener">Cuprins General</a></li>
+          <li><a href="donare.html" target="_blank" rel="noopener">Susține</a></li>
+          <li><a href="numpy-arrays-en.html" target="_blank" rel="noopener"
+              title="Switch to English">EN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+
+    <ul>
+      <li>În acest capitol veți studia:</li>
+      <li><a href="#NP">Introducere în NumPy</a></li>
+      <li><a href="#CT">Crearea array-urilor în NumPy</a>
+        <ul>
+          <li><a href="#CTA">numpy.array</a></li>
+        </ul>
+      </li>
+      <li><a href="#GA">Generatoare de array-uri încorporate</a>
+        <ul>
+          <li><a href="#GAB">numpy.zeros - numpy.zeros_like</a></li>
+          <li><a href="#GAC">numpy.ones - numpy.ones_like</a></li>
+          <li><a href="#GAD">numpy.eye</a>
+            <ul>
+              <li><a href="#AG">numpy.identity()</a></li>
+              <li><a href="#BG">numpy.diag()</a></li>
+              <li><a href="#CG">numpy.fill_diagonal</a></li>
+            </ul>
+          </li>
+          <li><a href="#GAE">numpy.full - numpy.full_like</a></li>
+          <li><a href="#GAF">numpy.arange - Tipuri de date</a></li>
+          <li><a href="#GAG">numpy.empty - numpy.empty_like</a></li>
+          <li><a href="#GAH">numpy.random.rand</a></li>
+          <li><a href="#GAK">numpy.linspace</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <main class="chapter-container">
+    <h1 id="NP">1. Introducere în NumPy</h1>
+
+    <p>Resurse utile pentru studiu</p>
+
+    <ul class="menu">
+      <li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.00-introduction-to-numpy.html"
+          target="_blank">NumPy Intro</a></li>
+
+      <li><a href="https://www.w3schools.com/python/numpy/" target="_blank">NumPy Tutorial</a></li>
+
+      <li><a href="https://numpy.org/doc/2.5/user/absolute_beginners.html" target="_blank">NumPy basics</a></li>
+
+      <li><a href="https://numpy.org/learn/" target="_blank">NumPy Learn</a></li>
+
+      <li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.09-structured-data-numpy.html"
+          target="_blank">NumPy Arrays</a></li>
+    </ul>
+
+    <div>
+      <p>NumPy este o bibliotecă gratuită, open-source, puternică și bine optimizată pentru limbajul de programare
+        Python. A fost creat ca suport pentru tabele multidimensionale de mari dimensiuni (numite și matrice sau
+        tensori). NumPy include o colecție de funcții matematice cum ar fi algebra liniară de bază, simularea aleatorie,
+        operațiile trigonometrice și operațiile statistice.</p>
+
+      <p>Numele NumPy vine de la "numerical Python" (Python numeric) având ca scop facilitarea calculelor numerice
+        rapide în Python.</p>
+
+      <p>NumPy este biblioteca fundamentală pentru calculul științific și constituie baza pentru Pandas, Scikit-learn și
+        SciPy.</p>
+    </div>
+
+
+    <p><strong>NumPy</strong> (Numerical Python) este biblioteca fundamentală pentru calcul științific în Python.
+      Obiectul său principal este ndarray (array N-dimensional), care stochează elemente de același tip de
+      date într-un bloc contiguu de memorie pentru operații matematice rapide.</p>
+
+    <div class="note-box">
+      <p><strong>De ce să folosești NumPy în locul listelor Python?</strong> O listă Python stochează pointeri către
+        obiecte separate împrăștiate în memorie, în timp ce un array NumPy stochează valorile brute una lângă
+        alta — făcând calculele mult mai rapide și consumând mult mai puțină memorie.</p>
+    </div>
+
+    <table class="outer-hidden">
+      <caption>Python standard vs. NumPy</caption>
+      <tr>
+        <th>Caracteristică</th>
+        <th>Liste Python standard</th>
+        <th>array-uri NumPy</th>
+      </tr>
+      <tr>
+        <td>Viteză</td>
+        <td>Scăzută pentru seturi de date mari</td>
+        <td>De până la 50 de ori mai rapidă</td>
+      </tr>
+      <tr>
+        <td>Tipuri de date</td>
+        <td>Pot combina text, numere și obiecte</td>
+        <td>Un singur tip de date per array</td>
+      </tr>
+      <tr>
+        <td>Operații matematice</td>
+        <td>Necesită bucle "for" pentru fiecare element</td>
+        <td>Aplică operații matematice asupra întregului array simultan</td>
+      </tr>
+      <tr>
+        <td>Utilizare optimă</td>
+        <td>Programare generală și liste de mici dimensiuni</td>
+        <td>Știința datelor, IA și calcule matematice complexe</td>
+      </tr>
+    </table>
+
+
+    <p>Numerele în virgulă mobilă reprezintă o metodă de stocare a numerelor în calculatoare (cel mai frecvent în baza
+      2, conform standardului <a href="https://ro.wikipedia.org/wiki/Virgul%C4%83_mobil%C4%83" target="_blank">IEEE
+        754</a>), în care poziția punctului zecimal se poate "deplasa" prin utilizarea unui exponent.</p>
+
+    <p>În informatică, numerele în virgulă mobilă utilizează, de regulă, baza 2 (fracții binare), într-un mod similar
+      notației științifice.</p>
+    <p>În reprezentarea în virgulă mobilă, un număr este descompus într-un semn, o mantisă și un exponent, permițând
+      reprezentarea unor valori foarte mari sau foarte mici folosind un număr limitat de biți.</p>
+    <p>În NumPy, diferența este esențială pentru performanță și acuratețe: NumPy folosește aproape exclusiv numere în
+      virgulă mobilă (float32, float64) optimizate la nivel de hardware, și nu are un tip de date zecimal nativ.</p>
+    <p>Când creezi un array cu numere cu virgulă (ex. numpy.array([0.1, 0.2])), NumPy folosește implicit float64
+      (virgulă mobilă pe 64 de biți, echivalentul lui float din Python).</p>
+    <p>float32 ocupă jumătate din memorie și este mai rapid (des folosit în Machine Learning), dar are doar ~7 cifre
+      semnificative exacte, în timp ce float64 oferă ~15-17 cifre semnificative.</p>
+    <p>Trucul numerelor întregi (int64): Cea mai bună practică în NumPy pentru precizie zecimală (de exemplu, sume de
+      bani) este să convertești valorile în unitatea cea mai mică (ex. bani/cenți, înmulțind cu 100) și să folosești
+      np.int64. Astfel păstrezi și viteza maximă, și exactitatea matematică.</p>
+
+    <dl>
+      <dt>Concepte fundamentale pe care să te concentrezi</dt>
+      <dd>Crearea și atributele arrays. Învață să creezi arrays folosind np.array(), np.zeros() și np.arange() și să le
+        examinezi structura cu ajutorul atributelor .shape, .ndim și .dtype.</dd>
+      <dd>Indexarea și felierea (slicing). Exersează extragerea unor subseturi de date și utilizarea măștilor booleene
+        pentru a filtra array-urile, evitând astfel scrierea unor bucle Python lente.</dd>
+      <dd>Vectorizarea și broadcasting-ul. Învață să efectuezi operații matematice element cu element asupra unor
+        array-uri întregi simultan și să combini array-uri cu dimensiuni diferite.</dd>
+      <dd>Manipularea formei (shape). Familiarizează-te cu modificarea dimensiunilor folosind .reshape(), transpunerea
+        cu .T și combinarea datelor prin intermediul np.vstack() sau np.hstack().</dd>
+      <dd>Agregări și algebră liniară. Utilizează metode statistice predefinite, precum .mean() și .sum(), aplicate pe
+        axe specifice, alături de operații cu matrice, cum ar fi np.dot().</dd>
+    </dl>
+
+    <p><a href="https://numpy.org/doc/stable/reference/generated/numpy.matrix.html" target="_blank">numpy.matrix</a>: Nu
+      se mai recomandă utilizarea acestei clase, nici măcar pentru algebra liniară. În schimb, utilizați arrays
+      obișnuite. Este posibil ca această clasă să fie eliminată în viitor.</p>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <h2 id="CT">Crearea array-urilor în NumPy</h2>
+
+    <h3>Importarea bibliotecii NumPy</h3>
+    <p>Prin convenție universală, NumPy se importă sub aliasul <code>np</code>:</p>
+
+    <pre><code>import numpy as np
+
+print(np.__version__)</code></pre>
+
+    <p>NumPy creează arrays N-dimensionale (ndarray), care sunt utilizate cel mai frecvent pentru a reprezenta matrice
+      matematice, mai degrabă decât tabele de tip spreadsheet. Deși un 2-D array are aspectul unei grile cu rânduri și
+      coloane, acesta nu dispune de caracteristici precum anteturi de coloană etichetate sau tipuri de date mixte,
+      elemente care definesc un tabel de date veritabil.</p>
+
+    <p>Poți crea o <strong>matrice 2-D</strong> în NumPy transmițând o listă imbricată (o listă de liste) funcției
+      <strong>numpy.array()</strong>. Fiecare listă interioară reprezintă un rând, iar elementele din interior
+      reprezintă
+      coloanele.
+    </p>
+
+    <p id="CTA">Folosește <code>np.array()</code> pentru a converti o listă Python standard (1D) sau o listă imbricată
+      (matrice 2D) într-un <code>ndarray</code>:</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Array 1D (vector)</span>
+a = np.array([10, 20, 30, 40])
+
+
+print("Array 1D:", a)
+<span>==&gt Array 1D: [10 20 30 40]</span>
+</code></pre>
+
+      <pre><code><span># Dintr-o listă Python (cel mai frecvent)</span>
+import numpy as np
+
+<span># Creează o matrice 2x3 (2 rânduri, 3 coloane)</span>
+matrice = np.array([[1, 2, 3], [4, 5, 6]])
+
+print(matrice) <span>==&gt;
+[[1 2 3]
+ [4 5 6]]</span>
+</code></pre>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h2 id="GA">Generatoare de array-uri încorporate</h2>
+
+    <p>În loc să introduci numerele manual, NumPy oferă funcții ajutătoare pentru a genera array-uri completate cu
+      valori
+      inițiale sau secvențe distribuite uniform:</p>
+
+    <dl>
+      <dt>Utilizarea funcțiilor predefinite pentru crearea matricelor</dt>
+      <dd>Dacă aveți nevoie de o matrice de o anumită dimensiune, completată cu valori inițiale, NumPy oferă funcții
+        predefinite care acceptă un tuplu de forma (rânduri, coloane).</dd>
+      <dd>Doar zerouri. Utilizați numpy.zeros((2, 3)) pentru a crea o matrice 2x3 completată cu 0.0.</dd>
+      <dd>Doar unități. Utilizați numpy.ones((3, 3)) pentru a crea o matrice 3x3 completată cu 1.0.</dd>
+      <dd>Matrice unitate. Utilizați numpy.eye(3) pentru a crea o matrice pătratică 3x3, cu valoarea 1 pe diagonala
+        principală și 0 în restul pozițiilor.</dd>
+      <dd>Numere aleatorii. Utilizați numpy.random.rand(2, 2) pentru a crea o matrice 2x2 cu numere zecimale aleatorii
+        între 0 și 1.</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Funcție</th>
+          <th>Scop</th>
+          <th>Exemplu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>np.zeros(shape)</code></td>
+          <td>Creează un array completat cu <code>0.0</code></td>
+          <td><code>np.zeros((2, 3))</code></td>
+        </tr>
+        <tr>
+          <td><code>np.ones(shape)</code></td>
+          <td>Creează un array completat cu <code>1.0</code></td>
+          <td><code>np.ones(4)</code></td>
+        </tr>
+        <tr>
+          <td><code>np.full(shape, val)</code></td>
+          <td>Creează un array completat cu o valoare specifică</td>
+          <td><code>np.full((2, 2), 7)</code></td>
+        </tr>
+        <tr>
+          <td><code>np.arange(start, stop, step)</code></td>
+          <td>Generează valori la distanțe egale folosind un pas</td>
+          <td><code>np.arange(0, 10, 2)</code> &rarr; <code>[0 2 4 6 8]</code>
+          </td>
+        </tr>
+        <tr>
+          <td><code>np.linspace(start, stop, num)</code></td>
+          <td>Generează un număr exact de puncte distribuite uniform</td>
+          <td><code>np.linspace(0, 1, 5)</code> &rarr; <code>[0. 0.25 0.5 0.75 1.]</code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Exemplu de cod: Generatoare încorporate în acțiune</h3>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+zerouri_grid = np.zeros((2, 3))
+step_secv = np.arange(1, 10, 2)
+puncte_pare = np.linspace(0, 100, 5)
+
+print("Zeros:\n", zerouri_grid)
+
+print("Arange:", step_secv)
+
+print("Linspace:", puncte_pare)
+</code></pre>
+
+<div class="output-box">
+Zeros:
+ [[0. 0. 0.]
+ [0. 0. 0.]]
+
+arange: [1 3 5 7 9]
+
+Linspace: [  0.  25.  50.  75. 100.]
+</div>
+</div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h3 id="GAB"><a href="https://numpy.org/doc/stable/reference/generated/numpy.zeros.html"
+        target="_blank">numpy.zeros</a></h3>
+    <p>numpy.zeros(shape, dtype=None, order='C', *, device=None, like=None)</p>
+
+    <p>Returnează un nou array cu forma și tipul specificate, umplut cu zerouri.</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># 1 bloc, conținând 2 rânduri a câte 3 zerouri</span>
+matrice_un_bloc = np.zeros((2, 3))
+print(matrice_un_bloc)
+<span>==&gt; 
+[[0. 0. 0.]
+ [0. 0. 0.]]</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># 2 blocuri, fiecare conținând 3 rânduri a câte 4 zerouri</span>
+matrice_blocuri = np.zeros((2, 3, 4))
+print(matrice_blocuri)
+<span>==&gt; 
+[[[0. 0. 0. 0.]
+  [0. 0. 0. 0.]
+  [0. 0. 0. 0.]]
+
+ [[0. 0. 0. 0.]
+  [0. 0. 0. 0.]
+  [0. 0. 0. 0.]]]</span>
+</code></pre>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h3 id="GAC"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ones.html"
+        target="_blank">numpy.ones</a></h3>
+    <p>numpy.ones(shape, dtype=None, order='C', *, device=None, like=None)</p>
+
+    <p>order ({'C', 'F'}, opțional): Dispunerea în memorie — 'C' pentru ordonarea pe linii (implicit) sau 'F' pentru
+      ordonarea pe coloane</p>
+
+    <p>Returnează un nou array cu forma și tipul specificate, umplut cu valori de unu.</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Array unidimensional cu 5 numere în virgulă mobilă (implicit)</span>
+
+np.ones(5) <span>==&gt; array([1., 1., 1., 1., 1.])</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Array unidimensional cu 5 numere întregi</span>
+
+np.ones(5, dtype=int) <span>==&gt; array([1, 1, 1, 1, 1])</span>
+</code></pre>
+    </div>
+
+
+    <pre><code>import numpy as np
+
+<span># Creează un array 3x5 cu cifre de unu în virgulă mobilă (implicit)</span>
+np.ones((3, 5)) <span>==&gt;
+ 
+array([[1., 1., 1., 1., 1.],
+       [1., 1., 1., 1., 1.],
+       [1., 1., 1., 1., 1.]])</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># 3D array (2 blocuri, 2 rânduri, 3 coloane)</span>
+matrice_3d = np.ones((2, 2, 3))
+
+print(matrice_3d) <span>==&gt;
+ 
+[[[1. 1. 1.]
+  [1. 1. 1.]]
+
+ [[1. 1. 1.]
+  [1. 1. 1.]]]</span>
+</code></pre>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <h3><a href="https://numpy.org/doc/stable/reference/generated/numpy.ones_like.html"
+        target="_blank">numpy.ones_like</a></h3>
+
+
+    <p>numpy.ones_like() creează un nou array, complet umplut cu valori de 1, care corespunde formei, tipului de date
+      (dtype) și dispunerii în memorie ale unui array existent.</p>
+    <p>Funcția este utilă atunci când ai nevoie de o mască, un array de ponderi sau un array de referință
+      corespondent, fără a fi necesar să verifici manual dimensiunile sau tipul de date ale array-ului
+      original.</p>
+
+    <p>numpy.ones_like(a, dtype=None, order='K', subok=True, shape=None, *, device=None)</p>
+
+    <ul>
+      <li><strong>a</strong>. Obiectul de referință (de tip array-like) a cărui formă și tip de date doriți să le
+        copiați.</li>
+      <li><strong>dtype</strong>. Parametru opțional pentru a suprascrie tipul de date al rezultatului (de exemplu,
+        float, int,
+        bool). Dacă este omis, va fi identic cu cel al lui a.</li>
+      <li><strong>order</strong>. Controlează dispunerea în memorie ('K' păstrează o dispunere cât mai apropiată de cea
+        a lui a;
+        'C' pentru ordonare pe linii — row-major; 'F' pentru ordonare pe coloane — column-major; 'A' utilizează
+        ordonarea Fortran dacă a este stocat continuu în stil Fortran, altfel utilizează ordonarea C).</li>
+      <li><strong>subok</strong>. Dacă este True (valoarea implicită), returnează o subclasă în cazul în care a este o
+        subclasă a
+        ndarray; dacă este False, forțează returnarea unui obiect ndarray de bază.</li>
+      <li><strong>shape</strong>. Un număr întreg sau un tuplu de numere întregi, opțional, utilizat pentru a suprascrie
+        forma
+        array-ului returnat.</li>
+      <li><strong>device</strong>. Un șir de caractere opțional care specifică dispozitivul (de exemplu, 'cpu'),
+        utilizat pentru
+        interoperabilitatea cu Array-API.</li>
+    </ul>
+
+    <div class="grid-container">
+      <pre><code><span># Utilizare de bază (corespunde atât formei, cât și tipului de date întreg)</span>
+
+import numpy as np
+
+matrice = np.array([[10, 20, 30], [40, 50, 60]])
+unu_ca_matrice = np.ones_like(matrice)
+
+print(unu_ca_matrice)
+<span>==&gt; 
+[[1 1 1]
+ [1 1 1]]</span>
+print(unu_ca_matrice.dtype) <span>==&gt; int64</span>
+</code></pre>
+
+      <pre><code><span># Suprascrierea tipului de date</span>
+
+import numpy as np
+
+matrice = np.array([[10, 20, 30], [40, 50, 60]])
+
+float_ones = np.ones_like(matrice, dtype=np.float32)
+
+print(float_ones)
+<span>==&gt; 
+[[1. 1. 1.]
+ [1. 1. 1.]]</span>
+print(float_ones.dtype) <span>==&gt; float32</span>
+</code></pre>
+    </div>
+
+    <table class="outer-hidden">
+      <caption>np.ones_like vs. np.ones</caption>
+      <tr>
+        <th>Funcție</th>
+        <th>Intrare necesară</th>
+        <th>Tip de date implicit</th>
+        <th>Cea mai bună utilizare</th>
+      </tr>
+      <tr>
+        <td>np.ones_like(a)</td>
+        <td>Un array existent (a)</td>
+        <td>Corespunde tipului de date al lui a (a.dtype)</td>
+        <td>Crearea de măști sau șabloane legate de date existente</td>
+      </tr>
+      <tr>
+        <td>np.ones(shape)</td>
+        <td>Un tuplu care definește forma (de ex., (2, 3))</td>
+        <td>numpy.float64</td>
+        <td>Inițializarea unui array complet nou, de la zero</td>
+      </tr>
+    </table>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h3 id="GAD"><a href="https://numpy.org/doc/stable/reference/generated/numpy.eye.html" target="_blank">numpy.eye</a>
+    </h3>
+
+    <p>numpy.eye() creează un array NumPy bidimensional, cu valori de 1 pe o diagonală specificată și 0 în restul
+      pozițiilor. Este utilizat, în principal, pentru a genera array identitate, array diagonale dreptunghiulare sau
+      array-uri codificate de tip "one-hot".</p>
+
+    <p>numpy.eye(N, M=None, k=0, dtype=float, order='C', *, device=None, like=None)</p>
+
+    <ul>
+      <li>N (int). Numărul de rânduri din array-ul rezultat.</li>
+      <li>M (int, opțional). Numărul de coloane. Valoarea implicită este N (creând o matrice pătratică).</li>
+      <li>k (int, opțional). Indicele diagonalei. 0 (implicit) reprezintă diagonala principală; valorile pozitive (k
+        &gt; 0) deplasează diagonala în sus/dreapta, iar valorile negative (k &lt; 0) o deplasează în jos/stânga.</li>
+      <li>dtype (tip de date, opțional). Tipul de date al array-ului returnat. Valoarea implicită este float (float64).
+      </li>
+      <li>order ({'C', 'F'}, opțional). Dispunerea în memorie — pe rânduri ('C') sau pe coloane ('F').</li>
+      <li>device / like (opțional). Utilizat pentru interoperabilitatea Array-API (device="cpu") sau pentru crearea unor
+        array-uri de referință care nu sunt de tip NumPy (like).</li>
+    </ul>
+
+    <div class="grid-container">
+      <pre><code><span># Matrice identitate standard</span>
+import numpy as np
+
+<span># matrice identitate 3x3 (tip implicit float)</span>
+arr = np.eye(3)
+print(arr)  <span>==&gt; 
+[[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]</span>
+</code></pre>
+
+      <pre><code><span># Matrice dreptunghiulară și diagonale deplasate (M și k)</span>
+
+import numpy as np
+
+<span># 3 rânduri, 4 coloane, diagonală deplasată în sus cu 1 (k=1), tip întreg</span>
+rect = np.eye(3, 4, k=1, dtype=int)
+print(rect)  <span>==&gt; 
+[[0 1 0 0]
+ [0 0 1 0]
+ [0 0 0 1]]</span>
+</code></pre>
+    </div>
+
+    <p>Indexarea unei matrice identitate cu etichete întregi reprezintă o modalitate rapidă de a genera vectori de tip
+      "one-hot".</p>
+
+    <pre><code><span># Codificare One-Hot rapidă</span>
+import numpy as np
+
+labels = np.array([0, 2, 1])
+one_hot = np.eye(3, dtype=int)[labels]
+print(one_hot) <span>==&gt; 
+[[1 0 0]
+ [0 0 1]
+ [0 1 0]]</span>
+</code></pre>
+
+    <table class="outer-hidden">
+      <caption>np.eye() vs. <span id="AG">np.identity()</span></caption>
+      <tr>
+        <th>Caracteristică</th>
+        <th>np.eye(N, M, k)</th>
+        <th>np.identity(n)</th>
+      </tr>
+      <tr>
+        <th>Forma matricei</th>
+        <td>Pătratică sau dreptunghiulară (N x M)</td>
+        <td>Doar pătratică (n x n)</td>
+      </tr>
+      <tr>
+        <th>Decalajul diagonalei (k)</th>
+        <td>Suportat (principală, superioară sau inferioară)</td>
+        <td>Doar diagonala principală (k=0)</td>
+      </tr>
+      <tr>
+        <th>Tip de date implicit (dtype)</th>
+        <td>float</td>
+        <td>float</td>
+      </tr>
+    </table>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <p id="BG">În timp ce np.eye() plasează doar valori de 1 pe o diagonală, np.diag() plasează pe o diagonală orice
+      secvență
+      personalizată de valori (și poate, de asemenea, să extragă o diagonală existentă dintr-un array bidimensional).
+    </p>
+
+    <table class="outer-hidden">
+      <caption>Diferențe principale: np.eye() vs. np.diag()</caption>
+
+      <tr>
+        <th>Caracteristică</th>
+        <th>np.eye(N, M, k)</th>
+        <th>np.diag(v, k)</th>
+      </tr>
+      <tr>
+        <th>Valori pe diagonală</th>
+        <th>Întotdeauna 1 (cu excepția cazului în care sunt înmulțite ulterior)</th>
+        <th>Orice array unidimensional (1-D) sau listă de valori personalizată</th>
+      </tr>
+      <tr>
+        <th>Rol dublu</th>
+        <td>Doar creare</td>
+        <td>Atât creare a unei matrice bidimensionale (2-D) (pornind de la o intrare 1-D), cât și extragere a unei
+          diagonale (dintr-o intrare 2-D)</td>
+      </tr>
+      <tr>
+        <th>Dimensiunile matricei</th>
+        <td>Stabilite explicit prin N (rânduri) și M (coloane)</td>
+        <td>Dimensionată automat ca o matrice pătrată de dimensiune (len(v) + abs(k))</td>
+      </tr>
+      <tr>
+        <th>Decalaj diagonal (k)</th>
+        <td>Suportat (k=0, k&gt;0, k&lt;0)</td>
+        <td>Suportat (k=0, k&gt;0, k&lt;0)</td>
+      </tr>
+    </table>
+
+    <p>În cazul np.eye(), trebuie să înmulțești array-ul rezultat cu un scalar sau cu un array pentru a modifica
+      valorile de 1. În cazul np.diag(), transmiți valorile direct.</p>
+
+    <pre><code><span># Crearea unei matrice cu valori diagonale personalizate</span>
+
+import numpy as np
+
+<span># Utilizarea np.eye() cu multiplicare scalară (doar valori uniforme)</span>
+uniform_diag = np.eye(3) * 5
+print(uniform_diag)  <span>==&gt; 
+[[5. 0. 0.]
+ [0. 5. 0.]
+ [0. 0. 5.]]</span>
+</code></pre>
+
+    <p>Observați cum np.diag() extinde automat dimensiunile pătratice pentru a se potrivi cu decalajul.</p>
+
+    <pre><code><span># Diagonale personalizate decalate (parametrul k)</span>
+
+import numpy as np
+
+<span># 3 elemente decalate în sus cu 1 (k=1) creează o matrice 4x4</span>
+shifted = np.diag([7, 8, 9], k=1)
+print(shifted)  <span>==&gt; 
+[[0 7 0 0]
+ [0 0 8 0]
+ [0 0 0 9]
+ [0 0 0 0]]</span>
+</code></pre>
+
+    <p>Dacă transmiți un array bidimensional în loc de o listă unidimensională, np.diag() returnează o copie
+      unidimensională a acelei diagonale.</p>
+
+    <pre><code><span># Extragerea unei diagonale (Specific pentru np.diag())</span>
+
+import numpy as np
+
+matrix = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+
+print(np.diag(matrix))  
+print(np.diag(matrix, k=-1))  <span>==&gt; 
+[1 5 9]
+[4 8]</span>
+</code></pre>
+
+    <dl>
+      <dt>Când să alegi una sau alta</dt>
+      <dd>Folosește np.eye() atunci când ai nevoie de o matrice identitate standard, de o completare (padding)
+        dreptunghiulară cu valori de 1 pe o diagonală decalată sau de o codificare rapidă de tip „one-hot”.</dd>
+      <dd>Folosește np.diag() atunci când ai o listă specifică de numere (cum ar fi valori proprii sau ponderi de
+        scalare) pe care dorești să le plasezi pe diagonala unei matrice pătratice, sau când vrei să extragi diagonala
+        unei matrice existente.</dd>
+      <dd>Folosește np.fill_diagonal() dacă ai deja o matrice dreptunghiulară și dorești să suprascrii diagonala
+        principală a acesteia, direct în memorie (in-place), cu valori personalizate, fără a aloca un nou array.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <p id="CG"><a href="https://numpy.org/doc/stable/reference/generated/numpy.fill_diagonal.html"
+        target="_blank">numpy.fill_diagonal</a></p>
+
+    <p>numpy.fill_diagonal() modifică diagonala principală a unui array existent direct în memorie („in-place”) și
+      returnează None. Spre deosebire de np.eye() sau np.diag(), aceasta nu alocă un array nou, fiind astfel ideală
+      pentru actualizarea eficientă a matricelor mari sau a celor care nu sunt pătratice.</p>
+
+    <p>Sintaxă: numpy.fill_diagonal(a, val, wrap=False)</p>
+
+    <ul>
+      <li>a (ndarray). Array țintă cu cel puțin 2 dimensiuni (a.ndim &gt;= 2). Dacă a.ndim &gt; 2, toate dimensiunile
+        trebuie să aibă aceeași lungime.</li>
+      <li>val (scalar sau de tip array). Valoarea (sau valorile) de scris de-a lungul diagonalei. Dacă val este o
+        secvență, aceasta este aplatizată și repetată (sau trunchiată) pentru a corespunde lungimii diagonalei.</li>
+      <li>wrap (bool, opțional). Afectează doar matricele bidimensionale "înalte", în care numărul de rânduri este mai
+        mare decât cel de coloane (N &gt; M). Dacă este setat pe True, diagonala continuă pe rândurile rămase, sărind
+        peste un rând.</li>
+    </ul>
+
+    <p><strong>Comportamentul matricelor dreptunghiulare și exemple</strong></p>
+
+    <p>În mod implicit (wrap=False), np.fill_diagonal() se oprește imediat ce ajunge fie la ultimul rând, fie la coloana
+      din extremitatea dreaptă — completând min(rows, cols) elemente.</p>
+
+    <pre><code><span># Matrice dreptunghiulare „late” vs. „înalte” (wrap=False)</span>
+
+import numpy as np
+
+<span># Matrice lată (2 rânduri, 4 coloane) -> completează 2 elemente</span>
+wide = np.zeros((2, 4), dtype=int)
+np.fill_diagonal(wide, 9)
+print(wide)  <span>==&gt; 
+[[9 0 0 0]
+ [0 9 0 0]]</span>
+
+<span># Matrice înaltă (4 rânduri, 2 coloane) -> completează 2 elemente</span>
+tall = np.zeros((4, 2), dtype=int)
+np.fill_diagonal(tall, 9)
+print(tall)  <span>==&gt; 
+[[9 0]
+ [0 9]
+ [0 0]
+ [0 0]]</span>
+</code></pre>
+
+    <p>Poți transmite o listă sau un array unidimensional către val. Dacă secvența este mai scurtă decât diagonala,
+      NumPy o parcurge ciclic; dacă este mai lungă, ignoră elementele suplimentare.</p>
+
+    <pre><code><span># Valori de secvență personalizate (repetare și trunchiere)</span>
+
+import numpy as np
+
+rect = np.zeros((3, 5), dtype=int)
+
+<span># Lungimea diagonalei este min(3, 5) = 3; secvența [10, 20] se repetă devenind [10, 20, 10]</span>
+np.fill_diagonal(rect, [10, 20])
+print(rect)  <span>==&gt; 
+[[10  0  0  0  0]
+ [ 0 20  0  0  0]
+ [ 0  0 10  0  0]]</span>
+</code></pre>
+
+    <p>Setarea wrap=True modifică comportamentul doar atunci când numărul de rânduri este mai mare decât cel de coloane.
+      După atingerea marginii din dreapta, se sare peste un rând și începe o a doua trecere pe diagonală.</p>
+
+    <pre><code><span>#  Înfășurare în cazul matricelor înalte (wrap=True)</span>
+
+import numpy as np
+
+tall_wrap = np.zeros((5, 2), dtype=int)
+np.fill_diagonal(tall_wrap, [1, 2, 3, 4], wrap=True)
+print(tall_wrap)  <span>==&gt; 
+[[1 0]
+ [0 2]
+ [0 0]
+ [3 0]
+ [0 4]]</span>
+</code></pre>
+
+    <dl>
+      <dt>Aspecte importante de reținut</dt>
+      <dd>Lipsa parametrului de decalaj k. Funcția np.fill_diagonal() vizează exclusiv diagonala principală. Pentru a
+        modifica "pe loc" (in-place) o diagonală situată deasupra sau dedesubtul celei principale, trebuie mai întâi să
+        creați o secțiune (slice) a array-ului (de exemplu: np.fill_diagonal(arr[:, 1:], 5) pentru k=1 sau
+        np.fill_diagonal(arr[1:, :], 5) pentru k=-1).</dd>
+      <dd>Soluție pentru diagonala secundară. Pentru a completa "pe loc" diagonala secundară (din dreapta-sus spre
+        stânga-jos), inversați vizualizarea array-ului înainte de a apela funcția: np.fill_diagonal(np.fliplr(arr), 5).
+      </dd>
+      <dd>Valoarea returnată în cazul operațiilor "pe loc". Deoarece funcția modifică direct array-ul original și
+        returnează None, o atribuire de tipul arr = np.fill_diagonal(arr, 5) va suprascrie variabila arr cu valoarea
+        None.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h3 id="GAE"><a href="https://numpy.org/doc/stable/reference/generated/numpy.full.html"
+        target="_blank">numpy.full</a></h3>
+
+    <p>Funcția numpy.full() creează un nou array NumPy cu o formă și un tip de date specificate, completat în întregime
+      cu o valoare constantă dată. Aceasta este utilizată pentru a inițializa arrays de tip substituent (placeholder),
+      măști sau matrice uniforme.</p>
+
+    <p>numpy.full(shape, fill_value, dtype=None, order='C', *, device=None, like=None)</p>
+
+    <ul>
+      <li>shape. Un număr întreg pentru un array unidimensional sau un tuplu de numere întregi pentru array-uri
+        multidimensionale (de exemplu, (2, 3)).</li>
+      <li>fill_value. Valoarea scalară constantă (sau un model de tip array) utilizată pentru a popula array-ul.</li>
+      <li>dtype (opțional). Tipul de date dorit. Dacă este omis, NumPy îl deduce automat din fill_value.</li>
+      <li>order (opțional). Dispunerea în memorie — "C" pentru ordinea pe rânduri (implicit) sau "F" pentru ordinea pe
+        coloane.
+    </ul>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Creează un array completat cu numărul lui Euler</span>
+np.full(5, 2.72)  <span>==&gt; 
+
+array([2.72, 2.72, 2.72, 2.72, 2.72])
+</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Crearea unui array (1D) de lungime 4, completat cu valoarea 7</span>
+arr_1d = np.full(4, 7)
+print(arr_1d) <span>==&gt; [7 7 7 7]</span>
+</code></pre>
+    </div>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Crearea unei matrice 2x3 completate cu valoarea infinit</span>
+arr_inf = np.full((2, 3), np.inf)
+print(arr_inf)  <span>==&gt;
+ 
+[[inf inf inf]
+ [inf inf inf]]</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Completarea unei matrice cu un model unidimensional (1D)</span>
+<span># care se repetă (prin broadcasting)</span>
+arr_model = np.full((2, 3), [1, 2, 3])
+print(arr_model)  <span>==&gt; 
+[[1 2 3]
+ [1 2 3]]</span>
+</code></pre>
+    </div>
+
+    <div class="grid-container">
+
+      <pre><code>import numpy as np
+
+<span># Crearea unei matrice 2x2 cu un tip de date specificat explicit</span>
+arr_float = np.full((2, 2), 5, dtype=float)
+print(arr_float)  <span>==&gt; 
+[[5. 5.]
+ [5. 5.]]</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Specificarea unui tip de date personalizat (float32)</span>
+arr_float = np.full((2, 2), 5, dtype=np.float32)
+print(arr_float)  <span>==&gt; 
+
+[[5. 5.]
+ [5. 5.]]</span>
+</code></pre>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <h3><a href="https://numpy.org/doc/stable/reference/generated/numpy.full_like.html"
+        target="_blank">numpy.full_like</a></h3>
+
+
+    <p>numpy.full_like() creează un nou array (array) care are exact aceeași formă și același tip de date (dtype) ca un
+      array-model existent, fiind completat cu o valoare constantă specificată.</p>
+
+    <p>numpy.full_like(a, fill_value, dtype=None, order='K', subok=True, shape=None, *, device=None)</p>
+
+    <ul>
+      <li>a. Array-ul prototip/model a cărui formă și tip de date (dtype) doriți să le copiați.</li>
+      <li>fill_value. Valoarea scalară (sau o structură de tip array compatibilă prin „broadcasting”) utilizată pentru
+        a completa noul array.</li>
+      <li>dtype (opțional). Dacă este specificat, suprascrie tipul de date al array-ului-model.</li>
+      <li>order (opțional). Dispunerea în memorie ('C', 'F', 'A' sau 'K' – valoarea implicită, care încearcă să
+        reproducă cât mai fidel dispunerea array-ului a).</li>
+      <li>subok (opțional). Dacă este True (valoarea implicită), array-ul returnat păstrează tipul subclasei lui a (de
+        exemplu, un array mascat/masked array); dacă este False, forțează utilizarea unui obiect ndarray de bază.</li>
+      <li>shape (opțional). Suprascrie forma array-ului a, păstrând în același timp tipul de date (dtype) al acestuia.
+      </li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Matrice șablon: matrice 2x3 cu numere întregi pe 64 de biți</span>
+template = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int64)
+
+<span># Utilizare de bază: păstrează forma (2, 3) și tipul de date (int64)</span>
+same_type = np.full_like(template, 9)
+print(same_type, "/", same_type.dtype)  <span>==&gt; 
+[[9 9 9]
+ [9 9 9]] / int64</span>
+
+<span># Atenție: Trunchiere automată pentru a corespunde tipului de date din șablon!</span>
+<span># Deoarece 'template' este de tip int64, valoarea 3.99 este trunchiată la 3</span>
+truncated = np.full_like(template, 3.99)
+print(truncated, "/", truncated.dtype)  <span>==&gt; 
+[[3 3 3]
+ [3 3 3]] / int64</span>
+
+<span># Suprascrierea tipului de date pentru a păstra zecimalele</span>
+as_float = np.full_like(template, 3.99, dtype=np.float64)
+print(as_float, "/", as_float.dtype)  <span>==&gt; 
+[[3.99 3.99 3.99]
+ [3.99 3.99 3.99]] / float64</span>
+</code></pre>
+
+    <table class="outer-hidden">
+      <caption>np.full() vs. np.full_like()</caption>
+      <tr>
+        <th>Caracteristică</th>
+        <th>np.full(shape, fill_value)</th>
+        <th>np.full_like(a, fill_value)</th>
+      </tr>
+      <tr>
+        <th>Primul argument</th>
+        <td>Tuplu care specifică dimensiunile (shape) sau un întreg (int)</td>
+        <td>Un array de referință existent, a</td>
+      </tr>
+      <tr>
+        <th>Tip de date (dtype) implicit</th>
+        <td>Dedus din valoarea de umplere (fill_value)</td>
+        <td>Copiat din array-ul-șablon a</td>
+      </tr>
+      <tr>
+        <th>Cea mai bună utilizare</th>
+        <td>Crearea unui array complet nou, de la zero</td>
+        <td>Crearea unei măști, a unui buffer sau a unei baze de referință care corespunde datelor existente</td>
+      </tr>
+    </table>
+
+    <p>În numpy.full_like(), parametrul subok controlează dacă rezultatul păstrează subclasele specializate NumPy
+      (precum Masked Arrays), în timp ce order='K' conservă dispunerea exactă în memoria RAM a array-ului-model.</p>
+
+    <p><strong>I. Păstrarea subclaselor (subok=True vs. subok=False)</strong></p>
+
+    <p>Array-urile NumPy standard sunt de tipul numpy.ndarray, însă modulele specializate utilizează subclase precum
+      numpy.ma.MaskedArray sau numpy.matrix.</p>
+
+    <ul>
+      <li>subok=True (implicit): Păstrează tipul subclasei și comportamentul array-ului-model a.</li>
+      <li>subok=False: Elimină învelișul subclasei și returnează un obiect numpy.ndarray standard, de bază.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Crearea unei subclase MaskedArray (unde indexul 1 este mascat/invalid)</span>
+masked_template = np.ma.array([10, 20, 30], mask=[False, True, False])
+
+<span># subok=True (Implicit): Păstrează clasa MaskedArray și masca acesteia</span>
+keep_sub = np.full_like(masked_template, 99, subok=True)
+print(type(keep_sub))  <span>==&gt; &lt;class 'numpy.ma.MaskedArray'&gt;</span>
+print(keep_sub)  <span>==&gt; [99 -- 99]</span>
+
+<span># subok=False: Forțează utilizarea unui ndarray de bază (elimină masca)</span>
+base_only = np.full_like(masked_template, 99, subok=False)
+print(type(base_only))  <span>==&gt; &lt;class 'numpy.ndarray'&gt;</span>
+print(base_only)  <span>==&gt; [99 99 99]</span> 
+</code></pre>
+
+    <p><strong>II. Păstrarea dispunerii în memorie (order='K')</strong></p>
+
+    <p>Array-urile multidimensionale pot fi stocate în memoria calculatorului rând cu rând (ordinea C) sau coloană cu
+      coloană (ordinea Fortran/F).</p>
+
+    <ul>
+      <li>order='K' (Implicit, "Keep" – păstrare): Respectă cât mai fidel posibil dispunerea în memorie a lui a. Dacă a
+        este contiguu în stil Fortran, noul array va fi, de asemenea, contiguu în stil Fortran.</li>
+      <li>order='C': Impune o dispunere de tip "rând-major" (rând cu rând), indiferent de modul în care este stocat a.
+      </li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Crearea unui șablon 2x3 stocat în memorie în ordinea pe coloane (Fortran)</span>
+f_template = np.array([[1, 2, 3], [4, 5, 6]], order='F')
+
+<span># order='K' (Implicit): Păstrează dispunerea în memorie pe coloane ('F')</span>
+kept_order = np.full_like(f_template, 7, order='K')
+print("Păstrat F-contiguous:", kept_order.flags['F_CONTIGUOUS'])  
+<span>==&gt; Păstrat F-contiguous: True</span>
+print("Păstrat C-contiguous:", kept_order.flags['C_CONTIGUOUS'])  
+<span>==&gt; Păstrat C-contiguous: False</span>
+
+<span># order='C': Impune dispunerea standard pe linii ('C')</span>
+forced_c = np.full_like(f_template, 7, order='C')
+print("Forțat F-contiguous:", forced_c.flags['F_CONTIGUOUS'])  
+<span>==&gt; Forțat F-contiguous: False</span>
+print("Forțat C-contiguous:", forced_c.flags['C_CONTIGUOUS'])  
+<span>==&gt; Forțat C-contiguous: True</span>
+</code></pre>
+
+    <table class="outer-hidden">
+      <caption>Rezumat</caption>
+      <tr>
+        <th>Parametru</th>
+        <th>Valoare implicită</th>
+        <th>Funcție</th>
+        <th>Când se modifică</th>
+      </tr>
+      <tr>
+        <th>subok</th>
+        <td>True</td>
+        <td>Păstrează subclasele, precum MaskedArray</td>
+        <td>Setați subok=False atunci când funcțiile apelate ulterior acceptă doar obiecte ndarray standard.</td>
+      </tr>
+      <tr>
+        <th>order</th>
+        <td>'K'</td>
+        <td>Păstrează pașii de memorie (strides) exacți ai șablonului</td>
+        <td>Setați order='C' la interfațarea cu biblioteci C sau pentru operațiuni standard rând cu rând.</td>
+      </tr>
+    </table>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h3 id="GAF"><a href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html"
+        target="_blank">numpy.arange </a></h3>
+
+    <p>numpy.arange([start, ]stop, [step, ]dtype=None, *, device=None, like=None)</p>
+
+    <ul>
+      <li><strong>start (opțional)</strong>. Valoarea de început a secvenței, care este inclusă în array. Dacă este
+        omisă,
+        valoarea implicită este 0.</li>
+      <li><strong>stop (obligatoriu)</strong>. Valoarea de sfârșit a intervalului, care este exclusă din array-ul final.
+      </li>
+      <li><strong>step (opțional)</strong>. Distanța dintre valorile consecutive; valoarea implicită este 1. Valori
+        negative
+        pentru secvențe descrescătoare sau numere zecimale pentru pași de tip virgulă mobilă.</li>
+      <li><strong>dtype (opțional)</strong>. Tipul de date dorit pentru array-ul rezultat, cum ar fi int32 sau float64.
+        Dacă nu este
+        specificat, NumPy deduce tipul pe baza celorlalte argumente furnizate.</li>
+    </ul>
+
+    <p>Returnează valori egal distanțate într-un interval dat.</p>
+
+    <pre><code>import numpy as np
+
+<span># Doar valoarea de oprire (începe de la 0, pasul este 1)</span>
+print(np.arange(6)) <span>==&gt; [0 1 2 3 4 5]</span>
+
+<span># Valoare de început și de oprire</span>
+print(np.arange(2, 7)) <span>==&gt; [2 3 4 5 6]</span>
+
+<span># Valoare de început, de oprire și pas</span>
+print(np.arange(1, 11, 2)) <span>==&gt; [1 3 5 7 9]</span>
+
+<span># Pas negativ pentru numărare inversă</span>
+print(np.arange(10, 4, -2)) <span>==&gt; [10 8 6]</span>
+
+<span># Pas de tip virgulă mobilă (float) cu specificarea explicită a tipului de date (dtype)</span>
+print(np.arange(0, 1, 0.25, dtype=np.float32)) <span>==&gt; [0.   0.25 0.5  0.75]</span>
+</code></pre>
+
+    <div class="grid-container">
+      <div>
+        <p>Argumente negative</p>
+
+        <pre><code>import numpy as np
+
+np.arange(-6, -1)    <span>==&gt; array([-6, -5, -4, -3, -2])</span>
+
+np.arange(-9, -2, 2) <span>==&gt; array([-9, -7, -5, -3])</span>
+
+np.arange(-5, 8, 4)  <span>==&gt; array([-5, -1,  3,  7])</span>
+</code></pre>
+      </div>
+
+      <div>
+        <p>Pas negativ pentru numărătoarea inversă</p>
+
+        <pre><code>import numpy as np
+
+
+print(np.arange(6, 1, -1))  <span>==&gt; [6 5 4 3 2]</span>
+
+print(np.arange(6, -1, -1)) <span>==&gt; [6 5 4 3 2 1 0]</span>
+
+print(np.arange(9, 3, -2))  <span>==&gt; [9 7 5]</span>
+</code></pre>
+      </div>
+    </div>
+
+    <p>Tipuri de date ale numpy.arange()</p>
+
+    <p><a href="https://numpy.org/doc/2.5/user/basics.types.html" target="_blank">Tipuri de date</a></p>
+
+    <p>Funcția np.arange() returnează întotdeauna un numpy.ndarray, iar tipul de date (dtype) al elementelor din acest
+      array este, în mod implicit, int64 sau float64, în funcție de argumentele furnizate. De asemenea, puteți specifica
+      manual tipul elementelor folosind parametrul opțional dtype, permițând astfel utilizarea oricărui tip de date
+      numeric sau temporal valid din NumPy.</p>
+
+    <p>Atunci când omiteți argumentul dtype, funcția arange() din NumPy determină tipul elementelor din rezultat pe baza
+      valorilor pe care le furnizați pentru start, stop și step.</p>
+
+    <p>Transmiterea exclusiv a unor numere întregi generează un array de numere întregi (de obicei, int64 pe sistemele
+      pe 64 de biți).</p>
+
+    <pre><code><span># Dedus din datele de intrare</span>
+
+import numpy as np
+
+<span># Toate argumentele întregi</span>
+int_arr = np.arange(0, 5, 1)
+print(int_arr)       <span>==&gt; [0 1 2 3 4]</span>
+print(int_arr.dtype) <span>==&gt; int32 sau int64</span>
+</code></pre>
+
+
+    <p>Transmiterea a cel puțin unui număr în virgulă mobilă pentru parametrii start, stop sau step determină conversia
+      întregului array la numere în virgulă mobilă (de obicei, de tip float64).</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Un argument float (stop=5.0)</span>
+float_arr = np.arange(0, 5.0, 1)
+print(float_arr)       <span>==&gt; [0. 1. 2. 3. 4.]</span>
+print(float_arr.dtype) <span>==&gt; float64</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Dimensiunea pasului pentru un număr float</span> 
+step_arr = np.arange(0, 2, 0.5)
+print(step_arr)       <span>==&gt; [0.  0.5 1.  1.5]</span> 
+print(step_arr.dtype) <span>==&gt; float64</span>
+</code></pre>
+    </div>
+
+    <table class="outer-hidden">
+      <caption>Valori dtype acceptate</caption>
+      <tr>
+        <th>Categorie</th>
+        <th>Valori comune pentru dtype</th>
+        <th>Descriere și exemplu</th>
+      </tr>
+      <tr>
+        <td>Întregi cu semn</td>
+        <td>int, np.int8, np.int16, np.int32, np.int64</td>
+        <td>Numere întregi (pozitive și negative). np.arange(5, dtype=np.int16).</td>
+      </tr>
+      <tr>
+        <td>Întregi fără semn</td>
+        <td>np.uint8, np.uint16, np.uint32, np.uint64</td>
+        <td>Doar numere întregi nenegative. np.arange(3, dtype=np.uint8).</td>
+      </tr>
+      <tr>
+        <td>Numere în virgulă mobilă</td>
+        <td>float, np.float16, np.float32, np.float64</td>
+        <td>Numere zecimale. np.arange(0, 1, 0.2, dtype=np.float32).</td>
+      </tr>
+      <tr>
+        <td>Numere complexe</td>
+        <td>complex, np.csingle, np.cdouble</td>
+        <td>Numere cu parte reală și parte imaginară. np.arange(3, dtype=np.csingle).</td>
+      </tr>
+      <tr>
+        <td>Dată și oră</td>
+        <td>np.datetime64, np.timedelta64</td>
+        <td>Secvențe de date calendaristice, utilizate împreună cu date exprimate ca șiruri de caractere și un pas.
+          np.arange('2026-01-01', '2026-01-05', dtype='datetime64[D]').</td>
+      </tr>
+    </table>
+
+    <p>Utilizarea unor pași care nu sunt numere întregi, cum ar fi 0,1, poate duce la lungimi neașteptate ale
+      array-ului, din
+      cauza erorilor de rotunjire specifice numerelor în virgulă mobilă. În schimb, utilizază np.linspace() atunci când
+      ai nevoie de puncte terminale exacte cu pași zecimali.</p>
+
+    <p>Forțarea unui tip de date întreg (dtype=int) atunci când se utilizează un pas zecimal (de exemplu, np.arange(0,
+      5, 0.5, dtype=int)) determină trunchierea pasului la 0, ceea ce generează o eroare ZeroDivisionError sau produce
+      valori neintenționate.</p>
+
+    <pre><code>import numpy as np
+
+start, stop, step, dtype = 0, 5, 0.5, int
+
+try:
+    if np.issubdtype(dtype, np.integer) and not float(step).is_integer():
+        raise ValueError(f"Nu se poate utiliza un pas zecimal ({step}) cu un tip de date întreg ({dtype}).")
+    
+    arr = np.arange(start, stop, step, dtype=dtype)
+    print("Array:", arr)
+
+except ValueError as e:
+    print(f"Eroare detectată: {e}")
+
+<span>==&gt; Eroare detectată: Nu se poate utiliza un pas zecimal (0.5) cu un tip de date întreg (&lt;class 'int'&gt;).</span>
+</code></pre>
+
+    <pre><code><span># Redimensionarea unui array unidimensional</span>
+<span># Creează numerele de la 0 la 5, apoi aranjează-le în 2 rânduri și 3 coloane</span>
+matrix = np.arange(6).reshape(2, 3)
+
+print(matrix)
+<span>==&gt; 
+[[0 1 2]
+ [3 4 5]]</span>
+</code></pre>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h3 id="GAG"><a href="https://numpy.org/doc/stable/reference/generated/numpy.empty.html"
+        target="_blank">numpy.empty</a></h3>
+
+    <p>numpy.empty(shape, dtype=None, order='C', *, device=None, like=None)</p>
+
+
+    <p>În Python, numpy.empty() este o funcție NumPy care alocă memorie pentru un nou array cu o formă și un tip de date
+      specificate, fără a-i inițializa valorile. În loc să umple array-ul cu zerouri sau unu-uri, aceasta păstrează
+      datele arbitrare care se aflau deja în acea locație de memorie.</p>
+
+    <p>Sintaxă scurtă: numpy.empty(shape, dtype=float, order='C')</p>
+
+    <dl>
+      <dt>Parametri</dt>
+      <dd>shape. Un număr întreg sau un tuplu de numere întregi care definește dimensiunile array-ului, de exemplu 5 sau
+        (2, 3).</dd>
+      <dd>dtype. Tipul de date dorit pentru elemente; valoarea implicită este float64.</dd>
+      <dd>order. Dispunerea în memorie: 'C' pentru ordinea pe linii (implicit) sau 'F' pentru ordinea pe coloane.</dd>
+    </dl>
+
+    <p>Crearea unui array neinițializat</p>
+
+    <p>Deoarece numpy.empty() omite setarea valorilor inițiale, rezultatul conține valori aleatorii, "reziduale",
+      provenite din memorie. Ar trebui întotdeauna să suprascrii fiecare element înainte de a citi din array.</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Alocă un array 2x3 cu valori de tip float arbitrare</span>
+arr = np.empty((2, 3))
+print(arr)
+<span>==&gt; 
+[[4.45028353e-308 1.39073907e-308 4.45028353e-308]
+ [4.45028353e-308 1.89136710e-307 4.22774898e-307]]</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+arr = np.empty((2, 3))
+<span># Suprascrieți valorile înainte de a utiliza array-ul</span>
+arr[:] = 0
+print(arr)
+<span>==&gt; [[0. 0. 0.]
+    [0. 0. 0.]]</span>
+</code></pre>
+    </div>
+
+    <p>Crearea unui array cu zero elemente</p>
+
+    <p>Dacă doriți un array care să conțină zero elemente — de exemplu, ca punct de plecare pentru concatenare —
+      transmiteți valoarea 0 pentru una dintre dimensiuni.</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Creează un array cu 0 rânduri şi 3 coloane</span>
+zero_dim_arr = np.empty((0, 3))
+print(f"Array gol: {zero_dim_arr}, Cu: {zero_dim_arr.size} rânduri")
+<span>==&gt; Array gol: [], Cu: 0 rânduri</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Creează un array cu 3 rânduri şi 0 coloane</span>
+zero_dim_arr = np.empty((3, 0))
+print(f"Array gol: {zero_dim_arr}, Cu: {zero_dim_arr.size} coloane")
+<span>==&gt; Array gol: [], Cu: 0 coloane</span>
+</code></pre>
+    </div>
+
+    <table class="outer-hidden">
+      <caption>Când să folosești funcțiile</caption>
+      <tr>
+        <th>Funcție</th>
+        <th>Caz de utilizare optim</th>
+        <th>Atenție</th>
+      </tr>
+      <tr>
+        <td>np.empty()</td>
+        <td>Array-uri de mari dimensiuni în care fiecare element va fi suprascris imediat într-o etapă ulterioară.</td>
+        <td>Citirea datelor înainte de suprascriere duce la rezultate imprevizibile. Mai rapidă decât utilizarea
+          np.zeros() sau np.ones().</td>
+      </tr>
+      <tr>
+        <td>np.zeros()</td>
+        <td>Acumulatori, măști sau situații în care este necesară o bază inițială curată, formată exclusiv din zerouri.
+        </td>
+        <td>Alocare ceva mai lentă, din cauza operațiunii de completare a memoriei cu zerouri.</td>
+      </tr>
+      <tr>
+        <td>np.ones()</td>
+        <td>Inițializarea ponderilor, a factorilor de multiplicare sau a array-urilor care necesită în mod specific
+          valori de 1.</td>
+        <td>Puțin mai lentă decât np.zeros(), deși diferența este neglijabilă în cazul array-urilor mici.</td>
+      </tr>
+    </table>
+
+    <p>Array-uri goale</p>
+
+    <pre><code>import numpy as np
+
+np.arange(3, 3)     <span>==&gt; array([], dtype=int64)</span>
+
+<span>start este mai mare decât stop, iar pasul este pozitiv</span>
+np.arange(7, 2, 1)  <span>==&gt; array([], dtype=int64)</span>
+
+<span>start este mai mic decât stop, iar step este negativ</span>
+np.arange(2, 6, -1) <span>==&gt; array([], dtype=int64)</span>
+</code></pre>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <h3><a href="https://numpy.org/doc/stable/reference/generated/numpy.empty_like.html"
+        target="_blank">numpy.empty_like</a></h3>
+
+    <p>numpy.empty_like(prototype, /, dtype=None, order='K', subok=True, shape=None, *, device=None)</p>
+
+    <p>Utilizați np.empty_like(prototype) atunci când doriți un array neinițializat care are exact aceeași formă și
+      același tip de date ca un array existent.</p>
+    <p>Deoarece alocă memorie fără a seta intrările la zero sau la o altă valoare implicită, este mai rapidă decât
+      np.zeros_like() sau np.ones_like(), fiind ideală atunci când intenționezi să suprascrii imediat fiecare element.
+    </p>
+
+    <ul>
+      <li><strong>prototype (array_like):</strong> Array-ul de referință a cărui formă și tip de date definesc noul
+        array.</li>
+      <li><strong>dtype (opțional):</strong> Suprascrie tipul de date al array-ului returnat.</li>
+      <li><strong>order (opțional):</strong> Suprascrie dispunerea memoriei ("C" pentru ordinea pe linii, "F" pentru
+        ordinea pe
+        coloane, "A" pentru Fortran, dacă prototipul este Fortran-contiguous sau "K" pentru a se potrivi cât mai bine cu
+        prototipul-implicit).</li>
+      <li><strong>subok (bool, opțional):</strong> Valoarea implicită True (utilizează tipul subclasei prototipului).
+        False pentru
+        a forța un ndarray de bază.</li>
+      <li><strong>shape (int sau secvență de int-uri, opțional):</strong> Suprascrie forma array-ului returnat.</li>
+      <li><strong>device (str, opțional):</strong> Specifică dispozitivul pe care va fi plasat array-ul creat (dacă este
+        specificat, trebuie să fie "cpu").</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Array de referință</span>
+prototip = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int16)
+
+<span># Creează un array neinițializat cu aceeași formă (2, 3) și dtype (int16)</span>
+rezultat = np.empty_like(prototip)
+
+<span># Populați întotdeauna array-ul înainte de a citi valorile sale</span>
+rezultat[:] = [[10, 20, 30], [40, 50, 60]]
+
+print(rezultat)
+<span>==&gt; 
+[[10 20 30]
+ [40 50 60]]</span>
+
+<span># Suprascrie dtype păstrând forma</span>
+ca_float = np.empty_like(rezultat, dtype=np.float64)
+print(ca_float.shape, ca_float.dtype) <span>==&gt; (2, 3) float64</span> 
+</code></pre>
+
+
+    <p>Valorile dintr-un array creat cu empty_like sunt date arbitrare care se aflau, la momentul respectiv, în acea
+      locație din memoria RAM. Nu citi niciodată dintr-un astfel de array înainte de a atribui valori fiecărui element.
+      Dacă intenționezi să completezi doar o parte a array-ului, folosește în schimb np.zeros_like(prototype).</p>
+
+    <p>Dacă scopul este păstrarea valorilor originale pentru cea mai mare parte a array-ului și modificarea doar a unei
+      submulțimi, există două abordări principale, în funcție de faptul că doriți o copie modificată sau o actualizare
+      direct în array-ul existent.</p>
+
+    <pre><code><span># Creează o copie modificată (folosind empty_like)</span>
+
+import numpy as np
+
+original = np.array([10, 20, 30, 40, 50])
+
+<span># Alocă memorie neinițializată, corespunzătoare array-ului original</span>
+rezultat = np.empty_like(original)
+
+<span># Copiază valorile din array-ul original în noul array, astfel încât să nu rămână valori reziduale (aleatorii)</span>
+np.copyto(rezultat, original)
+
+<span># Modifică doar partea dorită (de exemplu, indicii de la 1 la 3)</span>
+rezultat[1:4] = [99, 88, 77]
+
+print(f"Array-ul original: {original}") <span>==&gt; Array-ul original: [10 20 30 40 50]</span>
+print(f"Array-ul rezultat: {rezultat}") <span>==&gt; Array-ul rezultat: [10 99 88 77 50]</span>
+</code></pre>
+
+    <pre><code><span># Reutilizați un buffer prealocat, creat prin empty_like, într-o buclă</span>
+
+import numpy as np
+
+arr_date = np.array([[1, 2, 3], [0, 0, 0], [7, 8, 9]])
+
+<span># Alocă buffer-ul o dată în afara buclei</span>
+buffer = np.empty_like(arr_date)
+
+for i in range(2):
+    <span># Resetează buffer-ul rapid la arr_date fără o nouă alocare de memorie</span>
+    np.copyto(buffer, arr_date)
+
+<span># Modifică doar rândul 2 (indice 1)</span>
+buffer[1, :] = (4, 5, 6)
+print(f"Iterație {i}:\n{buffer}\n")
+<span>==&gt; Iterație 1:
+[[1 2 3]
+ [4 5 6]
+ [7 8 9]]</span>
+</code></pre>
+
+    <pre><code><span># Actualizări parțiale condiționate cu np.where</span>
+
+import numpy as np
+
+original = np.array([10, 20, 30, 40, 50])
+
+<span># Unde condiția este True, se folosește -1; altfel se păstrează originalul</span>
+rezultat = np.where(original &gt; 25, -1, original)
+
+print(rezultat) <span>==&gt; [10 20 -1 -1 -1]</span>
+</code></pre>
+
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+arr_date = np.array([[1, 0, 3], [0, 0, 0], [7, 8, 0]])
+
+<span># np.where(condiție, valoare_dacă_este_adevărat, valoare_dacă_este_fals)</span>
+rezultat = np.where(arr_date == 0, -1, arr_date)
+print(rezultat)
+<span>==&gt; 
+[[ 1 -1  3]
+ [-1 -1 -1]
+ [ 7  8 -1]]</span>
+</code></pre>
+
+      <pre><code><span># Modifică array-ul existent pe loc</span>
+
+import numpy as np
+
+arr_date = np.array([[1, 0, 3], [0, 0, 0], [7, 8, 0]])
+arr_date[arr_date == 0] = -1
+
+print(arr_date)
+<span>==&gt; 
+[[ 1 -1  3]
+ [-1 -1 -1]
+ [ 7  8 -1]]</span>
+</code></pre>
+    </div>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+    <h3 id="GAH"><a href="https://numpy.org/doc/2.5/reference/random/generated/numpy.random.rand.html"
+        target="_blank">numpy.random.rand</a></h3>
+
+    <p>Sintaxă și caracteristică principală: random.rand(d0, d1, ..., dn)</p>
+
+    <p>numpy.random.rand() generează numere aleatorii în virgulă mobilă dintr-o distribuție uniformă pe intervalul [0,
+      1) (ceea ce înseamnă că 0.0 este inclus, iar 1.0 este exclus).</p>
+
+    <ul>
+      <li>Dimensiunile ca argumente separate. Spre deosebire de np.zeros((2, 3)) sau np.full((2, 3), 7), care primesc un
+        singur tuplu (2, 3), np.random.rand(2, 3) preia dimensiunile direct, sub forma unor argumente întregi separate
+        (transmiterea unui tuplu generează o eroare de tip TypeError).</li>
+      <li>Fără argumente. Apelarea np.random.rand() fără niciun argument returnează un singur număr în virgulă mobilă
+        (float) din Python.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Un singur număr real aleatoriu în intervalul [0.0, 1.0)</span>
+single = np.random.rand()
+print(single)  <span>==&gt; 
+0.6913279679481386</span>
+
+<span># Array unidimensional (1D) cu 4 numere reale aleatorii</span>
+arr_1d = np.random.rand(4)
+print(arr_1d)  <span>==&gt; 
+[0.42701925 0.80362991 0.24306994 0.42857643]</span>
+
+
+<span># Matrice 2x3 cu numere reale aleatorii (atenție: argumente separate, nu un tuplu!)</span>
+arr_2d = np.random.rand(2, 3)
+print(arr_2d)  <span>==&gt; 
+[[0.57575015 0.09271809 0.96025782]
+ [0.87268679 0.75665384 0.79135612]]</span>
+
+<span># Scalare într-un interval personalizat [low, high), de exemplu [10, 50)</span>
+scaled = 10 + (50 - 10) * np.random.rand(3)
+print(scaled)  <span>==&gt; 
+[34.08206816 19.0607348  36.56183024]</span>
+</code></pre>
+
+    <p><strong>Notă privind versiunile moderne de NumPy (np.random.default_rng)</strong></p>
+
+    <p>Deși <code>np.random.rand()</code> este încă utilizat pe scară largă în scripturi (scripts) rapide și tutoriale,
+      versiunile moderne de NumPy recomandă crearea unei instanțe de tip Generator rng = np.random.default_rng() și
+      apelarea rng.random((2, 3)) — metodă care acceptă un tuplu standard pentru definirea formei (shape) și utilizează
+      un generator de numere aleatorii mai rapid și statistic mai robust.</p>
+
+    <ul>
+      <li>np.random.randn() (distribuție normală standard / „clopot”) și np.random.randint()</li>
+      <li>Setarea valorilor inițiale (seed) pentru generatoarele de numere aleatorii (np.random.seed() vs.
+        np.random.default_rng(seed)) în scopul obținerii unor rezultate reproductibile</li>
+    </ul>
+
+    <p>Utilizarea np.random.default_rng(seed) reprezintă abordarea modernă și recomandată pentru a asigura
+      reproductibilitatea numerelor aleatorii în NumPy; aceasta creează un generator izolat, spre deosebire de
+      np.random.seed(), care modifică o stare globală partajată.</p>
+
+    <p><strong>I. Abordarea tradițională (legacy): np.random.seed(seed)</strong></p>
+
+    <p>Funcția np.random.seed() resetează un singur generator global de numere aleatorii, partajat la nivelul întregului
+      proces Python (inclusiv de către bibliotecile importate care utilizează, la rândul lor, np.random).</p>
+
+    <pre><code>import numpy as np
+
+<span># Setarea valorii de inițializare (seed) globale</span>
+np.random.seed(42)
+a = np.random.rand(3)
+print(a)  <span>==&gt; 
+[0.37454012 0.95071431 0.73199394]</span>
+
+<span># Resetarea la aceeași valoare de inițializare (seed) generează exact aceeași secvență</span>
+np.random.seed(42)
+b = np.random.rand(3)
+print(b)  <span>==&gt; 
+[0.37454012 0.95071431 0.73199394]</span>
+
+print(np.array_equal(a, b))  <span>==&gt; True</span>
+</code></pre>
+
+    <p>NumPy nu recomandă această practică: dacă o funcție externă sau un alt modul apelează np.random.seed() ori
+      generează numere folosind np.random, secvența ta este modificată în mod silențios, compromițând
+      reproductibilitatea.</p>
+
+    <p><strong>II. Abordarea modernă: np.random.default_rng(seed)</strong></p>
+
+    <p>default_rng() returnează un obiect Generator autonom, care utilizează algoritmul PCG64 — o soluție mai rapidă și
+      superioară din punct de vedere statistic. PCG64 (Permuted Congruential Generator, cu ieșire pe 64 de biți) este un
+      algoritm modern, rapid și de înaltă calitate statistică pentru generarea de numere pseudoaleatorii (PRNG), fiind
+      utilizat, în mod notabil, drept generator implicit de numere aleatorii în NumPy (np.random.default_rng()).</p>
+
+    <pre><code>import numpy as np
+
+<span># Crearea a două generatoare independente cu aceeași valoare de inițializare (seed)</span>
+rng1 = np.random.default_rng(seed=42)
+rng2 = np.random.default_rng(seed=42)
+
+<span># Notă: Generatorul modern utilizează .random((shape)) în loc de .rand(d0, d1)</span>
+x = rng1.random(3)
+print(x)  <span>==&gt; [0.77395605 0.43887844 0.85859792]</span>
+y = rng2.random(3)
+print(y)  <span>==&gt; [0.77395605 0.43887844 0.85859792]</span>
+
+print(np.array_equal(x, y))  <span>==&gt; True</span>
+</code></pre>
+
+    <table class="outer-hidden">
+      <caption>Comparație laterală</caption>
+      <tr>
+        <th>Caracteristică</th>
+        <th>np.random.seed(42) (Versiune veche)</th>
+        <th>np.random.default_rng(42) (Versiune modernă)</th>
+      </tr>
+      <tr>
+        <th>Domeniu de aplicare</th>
+        <td>Global (partajat în întregul program)</td>
+        <td>Local/Izolat (instanță de generator)</td>
+      </tr>
+      <tr>
+        <th>Algoritm de bază</th>
+        <td>Mersenne Twister (MT19937)</td>
+        <td>PCG64 (mai rapid, proprietăți statistice superioare)</td>
+      </tr>
+      <tr>
+        <th>Metodă pentru numere reale (float) uniform distribuite</th>
+        <td>np.random.rand(2, 3) (argumente separate)</td>
+        <td>rng.random((2, 3)) (tuplu pentru dimensiuni)</td>
+      </tr>
+      <tr>
+        <th>Siguranță în medii multithread (Thread Safety)</th>
+        <td>Nesigur fără mecanisme externe de blocare</td>
+        <td>Sigur, dacă fiecare fir de execuție (thread) are propriul generator (rng)</td>
+      </tr>
+      <tr>
+        <th>Stare NumPy</th>
+        <td>Înghețat (menținut doar pentru compatibilitatea cu versiunile anterioare)</td>
+        <td>Activ (recomandat pentru tot codul nou)</td>
+      </tr>
+    </table>
+
+    <ul>
+      <li>Fluxuri paralele: Varianta veche necesită decalarea manuală a valorilor inițiale (seed) – o abordare
+        predispusă la erori; varianta modernă oferă funcția integrată rng.spawn() pentru generarea unor fluxuri
+        statistic independente.</li>
+      <li>Metoda distribuției normale: Varianta veche utilizează np.random.randn(2, 3) (argumente separate); varianta
+        modernă utilizează rng.standard_normal((2, 3)) (unde dimensiunile sunt transmise sub formă de tuplu).</li>
+    </ul>
+
+    <p>np.random.default_rng(seed) reprezintă standardul modern, recomandat, pentru generarea de numere aleatorii
+      reproductibile în NumPy, deoarece creează un obiect Generator izolat, în loc să modifice o stare globală
+      partajată, așa cum face np.random.seed().</p>
+
+    <p><strong>1. De ce np.random.seed() este considerat o metodă învechită</strong></p>
+
+    <p>np.random.seed(42) configurează un singur generator global de numere aleatorii, partajat în întregul proces
+      Python.</p>
+
+    <pre><code>import numpy as np
+
+def helper_library_function():
+    <span># O altă funcție care utilizează starea globală modifică secvența!</span>
+    _ = np.random.rand(1)
+
+np.random.seed(42)
+helper_library_function()
+first_run = np.random.rand(2)
+print(first_run)  <span>==&gt; 
+[0.95071431 0.73199394]</span>
+
+np.random.seed(42)
+clean_run = np.random.rand(2)
+print(clean_run)  <span>==&gt; 
+[0.37454012 0.95071431]</span>
+</code></pre>
+
+    <ul>
+      <li>Interferență globală: Orice bibliotecă importată sau funcție auxiliară care apelează np.random poate avansa
+        sau reseta generatorul tău, fără ca acest lucru să fie sesizabil.</li>
+      <li>Algoritm învechit: Se bazează pe generatorul de biți clasic Mersenne Twister (MT19937), care este mai lent și
+        mai puțin robust din punct de vedere statistic decât alternativele moderne.</li>
+    </ul>
+
+    <p><strong>2. Cum rezolvă această problemă np.random.default_rng(seed)</strong></p>
+
+    <p>default_rng() returnează o instanță Generator independentă, care utilizează algoritmul PCG64.</p>
+
+    <pre><code>import numpy as np
+
+<span># Crearea unui generator izolat cu o valoare inițială (seed) fixă</span>
+rng = np.random.default_rng(seed=42)
+
+<span># Chiar dacă np.random global este apelat în altă parte, 'rng' rămâne neafectat</span>
+_ = np.random.rand(10)
+
+<span># Metodele moderne acceptă tupluri standard pentru specificarea formei (shape)</span>
+sample = rng.random((2, 2))
+print(sample)<span>==&gt; 
+[[0.77395605 0.43887844]
+ [0.85859792 0.69736803]]</span>
+</code></pre>
+
+    <ul>
+      <li>Izolare completă: Puteți transmite explicit rng către funcții sau clase, garantând astfel că un cod extern nu
+        poate perturba secvența de numere aleatorii.</li>
+      <li>Siguranță în medii paralele și cu fire de execuție (thread-uri): Puteți crea în siguranță generatoare
+        secundare independente pentru sarcini paralele sau care rulează pe mai multe fire de execuție, utilizând
+        rng.spawn(n).</li>
+    </ul>
+
+    <table class="outer-hidden">
+      <caption>Ghid rapid de migrare (Versiune veche -&gt; Versiune modernă)</caption>
+      <tr>
+        <th>Operațiune</th>
+        <th>Versiune veche (<code>np.random.seed</code>)</th>
+        <th>Versiune modernă (<code>rng = np.random.default_rng(seed)</code>)</th>
+      </tr>
+      <tr>
+        <th>Numere în virgulă mobilă (uniforme) [0, 1)</th>
+        <td><code>np.random.rand(2, 3)</code></td>
+        <td><code>rng.random((2, 3))</code></td>
+      </tr>
+      <tr>
+        <th>Numere în virgulă mobilă (distribuție normală standard)</th>
+        <td><code>np.random.randn(2, 3)</code></td>
+        <td><code>rng.standard_normal((2, 3))</code></td>
+      </tr>
+      <tr>
+        <th>Numere întregi aleatorii</th>
+        <td><code>np.random.randint(0, 10, size=5)</code></td>
+        <td><code>rng.integers(0, 10, size=5)</code></td>
+      </tr>
+      <tr>
+        <th>Alegere aleatorie dintr-un array</th>
+        <td><code>np.random.choice(arr, size=3)</code></td>
+        <td><code>rng.choice(arr, size=3)</code></td>
+      </tr>
+      <tr>
+        <th>Amestecare "in-place" (pe loc)</th>
+        <td><code>np.random.shuffle(arr)</code></td>
+        <td><code>rng.shuffle(arr)</code></td>
+      </tr>
+    </table>
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+    <h3 id="GAK"><a href="https://numpy.org/doc/stable/reference/generated/numpy.linspace.html"
+        target="_blank">numpy.linspace</a></h3>
+    <p>numpy.linspace(start, stop, num=50, endpoint=True, retstep=False, dtype=None, axis=0, *, device=None)</p>
+
+
+    <ul>
+      <li><strong>start:</strong> Valoarea inițială a secvenței.</li>
+      <li><strong>stop:</strong> Valoarea finală a secvenței.</li>
+      <li><strong>num:</strong> Numărul de eșantioane de generat (implicit este 50).</li>
+      <li><strong>endpoint:</strong> Dacă este True (implicit), stop este inclus. Dacă este False, este exclus.</li>
+      <li><strong>retstep:</strong> Dacă este True, returnează atât array-ul, cât și dimensiunea pasului calculată.</li>
+      <li><strong>dtype:</strong> Tipul de date al matricei de ieșire (de obicei, implicit este float64).</li>
+    </ul>
+
+    <p>Returnează numere egal distanțate pe un interval specificat.</p>
+
+    <div class="grid-container">
+      <pre><code><span># Utilizare standard (include punctul final)</span>
+<span># În mod implicit, funcția împarte intervalul în 50 de părți,</span>
+<span># dar puteți transmite în mod explicit un al treilea argument pentru a alege propriul număr.</span>
+
+import numpy as np
+
+<span># Generarea a 5 valori egal spațiate de la 0 la 10</span>
+arr = np.linspace(0, 10, num=5)
+print(arr)  <span>==&gt; [0. 2.5 5. 7.5 10.]</span>
+</code></pre>
+
+      <pre><code><span># Excluderea punctului final</span>
+<span># Dacă doriți ca limita superioară să fie exclusă, setați endpoint=False</span>
+
+import numpy as np
+
+<span># Generează 5 valori de la 0 până la (dar fără a include) 10</span>
+arr = np.linspace(0, 10, num=5, endpoint=False)
+print(arr)  <span>==&gt; [0. 2. 4. 6. 8.]</span>
+</code></pre>
+    </div>
+
+    <pre><code><span># Obținerea dimensiunii pasului</span>
+<span># Află diferența matematică exactă dintre fiecare pas, setează retstep=True.</span>
+
+import numpy as np
+
+<span># Returnează un tuplu: (array, step_size)</span>
+arr, step = np.linspace(0, 10, num=5, retstep=True)
+print("Array:", arr)      <span>==&gt; Array: [0.  2.5 5. 7.5 10.]</span>
+print("Dimensiune pas:", step) <span>==&gt; Dimensiune pas: 2.5</span>
+</code></pre>
+
+    <table class="outer-hidden">
+      <caption><code>np.linspace</code> vs. <code>np.arange</code></caption>
+      <thead>
+        <tr>
+          <th>Caracteristică</th>
+          <th><code>np.linspace</code></th>
+          <th><code>np.arange</code></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th>Parametru de control</th>
+          <td>Se specifică numărul de elemente (<code>num</code>).</td>
+          <td>Se specifică mărimea pasului (<code>step</code>).</td>
+        </tr>
+        <tr>
+          <th>Includerea punctului final</th>
+          <td>Inclus implicit (<code>endpoint=True</code>).</td>
+          <td>Exclus implicit.</td>
+        </tr>
+        <tr>
+          <th>Utilizare optimă</th>
+          <td>Secvențe de numere în virgulă mobilă, reprezentarea grafică a funcțiilor matematice.</td>
+          <td>Secvențe de numere întregi, contoare pentru bucle.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="go-to"><a href="#sus">Sus</a></div>
+
+
+
+
+
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-index-ro.html" target="_blank" rel="noopener">Cuprins</a></div>
+      <div class="go-to"><a href="numpy-atribute-ro.html" target="_blank" rel="noopener">Înainte</a></div>
+    </div>
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+</html>

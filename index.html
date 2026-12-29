@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="CSS/frame-style.css">
+  <link rel="stylesheet" href="CSS/styles.css">
 
-<style>
+  <style>
     /* Prevents the floating Ko-fi button from covering the footer text */
     body {
       padding-bottom: 95px;
@@ -29,6 +29,15 @@
     }
   </style>
 
+<style>
+#footer {
+  width: fit-content;
+  grid-column: 1 / -1;
+  grid-row: -1 / -2;
+}
+</style>
+
+
   <link rel="icon" href="images/rectangleGPI.svg" type="image/svg+xml">
   <title>Cuprins General - Gazeta Python</title>
 </head>
@@ -37,51 +46,49 @@
   <h1>GAZETA PYTHON</h1> <button id="theme-toggle" type="button">Light Mode</button>
 
   <h2>Cuprins General - Table of Contents</h2>
-<ul>
-  <li>Capitolul I Python
-    <ul>
-      <li><a target="display" href="data-types-index.html">1. Built-in Types (Tipuri de date încorporate)</a></li>
-      <li class="upcoming-chapter">2. Variable - Variabile <span class="coming-soon">(în curând / soon)</span></li>
-      <li class="upcoming-chapter">3. Functions - Funcții <span class="coming-soon">(în curând / soon)</span></li>
-      <li class="upcoming-chapter">4. Classes - Clase și Obiecte <span class="coming-soon">(în curând / soon)</span></li>
-      <li class="upcoming-chapter">5. Modules - Module <span class="coming-soon">(în curând / soon)</span></li>
-      <li class="upcoming-chapter">6. File Handling - Gestionarea fișierelor <span class="coming-soon">(în curând /
-        soon)</span></li>
-      <!--<li><a target="display" href="functions.html">2. Functions - Funcții</a></li>-->
-      <!--<li><a target="display" href="classes.html">3. Classes - Clase și Obiecte</a></li>-->
-      <!--<li><a target="display" href="modules.html">4. Modules - Module</a></li>-->
-      <!--<li><a target="display" href="handling.html">5. File Handling - Gestionarea fișierelor</a></li>-->
-    </ul>
-  </li>
+  <ul>
+    <li>Capitolul I Python
+      <ul>
+        <li><a target="display" href="data-types-index.html">1. Built-in Types (Tipuri de date încorporate)</a></li>
+        <li class="upcoming-chapter">2. Variable - Variabile <span class="coming-soon">(în curând / soon)</span></li>
+        <li class="upcoming-chapter">3. Functions - Funcții <span class="coming-soon">(în curând / soon)</span></li>
+        <li class="upcoming-chapter">4. Classes - Clase și Obiecte <span class="coming-soon">(în curând / soon)</span>
+        </li>
+        <li class="upcoming-chapter">5. Modules - Module <span class="coming-soon">(în curând / soon)</span></li>
+        <li class="upcoming-chapter">6. File Handling - Gestionarea fișierelor <span class="coming-soon">(în curând /
+            soon)</span></li>
+        <!--<li><a target="display" href="functions.html">2. Functions - Funcții</a></li>-->
+        <!--<li><a target="display" href="classes.html">3. Classes - Clase și Obiecte</a></li>-->
+        <!--<li><a target="display" href="modules.html">4. Modules - Module</a></li>-->
+        <!--<li><a target="display" href="handling.html">5. File Handling - Gestionarea fișierelor</a></li>-->
+      </ul>
+    </li>
 
-  <li>Capitoul II NumPy
-    <ul>
-      <li class="upcoming-chapter">Numpy <span class="coming-soon">(în curând / soon)</span></li>
-      <!--<li><a target="display" href="numpy-index.html">NumPy</a></li>-->
-    </ul>
-  </li>
+    <li>Capitoul II NumPy
+      <ul>
+        <li><a target="display" href="../Gazeta-Numpy-Ro/numpy-index-ro.html">NumPy</a></li>
+      </ul>
+    </li>
 
-  <li>Capitoul III Pandas Series
-    <ul>
-      <li class="upcoming-chapter">Pandas Series <span class="coming-soon">(în curând / soon)</span></li>
-      <!--<li><a target="display" href="pandas-series-index.html">Panda Series</a></li>-->
-    </ul>
-  </li>
+    <li>Capitoul III Pandas Series
+      <ul>
+        <li class="upcoming-chapter">Pandas Series <span class="coming-soon">(în curând / soon)</span></li>
+        <!--<li><a target="display" href="pandas-series-index.html">Panda Series</a></li>-->
+      </ul>
+    </li>
 
-  <li>Capitoul IV Pandas Data Frame
-    <ul>
-      <li class="upcoming-chapter">Pandas DataFrame  <span class="coming-soon">(în curând / soon)</span></li>
-      <!--<li><a target="display" href="pandas-dataframe-index.html">Panda Data Frame</a></li>-->
-    </ul>
-  </li>
-</ul>
+    <li>Capitoul IV Pandas Data Frame
+      <ul>
+        <li class="upcoming-chapter">Pandas DataFrame <span class="coming-soon">(în curând / soon)</span></li>
+        <!--<li><a target="display" href="pandas-dataframe-index.html">Panda Data Frame</a></li>-->
+      </ul>
+    </li>
+  </ul>
 
 
-  <footer>
+  <footer id="footer">
     &copy; <span id="current-year"></span> Gazeta Python.
-    <address>
-      <a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
-    </address>
+    <address>www.gazetapython.com</address>
     <div class="visitor-counter">
       Vizite: <span id="visitor-count">1</span>
     </div>
@@ -96,21 +103,6 @@
     })();
   </script>
 
-<!-- Dark Mode Toggle Script -->
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
-    if (localStorage.getItem('darkMode') === 'enabled') {
-      document.body.classList.add('dark-mode');
-      themeToggle.textContent = 'Light Mode';
-    }
-
-    themeToggle.addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-      const isDark = document.body.classList.contains('dark-mode');
-      themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
-      localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
-    });
-  </script>
 
   <!-- Official Ko-fi Floating Overlay Widget -->
   <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>

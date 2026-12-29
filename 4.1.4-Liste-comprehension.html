@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="CSS/main-style.css">
+  <link rel="stylesheet" href="CSS/styles.css">
 
   <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 4.1.4 Liste comprehension</title>
@@ -32,7 +32,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaS.svg" alt="S" class="logo">
-          <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
+          <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Alb</button>
         </div>
       </div>
 
@@ -274,7 +274,7 @@ mărimea_bucății = 3
 bucăți = [lista_mea[i: i + mărimea_bucății] for i in range(0, len(lista_mea), mărimea_bucății)]
 print(bucăți) <span>==> [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10]]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="FG">Filtrarea cu o condiție - Filtering with a Condition</h2>
@@ -365,7 +365,7 @@ print(listă_unice) <span>==> [1, 2, 3, 4, 5]</span>
           be added to the new list only if it is not already present in the new list. This maintains the original order
           of unique elements.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="FGB">IF-ELSE</h3>
@@ -491,7 +491,7 @@ print(rezultat) <span>==> ['unu', 'doi', 'alt număr', 'alt număr', 'alt număr
           another if-else ("Two" if x == 2 else "Other"). This effectively creates the elif and else branches.
           The if-else expression(s) must appear before the for clause in the list comprehension.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="FGC">ZIP()</h3>
@@ -607,7 +607,7 @@ aplatizat = [num for pereche in zip(list_b, list_a) for num in pereche]
 print(aplatizat)  <span>==> [6, 5, 4, 3, 2, 1]</span>
 print(list(reversed(aplatizat)))  <span>==> [1, 2, 3, 4, 5, 6]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="FGD">ENUMEREATE()</h3>
@@ -658,7 +658,7 @@ cantități = [15, 7, 8]
 inventar = [(f"La indexul {i}", cantitate, fruct) for i, (fruct, cantitate) in enumerate(zip(fructe, cantități))]
 print(inventar) <span>==> [('La indexul 0', 15, 'mere'), ('La indexul 1', 7, 'pere'), ('La indexul 2', 8, 'cireșe')]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="FGE">LEN()</h3>
@@ -726,7 +726,7 @@ print(cuvinte_filtrate)  <span>==> ['PĂDURE', 'PLAPUMĂ', 'POARTĂ']</span>
 numere_pare = [len(fruct) for fruct in fructe if len(fruct) % 2 == 0]
 print(numere_pare)  <span>==> [4, 6]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -824,7 +824,7 @@ print(matrice) <span>==> [[0, 1, 2], [0, 1, 2], [0, 1, 2]]</span>
         <p>Nested list comprehensions can significantly improve code readability and conciseness for specific tasks
           involving nested iterations, but for very complex logic, traditional for loops might be more explicit.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="CL">Liste comune din două sau mai multe liste imbricate - Common lists from two or more nested lists</h2>
@@ -943,7 +943,7 @@ duplicate = [sublistă for sublistă in lista1 if tuple(sublistă) in set2]
 
 print(duplicate) <span>==> [[1, 2], [3, 4]]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1022,7 +1022,7 @@ listă_inversată = [listă_originală[i] for i in range(len(listă_originală) 
 
 print(listă_inversată) <span>==> [5, 4, 3, 2, 1]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="CE">Numărarea elementelor - Counting elements</h2>
@@ -1122,7 +1122,7 @@ lungime_pară = sum(1 for fruct in fructe if len(fruct) % 2 == 0)
 print(f"Sunt {lungime_pară} fructe care au lungimea divizibilă la 2")
 <span>==> Sunt 3 fructe care au lungimea divizibilă la 2</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="AS">Adăugarea sau scăderea elementelor dintr-o listă - Adding or subtracting elements in a list</h2>
@@ -1254,7 +1254,7 @@ print(diferențe) <span>==> [-7, 21, -12, -5]</span>
             href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noopener">append(),
             insert(), extend(), remove(), or pop()</a></p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="RE">Repetarea fiecărui element dintr-o listă - Repeating Each Element within a List</h2>
@@ -1280,7 +1280,7 @@ repetări = 3
 listă_repetată = [i for i in de_repetat for _ in range(repetări)]
 print(listă_repetată) <span>==> [[1, 2, 3], [1, 2, 3], [1, 2, 3]]<span>==> </span></span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="DS">Elemente duplicate dintr-o listă - Duplicates Items From a List</h2>
@@ -1430,7 +1430,7 @@ print(duplicate_indici) <span>==> {1: [0, 5], 2: [1, 3, 7], 3: [2], 4: [4], 5: [
           </ul>
         </div>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="CM">Crearea de liste multidimensionale - Creating Multidimensional Lists</h2>
@@ -1502,7 +1502,7 @@ print(array_3d) <span>==>
   ]
 ]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="FM">Aplatizarea listelor multidimensionale - Flattening Multidimensional Lists</h2>
@@ -1550,7 +1550,7 @@ print(listă_plată)  <span>==> [1, 2, 3, 4, 5, 6, 7]</span>
         <p>How to Remember the Loop Order: The easiest way to remember it is that the loops are written in the exact
           same order as standard, multi-line nested for loops.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="SL">Împărțirea listelor în bucăți - Splitting Lists Into Chunks</h2>
@@ -1610,7 +1610,7 @@ print(bucăți)  <span>==>
           </dd>
         </dl>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1697,17 +1697,16 @@ print(bucăți)  <span>==>
       <div class="footer footer-link">
         <footer>
           &copy; <span id="current-year"></span> Gazeta Python.
-          <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
-          </address>
+<address>www.gazetapython.com</address>
         </footer>
       </div>
     </div>
   </div>
 
-  <script src="JS/treileaGreeting.js"></script>
+  
   <script src="JS/script.js"></script>
 
-  <p class="go-to"><a href="#sus">Sus-Top</a></p>
+  <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 </body>
 

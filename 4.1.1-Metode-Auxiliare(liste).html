@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="CSS/main-style.css">
+    <link rel="stylesheet" href="CSS/styles.css">
 
     <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 4.1.1 Metode auxiliare(liste)</title>
@@ -185,7 +185,7 @@ print(len(str(A)))  <span>==> 34</span>
 print(str(A).lstrip('[')) <span>==> 1, 2], [3, [4]], [[[5, [6]]]]]]</span>
 print(len(str(A).lstrip('['))) <span>==> 31</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="NR">Returnează numărul de elemente din listă - Returns the number of elements in the list</h2>
 
@@ -248,7 +248,7 @@ print(len(listă_nivel_3)) <span>==> 4</span>
 print([len(fruct) for fruct in fructe])   <span>==> [3, 4, 6]</span>
 print([len(listă) for listă in listă_nivel_3]) <span>==> [2, 2, 1, 1]</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="MS">max(), min(), sum()</h2>
@@ -394,7 +394,7 @@ print(f"Persoana cu vârstă_maximă: {vârstă_maximă[0]}")
 print(sum(listă_goală))  <span>==> 0</span>
 print(max(listă_goală, default="Fără date")) <span>==> Fără date</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="SL">Sortarea unei liste: sorted() şi .sort() - Sorting a List: sorted() and .sort()</h2>
@@ -598,7 +598,7 @@ listă_sortată = sorted(persoane, key=lambda persoană: (persoană['vârsta'], 
 print(listă_sortată)
 <span>==> [{'nume': 'Vasile', 'vârsta': 20}, {'nume': 'Ana', 'vârsta': 30}, {'nume': 'Petre', 'vârsta': 35}, {'nume': 'Ana', 'vârsta': 70}]</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h3 id="SLB" class="solid">funcție încorporată <b>list.sort()</b> - <a
                     href="https://docs.python.org/3/library/functions.html#sort" target="_blank" rel="noopener">sort()
@@ -715,7 +715,7 @@ listă_eterogenă = [1, "salut", 3.14, True, [5, 6], {"key": "value"}]
 listă_eterogenă.sort()
 <span>==> TypeError: '&lt;' not supported between instances of 'str' and 'int'</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="RL">Inversarea unei liste: reversed() şi .reverse() - Reversing a List: reversed() and .reverse()
@@ -766,7 +766,7 @@ listă_eterogenă.sort()
                         Când nu mai este nevoie de ordinea inițială.</td>
                 </tr>
             </table>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <p id="RLA" class="bold">reversed()</p>
@@ -858,7 +858,7 @@ print(next(cifre))  <span>==> 0</span>
 
 reversed(cifre) <span>==> TypeError: 'list_iterator' object is not reversible</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -910,7 +910,7 @@ numere_inversate = numere.reverse()
 
 print(numere_inversate) <span>==> None</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="RI">listă.index(value, start, end) - list.index(value, start, end)</h2>
@@ -1133,7 +1133,7 @@ index_min = lista_mea.index(valoare_min)
 print(f"Valoarea minimă este {valoare_min} la indexul {index_min}")
 <span>==> Valoarea minimă este 2 la indexul 1</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="NT">listă.count(value) - list.count(value)</h2>
@@ -1191,7 +1191,7 @@ apariția_sublinierii = parolă_puternică.count("_") > 2
 print(apariția_sublinierii)
 print(parolă_puternică.count("_"))
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="ER">listă şi filter() - list and filter()</h2>
@@ -1334,7 +1334,7 @@ print(listă_filtrată) <span>==> [50, 150, 145]</span>
                         or when performing other operations within the loop in addition to filtering.</dd>
                 </dl>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="TF">Convertire liste de numere întregi în True și Fale, 0 și 1 - Convert an integer list to True and
                 False, 0 and 1</h2>
@@ -1392,7 +1392,7 @@ listă_binară_cond = [int(n != 0) for n in listă_întregi]
 print(f"Același rezultat pentru ambele: {listă_binară_cond}") 
 <span>==> Același rezultat pentru ambele: [0, 1, 1, 1, 0]</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1421,7 +1421,7 @@ print(f"Andreia este in lista cu nume: {'Andreia' in nume}")
 print(f"Vasile nu este in lista cu nume: {'Vasile' not in nume}")
 <span>==> Vasile nu este in lista cu nume: False</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1752,10 +1752,10 @@ print(duplicate) <span>==> [2, 3]</span>
             </div>
         </div>
     </div>
-    <p class="go-to"><a href="#sus">Sus-Top</a></p>
+    <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
-    <script src="JS/treileaGreeting.js"></script>
+    
     <script src="JS/script.js"></script>
 
 </body>

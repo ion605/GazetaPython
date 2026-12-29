@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Attributes - Gazeta Python</title>
+
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy"></li>
+
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Light</button></li>
+          <li><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></li>
+          <li><a href="
+index.html" target="_blank" rel="noopener">Main Contents</a></li>
+          <li><a href="
+donare.html" target="_blank" rel="noopener">Support</a></li>
+          <li><a href="numpy-atribute-ro.html" target="_blank" rel="noopener"
+              title="Schimbă în Română">RO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+
+  <div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+
+    <ul>
+      <li>In this chapter, you will study:</li>
+      <li><a href="#IA">Inspecting Array Attributes</a>
+        <ul>
+          <li><a href="#SH">ndarray.shape</a></li>
+          <li><a href="#ND">ndarray.ndim and ndarray.size</a></li>
+          <li><a href="#DT">ndarray.dtype</a></li>
+          <li><a href="#TS">ndarray.itemsize and ndarray.nbytes</a></li>
+          <li><a href="#TR">ndarray.T and ndarray.strides</a></li>
+          <li><a href="#FS">ndarray.flags and ndarray.flat</a></li>
+          <li><a href="#RI">ndarray.real and ndarray.imag</a></li>
+          <li><a href="#DA">ndarray.data</a></li>
+          <li><a href="#BA">ndarray.base</a></li>
+        </ul>
+      </li>
+      <li><a href="#CDT">Common NumPy Data Types (dtype)</a></li>
+      <li><a href="#SCD">Setting and Converting Data Types (.astype())</a></li>
+    </ul>
+  </div>
+
+  <main class="chapter-container">
+    <h1>2. NumPy Array Attributes</h1>
+
+<ul class="menu">
+  <li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.02-the-basics-of-numpy-arrays.html#NumPy-Array-Attributes" target="_blank">Array Attributes</a></li>
+</ul>
+
+    <p>Every NumPy <code>ndarray</code> is homogeneous—meaning all elements inside the array share the exact same
+    fixed-size data type (<code>dtype</code>). Knowing how to inspect an array's shape, dimensions, and byte size
+    helps you write fast, memory-efficient code.</p>
+
+    <p>Core Array Attributes</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 5, 6]]) <span># implicit dtype</span>
+print("Dimensions (ndim):", arr.ndim) <span>==&gt; Dimensions (ndim): 2</span>
+print("Shape (shape):", arr.shape)    <span>==&gt; Shape (shape): (2, 3)</span> 
+print("Total number of elements (size):", arr.size) <span>==&gt; Total number of elements (size): 6</span>
+print("Data type (dtype):", arr.dtype)           <span>==&gt; Data type (dtype): int64</span>
+print("Bytes per element (itemsize):", arr.itemsize) <span>==&gt; Bytes per element (itemsize): 8</span>
+print("Memory consumed in bytes (nbytes):", arr.nbytes) <span>==&gt; Memory consumed in bytes (nbytes): 48</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int32)
+print("Dimensions (ndim):", arr.ndim) <span>==&gt; Dimensions (ndim): 2</span>
+print("Shape (shape):", arr.shape)    <span>==&gt; Shape (shape): (2, 3)</span> 
+print("Total number of elements (size):", arr.size) <span>==&gt; Total number of elements (size): 6</span>
+print("Data type (dtype):", arr.dtype)           <span>==&gt; Data type (dtype): int32</span>
+print("Bytes per element (itemsize):", arr.itemsize) <span>==&gt; Bytes per element (itemsize): 4</span>
+print("Memory consumed in bytes (nbytes):", arr.nbytes) <span>==&gt; Memory consumed in bytes (nbytes): 24</span>
+</code></pre>
+    </div>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="IA">Inspecting Array Attributes</h2>
+
+    <p>Once an array is created, you can check its structure using built-in attributes (no parentheses needed):</p>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Meaning</th>
+          <th>Example Result (<code>2×3 int64</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>arr.shape</code></td>
+          <td>Tuple showing size along each dimension (rows, cols)</td>
+          <td><code>(2, 3)</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.ndim</code></td>
+          <td>Number of dimensions (axes)</td>
+          <td><code>2</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.size</code></td>
+          <td>Total number of elements in the array</td>
+          <td><code>6</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.dtype</code></td>
+          <td>Data type of the stored elements</td>
+          <td><code>int64</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.itemsize</code></td>
+          <td>Memory size in bytes of a single element</td>
+          <td><code>8</code> (bytes)</td>
+        </tr>
+        <tr>
+          <td><code>arr.nbytes</code></td>
+          <td>Total bytes consumed by the array (<code>size × itemsize</code>)</td>
+          <td><code>48</code> (bytes)</td>
+        </tr>
+        <tr>
+          <td><code>arr.T</code></td>
+          <td>Transposed view with reversed axes</td>
+          <td><code>(3, 2)</code> view (<code>[[1, 4], [2, 5], [3, 6]]</code>)</td>
+        </tr>
+        <tr>
+          <td><code>arr.strides</code></td>
+          <td>Byte step to move to the next element along each axis</td>
+          <td><code>(24, 8)</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.flags</code></td>
+          <td>Memory layout and permission flags</td>
+          <td><code>C_CONTIGUOUS, OWNDATA, WRITEABLE</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.flat</code></td>
+          <td>1D C-order iterator over all array elements</td>
+          <td><code>&lt;numpy.flatiter object&gt;</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.real</code> / <code>arr.imag</code></td>
+          <td>Real and imaginary parts of each element</td>
+          <td><code>[[1, 2, 3], [4, 5, 6]]</code> / zeros</td>
+        </tr>
+        <tr>
+          <td><code>arr.data</code></td>
+          <td>Python <code>memoryview</code> buffer of the underlying data</td>
+          <td><code>&lt;memory at 0x...&gt;</code></td>
+        </tr>
+        <tr>
+          <td><code>arr.base</code></td>
+          <td>Parent object if array is a view, or <code>None</code> if it owns its memory</td>
+          <td><code>None</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <p id="SH"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.shape.html"
+        target="_blank">ndarray.shape</a>.</p>
+
+      <p>In NumPy, ndarray.shape is a read-and-write attribute that returns a tuple of integers representing the size of
+      an array along each dimension. Because it is an attribute rather than a method, you access it without parentheses
+      (arr.shape, not arr.shape()).</p>
+
+    <dl>
+      <dt>Reading Array Shapes by Dimension</dt>
+      <dd>The length of the returned tuple tells you the number of dimensions (ndarray.ndim), while each integer inside
+        tells you how many elements exist along that axis:</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Array Type</th>
+          <th>Example Code</th>
+          <th>.shape Output</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0D (Scalar)</td>
+          <td>np.array(42)</td>
+          <td>()</td>
+          <td>Empty tuple; zero axes</td>
+        </tr>
+        <tr>
+          <td>1D (Vector)</td>
+          <td>np.array([10, 20, 30, 40])</td>
+          <td>(4,)</td>
+          <td>1 axis with 4 elements (trailing comma marks a 1-element tuple)</td>
+        </tr>
+        <tr>
+          <td>2D</td>
+          <td>(Matrix) np.zeros((2, 3))</td>
+          <td>(2, 3)</td>
+          <td>2 rows, 3 columns</td>
+        </tr>
+        <tr>
+          <td>3D</td>
+          <td>(Tensor) np.zeros((2, 3, 4))</td>
+          <td>(2, 3, 4)</td>
+          <td>2 blocks, each with 3 rows and 4 columns</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+<span># 1D array</span>
+arr_1d = np.array([1, 2, 3, 4])
+print(arr_1d.shape)  <span>==&gt; (4,)</span> 
+
+<span># 2D array</span>
+arr_2d = np.array([[1, 2, 3], [4, 5, 6]])
+print(arr_2d.shape)  <span>==&gt; (2, 3)</span>
+
+<span># Access individual dimensions by indexing the tuple</span>
+rows, cols = arr_2d.shape
+print(f"Rows: {rows}, Columns: {cols}")
+<span>==&gt; Rows: 2, Columns: 3</span>
+</code></pre>
+
+    <p>You can inspect individual dimensions by indexing the tuple, unpack them into variables, or assign a new tuple to
+    reshape an array in place—as long as the total number of elements remains identical:</p>
+
+    <pre><code>import numpy as np
+
+<span># Inspecting and unpacking a 2D array</span>
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+print("Shape:", matrix.shape) <span>==&gt; Shape: (2, 3)</span>
+
+rows, cols = matrix.shape   <span># Unpack dimensions</span>
+print(f"Rows: {rows}, Cols: {cols}") <span>==&gt; Rows: 2, Cols: 3</span>
+
+<span># In-place reshaping via .shape assignment</span>
+matrix.shape = (3, 2)  <span># Changes layout without copying data</span>
+print("New shape:", matrix.shape) <span>==&gt; New shape: (3, 2)</span>
+
+<span># Using -1 to infer one dimension automatically</span>
+matrix.shape = (-1, 1)  <span># NumPy calculates 6 rows</span>
+print("Column vector:", matrix.shape)  <span>==&gt; Column vector: (6, 1)</span>
+</code></pre>
+
+    <dl>
+      <dt>Key Caveats to Keep in Mind</dt>
+      <dd>No parentheses. Calling arr.shape() raises a TypeError: 'tuple' object is not callable.</dd>
+      <dd>Total size must match. Assigning a shape with a different total element count (e.g., changing a (2, 3) array
+        to (3, 3)) raises a ValueError.</dd>
+      <dd>Non-contiguous arrays. Assigning directly to .shape modifies the array in place and fails with an
+        AttributeError on non-contiguous slices (such as arr[::2]). In those cases, use the .reshape() method instead,
+        as detailed in the official NumPy ndarray.shape documentation.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <p id="ND"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.ndim.html" target="_blank">ndarray.ndim</a> and <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.size.html" target="_blank">ndarray.size</a></p>
+
+      <p>ndarray.ndim and ndarray.size, two read-only integer attributes that measure an array's rank (number of axes)
+      and total element count. Like .shape, both are accessed without parentheses.</p>
+
+    <dl>
+      <dt>Comparing .ndim and .size</dt>
+      <dd>These two attributes relate directly to .shape: .ndim equals len(arr.shape), and .size equals the product of all integers inside arr.shape.</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Return Type</th>
+          <th>What It Measures</th>
+          <th>Relationship to .shape</th>
+          <th>Read-Only?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ndarray.ndim</td>
+          <td>int</td>
+          <td>Number of dimensions (axes)</td>
+          <td>len(arr.shape)</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td>ndarray.size</td>
+          <td>int</td>
+          <td>Total number of elements</td>
+          <td>Product of all .shape values (1 if empty tuple ())</td>
+          <td>Yes</td>
+        </tr>
+      <tbody>
+    </table>
+
+    <p>Across Dimensions</p>
+
+    <p>Here is how .ndim and .size behave from a 0D scalar up to a 3D array, including empty arrays:</p>
+
+    <p><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.ndim.html" target="_blank">ndarray.ndim</a>.
+    Returns an integer representing the number of dimensions (axes) of the array.</p>
+
+    <pre><code>import numpy as np
+
+<span># 0D Scalar</span>
+scalar = np.array(42)
+print("0D -> ndim:", scalar.ndim, "| size:", scalar.size)
+<span>==&gt; 0D -> ndim: 0 | size: 1</span>
+
+<span># 1D Vector</span>
+vector = np.array([10, 20, 30, 40])
+print("1D -> ndim:", vector.ndim, "| size:", vector.size)
+<span>==&gt; 1D -> ndim: 1 | size: 4</span>
+
+<span># 2D Matrix</span>
+matrix = np.zeros((2, 3))
+print("2D -> ndim:", matrix.ndim, "| size:", matrix.size)
+<span>==&gt; 2D -> ndim: 2 | size: 6</span>
+
+<span># 3D Tensor</span>
+tensor = np.ones((2, 3, 4))
+print("3D -> ndim:", tensor.ndim, "| size:", tensor.size)
+<span>==&gt; 3D -> ndim: 3 | size: 24</span>
+
+<span># Empty array (has dimensions, zero elements)</span>
+empty_2d = np.empty((0, 5))
+print("Empty 2D -> ndim:", empty_2d.ndim, "| size:", empty_2d.size)
+<span>==&gt; Empty 2D -> ndim: 2 | size: 0</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># Array 0D (scalar)</span>
+scalar = np.array(42)
+print(scalar.ndim) <span>==&gt; 0</span>
+
+<span># 1D Array (vector)</span>
+vector = np.array([1, 2, 3])
+print(vector.ndim) <span>==&gt; 1</span>
+
+<span># 2D Array</span>
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+print(matrix.ndim) <span>==&gt; 2</span>
+
+<span># 3D Array (tensor)</span>
+tensor = np.zeros((2, 3, 4))
+print(tensor.ndim) <span>==&gt; 3</span>
+</code></pre>
+
+    <p><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.size.html" target="_blank">ndarray.size</a> Returns the total number of elements in the array, which equals the product of the elements in shape (np.prod(arr.shape)).</p>
+
+
+
+    <pre><code>import numpy as np
+
+<span># 0D Scalar</span>
+scalar = np.array(42)
+print("0D -> size:", scalar.size, "| ndim:", scalar.ndim)
+<span>==&gt; 0D -> size: 1 | ndim: 0</span>
+
+<span># 1D Vector</span>
+vector = np.array([10, 20, 30, 40])
+print("1D -> size:", vector.size, "| ndim:", vector.ndim )
+<span>==&gt; 1D -> size: 4 | ndim: 1</span>
+
+<span># 2D Matrix</span>
+matrix = np.zeros((2, 3))
+print("2D -> size:", matrix.size, " |ndim:", matrix.ndim)
+<span>==&gt; 2D -> size: 6  |ndim: 2</span>
+
+<span># 3D Tensor</span>
+tensor = np.ones((2, 3, 4))
+print("3D -> size:", tensor.size, "| ndim:", tensor.ndim)
+<span>==&gt; 3D -> size: 24 | ndim: 3</span>
+
+<span># Empty array (has dimensions, zero elements)</span>
+empty_2d = np.empty((0, 5))
+print("Empty 2D -> size:", empty_2d.size, "| ndim:",  empty_2d.ndim)
+<span>==&gt; Empty 2D -> size: 0 | ndim: 2</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># size is an attribute, not a method; access it without parentheses</span>
+<span># 1D array</span>
+arr_1d = np.array([10, 20, 30, 40])
+print(arr_1d.size) <span>==&gt; 4</span>
+
+<span># 2D array (2 rows x 3 columns)</span>
+arr_2d = np.array([[1, 2, 3], [4, 5, 6]])
+print(arr_2d.size)  <span>==&gt; 6</span>
+
+<span># 3D array (2 blocks x 3 rows x 4 columns)</span>
+arr_3d = np.zeros((2, 3, 4))
+print(arr_3d.size)  <span>==&gt; 24</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+
+<span># Counting along a specific axis</span>
+print(f"Total elements: {np.size(arr)}")            <span>==&gt; Total elements: 6</span>  
+print(f"Number of rows: {np.size(arr, axis=0)}")    <span>==&gt; Number of rows: 2</span>  
+print(f"Number of columns: {np.size(arr, axis=1)}") <span>==&gt; Number of columns: 3</span> 
+</code></pre>
+
+    <dl>
+      <dt>Key Caveats to Keep in Mind</dt>
+      <dd>Both are strictly read-only. Unlike .shape, attempting to assign arr.ndim = 3 or arr.size = 10 raises an
+        AttributeError.</dd>
+      <dd>0D scalars have a .size of 1. Even though a scalar has 0 dimensions (ndim == 0), it still holds one value, so
+        scalar.size returns 1.</dd>
+      <dd>Python len() vs. .size. Calling Python's built-in len(arr) only returns the size of the first axis
+        (arr.shape[0]) and raises a <code>TypeError</code> on 0D scalars. Always use <code>arr.size</code> when you need
+        the total element count.
+      </dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+
+    <p id="DT"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.dtype.html"
+        target="_blank">ndarray.dtype</a> Returns a data-type object describing the uniform type of elements stored in
+      the array, such as int64 or float32.</p>
+
+      <p>In NumPy, ndarray.dtype is an attribute that returns a numpy.dtype object describing the exact data type and
+      byte size of every element stored in the array. Unlike standard Python lists, which can mix integers, strings, and
+      floats, a NumPy array is homogeneous—every single element shares the exact same dtype, allowing NumPy to store
+      data in contiguous memory blocks for fast computation.<p>
+
+      <p>Setting arr.dtype is discouraged and may be deprecated in the future. Setting will replace the dtype without
+      modifying the memory (see also ndarray.view and ndarray.astype).</p>
+
+    <dl>
+      <dt>Common NumPy Data Types</dt>
+      <dd>You can inspect .dtype directly or specify it during array creation using either NumPy type objects (like
+        np.float32) or string aliases (like 'f4'):</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>NumPy dtype</th>
+          <th>String Alias</th>
+          <th>Bytes per Element</th>
+          <th>Description & Range</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Integer</th>
+          <td>np.int32</td>
+          <td>'i4'</td>
+          <td>4 bytes</td>
+          <td>32-bit signed integer (-2³¹ to 2³¹-1)</td>
+        </tr>
+        <tr>
+          <th>Integer
+          </th>
+          <td>np.int64</td>
+          <td>'i8'</td>
+          <td>8 bytes</td>
+          <td>64-bit signed integer (standard default on 64-bit systems)</td>
+        </tr>
+        <tr>
+          <th>Unsigned Int
+          </th>
+          <td>np.uint8</td>
+          <td>'u1'</td>
+          <td>1 byte</td>
+          <td>8-bit unsigned integer (0 to 255; standard for images)</td>
+        </tr>
+        <tr>
+          <th>Float
+          </th>
+          <td>np.float32</td>
+          <td>'f4'</td>
+          <td>4 bytes</td>
+          <td>Single-precision floating-point</td>
+        </tr>
+        <tr>
+          <th>Float
+          </th>
+          <td>np.float64</td>
+          <td>'f8'</td>
+          <td>8 bytes</td>
+          <td>Double-precision floating-point (NumPy default for floats)</td>
+        </tr>
+        <tr>
+          <th>Boolean
+          </th>
+          <td>np.bool_</td>
+          <td>'?'</td>
+          <td>1 byte</td>
+          <td>True or False</td>
+        </tr>
+        <tr>
+          <th>Unicode String
+          </th>
+          <td>np.str_</td>
+          <td>'&lt;U...'</td>
+          <td>4 bytes/char</td>
+          <td>Fixed-length Unicode text (e.g., &lt;U5 holds up to 5 characters)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Notice how NumPy automatically promotes mixed types to a common dtype upon creation, and how you use
+    .astype()—rather than direct assignment—to convert types safely:</p>
+
+    <pre><code>import numpy as np
+
+<span># Automatic type inference and promotion</span>
+ints = np.array([1, 2, 3])
+print("Integers dtype:", ints.dtype)
+<span>==&gt; Integers dtype: int64</span>
+
+mixed = np.array([1, 2.5, 3])      <span># Upcast to float64 to preserve decimals</span>
+print("Mixed dtype:", mixed.dtype)
+<span>==&gt; Mixed dtype: float64</span>
+
+<span># Specifying dtype explicitly at creation</span>
+pixels = np.array([0, 128, 255], dtype=np.uint8)
+print("Pixels dtype:", pixels.dtype, "| Name:", pixels.dtype.name)
+<span>==&gt; Pixels dtype: uint8 | Name: uint8</span>
+
+<span># Converting types safely with .astype() (creates a copy)</span>
+floats = np.array([1.7, 2.9, 3.1])
+truncated = floats.astype(np.int32)
+print("Converted:", truncated, "| dtype:", truncated.dtype)
+<span>==&gt; Converted: [1 2 3] | dtype: int32</span>
+</code></pre>
+
+    <dl>
+      <dt>Key Caveats to Keep in Mind</dt>
+      <dd>Never assign directly to arr.dtype to convert data. Setting arr.dtype = np.float32 does not cast the numbers;
+        instead, it reinterprets the existing raw bytes in memory as the new type, producing garbage values (or raising
+        a ValueError if the byte sizes don't align). Always use arr.astype(new_dtype) to convert data safely.</dd>
+      <dd>Fixed-length strings truncate silently. If an array has dtype='&lt;U3' (3-character Unicode strings) and you
+        assign 'Python' to an element, NumPy silently truncates it to 'Pyt'.</dd>
+      <dd>Fixed-width integer overflow. Unlike standard Python int objects—which grow arbitrarily large—NumPy integers
+        wrap around on overflow (for example, np.array([255], dtype=np.uint8) + 1 wraps to 0), as outlined in the <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.dtype.html" target="_blank">NumPy data
+          types documentation</a>.</dd>
+    </dl>
+
+<div class="grid-container">
+    <pre><code>import numpy as np
+
+print("int64 (or int32, depending on the operating system)")
+arr = np.array([1, 2, 3])
+print(arr.dtype)
+
+print("Using NumPy scalar types, strings, or character codes")
+a_scalar = np.array([1, 2, 3], dtype=np.float32)
+print(a_scalar)
+b_char = np.zeros((2, 2), dtype='uint8')
+print(b_char)
+
+print("Combining multiple field names and types into a single dtype")
+dt_combined = np.dtype([("name", 'U10'), ("score", "f4")])
+students = np.array([("Alina", 95.5), ("Costel", 88.0)], dtype=dt_combined)
+print(students)
+</code></pre>
+
+<div class="output-box">
+int64 (or int32, depending on the operating system)
+int64
+
+Using NumPy scalar types, strings, or character codes
+[1. 2. 3.]
+[[0 0]
+ [0 0]]
+
+Combining multiple field names and types into a single dtype
+[('Alina', 95.5) ('Costel', 88. )]
+</div>
+</div>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <p id="TS"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.itemsize.html" target="_blank">ndarray.itemsize</a> and <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.nbytes.html" target="_blank">ndarray.nbytes</a>.</p>
+
+    <p>ndarray.itemsize and ndarray.nbytes, two read-only integer attributes that report the byte size of a single element and the total memory consumed by all elements in the array. Both are accessed without parentheses.</p>
+
+    <dl>
+      <dt>Comparing .itemsize and .nbytes</dt>
+      <dd>These two memory attributes connect directly to .dtype and .size: .itemsize equals arr.dtype.itemsize, and
+        .nbytes always equals arr.size * arr.itemsize.</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Return Type</th>
+          <th>What It Measures</th>
+          <th>Relationship to Other Attributes</th>
+          <th>Read-Only?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>ndarray.itemsize</code></td>
+          <td><code>int</code></td>
+          <td>Size in bytes of
+            one
+            element</td>
+          <td>Equal to <code>arr.dtype.itemsize</code></td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><code>ndarray.nbytes</code></td>
+          <td><code>int</code></td>
+          <td>Total bytes consumed by
+            all
+            elements</td>
+          <td>Equal to <code>arr.size * arr.itemsize</code></td>
+          <td>Yes</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+<span># Default 64-bit float array (8 bytes per element)</span>
+arr_f64 = np.zeros((100, 100), dtype=np.float64)
+print("float64 -> itemsize:", arr_f64.itemsize, "bytes | nbytes:", arr_f64.nbytes, "bytes")
+<span>==&gt; float64 -> itemsize: 8 bytes | nbytes: 80000 bytes</span>
+
+<span># Downcast to 32-bit float (4 bytes per element -> half the memory)</span>
+arr_f32 = arr_f64.astype(np.float32)
+print("float32 -> itemsize:", arr_f32.itemsize, "bytes | nbytes:", arr_f32.nbytes, "bytes")
+<span>==&gt; float32 -> itemsize: 4 bytes | nbytes: 40000 bytes</span>
+
+<span># 8-bit unsigned integer array (1 byte per element)</span>
+arr_u8 = np.ones((100, 100), dtype=np.uint8)
+print("uint8   -> itemsize:", arr_u8.itemsize, "bytes | nbytes:", arr_u8.nbytes, "bytes")
+<span>==&gt; uint8   -> itemsize: 1 bytes | nbytes: 10000 bytes</span>
+
+<span># Fixed-length Unicode string array (4 bytes per character)</span>
+words = np.array(["cat", "horse"], dtype="&lt;U5")
+print("Unicode -> itemsize:", words.itemsize, "bytes | nbytes:", words.nbytes, "bytes")
+<span>==&gt;  Unicode -> itemsize: 20 bytes | nbytes: 40 bytes</span>
+</code></pre>
+
+
+    <dl>
+      <dt>Key Caveats to Keep in Mind</dt>
+      <dd>.nbytes excludes Python object overhead. arr.nbytes only counts the raw data buffer holding the array's
+        elements. Calling Python's sys.getsizeof(arr) includes a small fixed header (typically around 112–128 bytes) on
+        top of arr.nbytes.</dd>
+      <dd>Views share memory without allocating new .nbytes. If you create a slice or view (such as view = arr[:50]),
+        view.nbytes reports the byte footprint of the elements visible in that view, even though no new memory was
+        copied.</dd>
+      <dd>dtype=object arrays only count pointer sizes. For an array of Python objects (dtype=object), .itemsize is the
+        size of a memory pointer (8 bytes on a 64-bit system), so .nbytes does not include the memory of the underlying
+        Python objects themselves, as noted in the <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.nbytes.html" target="_blank">NumPy
+          ndarray.nbytes documentation.</a></dd>
+    </dl>
+
+    <p><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.itemsize.html" target="_blank">ndarray.itemsize</a>. Returns the size in bytes of a single element in the array, based on its dtype.</p>
+
+    <pre><code>import numpy as np
+
+a = np.array([1, 2, 3], dtype=np.int8)
+b = np.array([1.0, 2.0, 3.0], dtype=np.float64)
+c = np.array([1 + 2j, 3 + 4j], dtype=np.complex128)
+
+print(a.itemsize) <span>==&gt; 1</span>
+print(b.itemsize) <span>==&gt; 8</span>
+print(c.itemsize) <span>==&gt; 16</span>
+</code></pre>
+
+    <ul>
+      <li>Depends on dtype, not shape: Changing an array's shape or dimensions does not change itemsize — only its data
+        type does.</li>
+      <li>Matches dtype.itemsize: arr.itemsize is equal to arr.dtype.itemsize.</li>
+      <li>Total data bytes: Multiply arr.itemsize * arr.size (or check arr.nbytes) to get the total byte size of the
+        array's elements.</li>
+    </ul>
+
+    <p><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.nbytes.html" target="_blank">ndarray.nbytes</a>. Returns the total bytes consumed by all elements of the array (size * itemsize).</p>
+
+    <pre><code>import numpy as np
+
+<span># Creating a 2D array with 6 elements, using 64-bit integers (8 bytes each)</span>
+arr = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int64)
+
+print(f"Total elements: {arr.size}")                         <span>==&gt; Total elements: 6</span>
+print(f"Bytes per element: {arr.itemsize}")                 <span>==&gt; Bytes per element: 8</span>
+print(f"{arr.nbytes} (total elements * bytes per element)") <span>==&gt; 48 (total elements * bytes per element)</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># Creating a 2D array with 6 elements, using 32-bit integers (4 bytes each)</span>
+arr = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int32)
+
+print(f"Total elements: {arr.size}")                         <span>==&gt; Total elements: 6</span>
+print(f"Bytes per element: {arr.itemsize}")                 <span>==&gt; Bytes per element: 4</span>
+print(f"{arr.nbytes} (total elements * bytes per element)") <span>==&gt; 24 (total elements * bytes per element)</span>
+</code></pre>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <p id="TR"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.T.html" target="_blank">ndarray.T</a> and <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html" target="_blank">ndarray.strides</a>.</p>
+
+    <p>ndarray.T returns a transposed view of an array by reversing its axes, while ndarray.strides returns a tuple of integers showing how many bytes NumPy must step in memory to move to the next element along each axis. These two attributes work hand in hand: .T achieves an instant, zero-copy transpose simply by reversing both .shape and .strides.</p>
+
+    <dl>
+      <dt>How .T and .strides Connect</dt>
+      <dd>Physical computer memory is a single 1D strip of bytes. NumPy maps multidimensional coordinates onto that 1D
+        memory block using .strides:</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Return Type</th>
+          <th>What It Does</th>
+          <th>Copies Data?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>ndarray.T</th>
+          <td>ndarray (view)</td>
+          <td>Reverses the array's axes (identical to arr.transpose())</td>
+          <td>No (returns a view)</td>
+        </tr>
+        <tr>
+          <th>ndarray.strides</th>
+          <td>tuple of int</td>
+          <td>Reports the byte step needed to advance by 1 index along each axis</td>
+          <td>Read-only metadata</td>
+        </tr>
+    </table>
+
+    <p>For a standard C-order (row-major) 2D int64 array (itemsize = 8 bytes) with shape (2, 3):</p>
+
+    <ul>
+      <li>Moving across a column (axis 1) steps to the very next element in memory: 8 bytes.</li>
+      <li>Moving down a row (axis 0) skips all 3 elements in the current row: 3 * 8 = 24 bytes.</li>
+      <li>Resulting .strides: (24, 8). When you access arr.T, NumPy swaps the shape to (3, 2) and reverses the strides
+        to (8, 24) without moving a single byte in RAM.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># 2D int64 matrix (each int64 takes 8 bytes)</span>
+matrix = np.array([[10, 20, 30],
+                   [40, 50, 60]], dtype=np.int64)
+
+print("Original shape:  ", matrix.shape)
+<span>==&gt; Original shape:   (2, 3)</span>
+print("Original strides:", matrix.strides)
+<span>==&gt; Original strides: (24, 8)</span>
+
+<span># Transpose with .T (instant zero-copy view)</span>
+transposed = matrix.T
+print("Transposed shape:  ", transposed.shape)
+<span>==&gt; Transposed shape:   (3, 2)</span> 
+print("Transposed strides:", transposed.strides)
+<span>==&gt; Transposed strides: (8, 24)</span>
+
+<span># 1D array behavior with .T</span>
+vec = np.array([1, 2, 3, 4], dtype=np.int32)
+print("1D shape:", vec.shape, "| 1D.T shape:", vec.T.shape)
+<span>==&gt; 1D shape: (4,) | 1D.T shape: (4,)</span>
+
+<span># Slicing with a step doubles the stride without copying</span>
+stepped = vec[::2]
+print("Stepped strides:", stepped.strides)
+<span>==&gt; Stepped strides: (8,)</span>
+</code></pre>
+
+    <dl>
+      <dt>Key Caveats to Keep in Mind</dt>
+      <dd>.T does nothing to 1D arrays. Because reversing a 1-element shape tuple (4,) still yields (4,), vec.T returns
+        the exact same 1D array. To turn a 1D vector into a 2D column vector, use vec[:, np.newaxis] or vec.reshape(-1,
+        1).</dd>
+      <dd>.T returns a view, not a copy. Modifying an element in matrix.T also modifies the original matrix because both
+        share the same underlying data buffer.
+      <dd>In 3D or higher, .T reverses all axes. On a 3D array with shape (2, 3, 4), arr.T produces shape (4, 3, 2)—not
+        (2, 4, 3). If you only want to swap the last two axes, use arr.swapaxes(-1, -2) or np.matrix_transpose(arr).
+      <dd>Avoid mutating .strides directly. Direct assignment to arr.strides is deprecated/unsafe; if you ever need
+        custom stride views (such as rolling windows), use safe utilities in <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.html"
+          target="_blank">numpy.lib.stride_tricks</a>, and check the official <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.T.html" target="_blank">NumPy
+          ndarray.T</a> documentation and <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html" target="_blank">NumPy
+          ndarray.strides documentation</a> for additional edge cases.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+
+    <p id="FS"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.flags.html" target="_blank">ndarray.flags</a> and <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.flat.html" target="_blank">ndarray.flat</a></p>
+
+    <p>ndarray.flags returns an object reporting how an array's data buffer is laid out and protected in memory, while ndarray.flat returns a 1D iterator that lets you loop over or index any multidimensional array as if it were flattened.</p>
+
+    <dl>
+      <dt>Comparing .flags and .flat</dt>
+      <dd>Both attributes give you low-level visibility and direct element access without copying data in memory:</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Return Type</th>
+          <th>What It Does</th>
+          <th>Modifies Original Array?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>ndarray.flags</th>
+          <td>numpy.flagsobj</td>
+          <td>Displays memory layout and permission flags (C_CONTIGUOUS, F_CONTIGUOUS, OWNDATA, WRITEABLE, etc.)</td>
+          <td>You can toggle .writeable (e.g., arr.flags.writeable = False)</td>
+        </tr>
+        <tr>
+          <th>ndarray.flat</th>
+          <td>numpy.flatiter</td>
+          <td>Provides a 1D C-order iterator and flat indexer over all elements regardless of .ndim</td>
+          <td>Yes, assigning via arr.flat[...] = ... updates arr in place</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Common .flags Properties Explained.</p>
+
+    <dl>
+      <dt>When you print arr.flags, NumPy lists several boolean statuses:</dt>
+      <dd>C_CONTIGUOUS (C): True if elements are stored contiguously in row-major (C) order.</dd>
+      <dd>F_CONTIGUOUS (F): True if elements are stored contiguously in column-major (Fortran) order.</dd>
+      <dd>OWNDATA (O): True if the array owns its own memory buffer, or False if it is a view/slice sharing memory with
+        another array.</dd>
+      <dd>WRITEABLE (W): True if elements can be modified in place. Setting arr.flags.writeable = False locks the array
+        against accidental edits.</dd>
+    </dl>
+
+    <pre><code>import numpy as np
+
+<span># Inspecting memory flags on an original array vs. a transposed view</span>
+matrix = np.array([[10, 20, 30],
+                   [40, 50, 60]])
+print("Original OWNDATA:", matrix.flags.owndata, "| C_CONTIGUOUS:", matrix.flags.c_contiguous)
+<span>==&gt; Original OWNDATA: True | C_CONTIGUOUS: True</span>
+
+view = matrix.T
+print("View OWNDATA:    ", view.flags.owndata, "| C_CONTIGUOUS:", view.flags.c_contiguous)
+<span>==&gt; View OWNDATA:     False | C_CONTIGUOUS: False</span>
+
+<span># Using .flat to index and update a 2D array in 1D C-order</span>
+print("Element at flat index 4:", matrix.flat[4])
+<span>==&gt; Element at flat index 4: 50</span>
+
+matrix.flat[[0, 5]] = [99, 88]
+print("Updated matrix:\n", matrix)
+<span>==&gt; 
+Updated matrix:
+ [[99 20 30]
+ [40 50 88]]</span>
+
+<span># Making an array read-only via .flags</span>
+matrix.flags.writeable = False
+print("Writeable now:", matrix.flags.writeable)
+<span>==&gt; Writeable now: False</span>
+</code></pre>
+
+    <dl>
+      <dt>Key Caveats to Keep in Mind</dt>
+      <dd>arr.flat vs. arr.flatten() vs. arr.ravel(). arr.flat is a 1D iterator object (flatiter), not an
+        ndarray—calling arr.flat.shape raises an AttributeError. Use arr.ravel() when you want a 1D ndarray view, or
+        arr.flatten() when you want a 1D ndarray copy.</dd>
+      <dd>.flat always iterates in C-order (row-major). Even if an array is Fortran-contiguous (order='F') or
+        transposed, arr.flat still traverses elements in logical row-major index order.</dd>
+      <dd>Locking a base array does not automatically lock existing views. Setting matrix.flags.writeable = False
+        prevents writes through matrix (raising ValueError: assignment destination is read-only), though pre-existing
+        views created beforehand keep their own flag state. See the official <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.flags.html" target="_blank">NumPy
+          ndarray.flags documentation</a> and <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.flat.html" target="_blank">NumPy
+          ndarray.flat documentation</a> for the full flag list.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <p id="RI"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.real.html" target="_blank">ndarray.real</a> and <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.imag.html" target="_blank">ndarray.imag</a></p>
+
+    <p>ndarray.real and ndarray.imag, two attributes that extract or modify the real and imaginary components of every element in an array. Both work on complex arrays (complex64, complex128) as well as standard real-valued arrays (int, float).</p>
+
+    <dl>
+      <dt>How .real and .imag Behave by Array Type</dt>
+      <dd>For complex arrays, both attributes return a view directly into the underlying memory buffer—meaning you can
+        read and overwrite either component in place.</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>On Complex Arrays (complex128)</th>
+          <th>On Real Arrays (int64, float64)</th>
+          <th>Modifies Original Array?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>ndarray.real</th>
+          <td>Returns a float view of the real parts</td>
+          <td>Returns a view of the array itself</td>
+          <td>Yes, assigning arr.real = ... updates arr in place</td>
+        </tr>
+        <tr>
+          <th>ndarray.imag</th>
+          <td>Returns a float view of the imaginary parts</td>
+          <td>Returns a read-only array of zeros matching arr.dtype</td>
+          <td>Yes on complex arrays (arr.imag = ... updates arr in place)</td>
+        </tr>
+      </tbody>
+    </table>
+
+
+    <pre><code>import numpy as np
+
+<span># Extracting real and imaginary parts from a complex array</span>
+z = np.array([1 + 2j, 3 - 4j, 5 + 0j])
+print("dtype:", z.dtype)
+<span>==&gt; dtype: complex128</span>
+
+print("Real part:", z.real, "| dtype:", z.real.dtype)
+<span>==&gt; Real part: [1. 3. 5.] | dtype: float64</span>
+
+print("Imag part:", z.imag, "| dtype:", z.imag.dtype)
+<span>==&gt; Imag part: [ 2. -4.  0.] | dtype: float64</span>
+
+<span># Modifying components in place (works because they are views)</span>
+z.real = [10, 30, 50]
+z.imag = 9
+print("Updated z:", z)
+<span>==&gt; Updated z: [10.+9.j 30.+9.j 50.+9.j]</span>
+
+<span># Behavior on a standard real-valued integer array</span>
+nums = np.array([7, 8, 9])
+print("Real on int array:", nums.real)
+<span>==&gt; Real on int array: [7 8 9]</span>
+
+print("Imag on int array:", nums.imag)
+<span>==&gt; Imag on int array: [0 0 0]</span>
+</code></pre>
+
+
+    <dl>
+      <dt>Key Caveats to Keep in Mind</dt>
+      <dd>Assigning to .imag on a non-complex array raises an error. Because real arrays (int64, float64) do not
+        allocate memory for imaginary parts, trying nums.imag = 5 raises ValueError: array does not have imaginary part
+        to set.</dd>
+      <dd>Modifying .real or .imag on a complex array mutates the original. Because both return strided views into the
+        complex buffer, editing view = z.real; view[0] = 99 also changes z[0].</dd>
+      <dd>Top-level functions exist for plain Python numbers. If your input might be a regular Python scalar or list
+        rather than an ndarray, use np.real(x) and np.imag(x) instead of .real and .imag. See the official NumPy
+        ndarray.real documentation and NumPy ndarray.imag documentation for full details.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <p id="DA"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.data.html" target="_blank">ndarray.data</a></p>
+
+    <p>ndarray.data is a built-in attribute. It returns a Python memoryview (buffer) object pointing directly to the start of the array's underlying data in memory.</p>
+
+    <p>How ndarray.data Works</p>
+
+    <p>In everyday Python and NumPy coding, you rarely need to touch .data directly because standard indexing, slicing, and methods like .tobytes() are much safer and easier to work with. However, .data is useful when interfacing with low-level C/C++ code or checking whether two arrays point to the exact same memory buffer:</p>
+
+    <pre><code>import numpy as np
+
+arr = np.array([10, 20, 30], dtype=np.int64)
+print("Data buffer:", arr.data)
+<span>==&gt; Data buffer: &lt;memory at 0x00000164B9D9BAC0&gt;</span>
+
+<span># Verify if a view shares the exact same memory buffer</span>
+view = arr[1:]
+print("Same buffer object?", arr.data == view.data)
+<span>==&gt; Same buffer object? False</span>
+print("Shares memory?", np.shares_memory(arr, view))
+<span>==&gt; Shares memory? True</span>
+</code></pre>
+
+    <p>(Note: Alongside ndarray.data, NumPy's official <a href="https://numpy.org/doc/2.5/reference/arrays.ndarray.html"
+      target="_blank">Memory Layout Attributes documentation</a> also lists ndarray.base—which points to the original
+    array if the current array is a view, or None if it owns its own memory—and ndarray.ctypes, used for calling C
+    libraries.)</p>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <p id="BA"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.base.html"
+        target="_blank">ndarray.base</a></p>
+
+    <p>In NumPy, ndarray.base is a read-only attribute that returns the original parent object if the array's memory
+      comes from another object (making it a view), or None if the array owns its own memory. It works directly
+      alongside ndarray.flags.owndata to help you tell whether an operation created a zero-copy view or an independent
+      copy.</p>
+
+    <dl>
+      <dt>How ndarray.base Behaves by Operation</dt>
+      <dd>Checking arr.base is None is the standard way to confirm that an array has its own dedicated memory buffer:
+      </dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Operation Type</th>
+          <th>Example Code</th>
+          <th>.base Value</th>
+          <th>.flags.owndata</th>
+          <th>Memory Relationship</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>New Array</th>
+          <td>x = np.array([1, 2, 3, 4])</td>
+          <td>None</td>
+          <td>True</td>
+          <td>Owns its own memory</td>
+        </tr>
+        <tr>
+          <th>Basic Slicing</th>
+          <td>y = x[1:3]</td>
+          <td>x</td>
+          <td>False</td>
+          <td>View sharing memory with x</td>
+        </tr>
+        <tr>
+          <th>Transpose / Reshape</th>
+          <td>z = x.reshape(2, 2)</td>
+          <td>x</td>
+          <td>False</td>
+          <td>View sharing memory with x</td>
+        </tr>
+        <tr>
+          <th>Explicit Copy</th>
+          <td>c = x.copy()</td>
+          <td>None</td>
+          <td>True</td>
+          <td>Independent copy with new memory</td>
+        </tr>
+        <tr>
+          <th>Fancy Indexing</th>
+          <td>f = x[[0, 2]]</td>
+          <td>None</td>
+          <td>True</td>
+          <td>Independent copy with new memory</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <pre><code>import numpy as np
+
+<span># An original array owns its memory (.base is None)</span>
+x = np.array([10, 20, 30, 40])
+print("x.base is None:", x.base is None)
+<span>==&gt; x.base is None: True</span>
+
+<span># A slice creates a view (.base points back to x)</span>
+view = x[1:3]
+print("view.base is x:", view.base is x)
+<span>==&gt; view.base is x: True</span>
+
+<span># Chained views still point to the root memory owner (x)</span>
+sub_view = view[::2]
+print("sub_view.base is x:", sub_view.base is x)
+<span>==&gt; sub_view.base is x: True</span>
+
+<span># Fancy indexing or .copy() creates an independent array (.base is None)</span>
+copy_arr = x.copy()
+fancy_arr = x[[0, 3]]
+print("copy_arr.base is None: ", copy_arr.base is None)
+<span>==&gt; copy_arr.base is None:  True</span>
+print("fancy_arr.base is None:", fancy_arr.base is None)
+<span>==&gt; fancy_arr.base is None: True</span>
+</code></pre>
+
+    <dl>
+      <dt>Key Caveats to Keep in Mind</dt>
+      <dd>Use is None rather than == None. Because arr.base returns a NumPy array whenever arr is a view, comparing
+        arr.base == None performs element-wise comparison instead of checking object identity. Always write arr.base is
+        None or arr.base is x.</dd>
+      <dd>Chained views point to the ultimate owner. If b is a view of a, and c is a view of b, c.base points directly
+        to a (the object that actually owns the memory), not b.</dd>
+      <dd>Internal transpose/fancy-indexing edge case. Certain operations—like fancy indexing followed by a transpose
+        (e.g., arr[:, [1, 3]])—create an internal temporary array whose .base is a transposed buffer rather than None,
+        even though it does not share memory with arr. When checking whether two arrays share memory,
+        np.shares_memory(a, b) is the most reliable check. See the official <a
+          href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.base.html" target="_blank">NumPy
+          ndarray.base documentation</a> for details.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="CDT">Common NumPy Data Types (<code>dtype</code>)</h2>
+
+    <p>Unlike standard Python integers that grow dynamically, NumPy gives you explicit control over bit-width and
+    precision:</p>
+
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>NumPy Type</th>
+          <th>Bytes</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>np.int8</code> / <code>np.int16</code></td>
+          <td>1 / 2</td>
+          <td>Small signed integers (compact storage)</td>
+        </tr>
+        <tr>
+          <td><code>np.int32</code> / <code>np.int64</code></td>
+          <td>4 / 8</td>
+          <td>Standard 32-bit and 64-bit signed integers</td>
+        </tr>
+        <tr>
+          <td><code>np.uint8</code></td>
+          <td>1</td>
+          <td>Unsigned integer <code>0</code> to <code>255</code> (common for image pixels)</td>
+        </tr>
+        <tr>
+          <td><code>np.float32</code> / <code>np.float64</code></td>
+          <td>4 / 8</td>
+          <td>Single-precision and double-precision floating-point numbers</td>
+        </tr>
+        <tr>
+          <td><code>np.bool_</code></td>
+          <td>1</td>
+          <td>Boolean values (<code>True</code> or <code>False</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="SCD">Setting and Converting Data Types (<code>.astype()</code>)</h2>
+
+    <p>You can specify <code>dtype</code> when creating an array, or convert an existing array to a new type with
+    <code>.astype()</code>:</p>
+
+<div class="grid-container">
+    <pre><code>import numpy as np
+
+<span># Set dtype at creation time</span>
+a = np.array([1, 2, 3], dtype=np.float32)
+print("Created as float32:", a, a.dtype)
+
+<span># Convert floats to integers (truncates decimal part)</span>
+prices = np.array([19.99, 5.50, 12.75])
+whole_dollars = prices.astype(np.int32)
+print("Converted with astype:", whole_dollars, whole_dollars.dtype)
+</code></pre>
+
+<div class="output-box">
+
+Created as float32: [1. 2. 3.] float32
+
+Converted with astype: [19 5 12] int32
+</div>
+</div>
+
+    <div class="note-box">
+      <p>Important: Calling <code>.astype()</code> always allocates and returns a new
+      copy of the array in memory, even if you pass the same <code>dtype</code> it already has.</p>
+    </div>
+
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+
+
+
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-arrays-en.html" target="_blank" rel="noopener">Prev</a></div>
+      <div class="go-to"><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></div>
+      <div class="go-to"><a href="numpy-indexing-en.html" target="_blank" rel="noopener">Next</a></div>
+    </div>
+
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

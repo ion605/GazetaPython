@@ -1,0 +1,746 @@
+/* ==========================================================================
+   1. THEME VARIABLES & BASE STYLES (MAIN STYLES)
+   ========================================================================== */
+
+/* Default Light Theme */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --table-border: #000000;
+  --link-color: blue;
+  --link-visited: maroon;
+  --link-hover: green;
+  --link-active: #FF0000;
+  --counter-label: #8B008B;
+  --counter-number: blue;
+  --coming-soon: #D97706;
+  --upcoming-chapter: #32CD32;
+  --frame-bg: #f0f0f0;
+  --frame-border: #ccc;
+}
+
+/* Dark Theme Overrides */
+body.dark-mode {
+  --bg-color: #16181d;
+  --text-color: #e4e6eb;
+  --table-border: #ffffff;
+  --link-color: #60a5fa;
+  --link-visited: #c084fc;
+  --link-hover: #4ade80;
+  --link-active: #f87171;
+  --counter-label: #e879f9;
+  --counter-number: #60a5fa;
+  --coming-soon: #fbbf24;
+  --upcoming-chapter: #4ade80;
+  --frame-bg: #242731;
+  --frame-border: #3f4451;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.125;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0 0 0 10px;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Default Dark Mode Toggle Button (outside nav) */
+#theme-toggle {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+/* Typography & Links */
+.logo {
+  width: 2.75em;
+  height: 2.7em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+p,
+li,
+dl {
+  font-family: Times, "Times New Roman", Georgia, serif;
+  font-size: 1.15rem;
+}
+
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin-bottom: 10px;
+}
+
+dd dl dt {
+  font-style: italic;
+  font-weight: normal;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0 15px;
+}
+
+a:link {
+  color: var(--link-color);
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+a:active {
+  color: var(--link-active);
+}
+
+p a,
+h3 a,
+.other a {
+  color: var(--link-color);
+}
+
+.other a {
+  padding: 0;
+}
+
+span {
+  font-style: italic;
+  color: var(--link-color);
+}
+
+.bold {
+  font-weight: bold;
+}
+
+caption {
+  font-weight: lighter;
+  font-size: 1.25em;
+}
+
+/* Code Blocks */
+pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: red;
+  font-size: 1.15em;
+  background-color: rgba(255, 249, 230, 0.5);
+  width: fit-content;
+  margin: 5px;
+  padding: 5px;
+  border: 1px solid var(--text-color);
+  border-radius: 5px;
+  position: relative;
+  z-index: 1;
+}
+
+body.dark-mode pre {
+  background-color: var(--frame-bg);
+  color: #ffffff;
+}
+
+/* Language Badges & Status Labels */
+.txt-brgd-ro {
+  background-color: #006400;
+  color: white;
+}
+
+.txt-brgd-en {
+  background-color: gray;
+  color: white;
+}
+
+.coming-soon {
+  color: var(--coming-soon);
+  font-style: italic;
+  font-size: 0.9em;
+  font-weight: normal;
+  margin-left: 6px;
+}
+
+.upcoming-chapter {
+  color: var(--upcoming-chapter);
+}
+
+/* ==========================================================================
+   2. NAVIGATION, MENUS, BUTTONS & FOOTER
+   ========================================================================== */
+
+/* Primary Navigation Bar */
+.navigare nav {
+  font-family: verdana, sans-serif;
+  background-color: #783F27;
+  border: 2px solid red;
+  border-radius: 8px;
+}
+
+.navigare nav ul {
+  margin: 0;
+  padding: 0.125rem;
+  list-style-type: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navigare nav ul li {
+  font-family: verdana, sans-serif;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.navigare nav ul li a {
+  display: inline-block;
+  border: 2px solid wheat;
+  border-radius: 0.5em;
+  padding: 0.5em 0.3em;
+  margin: 0.5em;
+  text-decoration: none !important;
+}
+
+.navigare nav ul li a:link,
+.navigare nav ul li a:visited {
+  color: yellow;
+  font-weight: bolder;
+}
+
+.navigare nav ul li a:hover {
+  text-decoration: underline !important;
+  color: #000000;
+  font-weight: bolder;
+  background-color: gainsboro;
+}
+
+.navigare nav ul li a:focus,
+.navigare nav ul li a:active {
+  color: black;
+  font-weight: bold;
+  text-decoration: none !important;
+}
+
+/* Theme Toggle Button Inside Nav Bar */
+.navigare nav ul li button#theme-toggle {
+  font-family: verdana, sans-serif;
+  font-size: 1em;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: bolder;
+  color: yellow;
+  background-color: transparent;
+  border: 2px solid wheat;
+  border-radius: 0.5em;
+  padding: 0.5em;
+  margin: 0.5em;
+  cursor: pointer;
+}
+
+.navigare nav ul li button#theme-toggle:hover {
+  color: #000000;
+  background-color: gainsboro;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+
+  .navigare nav ul li a,
+  .navigare nav ul li button#theme-toggle {
+    font-size: 0.85em;
+    letter-spacing: 0.1em;
+    padding: 0.4em 0.6em;
+    margin: 0.25em;
+  }
+}
+
+/* Secondary Goldenrod Menu */
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  background-color: goldenrod;
+  width: fit-content;
+  margin: 5px;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-family: sans-serif;
+  font-size: 16px;
+  display: block;
+  border: 1px solid wheat;
+  border-radius: 3px;
+  padding: 4px 6px;
+  transition: background-color 0.3s ease;
+}
+
+.menu a:hover {
+  background-color: #555;
+  border-radius: 4px;
+}
+
+/* RO / EN Language Switcher Links */
+.ro-en ul li a:link,
+.ro-en ul li a:visited {
+  color: var(--text-color);
+}
+
+.ro-en ul li a:hover {
+  text-decoration: underline !important;
+  font-weight: bolder;
+  color: var(--link-color);
+  background-color: var(--frame-bg);
+}
+
+.ro-en ul li a:focus,
+.ro-en ul li a:active {
+  color: var(--text-color);
+  font-weight: bold;
+  text-decoration: none !important;
+}
+
+/* Go-To Button */
+.go-to {
+  display: block;
+  text-align: center;
+  font-weight: bold;
+  padding: 0.25em;
+  width: 4em;
+  border-radius: 0.75em;
+  color: #3498db;
+  background-color: wheat;
+  border: double;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.go-to a:link,
+.go-to a:visited {
+  color: blue;
+}
+
+.go-to a:hover,
+.go-to a:focus {
+  font-size: 1.175em;
+  text-decoration: underline;
+  border-radius: 0.35em;
+  color: white;
+  background-color: green;
+  font-variant-caps: all-small-caps;
+}
+
+.go-to a:active {
+  color: black;
+}
+
+/* Footer & Visitor Counter */
+.footer {
+  width: 120px;
+  grid-column: 1 / -1;
+  grid-row: -1 / -2;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.75em;
+  padding: 0.25em;
+  border: 2px solid var(--frame-border);
+  border-radius: 5px;
+  color: aquamarine;
+  box-sizing: border-box;
+  margin: 5px;
+  background-color: #783F27;
+}
+
+.footer-link a {
+  color: white;
+  text-decoration: none;
+}
+
+#current-year {
+  color: #ffffff;
+}
+
+.visitor-counter {
+  margin-top: 4px;
+  font-size: 1.5em;
+  color: yellowgreen;
+  font-weight: bold;
+}
+
+#visitor-count {
+  color: whitesmoke;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   3. LAYOUTS, GRIDS, TABLES & VERSION CONTAINERS (1.0 & 1.1)
+   ========================================================================== */
+
+.header-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grid-cell {
+  display: flex;
+  align-items: center;
+  gap: 125px;
+}
+
+.grid-cell h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.container-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 10px;
+  align-items: start;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.grid-container-mobil {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .grid-container-tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Curly Bracket Layout */
+.bracket-container {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.curly-bracket {
+  width: 15px;
+  border-top: 2px solid var(--text-color);
+  border-left: 2px solid var(--text-color);
+  border-bottom: 2px solid var(--text-color);
+  border-radius: 8px 0 0 8px;
+}
+
+.paragraphs {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Tables */
+th,
+td {
+  vertical-align: top;
+  text-align: left;
+}
+
+.outer-hidden {
+  border-collapse: collapse;
+}
+
+.outer-hidden td,
+.outer-hidden th {
+  border: 1px solid var(--table-border);
+  padding: 8px;
+}
+
+.outer-hidden tr:first-child th,
+.outer-hidden tr:first-child td {
+  border-top: none;
+}
+
+.outer-hidden tr td:first-child,
+.outer-hidden tr th:first-child {
+  border-left: none;
+}
+
+.outer-hidden tr td:last-child,
+.outer-hidden tr th:last-child {
+  border-right: none;
+}
+
+/* Gazeta Python 1.0 Grid */
+.main-1-0 {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 3px auto auto 3px auto auto auto;
+  padding: 15px;
+}
+
+.first-empty-1-0 {
+  grid-column: 1 / -1;
+  grid-row: 2 / 3;
+  background: yellow;
+}
+
+body.dark-mode .first-empty-1-0 {
+  background-color: #a16207;
+}
+
+.titlu-1-0 {
+  grid-column: 1 / -1;
+  grid-row: 3 / 4;
+  margin: 0;
+}
+
+.ro-en-1-0 {
+  grid-column: 1 / -1;
+  grid-row: 4 / 5;
+}
+
+.second-empty-1-0 {
+  grid-column: 1 / -1;
+  grid-row: 5 / 6;
+  background-color: orange;
+}
+
+body.dark-mode .second-empty-1-0 {
+  background-color: #c2410c;
+}
+
+.contents-1-0 {
+  grid-column: 1 / -1;
+  grid-row: 6 / 7;
+}
+
+.documents-1-0 {
+  grid-column: 1 / -1;
+  grid-row: 7 / 8;
+  background: #FFC0CB;
+  color: #000000;
+}
+
+body.dark-mode .documents-1-0 {
+  background-color: #3b232a;
+  color: var(--text-color);
+  border: 1px solid #6b3d4a;
+}
+
+/* Gazeta Python 1.1 Grid */
+.main-1-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 3px auto 3px auto 3px auto 3px auto auto;
+  padding: 15px;
+}
+
+.first-empty-1-1 {
+  grid-column: 1 / -1;
+  grid-row: 2 / 3;
+}
+
+.second-empty-1-1 {
+  grid-column: 1 / -1;
+  grid-row: 4 / 5;
+  margin: 0;
+}
+
+.subtitlu-1-1 {
+  grid-column: 1 / -1;
+  grid-row: 5 / 6;
+  margin: 0;
+}
+
+.third-empty-1-1 {
+  grid-column: 1 / -1;
+  grid-row: 6 / 7;
+}
+
+.ro-en-1-1 {
+  grid-column: 1 / -1;
+  grid-row: 7 / 8;
+}
+
+.forth-empty-1-1 {
+  grid-column: 1 / -1;
+  grid-row: 8 / 9;
+  background: greenyellow;
+}
+
+body.dark-mode .forth-empty-1-1 {
+  background-color: #3f6212;
+}
+
+.contents-1-1 {
+  grid-column: 1 / -1;
+  grid-row: 9 / 10;
+  background: var(--frame-bg);
+}
+
+/* ==========================================================================
+4. FRAME STYLES (IFRAMES & FRAMES)
+========================================================================== */
+frame {
+  background-color: var(--frame-bg);
+  border: 1px solid var(--frame-border);
+  padding: 15px;
+}
+
+iframe {
+  border: 4px solid var(--text-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.iframe-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  overflow: hidden;
+}
+
+.iframe-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ==========================================================================
+5. NUMPY CHAPTER & TUTORIAL STYLES
+========================================================================== */
+.chapter-container {
+  width: 92%;
+  max-width: 950px;
+  margin: 1rem auto;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background-color: var(--frame-bg);
+  border: 1px solid var(--frame-border);
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .chapter-container {
+    width: 95%;
+    padding: 1rem;
+  }
+}
+
+.chapter-container h1 {
+  font-size: 1.6rem;
+  margin-top: 0;
+}
+
+.chapter-container h2 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--table-border);
+  padding-bottom: 0.25rem;
+}
+
+.chapter-container p {
+  line-height: 1.5;
+}
+
+.note-box {
+  background-color: var(--bg-color);
+  border-left: 4px solid #2cb67d;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+
+.output-box {
+  background-color: var(--bg-color);
+  border: 1px solid var(--text-color);
+  border-radius: 5px;
+  padding: 0.6rem 0.85rem;
+  margin: 0.5rem 0 1.25rem 0;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: monospace;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  overflow-x: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.output-box::before {
+  content: "Output";
+  display: block;
+  font-family: sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.65;
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--frame-border, currentColor);
+}
+
+/* Automatically switches to Romanian when <html lang="ro"> is set */
+:lang(ro) .output-box::before {
+  content: "Rezultat";
+}
+
+.chapter-nav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   6. KO-FI FLOATING WIDGET ALIGNMENT
+   ========================================================================== */
+
+body {
+  padding-bottom: 95px;
+}
+
+.floatingchat-container-wrap,
+.floatingchat-container-wrap-mobi {
+  left: auto !important;
+  right: 12px !important;
+  bottom: 12px !important;
+}

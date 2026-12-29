@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="CSS/main-style.css">
+    <link rel="stylesheet" href="CSS/styles.css">
 
     <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 2.4 Count and Find</title>
@@ -31,7 +31,7 @@
             <div class="titlu-1-0">
                 <div class="grid-cell">
                     <img src="images/literaT.svg" alt="T" class="logo">
-                    <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
+                    <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Alb</button>
                 </div>
             </div>
 
@@ -139,7 +139,7 @@ print(f"Lungimea frază2 fară spații la început și la sfârșit: {lungime_re
                     <dd>It returns an integer representing the length.</dd>
                 </dl>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="CT">.count(sub[, start[, end]])</h2>
 
@@ -237,7 +237,7 @@ cuvânt5 = "Am"
 numără5 = secretul_meu.title().count(cuvânt5)
 print(f"Cuvânt '{cuvânt5}' a fost găsit de {numără5} ori după secretul_meu.title()") <span>==> ... a fost găsit de 4 ori după secretul_meu.title()</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="FD">.find(sub[, start[, end]])</h2>
@@ -356,7 +356,7 @@ print(f"Ultimul grup '{găsește}' începe la indicele: {indice_3}") <span>==> .
 # Insensibil la majuscule și minuscule 
 print(f"Grupul '{găsește}' este de {secretul_tău.lower().count(găsește)} ori în textul 'secretul_tău'") <span>==> ... este de 4 ori ...</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="NX">.index(sub[, start[, end]])</h2>
 
@@ -437,7 +437,7 @@ try:
 except ValueError:
     print(f'"{subșir}" nu a fost găsit în "{text}"')
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="RD">.rfind(sub[, start[, end]])</h2>
@@ -500,7 +500,7 @@ print(f"Ultima apariție a cuvântului '{subșir}' în 'salut lume salu': {indic
 indice_negăsit = șir.rfind("python")
 print(f"Ultima apariție a cuvântului 'python': {indice_negăsit}") <span>==> Ultima apariție a cuvântului 'python': -1</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="RX">.rindex(sub[, start[, end]])</h2>
 
@@ -568,7 +568,7 @@ try:
 except ValueError as e:
     print(f"Error: {e}")  <span>==> Error: substring not found</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="ST">.split(sep=None, maxsplit=-1)</h2>
@@ -790,7 +790,7 @@ print(procesează_lista)   <span>==> ['verde', 'galbenă', 'roșie', 'roz']</spa
                     spaces, but you also need to account for potential extra spaces at the beginning or end of the
                     input.</p>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="SL">.splitlines([keepends])</h2>
 
@@ -906,7 +906,7 @@ print(text_cu_linie_nouă_finală.splitlines()) <span>==> ['Salut']</span>
 <span># Se folosește split('\n')</span>
 print(text_cu_linie_nouă_finală.split('\n')) <span>==> ['Salut', '']</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="PN">.partition(sep)</h2>
@@ -978,7 +978,7 @@ print(rezultat2)  <span>==> ('gutuie_căpșună_strugure', '', '')</span>
 print("joi@14@2025".partition("@")) <span>==> ('joi', '@', '14@2025')</span>
 print("joi.14.2025".partition("@")) <span>==> ('joi.14.2025', '', '')</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="RN">.rpartition(sep)</h2>
@@ -1053,7 +1053,7 @@ print(f"Numefișier: {numefișier}, Extensie: {extensie}") <span>==> Numefișier
 print("joi@14@2025".rpartition("@"))  <span>==> ('joi@14', '@', '2025')</span>
 print("joi.14.2025".rpartition("@"))  <span>==> ('', '', 'joi.14.2025')</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="MT">.maketrans(x[, y[, z]])</h2>
@@ -1157,7 +1157,7 @@ y: caractere de înlocuit pentru x ("ABCF")
 
 z: caractere de șterse ("def")
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1246,7 +1246,7 @@ text = "arbagic busuioc"
 text_tradus = text.translate(dict_traducere)
 print(text_tradus)   <span>==> ArAgic usuioc</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="RE">Găsiți cu Regex-Find with Regex</h2>
@@ -1884,7 +1884,7 @@ else:
                         sharing.</dd>
                 </dl>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="PR">operatorul in - in operator</h2>
@@ -2031,9 +2031,9 @@ print("invitat" (not in interzis) <span>==>: True</span>
             </div>
         </div>
     </div>
-    <p class="go-to"><a href="#sus">Sus-Top</a></p>
+    <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
-    <script src="JS/treileaGreeting.js"></script>
+    
     <script src="JS/script.js"></script>
 
 </body>

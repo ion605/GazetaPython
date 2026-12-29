@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="CSS/main-style.css">
+  <link rel="stylesheet" href="CSS/styles.css">
 
   <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 4.1.2 Copii ale listelor</title>
@@ -32,7 +32,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaS.svg" alt="S" class="logo">
-          <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
+          <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Alb</button>
         </div>
       </div>
 
@@ -152,7 +152,7 @@
           </dl>
         </div>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <pre><code>a = 10
 b = 10
@@ -372,7 +372,7 @@ print(f"Listă eterogenă {listă_eterogenă}")
         </div>
 
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -422,7 +422,7 @@ print(f"Listă eterogenă {listă_eterogenă}")
           <td>Nu</td>
         </tr>
       </table>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -464,7 +464,7 @@ print(f"Listă eterogenă {listă_eterogenă}")
           </dl>
         </div>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="CSA">Secționarea listei ([:]) - List Slicing ([:])</h3>
@@ -513,7 +513,7 @@ print(f"Lista originală după modificarea copiei: {listă_mixtă}")
 print(f"După modificare cele două liste conţin aceleaşi elemente: {copie_superficială == listă_mixtă}")
 <span>==> După modificare cele două liste conţin aceleaşi elemente: False</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="CSB">Constructorul list() - list() Constructor</h3>
@@ -548,7 +548,7 @@ print(f"Lista originală după modificarea copiei: {listă_mixtă}")
 print(f"După modificare cele două liste conţin aceleaşi elemente: {copie_superficială_2 == listă_mixtă}")
 <span>==> După modificare cele două liste conţin aceleaşi elemente: False</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h3 id="CSC">Metoda copy() - copy() Method</h3>
 
@@ -658,7 +658,7 @@ print(f"După modificare cele două liste conţin aceleaşi elemente: {copie_sup
           </dl>
         </div>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="CSD">Funcția copy.copy() - copy.copy() Function</h3>
@@ -800,7 +800,7 @@ print(copie_inventar is inventar)  <span>==> False</span>
             __copy__() dunder method directly within your class definition.</p>
         </div>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="DC">Copii detaliate ale unei liste - Deep Copies of a List</h2>
 
@@ -907,7 +907,7 @@ print(f"Inventar:\n{inventar}")
 {'lactate': {'brânză': 15, 'lapte': 20, 'iaurt': 25}}
 ]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="SD">Copierea superficială vs. copierea profundă - Shallow vs Deep Copying</h2>
@@ -1018,7 +1018,7 @@ print(f"Inventar:\n{inventar}")
           <td>Mai lentă și cu un consum mai mare de memorie.</td>
         </tr>
       </table>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="CR">Concatenarea și repetiția listelor - Concatenating and Repeating Lists</h2>
@@ -1064,7 +1064,7 @@ print(f"Inventar:\n{inventar}")
           <td>Inițializarea listelor cu valori primitive</td>
         </tr>
       </table>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h3 id="CRA">Concatenarea listelor - Concatenating Lists</h3>
 
@@ -1440,7 +1440,7 @@ print(listă_de_elemente_repetate) <span>==> [7, 7, 8, 8]</span>
           Technically, "_" is a completely valid, normal variable name in Python. However, developers choose it
           exclusively as a "don't care" marker.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3>itertools.repeat() built-in Python function</h3>
@@ -1556,16 +1556,15 @@ print(list(iterator_plat)) <span>==> [1, 2, 3, 4, 5, 6]</span>
       <div class="footer footer-link">
         <footer>
           &copy; <span id="current-year"></span> Gazeta Python.
-          <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
-          </address>
+<address>www.gazetapython.com</address>
         </footer>
       </div>
     </div>
   </div>
-  <p class="go-to"><a href="#sus">Sus-Top</a></p>
+  <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
-  <script src="JS/treileaGreeting.js"></script>
+  
   <script src="JS/script.js"></script>
 
 </body>

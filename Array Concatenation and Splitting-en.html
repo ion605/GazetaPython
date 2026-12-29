@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Concatenating and Splitting Arrays - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy"></li>
+
+          <li><button id="theme-toggle" type="button"
+        style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Light</button></li>
+          <li><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></li>
+          <li><a href="index.html" target="_blank" rel="noopener">Main Contents</a></li>
+          <li><a href="donare.html" target="_blank" rel="noopener">Support</a></li>
+          <li><a href="Concatenarea și divizarea array-urilor-ro.html" target="_blank" rel="noopener"
+              title="Schimbă în Română">RO</a>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+<div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+<div class="third-empty-1-1"></div>
+<div class="ro-en"> 
+  <ul> 
+    <li>In this chapter, you will study:</li> 
+    <li><a href="#AC">Array Concatenation</a> 
+      <ul> 
+        <li><a href="#ACA">np.concatenate()</a></li> 
+        <li><a href="#ACB">np.stack()</a></li> 
+        <li><a href="#ACD">np.vstack() and np.hstack()</a></li> 
+        <li><a href="#ACE">np.dstack()</a></li> 
+        <li><a href="#ACF">np.column_stack() and np.hstack()</a></li>
+      </ul> 
+    </li> 
+    <li><a href="#AS">Array Splitting</a> 
+      <ul> 
+        <li><a href="#ASA">np.split() and np.array_split()</a></li> 
+        <li><a href="#ASB">np.vsplit(), np.hsplit() and np.dsplit()</a></li> 
+      </ul> 
+    </li> 
+  </ul> 
+</div>
+
+
+  <main class="chapter-container">
+    <h1>6. <a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.02-the-basics-of-numpy-arrays.html#Array-Concatenation-and-Splitting" target="_target" rel="noopener">Array Concatenation and Splitting</a></h1>
+
+    <p>To <a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.02-the-basics-of-numpy-arrays.html#Concatenation-of-arrays" target="_blank" rel="noopener">concatenate (join)</a> arrays in NumPy, use np.concatenate() (or shortcuts like np.vstack(), np.hstack(), and np.stack()). To divide an array into sub-arrays, use np.split() (or np.array_split() for uneven divisions).</p>
+
+    <h2 id="AC">Array Concatenation</h2>
+
+<p>When joining arrays, all input arrays must have the exact same shape except along the axis you are joining.</a></p>
+
+
+<dl id="ACA">  
+  <dt><a href="https://numpy.org/doc/stable/reference/generated/numpy.concatenate.html" target="_blank" rel="noopener">np.concatenate()</a> — Join Along an Existing Axis</dt>
+    <dd>Pass a tuple or list of arrays to numpy.concatenate and specify axis (default is 0).</dd>
+    <dd>Syntax: numpy.concatenate(arrays, /, axis=0, out=None, *, dtype=None, casting='same_kind')</dd>
+</dl>
+
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+<span># 1-D arrays</span>
+array_a = np.array([1, 2, 3])
+array_b = np.array([4, 5, 6])
+print(f"Concatenate 1-D arrays:\n {np.concatenate([array_a, array_b])}")
+
+<span># 2-D arrays</span>
+array_1 = np.array([[1, 2], [3, 4]])
+array_2 = np.array([[5, 6], [7, 8]])
+
+<span># Join vertically (row-wise, axis=0)</span>
+print(f"Join Vertically 2D arrays:\n {np.concatenate([array_1, array_2], axis=0)}")
+
+<span># Join horizontally (column-wise, axis=1)</span>
+print(f"Join horizontally 2D arrays:\n {np.concatenate([array_1, array_2], axis=1)}")
+</code></pre>
+
+<div class="output-box">
+Concatenate 1-D arrays:
+ [1 2 3 4 5 6]
+
+Join Vertically 2D arrays:
+ [[1 2]
+ [3 4]
+ [5 6]
+ [7 8]]
+
+Join horizontally 2D arrays:
+ [[1 2 5 6]
+ [3 4 7 8]]
+</div>
+</div>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+<dl id="ACB">
+  <dt><a href="https://numpy.org/doc/stable/reference/generated/numpy.stack.html" target="_blank" rel="noopener">np.stack()</a> — Join Along a New Axis</dt>
+  <dd>Unlike concatenate, np.stack() creates a brand-new dimension. Stacking two 1-D arrays of length 3 produces a 2-D array:</dd>
+</dl>
+
+<p>numpy.stack(arrays, axis=0, out=None, *, dtype=None, casting='same_kind')</p>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+arr_a = np.array([1, 2, 3])
+arr_b = np.array([4, 5, 6])
+
+print(f"Rows:\n {np.stack([arr_a, arr_b], axis=0)}, Shape: {np.stack([arr_a, arr_b], axis=0).shape}")
+
+print(f"Columns:\n {np.stack([arr_a, arr_b], axis=1)}, Shape: {np.stack([arr_a, arr_b], axis=1).shape}")
+</code></pre>
+<div class="output-box">
+Rows:
+ [[1 2 3]
+ [4 5 6]], Shape: (2, 3)
+Columns:
+ [[1 4]
+ [2 5]
+ [3 6]], Shape: (3, 2)
+</div>
+</div>
+
+<dl>
+<dt>Convenience Stacking Helpers</dt>
+  <dd>NumPy provides readable shortcuts for common axes:</dd>
+</dl>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Function</th><th>Behavior</th><th>Equivalent To</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>np.vstack([a, b])</th><td>Stack vertically (row-wise)</td><td>np.concatenate([a, b], axis=0) (for &ge;2-D)</td></tr>
+    <tr><th>np.hstack([a, b])</th><td>Stack horizontally (column-wise)</td><td>np.concatenate([a, b], axis=1) (for &ge;2-D)</td></tr>
+    <tr><th>np.dstack([a, b])</th><td>Stack depth-wise (along 3rd axis)</td><td>np.concatenate([a, b], axis=2) (for &ge;3-D)</td></tr>
+    <tr><th>np.column_stack([a, b])</th><td>Stack 1-D arrays as 2-D columns</td><td>np.stack([a, b], axis=1) (for 1-D)</td></tr>
+  </tbody>
+</table>
+
+<div class="note-box">
+  <p>Tip: np.vstack() and np.hstack() are especially handy when mixing dimensions—for example, stacking a 1-D row [1, 2, 3] onto a (2, 3) 2-D grid without manually reshaping first.</p>
+</div>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+<p id="ACD"><strong><a href="https://numpy.org/doc/stable/reference/generated/numpy.vstack.html" target="_blank" rel="noopener">np.vstack([a, b])</a> and <a href="https://numpy.org/doc/stable/reference/generated/numpy.hstack.html" target="_blank" rel="noopener">np.hstack([a, b])</a></strong></p>
+
+<dl>
+    <dt>np.vstack([a, b])</a></dt>
+      <dd>Stacks NumPy arrays vertically (row-wise) along the first axis (axis=0). It places a on top of b to create a single combined array.</dd>
+      <dd>Syntax: numpy.vstack(tup, *, dtype=None, casting='same_kind')</dd>
+
+<dt>np.hstack([a, b])</dt>
+      <dd>Stacks NumPy arrays horizontally (column-wise) along the second axis (axis=1) for 2D+ arrays, or concatenates end-to-end along axis=0 for 1D arrays.</dd>
+      <dd>Syntax: numpy.hstack(tup, *, dtype=None, casting='same_kind')</dd>
+</dl>
+
+<dl>
+  <dt>How It Works by Array Dimension</dt>
+    <dd>1D arrays. Reshapes each 1D array of shape (N,) into a 2D row of shape (1, N), then stacks them into a 2D array of shape (2, N).</dd>
+    <dd>2D arrays. Appends the rows of b directly below the rows of a. For arrays of shape (R1, C) and (R2, C), the result has shape (R1 + R2, C).</dd>
+    <dd>Higher dimensions. Works identically to np.concatenate([a, b], axis=0) for arrays with 2 or more dimensions.</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+<span># Stacking 1D arrays -> produces a 2D array</span>
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+res_1d = np.vstack([a, b])
+print(res_1d) <span>==&gt; 
+[[1 2 3]
+ [4 5 6]]</span>
+
+<span># Stacking 2D arrays -> adds rows vertically</span>
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6]])
+
+res_2d = np.vstack([m1, m2])
+print(res_2d) <span>==&gt; 
+[[1 2]
+ [3 4]
+ [5 6]]</span>
+</code></pre>
+
+<dl>
+  <dt>Key Rules & Details</dt>
+    <dd>Matching dimensions. All arrays must have the exact same shape along every axis except the first (axis=0)—meaning 1D arrays must have the same length, and 2D arrays must have the same number of columns. Otherwise, NumPy raises a ValueError.</dd>
+    <dd>Sequence wrapper. You must pass the arrays inside a single list ([a, b]) or tuple ((a, b)), rather than as separate arguments.</dd>
+    <dd>Returns a new copy. np.vstack() allocates a new array in memory; modifying the stacked result will not change a or b.</dd>
+</dl>
+
+<p>np.vstack() joins arrays vertically along axis=0 (adding rows), np.hstack() joins arrays horizontally along axis=1 for 2D+ arrays or axis=0 for 1D arrays (adding columns or extending a 1D vector), and np.row_stack() was an identical alias for np.vstack() that was deprecated in NumPy 2.0 and completely removed in NumPy 2.5.</p>
+
+<p><strong>Side-by-Side Comparison</strong></p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Feature</th><th>np.vstack()</th><th>np.hstack()</th><th>np.row_stack()</th></tr>
+  </thead>
+
+  <tbody>
+    <tr><th>Direction</th><td>Vertical (row-wise, top-to-bottom)</td><td>Horizontal (column-wise, side-by-side)</td><td>Vertical (identical to np.vstack())</td></tr>
+
+    <tr><th>1D Inputs (N,)</th><td>Promotes to 2D (1, N) and stacks into (2, N)</td><td>Joins end-to-end into a longer 1D array (2N,)</td><td>Same as np.vstack() (in NumPy &lt; 2.5)</td></tr>
+
+    <tr><th>2D+ Inputs</th><td>Concatenates along axis=0</td><td>Concatenates along axis=1</td><td>Same as np.vstack() (in NumPy &lt; 2.5)</td></tr>
+
+    <tr><th>Required Match</th><td>All axes except axis=0 (same column count for 2D)</td><td>All axes except axis=1 for 2D+ (same row count); any length for 1D</td><td>Same as np.vstack()</td></tr>
+
+    <tr><th>Current Status</th><td>Active and recommended</td><td>Active and recommended</td><td>Removed in NumPy 2.5 (raises AttributeError)</td></tr>
+  </tbody>
+</table>
+
+<dl>
+  <dt>Code Examples: 1D vs. 2D Behavior</dt>
+    <dd>The biggest difference between np.vstack() and np.hstack() happens when passing 1D arrays—vstack() increases the array from 1D to 2D, while hstack() keeps it 1D.</dd>
+</dl>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+<span># 1D Arrays</span>
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+print(np.vstack([a, b]))
+
+print(np.hstack([a, b]))
+
+<span># 2D Arrays</span>
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6], [7, 8]])
+
+print(np.vstack([m1, m2]))
+
+print(np.hstack([m1, m2]))
+</code></pre>
+
+<div class="output-box">
+Vstack 1D:
+ (array([[1, 2, 3],
+       [4, 5, 6]]), (2, 3))
+Hstack 1D:
+(array([1, 2, 3, 4, 5, 6]), (6,))
+Vstack 2D:
+(array([[1, 2],
+       [3, 4],
+       [5, 6],
+       [7, 8]]), (4, 2))
+Hstack 2D:
+(array([[1, 2, 5, 6],
+       [3, 4, 7, 8]]), (2, 4))
+</div>
+</div>
+
+<dl>
+  <dt>What Happened to np.row_stack()?</dt>
+    <dd>Historical purpose: np.row_stack() existed strictly as an alias pointing directly to np.vstack() so users had a counterpart name to np.column_stack().</dd>
+    <dd>Removal timeline: As part of NumPy's namespace cleanup (NEP 52) to keep one canonical name per function, np.row_stack() issued a DeprecationWarning starting in NumPy 2.0 and was permanently removed in NumPy 2.5.0. Always use np.vstack() instead. (Note: np.column_stack() was kept because its behavior on 1D arrays differs slightly from np.hstack().)</dd>
+</dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+<p id="ACE"><strong><a href="https://numpy.org/doc/stable/reference/generated/numpy.dstack.html" target="_blank" rel="noopener">np.dstack([a, b])</a></strong> &mdash; Depth-Wise Stacking (Along Axis 2)</p>
+
+<p><code>np.dstack()</code> stacks arrays sequence-wise along the <strong>third axis (depth, <code>axis=2</code>)</strong>. It is most commonly used in image processing to combine separate 2D color channels (such as Red, Green, and Blue) into a single 3D array with shape <code>(height, width, channels)</code>.
+</p>
+
+<p>
+  Before concatenating along <code>axis=2</code>, <code>np.dstack()</code> automatically promotes inputs to at least <strong>3 dimensions</strong> using <code>np.atleast_3d()</code>:
+</p>
+
+<ul>
+  <li><strong>1D arrays</strong> of shape <code>(N,)</code> are reshaped to <code>(1, N, 1)</code>.</li>
+  <li><strong>2D arrays</strong> of shape <code>(M, N)</code> are reshaped to <code>(M, N, 1)</code>.</li>
+  <li><strong>3D arrays</strong> of shape <code>(M, N, P)</code> keep their existing shape and concatenate along the last axis.</li>
+</ul>
+
+<pre><code>import numpy as np
+
+<span># Stacking two 1D arrays: (3,) -&gt; (1, 3, 1) each -&gt; (1, 3, 2)</span>
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+d1 = np.dstack([a, b])
+print("1D dstack shape:", d1.shape)
+<span>==&gt; 1D dstack shape: (1, 3, 2)</span>
+print(d1) <span>==&gt; 
+[[[1 4]
+ [2 5]
+ [3 6]]]</span>
+
+<span># Stacking two 2D arrays (e.g., color channels): (2, 2) -&gt; (2, 2, 1) each -&gt; (2, 2, 2)</span>
+red = np.array([[255, 128],
+                [64, 0]])
+blue = np.array([[0, 50],
+                 [100, 200]])
+
+combined = np.dstack([red, blue])
+print("2D dstack shape:", combined.shape)
+<span>==&gt; 2D dstack shape: (2, 2, 2)</span>
+print(combined)
+<span>==&gt; 
+[[[255   0]
+ [128  50]]
+
+ [[ 64 100]
+ [  0 200]]]</span>
+</code></pre>
+
+<div class="note-box">
+  <p><strong>Tip &mdash; <code>np.dstack([a, b])</code> vs. <code>np.stack([a, b], axis=-1)</code>:</strong><br>
+  For 2D arrays, <code>np.dstack([a, b])</code> produces the exact same result as <code>np.stack([a, b], axis=-1)</code> (or <code>axis=2</code>). However, on 1D arrays of shape <code>(3,)</code>, <code>np.stack([a, b], axis=-1)</code> produces shape <code>(3, 2)</code>, whereas <code>np.dstack([a, b])</code> promotes to 3D first and produces shape <code>(1, 3, 2)</code>.</p>
+</div>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+<p id="ACF"><strong><a href="https://numpy.org/doc/stable/reference/generated/numpy.column_stack.html" target="_blank" rel="noopener">np.column_stack([a, b])</a> and <a href="https://numpy.org/doc/stable/reference/generated/numpy.hstack.html" target="_blank" rel="noopener">np.hstack([a, b])</a></strong></p>
+
+
+<p>np.column_stack([a, b]) &mdash; Stack 1-D Arrays as Columns</p>
+
+<p><code>np.column_stack()</code> and </code>np.hstack()</code> behave identically on 2D arrays—joining them side-by-side along axis=1—but differ completely on 1D arrays: np.column_stack() turns each 1D array of shape (N,) into a 2D column of shape (N, 1) before stacking them into a 2D matrix, whereas np.hstack() simply glues 1D arrays end-to-end into a single longer 1D vector.</p>
+
+<p><strong>Side-by-Side Comparison</strong></p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Input Type</th><th>np.column_stack([a, b])</th><th>np.hstack([a, b])</th></tr>
+  </thead>
+
+  <tbody>
+    <tr><th>1D Arrays (N,) and (N,)</th><td>2D array of shape (N, 2) (each input becomes a column)</td><td>1D array of shape (2N,) (joined end-to-end)</td></tr>
+    <tr><th>1D Arrays of different lengths (3,) and (4,)</th><td>Raises ValueError (columns must have the same row count)</td><td>Works -> 1D array of shape (7,)</td></tr>
+    <tr><th>Mixing 2D (R, C) + 1D (R,)</td><td>Works directly -> 2D array of shape (R, C + 1)</td><td>Raises ValueError (dimension count mismatch: 2D vs. 1D)</td></tr>
+    <tr><th>2D Arrays (R, C1) and (R, C2)</th><td>2D array of shape (R, C1 + C2)</td><td>2D array of shape (R, C1 + C2) (identical)</td></tr>
+  </tbody>
+</table>
+
+<p><strong>On 1D Arrays (Where They Differ)</strong></p>
+
+<pre><code>import numpy as np
+
+a = np.array([1, 2, 3])  <span># Shape: (3,)</span>
+b = np.array([4, 5, 6])  <span># Shape: (3,)</span>
+
+<span># column_stack() converts each 1D array to (3, 1) and places them side-by-side</span>
+print(np.column_stack([a, b]), np.column_stack([a, b]).shape) <span>==&gt; 
+[[1 4]
+ [2 5]
+ [3 6]] (3, 2)</span>
+
+<span># hstack() joins 1D arrays end-to-end along axis=0</span>
+print(np.hstack([a, b]), np.hstack([a, b]).shape) <span>==&gt; [1 2 3 4 5 6] (6,)</span>
+</code></pre>
+
+<dl id="NA">
+  <dt>Mixing a 2D Matrix and a 1D Column (A Common Shortcut)</dt>
+    <dd>Because np.column_stack() automatically promotes 1D arrays into 2D columns, you can append a 1D feature vector directly onto a 2D table without manually reshaping it.</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+matrix = np.array([[10, 20], [30, 40], [50, 60]])   <span># Shape: (3, 2)</span>
+new_col = np.array([70, 80, 90])  <span># Shape: (3,)</span>
+
+<span># Works cleanly with column_stack()</span>
+print(np.column_stack([matrix, new_col])) <span>==&gt; 
+[[10 20 70]
+ [30 40 80]
+ [50 60 90]]</span>
+
+<span># Fails with hstack() unless you reshape first: np.hstack([matrix, new_col[:, np.newaxis]])</span>
+</code></pre>
+
+<dl>
+  <dt>On 2D Arrays (Identical Behavior)</dt>
+    <dd>When both inputs are already 2D, np.column_stack() delegates directly to np.hstack().</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6], [7, 8]])
+
+<span># Both produce the exact same (2, 4) array:</span>
+
+print(m1.shape) <span>==&gt; (2, 2)</span>
+
+print(m2.shape) <span>==&gt; (2, 2)</span>
+
+print(np.array_equal(np.column_stack([m1, m2]), np.hstack([m1, m2]))) <span>==&gt; True</span>
+
+</code></pre>
+
+<p>For full reference details, see the <a href="https://numpy.org/doc/stable/reference/generated/numpy.column_stack.html" target="_blank" rel="noopener">NumPy column_stack Reference</a>.</p>
+
+<p>When using np.vstack() with 3D arrays, NumPy stacks along the very first axis (axis=0)—combining batches or blocks—while requiring all trailing dimensions (axis=1 and axis=2) to match. Most ValueError exceptions happen when trailing axes differ in size or when you mix arrays with different dimension counts (such as a 1D vector and a 3D tensor).</p>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+<span># Two 3D arrays: shape (blocks, rows, cols)</span>
+
+
+<span># 2 blocks of 3x4</span>
+batch_1 = np.ones((2, 3, 4), dtype=int)
+
+<span># 1 block of 3x4</span>
+batch_2 = np.zeros((1, 3, 4), dtype=int)
+
+<span># Stacks along axis=0 -> (2 + 1, 3, 4)</span>
+combined_3d = np.vstack([batch_1, batch_2])
+print(combined_3d, combined_3d.shape)
+</code></pre>
+
+<div class="output-box">
+[[[1 1 1 1]
+  [1 1 1 1]
+  [1 1 1 1]]
+
+ [[1 1 1 1]
+  [1 1 1 1]
+  [1 1 1 1]]
+
+ [[0 0 0 0]
+  [0 0 0 0]
+  [0 0 0 0]]] (3, 3, 4)
+</div>
+</div>
+
+<div class="note-box">
+<p>Note: If you want to stack rows inside each 3D block instead (along axis=1), np.vstack() will not do it. Use np.concatenate([batch_1, batch_2], axis=1) instead.</p>
+</div>
+
+<p><strong>Common ValueError Mismatches and How to Fix Them</strong></p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Error Cause</th><th>Example Shapes</th><th>Fix</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Mismatched trailing axes</th><td>(2, 3) and (2, 4)</td><td>Transpose (.T), slice, or pad the arrays so all axes after axis=0 match.</td></tr>
+    <tr><th>Mixing 1D and 3D arrays</th><td>(4,) and (2, 3, 4)</td><td>Expand the 1D array to 3D with np.newaxis (or None) before stacking.</td></tr>
+    <tr><th>Transposed 2D inputs</th><td>(3, 2) and (2, 3)</td><td>Use .T or .reshape() to align column counts before calling np.vstack().</td></tr>
+  </tbody>
+</table>
+
+<dl>
+  <dt>Mixing a 1D Array with a 3D Array</dt>
+    <dd>np.vstack() automatically promotes a 1D array of shape (N,) to 2D (1, N), which still fails against a 3D array of shape (B, R, N) because the total number of dimensions (ndim) does not match.</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+arr_3d = np.zeros((2, 1, 4), dtype=int)  <span># Shape: (2, 1, 4)</span>
+row_1d = np.array([10, 20, 30, 40])      <span># Shape: (4,)</span>
+
+<span># Raises ValueError: all the input arrays must have same number of dimensions</span>
+<span># np.vstack([arr_3d, row_1d])</span>
+
+<span># Fix: Promote row_1d from (4,) to (1, 1, 4) using np.newaxis</span>
+row_3d = row_1d[np.newaxis, np.newaxis, :]
+fixed = np.vstack([arr_3d, row_3d])
+print(fixed.shape) <span>==&gt; (3, 1, 4)</span>
+</code></pre>
+
+<dl>
+  <dt>Mismatched Column or Row Counts</dt>
+    <dd>When two arrays have the same number of dimensions (ndim) but different sizes along axis=1 or axis=2, align the shape first.</dd>
+</dl>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+a = np.ones((2, 3))   # 2 rows, 3 columns
+b = np.zeros((3, 2))  # 3 rows, 2 columns
+
+<span># Raises ValueError: all the input array dimensions except for the concatenation axis must match exactly</span>
+<span># np.vstack([a, b])</span>
+
+<span># Fix Transpose b from (3, 2) to (2, 3) if the data represents columns</span>
+fixed_transpose = np.vstack([a, b.T])
+print(f"{fixed_transpose, fixed_transpose.shape}")
+
+<span># Fix Pad b with zeros to add a 3rd column if dimensions cannot be swapped</span>
+b_padded = np.pad(b, pad_width=((0, 0), (0, 1)), mode='constant')
+fixed_pad = np.vstack([a, b_padded])
+print(f"{fixed_pad, fixed_pad.shape}")
+</code></pre>
+<div class="output-box">
+Fixed Transpose:
+(array([[1., 1., 1.],
+       [1., 1., 1.],
+       [0., 0., 0.],
+       [0., 0., 0.]]), (4, 3))
+
+Fixed Pad:
+ (array([[1., 1., 1.],
+       [1., 1., 1.],
+       [0., 0., 0.],
+       [0., 0., 0.],
+       [0., 0., 0.]]), (5, 3))
+</div>
+</div>
+
+
+<p>For 3D arrays, np.hstack() stacks along the second axis (axis=1), np.dstack() stacks along the third axis (axis=2), and np.stack() creates a brand-new fourth dimension (axis=0 by default) to group the arrays together.</p>
+
+<p>While np.vstack(), np.hstack(), and np.dstack() join 3D arrays along existing axes without changing the total number of dimensions (ndim=3), np.stack() increases the rank of the result to a 4D array (ndim=4).</p>
+
+<dl>
+  <dt>Side-by-Side Comparison for 3D Arrays</dt>
+    <dd>Suppose you start with two 3D arrays, a and b, each representing (blocks, rows, columns) with shape (2, 3, 4):</dd>
+</dl>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Function</th><th>Target Axis</th><th>Output Shape</th><th>Output Rank</th><th>What Happens Visually</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>np.vstack([a, b]) (mentioned earlier)</th><td>axis=0 (existing)</td><td>(4, 3, 4)</td><td>3D</td><td>Adds more blocks (batches) to the sequence.</td></tr>
+    <tr><th>np.hstack([a, b])</th><td>axis=1 (existing)</td><td>(2, 6, 4)</td><td>3D</td><td>Adds more rows inside each corresponding block.</td></tr>
+    <tr><th>np.dstack([a, b])</th><td>axis=2 (existing)</td><td>(2, 3, 8)</td><td>3D</td><td>Adds more columns (depth) inside each row of each block.</td></tr>
+    <tr><th>np.stack([a, b], axis=0)</th><td>axis=0 (new)</td><td>(2, 2, 3, 4)</td><td>4D</td><td>Wraps both 3D arrays inside a new outer container axis.</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Code Examples with (2, 3, 4) Arrays</strong></p>
+
+<pre><code>import numpy as np
+
+# Two 3D arrays: 2 blocks, 3 rows, 4 columns
+a = np.ones((2, 3, 4), dtype=int)
+b = np.zeros((2, 3, 4), dtype=int)
+
+<span># np.hstack() -> joins along axis=1 (rows inside each block)</span>
+h_res = np.hstack([a, b])
+print("hstack shape:", h_res.shape) <span>==&gt; hstack shape: (2, 6, 4)</span>
+
+<span># np.dstack() -> joins along axis=2 (columns/depth inside each row)</span>
+d_res = np.dstack([a, b])
+print("dstack shape:", d_res.shape) <span>==&gt; dstack shape: (2, 3, 8)</span>
+
+<span># np.stack() -> creates a NEW axis (defaults to axis=0 -> 4D array)</span>
+s_res = np.stack([a, b])
+print("stack (axis=0) shape:", s_res.shape) <span>==&gt; stack (axis=0) shape: (2, 2, 3, 4)</span>
+
+<span># You can also place the new axis at the end (axis=-1)</span>
+s_last = np.stack([a, b], axis=-1)
+print("stack (axis=-1) shape:", s_last.shape) <span>==&gt; stack (axis=-1) shape: (2, 3, 4, 2)</span>
+</code></pre>
+
+<dl>
+  <dt>Key Rules & Choosing the Right Function</dt>
+    <dd>Use np.hstack() or np.dstack() to grow an existing dimension: Only the axis being joined (axis=1 for hstack, axis=2 for dstack) can differ in length between a and b. All other axes must match exactly.</dd>
+    <dd>Use np.stack() to bundle identical 3D arrays into a 4D batch: Every dimension of a and b must match completely—for example, combining two 3D RGB images of shape (1080, 1920, 3) into a 4D video batch of shape (2, 1080, 1920, 3).</dd>
+    <dd>Avoid np.dstack() on 1D or 2D arrays unless intended: Unlike np.hstack() and np.vstack(), np.dstack() automatically promotes 1D and 2D inputs to 3D before concatenating them along axis=2, which can unexpectedly change your array's dimensions.</dd>
+</dl>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+
+
+    <h2 id="AS">Array Splitting</h2>
+
+
+    <p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.02-the-basics-of-numpy-arrays.html#Splitting-of-arrays" target="_blank" rel="noopener">Splitting</a> takes an array and either an integer (number of equal chunks) or a list of split indices. They return a Python list of array views (modifying a split piece modifies the original array).</p>
+
+<dl id="ASA">
+  <dt>np.split() vs. np.array_split()</dt>
+    <dd><a href="https://numpy.org/doc/stable/reference/generated/numpy.split.html" target="_blank" rel="noopener">np.split()</a> requires the axis length to divide evenly by the number of sections; otherwise, it raises a ValueError.</dd>
+    <dd>Syntax: numpy.split(ary, indices_or_sections, axis=0)</dd>
+    <dd><a href="https://numpy.org/doc/stable/reference/generated/numpy.array_split.html" target="_blank" rel="noopener">np.array_split()</a> allows uneven splits without raising an error (distributing extra elements to the first chunks).</dd>
+    <dd>Syntax: numpy.array_split(ary, indices_or_sections, axis=0)</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+arr = np.arange(10)
+print(f"{arr, type(arr)}")  <span>==&gt; (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), &lt;class 'numpy.ndarray'&gt;)</span>
+
+<span># Split at specific index positions: [:3], [3:7], [7:]</span>
+part1, part2, part3 = np.split(arr, [3, 7])
+print(part1, part2, part3) <span>==&gt; [0 1 2] [3 4 5 6] [7 8 9]</span>
+
+<span># Uneven split into 3 chunks (np.split(arr, 3) would fail)</span>
+chunks = np.array_split(arr, 3)
+print(chunks)  <span>==&gt; [array([0, 1, 2, 3]), array([4, 5, 6]), array([7, 8, 9])]</span>
+</code></pre>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+<p id="ASB"><code>np.vsplit(arr, N)</code>, <code>np.hsplit(arr, N)</code>, 
+and <code>np.dsplit(arr, N)</code> &mdash; Axis Splitting Shortcuts</p>
+
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Function</th><th>Behavior</th><th>Equivalent To</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>np.vsplit(arr, N)</th><td>Split vertically (row-wise)</td><td>np.split(arr, N, axis=0)</td></tr>
+    <tr><th>np.hsplit(arr, N)</th><td>Split horizontally (column-wise)</td><td>np.split(arr, N, axis=1)</td></tr>
+    <tr><th>np.dsplit(arr, N)</th><td>Split depth-wise (3D arrays)</td><td>np.split(arr, N, axis=2)</td></tr>
+  </tbody>
+</table>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+arr = np.arange(16).reshape(4, 4)
+print(type(arr), arr.shape)
+
+
+<span># Two (2, 4) arrays</span>
+top, bottom = np.vsplit(arr, 2)
+print(f"Top:\n{top}\nBottom:\n{bottom}")
+
+
+<span># Two (4, 2) arrays</span>
+left, right = np.hsplit(arr, 2)
+print(f"Left:\n{left}\nRight:\n{right}")
+
+
+<span># 3D array: shape (2, 2, 4) -&gt; split along axis=2 into two (2, 2, 2) arrays</span>
+arr_3d = np.arange(16).reshape(2, 2, 4)
+
+front, back = np.dsplit(arr_3d, 2)
+print(f"Front shape: {front.shape}\n{front}")
+print(f"Back shape: {back.shape}\n{back}")
+</code></pre>
+
+<div class="output-box">
+&lt;class 'numpy.ndarray'&gt; (4, 4)
+Top:
+[[0 1 2 3]
+ [4 5 6 7]]
+Bottom:
+[[ 8  9 10 11]
+ [12 13 14 15]]
+Left:
+[[ 0  1]
+ [ 4  5]
+ [ 8  9]
+ [12 13]]
+Right:
+[[ 2  3]
+ [ 6  7]
+ [10 11]
+ [14 15]]
+Front shape: (2, 2, 2)
+[[[ 0  1]
+  [ 4  5]]
+
+ [[ 8  9]
+  [12 13]]]
+Back shape: (2, 2, 2)
+[[[ 2  3]
+  [ 6  7]]
+
+ [[10 11]
+  [14 15]]]
+</div>
+</div>
+
+
+
+<dl>
+  <dt>Quick Summary of Common Pitfalls</dt>
+    <dd>Memory copies vs. views: Concatenating (concatenate, stack, vstack, hstack) always allocates a new array copy, whereas splitting (split, hsplit, vsplit) returns views into the original array.</dd>
+    <dd>Tuple argument: Always pass the arrays to concatenate as a single sequence (np.concatenate((a, b))), not as separate positional arguments (np.concatenate(a, b) will fail because the second argument is axis).</dd>
+</dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+
+
+  
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-reshaping-en.html" target="_blank" rel="noopener">Prev</a></div>
+      <div class="go-to"><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></div>
+      <div class="go-to"><a href="rng.spawn(n)-en.html" target="_blank" rel="noopener">Next</a></div>
+    </div>
+
+
+
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+  <script src="JS/script.js"></script>
+ 
+</body>
+
+</html>

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="CSS/main-style.css">
+  <link rel="stylesheet" href="CSS/styles.css">
 
   <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 2.5 String Manipulation and Formatting</title>
@@ -31,7 +31,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaT.svg" alt="T" class="logo">
-          <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
+          <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Alb</button>
         </div>
       </div>
 
@@ -406,7 +406,7 @@ print(eliminare_sfârşit)                 <span>==> &lt;---Python</span>
           <dd>For removing both leading and trailing characters, the strip() method can be used.</dd>
         </dl>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="RP">.removeprefix(prefix, /), .removesuffix(suffix, /)</h2>
 
@@ -487,7 +487,7 @@ print(rezultat)                                   <span>==> măr</span>
             expressions for simple prefix/suffix removal.</dd>
         </dl>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="RE">.replace(old, new [, count])</h2>
 
@@ -575,7 +575,7 @@ urare = "Salut lume, acesta este un test."
 urare_nouă = înlocuiți_mai_multe_cuvinte(urare, înlocuitor)
 print(urare_nouă)  <span>==> Vă salut pe toți, acesta este un test.</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="CR">.center(width[, fillchar])</h2>
 
@@ -635,7 +635,7 @@ print(f"Centrat cu asteriscuri: '{șir_centrat_asterisks}'") <span>==> Centrat c
 șir_de_lățime_scurtă = şir.center(3)
 print(f"Lățime scurtă: '{șir_de_lățime_scurtă}'")            <span>==> Lățime scurtă: 'Salut'</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="LR">.ljust(width[, fillchar]), .rjust(width[, fillchar])</h2>
 
@@ -736,7 +736,7 @@ print(f"'{resultat_2}'")         <span>==> '******Python'</span>
 resultat_3 = text.rjust(4)
 print(f"'{resultat_3}'")         <span>==> 'Python'</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="ZF">.zfill(width)</h2>
 
@@ -805,7 +805,7 @@ text_lung = "Salut Python"
 text_lung_umplut = text_lung.zfill(5)
 print(f"'{text_lung}'.zfill(5) -> '{text_lung_umplut}'")  <span>==> 'Salut Python'.zfill(5) -> 'Salut Python'</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="ET">.expandtabs(tabsize)</h2>
 
@@ -891,7 +891,7 @@ print(f'Nume:    Ion Dindel (4 spații create cu spacebar) dimensiune: {len("Num
             disallows mixing tabs and spaces for indentation within the same block. </dd>
         </dl>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="PT">% operator Formatting (Strings)</h2>
 
@@ -1029,7 +1029,7 @@ print("User %(username)s has an ID of %(id)06d." % user_profile) <span>==> "User
           string literals) are generally considered the more modern and preferred ways of string formatting in Python
           due to their readability and flexibility.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="MF">.format() method</h2>
 
@@ -1210,7 +1210,7 @@ print(șablon.format(credit=disponibil, debit=cheltueli, balanță=disponibil - 
 __________________
 Balanță: {$199.68}</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="AK">.format(*args, **kwargs)</h2>
@@ -1352,7 +1352,7 @@ detalii = {"populație": "110 mii", "stare: mare"}
 mesaj = "Oraş: {0}, Ţară: {1}, Populație: {populație}.".format(*oraş_ţară, **detalii)
 print(mesaj)  <span>==> Oraş: Turnu Severin, Ţară: România, Populație: 110 mii.</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="FM">.format_map(mapping)</h2>
@@ -1470,7 +1470,7 @@ programator = {"detalii": {"nume": "Florescu", "vârstă": 55}}
 șir_formatat3 = șir_informații.format_map(programator)
 print(șir_formatat3)  <span>==> Nume: Florescu, Vârsta: 55.</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="FS">F-strings</h2>
 
@@ -1537,7 +1537,7 @@ y = 5
 print(f"Valoarea lui x este {x=}")        <span>==> Valoarea lui x este x=15</span>
 print(f"Produsul lui x și y este {x*y=}") <span>==> Produsul lui x și y este x*y=75</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="FT">format() function</h2>
 
@@ -1753,15 +1753,14 @@ print(data_formatata)  <span>==> June 30, 2026</span>
       <div class="footer footer-link">
         <footer>
           &copy; <span id="current-year"></span> Gazeta Python.
-          <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
-          </address>
+<address>www.gazetapython.com</address>
         </footer>
       </div>
     </div>
   </div>
-  <p class="go-to"><a href="#sus">Sus-Top</a></p>
+  <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
-  <script src="JS/treileaGreeting.js"></script>
+  
   <script src="JS/script.js"></script>
 
 </body>

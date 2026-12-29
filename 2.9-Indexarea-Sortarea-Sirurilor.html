@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="CSS/main-style.css">
+    <link rel="stylesheet" href="CSS/styles.css">
 
     <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 2.9 Indexing and Sorting Strings</title>
@@ -31,7 +31,7 @@
             <div class="titlu-1-0">
                 <div class="grid-cell">
                     <img src="images/literaT.svg" alt="T" class="logo">
-                    <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Dark Mode</button>
+                    <h1>2.0 Tipuri Text-Text Type</h1> <button id="theme-toggle" type="button">Alb</button>
                 </div>
             </div>
 
@@ -104,7 +104,7 @@
                     many programming languages. Indexing retrieves a single character, while slicing extracts a
                     substring, or a sequence of characters.</p>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="IS">Indexarea șirurilor - Indexing strings</h2>
@@ -171,7 +171,7 @@ print(cuvânt[-3]) <span>==> h</span>
 print(cuvânt[6])
 <span>==> IndexError: string index out of range</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="FS">Felierea șirurilor - Slicing strings</h2>
@@ -314,7 +314,7 @@ print(listă_feliată)        ==> ['Andrei', 'Vasile', 'Elena']
                     <dd>Dynamically construct slice objects based on certain conditions.</dd>
                 </dl>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="SI">Inversarea șirurilor - Reversing Strings</h2>
@@ -387,7 +387,7 @@ print(subșir)  <span>==> este</span>
 subșir_inversat = subșir[::-1]
 print(subșir_inversat)  <span>==> etse</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h3 id="SIB">funcția reversed()</h3>
 
@@ -407,7 +407,7 @@ print(subșir_inversat)  <span>==> etse</span>
 for caracter in reversed(şir1):
     print(caracter, end=" ")   <span>==> t u l a s</span> 
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h3 id="SIC">reversed() and join()</h3>
 
@@ -423,7 +423,7 @@ for caracter in reversed(şir1):
 șir_invers = "".join(reversed(șir_original))
 print(șir_invers) <span>==> emul</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h3 id="SID">Inversarea șirurilor într-o buclă for - Reversing strings within a for loop</h3>
 
@@ -522,7 +522,7 @@ print(șiruri_inversate) <span>==> ['ărap', 'ășeric', 'ăsiac', 'ănihcoms']<
                     <td>Inversarea în siguranță și în mod explicit a unui șir complet.</td>
                 </tr>
             </table>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h3 id="SIE">Inversarea șirurilor într-o buclă while - Reversing strings in a while loop</h3>
 
@@ -595,7 +595,7 @@ print(f"Culoare inversată {culoare_inversată}")
                         string is returned.</dd>
                 </dl>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h3 id="SIF">Inversarea șirurilor cu recursiune - Reversing strings with recursion</h3>
 
@@ -675,7 +675,7 @@ fruct = "gutuie"
 print(f"Șir original: {fruct}")  <span>==> Șir original: gutuie</span>
 print(f"Șir inversat: {șir_inversat_fruct}")  <span>==> Șir inversat: eiutug</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h3 id="SIG">Şiruri inversate cu functools.reduce() - Reverse strings with functools.reduce()</h3>
 
@@ -750,7 +750,7 @@ print(f"Șir inversat: {șir_inversat}")  <span>==> Șir inversat: !emul ,tulaS<
                         rel="noopener">Python documentation</a>. Note that for standard string reversal, the slicing
                     method (s[::-1]) or "".join(reversed(s)) is generally considered more idiomatic and efficient.</p>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
             <h2 id="SF">Șir reversibil personalizat(class) - Custom Reversible String(class)</h2>
 
@@ -997,7 +997,7 @@ print(f"Noul șir inversat: {şir_nou_inversat}")    <span>==> Noul șir inversa
                         the original instance unchanged.</dd>
                 </dl>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="SE">Sortarea șirurilor în ordine inversă - Sorting strings in reverse order</h2>
@@ -1065,9 +1065,9 @@ print(șir_sortat_inversat) <span>==> uttsrrrrpooomlligaaa</span>
             </div>
         </div>
     </div>
-    <p class="go-to"><a href="#sus">Sus-Top</a></p>
+    <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
-    <script src="JS/treileaGreeting.js"></script>
+    
     <script src="JS/script.js"></script>
 
 </body>

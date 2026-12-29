@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Indexing, Slicing &amp; ndarray.flat - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy"></li>
+
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Light</button></li>
+          <li><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></li>
+          <li><a href="
+index.html" target="_blank" rel="noopener">Main Contents</a></li>
+          <li><a href="
+donare.html" target="_blank" rel="noopener">Support</a></li>
+          <li><a href="numpy-indexing-ro.html" target="_blank" rel="noopener"
+              title="Schimbă în Română">RO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+<div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+    <ul>
+      <li>In this chapter, you will study:</li>
+      <li><a href="#ISI">Indexing, Slicing and Flat Iteration</a></li>
+      <li><a href="#BIS">Basic Indexing and Slicing</a></li>
+      <li><a href="#DT">Dimensional Tools (Ellipsis and np.newaxis)</a></li>
+      <li><a href="#CB">Combining ... with np.newaxis and broadcasting</a></li>
+      <li><a href="#PR">Performance and Readability</a></li>
+      <li><a href="#FB">Fancy and Boolean (Masking) Indexing</a></li>
+      <li><a href="#FI">Flat Iteration with ndarray.flat</a></li>
+      <li><a href="#"></a></li>
+    </ul>
+  </div>
+
+
+  <main class="chapter-container">
+    <h1 id="ISI">3. Indexing, Slicing &amp; Flat Iteration</h1>
+
+
+
+    <p>NumPy supports clean, comma-separated indexing across multiple dimensions, fast boolean filtering, and a built-in
+    1D iterator (<code>ndarray.flat</code>) that lets you read or modify multi-dimensional elements
+    sequentially.<p>
+
+    <ul class="menu">
+      <li><a href="https://numpy.org/doc/2.5/reference/arrays.ndarray.html" target="_blank">The N-dimensional array (ndarray)</a></li>
+      <li><a href="https://numpy.org/doc/stable/user/basics.indexing.html" target="_blank">Indexing on ndarrays</a></li>
+      <li><a href="https://numpy.org/doc/stable/user/how-to-index.html" target="_blank">How to index ndarrays</a></li>
+    </ul>
+
+    <h2 id="BIS">Basic Indexing and Slicing</h2>
+
+<ul class="menu">
+     <li><a href="https://www.pythonlikeyoumeanit.com/Module3_IntroducingNumpy/BasicIndexing.html#Basic-Indexing" target="_blank">Basic Indexing</a></li>
+  <li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.02-the-basics-of-numpy-arrays.html#Array-Indexing:-Accessing-Single-Elements" target="_blank">Array Indexing</a></li>
+  <li><a href="" target="_blank"></a></li>
+</ul>
+
+
+<div>
+<p>NumPy basic indexing selects single elements or contiguous slices from an N-dimensional array (ndarray) using integers, slice objects (start:stop:step), Ellipsis (...), or np.newaxis, and always returns a view of the original data rather than a copy.</p>
+
+<p>Unlike standard nested Python lists (which use chained brackets like arr[1][2]), NumPy uses a single pair of square brackets with comma-separated indices corresponding to each axis: arr[axis_0, axis_1, ..., axis_n].</p>
+</div>
+
+<dl>
+  <dt>Single-Element Indexing (0-Based &amp; Negative)</dt>
+    <dd>Indices start at 0 for the first element. Negative integers count backward from the end of an axis (-1 is the last item). Providing fewer indices than the array has dimensions selects an entire lower-dimensional sub-array.</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+<span># 2D array: shape (2, 3) -> 2 rows (axis 0), 3 columns (axis 1)</span>
+arr_2d = np.array([[10, 20, 30], [40, 50, 60]])
+
+print(f"Row 0, Column 1: {arr_2d[0, 1]}")         <span>==&gt; Row 0, Column 1: 20</span>   
+print(f"Row 1, Last Column: {arr_2d[1, -1]}")     <span>==&gt; Row 1, Last Column: 60</span>
+print(f"Entire Row 1; omits axis 1: {arr_2d[1]}") <span>==&gt; Entire Row 1; omits axis 1: [40 50 60]</span>
+</code></pre>
+
+
+  <p><a href="https://www.pythonlikeyoumeanit.com/Module2_EssentialsOfPython/SequenceTypes.html#Slicing" target="_blank"><strong>Slicing</strong></a></p>
+
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+original = np.array([1, 2, 3, 4])
+view_slice = original[1:3]
+view_slice[0] = 999
+print(view_slice) <span>==&gt; [999   3]</span>
+
+print(f"Array modified in place: {original}")
+<span>==&gt; Array modified in place: [  1 999   3   4]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+original = np.array([1, 2, 3, 4])
+
+safe_slice = original[1:3].copy()
+safe_slice[0] = 999
+print(f"Original's slice copy: {safe_slice}")<span>==&gt; 
+Original's slice copy: [999   3]</span>
+print(f"Original: {original}") <span>==&gt; Original: [1 2 3 4]</span>
+</code></pre>
+</div>
+
+<div class="note-box">
+ <p>Slices are Views: Basic slicing in NumPy does not copy data. Modifying an element inside a slice immediately updates the original array.</p>
+</div>
+
+<dl>
+  <dt>Slicing (start:stop:step)</dt>
+    <dd>Slicing extracts ranges of elements along one or more axes using colon notation. The start index is inclusive, while the stop index is exclusive. A lone colon (:) selects every element along that axis.</dd>
+    <dd>In 2D arrays, use <code>arr[row, col]</code> instead of chained brackets <code>arr[row][col]</code>. Slices follow the standard <code>start:stop:step</code> syntax:</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+arr_2d = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]])
+
+<span># Single element: row 1, column 2</span>
+print("Element From Row1 Col2: [1, 2]:", arr_2d[1, 2]) <span>==&gt; Element From Row1 Col2: [1, 2]: 60</span>
+
+<span># Entire second column (all rows, index 1)</span>
+print("Column 1 From Each Row:", arr_2d[:, 1]) <span>==&gt; Column 1 From Each Row: [20 50 80]</span>
+
+<span># Sub-matrix: first 2 rows, columns 1 to 3</span>
+print("Sub-matrix:\n", arr_2d[:2, 1:3]) <span>==&gt; Sub-matrix:
+ [[20 30]
+ [50 60]]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+<span># 3D array: shape (2, 3, 4) -> 2 blocks, 3 rows, 4 columns</span>
+arr_3d = np.arange(24).reshape(2, 3, 4)
+print(arr_3d) <span>==&gt; 
+[[[ 0  1  2  3]
+  [ 4  5  6  7]
+  [ 8  9 10 11]]
+
+ [[12 13 14 15]
+  [16 17 18 19]
+  [20 21 22 23]]]</span>
+
+<span># Block 1, rows 0 to 1 (stop=2 excluded), columns 1 to 3 (stop=4 excluded)</span>
+sub = arr_3d[1, 0:2, 1:4]
+print(sub)  <span>==&gt; 
+Array 2D:
+ [[13 14 15]
+ [17 18 19]]</span>
+
+<span># Every second column across all blocks and rows</span>
+stepped = arr_3d[:, :, ::2]
+print(stepped.shape)  <span>==&gt; 2 blocks, 3 rows 2 cols: (2, 3, 2)</span>
+print(stepped) <span>==&gt; 
+[[[ 0  2]
+  [ 4  6]
+  [ 8 10]]
+
+ [[12 14]
+  [16 18]
+  [20 22]]]</span>
+</code></pre>
+
+
+<div class="note-box">
+<p>NumPy includes two special objects within basic indexing to handle high-dimensional arrays cleanly:</p>
+</div>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+<dl id="DT">
+  <dt>Dimensional Tools (Ellipsis and np.newaxis)</dt>
+    <dd>Ellipsis (...). Automatically expands to as many full slices (:) as needed to cover all remaining unspecified axes. For a 4D array x, x[..., 0] is shorthand for x[:, :, :, 0].</dd>
+    <dd>np.newaxis (or None). Inserts a new axis of length 1 at that position, reshaping the view without copying memory. For example, turning a 1D array of shape (3,) into a column vector of shape (3, 1) via arr[:, np.newaxis].</dd>
+</dl>
+
+
+<p><a href="https://docs.python.org/3/builtins/constants.html#Ellipsis" target="_blank"><strong>Ellipsis</strong></a></p>
+
+<p>The built-in Ellipsis object (written as ...) in NumPy, is a slicing shortcut that automatically replace slice colons (:) as needed to cover all remaining unspecified dimensions of an array.</p>
+
+<p>While Ellipsis is actually a native Python singleton constant (an instance of &lt;class 'ellipsis'&gt;), NumPy adopts it inside square brackets ([]) so you do not have to manually type out multiple colons when working with high-dimensional arrays.</p>
+
+<dl>
+  <dt>How It Works in NumPy</dt>
+    <dd>When you index a multi-dimensional ndarray, ... fills in the gaps so your code works cleanly regardless of how many axes the array has:</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+blocks_2D = np.array([[[ 0,  1,  2,  3],
+               [ 4,  5,  6,  7]],
+
+              [[ 8,  9, 10, 11],
+               [12, 13, 14, 15]],
+
+              [[16, 17, 18, 19],
+               [20, 21, 22, 23]]])
+
+print(blocks_2D.shape) <span>==&gt; (3, 2, 4)</span>
+
+<span># equivalent: blocks_2D[:, :, 0]</span>
+print(blocks_2D[..., 0]) <span>==&gt; 
+[[ 0  4]
+ [ 8 12]
+ [16 20]]</span>
+
+<span># equivalent: blocks_2D[0, :, 1]</span>
+print(blocks_2D[0, ..., 1]) <span>==&gt; [1 5]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+<span># Create a 4D array with shape (2, 3, 4, 5)</span>
+arr = np.zeros((2, 3, 4, 5))
+
+<span># These two expressions are identical:</span>
+slice_explicit = arr[:, :, :, 0]
+slice_ellipsis = arr[..., 0]
+print(f"Expressions Identical: \n {slice_ellipsis, slice_ellipsis.shape}")
+
+<span># Place it in the middle:</span>
+middle_slice = arr[1, ..., 2] <span># Equivalent to arr[1, :, :, 2] -> Shape: (3, 4)</span>
+print(f"Placed In The Middle:\n {middle_slice, middle_slice.shape}")
+
+<span># Place it in the end:</span>
+end_slice = arr[0, ...] <span># Equivalent to arr[0, :, :, :] -> Shape: (3, 4, 5)</span>
+print(f"Placed At The End:\n {end_slice, end_slice.shape}")
+</code></pre>
+
+<div class="grid-container">
+<div class="output-box">
+(array([[[[0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.]],
+
+        [[0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.]],
+
+        [[0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.]]],
+
+
+       [[[0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.]],
+
+        [[0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.]],
+
+        [[0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0.]]]]), (2, 3, 4, 5))
+</div>
+
+<div class="output-box">
+Expressions Identical: 
+ (array([[[0., 0., 0., 0.],
+        [0., 0., 0., 0.],
+        [0., 0., 0., 0.]],
+
+       [[0., 0., 0., 0.],
+        [0., 0., 0., 0.],
+        [0., 0., 0., 0.]]]), (2, 3, 4))
+
+Placed In The Middle:
+ (array([[0., 0., 0., 0.],
+       [0., 0., 0., 0.],
+       [0., 0., 0., 0.]]), (3, 4))
+
+Placed At The End:
+ (array([[[0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0.]],
+
+       [[0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0.]],
+
+       [[0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0.]]]), (3, 4, 5))
+</div>
+</div>
+
+<dl>
+  <dt>Common Use Cases</dt>
+    <dd>Dimension-agnostic functions. If you write a function that modifies the last axis of an image or dataset, data[..., 0] works whether the user passes a 2D grayscale image, a 3D RGB image, or a 4D batch of videos.</dd>
+    <dd>Combining with np.newaxis (None). You can pair ... with np.newaxis to insert a new dimension at the very end of an array without knowing its rank beforehand: arr[..., np.newaxis].</dd>
+    <dd>In-place assignment. It works on the left side of an assignment just like regular slicing: arr[..., -1] = 99.</dd>
+</dl>
+
+<p><strong>Key Rules and Limitations</strong></p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Rule</th><th>Behavior</th><th>Example</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Only one per index</th><td>Using more than one ... in a single slice raises an IndexError because NumPy cannot tell how many dimensions each ellipsis should absorb.</td><td>arr[..., 0, ...] (IndexError)</td></tr>
+    <tr><th>Zero-dimension expansion</th><td>If you already specified every axis, ... safely expands to zero colons without raising an error.</td><td>On a 2D array: arr[0, ..., 1] works like arr[0, 1]</td></tr>
+    <tr><th>Trailing colons are optional</th><td>Because NumPy automatically assumes trailing : slices, arr[0, ...] produces the exact same result as arr[0].</td><td>arr[0, ...] == arr[0]</td></tr>
+  </tbody>
+</table>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+<p><a href="https://www.pythonlikeyoumeanit.com/Module3_IntroducingNumpy/Broadcasting.html#Size-1-Axes-&-The-newaxis-Object" target="_blank"><strong>numpy.newaxis</strong></a></p>
+
+<p><code>np.newaxis</code> is an alias for <code>None</code> that inserts a new dimension of size <code>1</code> into a NumPy array at the exact index position where you place it. It increases the array's dimensionality (e.g., turning a 1D array into a 2D array) without copying or altering the underlying data.</p>
+
+<p>Basic Examples<br>
+You use <code>np.newaxis</code> inside slicing brackets (<code>[]</code>):</p>
+
+<pre><code>import numpy as np
+
+<span># 1D array with shape (3,)</span>
+arr = np.array([10, 20, 30])
+
+<span># Convert to a 2D row vector: shape (1, 3)</span>
+row_vec = arr[np.newaxis, :]
+print(row_vec) <span>==&gt; [[10 20 30]]</span>
+
+<span># Convert to a 2D column vector: shape (3, 1)</span>
+col_vec = arr[:, np.newaxis]
+print(col_vec) <span>==&gt; 
+[[10]
+ [20]
+ [30]]</span>
+</code></pre>
+
+<p>You can also insert multiple axes at once, or use <code>None</code> interchangeably:</p>
+
+<pre><code>import numpy as np
+
+<span># 1D array with shape (3,)</span>
+arr = np.array([10, 20, 30])
+
+<span># Shape goes from (3,) to (1, 3, 1)</span>
+expanded = arr[np.newaxis, :, np.newaxis]
+print(f"Expanded:\n {expanded, expanded.shape}") <span>==&gt; 
+Expanded:
+ (array([[[10],
+        [20],
+        [30]]]), (1, 3, 1))</span>
+
+<span># Identical to using None</span>
+same_as_none = arr[:, None]
+print(f"As None:\n {same_as_none, same_as_none.shape}") <span>==&gt; 
+As None:
+ (array([[10],
+       [20],
+       [30]]), (3, 1))</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+array_2D = np.array([[-1, -2, 0, 8], [-4, 7, 3, 0]])
+
+print(f"Original Array's Shape: {array_2D.shape}") <span>==&gt; 
+Original Array's Shape: (2, 4)</span>
+
+<span># inserting size-1 dimensions with np.newaxis</span>
+print(array_2D[np.newaxis, :, :, np.newaxis]) <span>==&gt; 
+[[[[-1]
+   [-2]
+   [ 0]
+   [ 8]]
+
+  [[-4]
+   [ 7]
+   [ 3]
+   [ 0]]]]</span>
+
+<span># forming the index as standard slicing</span>
+print(array_2D[np.newaxis, :, :, np.newaxis].shape) <span>==&gt; (1, 2, 4, 1)</span>
+
+<span># forming the index as an explicit tuple</span>
+print(array_2D[np.newaxis, slice(None), slice(None), np.newaxis].shape)  <span>==&gt; (1, 2, 4, 1)</span>
+</code></pre>
+
+<dl>
+  <dt>Common Use Cases</dt>
+    <dd>Preparing data for Machine Learning. Libraries like scikit-learn expect 2D feature matrices (<code>(n_samples, n_features)</code>) rather than 1D arrays. Using <code>X[:, np.newaxis]</code> quickly turns a 1D list of single features into the required column format.</dd>
+    <dd>Broadcasting operations. Adding a dimension lets you compute outer products or pairwise operations between two 1D arrays without writing loops:</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+a = np.array([1, 2, 3])     <span># Shape: (3,)</span>
+b = np.array([10, 20, 30])  <span># Shape: (3,)</span>
+
+<span># (3, 1) + (3,) broadcasts to a (3, 3) matrix</span>
+pairwise_sum = a[:, np.newaxis] + b
+print(pairwise_sum) <span>==&gt; 
+[[11 21 31]
+ [12 22 32]
+ [13 23 33]]</span>
+</code></pre>
+
+<table class="outer-hidden">
+<caption>Alternative Methods</caption>
+  <thead>
+    <tr><th>Method</th><th>Syntax</th><th>Best Used When...</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>np.newaxis</th><td>arr[:, np.newaxis]</td><td>You want concise, readable slicing syntax directly inside brackets.</td></tr>
+    <tr><th>np.expand_dims()</th><td>np.expand_dims(arr, axis=1)</td><td>You need to specify the target axis dynamically using an integer variable.</td></tr>
+    <tr><th>.reshape()</th><td>arr.reshape(-1, 1)</td><td>You are simultaneously changing other dimensions alongside adding a size-1 axis.</td></tr>
+  </tbody>
+</table>
+
+<p>For more technical details on tuple axis insertion and indexing rules, see the <a href="https://quansight-labs.github.io/ndindex/indexing-guide/multidimensional-indices/newaxis.html" target="_blank">ndindex newaxis documentation</a> or the official <a href="https://numpy.org/doc/stable/reference/constants.html" target="_blank">NumPy Constants Reference</a>.</p>
+
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+<p id="CB"><strong>Combining ... with np.newaxis and broadcasting</strong></p>
+
+<p>Combining ... (Ellipsis) with np.newaxis allows you to align array shapes for broadcasting without knowing how many leading dimensions an array has.</p>
+
+<p>In NumPy, broadcasting compares array shapes starting from the trailing (rightmost) dimension. When you have an array of arbitrary dimensions—such as a single 2D image (H, W) or a 4D batch of videos (Batch, Frames, H, W)—placing ... on the left keeps all existing dimensions intact while np.newaxis adds a size-1 dimension on the right so elements can stretch across the last axis.</p>
+
+<dl>
+  <dt>Dimension-Agnostic Feature Scaling (Weights Vector)</dt>
+    <dd>Suppose you want to multiply the last axis of a dataset (such as color channels or sensor features) by a 1D array of weights. If your weights have shape (3,), NumPy broadcasts them against the last axis automatically. However, if you want to apply weights to the second-to-last axis regardless of how many leading batch dimensions exist, ... makes the alignment work for any rank:</dd>
+</dl>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+<span># Works for 2D (rows, cols), 3D (batch, rows, cols), or 4D arrays</span>
+data_2D = np.ones((4, 3))
+data_3D = np.ones((2, 4, 3))
+data_4D = np.ones((2, 5, 4, 3))
+
+
+<span># Weights meant for the axis of size 4 (second from the end)</span>
+row_weights = np.array([10, 20, 30, 40])  <span># Shape: (4,)</span>
+
+
+<span># Add a trailing axis to row_weights -> shape becomes (4, 1)</span>
+<span># Then broadcast against any leading dimensions using ...</span>
+scaled_2D = data_2D * row_weights[..., np.newaxis]  <span># (4, 3) * (4, 1) -> (4, 3)</span>
+print(f"Scaled 2 dims:\n {scaled_2D, scaled_2D.shape}") <span>==&gt; 
+Scaled 2 dims:
+ (array([[10., 10., 10.],
+       [20., 20., 20.],
+       [30., 30., 30.],
+       [40., 40., 40.]]), (4, 3))</span>
+
+
+scaled_3D = data_3D * row_weights[..., np.newaxis]  <span># (2, 4, 3) * (4, 1) -> (2, 4, 3)</span>
+print(f"Scaled 3 dims:\n {scaled_3D, scaled_3D.shape}") <span>==&gt; 
+Scaled 3 dims:
+ (array([[[10., 10., 10.],
+        [20., 20., 20.],
+        [30., 30., 30.],
+        [40., 40., 40.]],
+
+       [[10., 10., 10.],
+        [20., 20., 20.],
+        [30., 30., 30.],
+        [40., 40., 40.]]]), (2, 4, 3))</span>
+
+
+scaled_4D = data_4D * row_weights[..., np.newaxis]
+<span># (2, 5, 4, 3) * (4, 1) -> (2, 5, 4, 3)</span>
+print(f"Scaled 4 dims:\n {scaled_4D, scaled_4D.shape}")
+<span># See the result on the right side</span>
+</code></pre>
+
+<div class="output-box">
+Scaled 4 dims:
+ (array([[[[10., 10., 10.],
+         [20., 20., 20.],
+         [30., 30., 30.],
+         [40., 40., 40.]],
+
+        [[10., 10., 10.],
+         [20., 20., 20.],
+         [30., 30., 30.],
+         [40., 40., 40.]],
+
+        [[10., 10., 10.],
+         [20., 20., 20.],
+         [30., 30., 30.],
+         [40., 40., 40.]],
+
+        [[10., 10., 10.],
+         [20., 20., 20.],
+         [30., 30., 30.],
+         [40., 40., 40.]],
+
+        [[10., 10., 10.],
+         [20., 20., 20.],
+         [30., 30., 30.],
+         [40., 40., 40.]]],
+
+
+       [[[10., 10., 10.],
+         [20., 20., 20.],
+         [30., 30., 30.],
+         [40., 40., 40.]],
+
+        [[10., 10., 10.],
+         [20., 20., 20.],
+         [30., 30., 30.],
+         [40., 40., 40.]],
+
+        [[10., 10., 10.],
+         [20., 20., 20.],
+         [30., 30., 30.],
+         [40., 40., 40.]],
+
+        [[10., 10., 10.],
+         [20., 20., 20.],
+         [30., 30., 30.],
+         [40., 40., 40.]],
+
+        [[10., 10., 10.],
+         [20., 20., 20.],
+         [30., 30., 30.],
+         [40., 40., 40.]]]]), (2, 5, 4, 3))
+</div>
+</div>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+<dl>
+  <dt>Batch-Safe Pairwise Distance Matrix</dt>
+    <dd>A classic broadcasting pattern computes the difference between every pair of points in a set by subtracting a (N, 1) array from a (1, N) array. Using ... lets you run the exact same formula on a single set of points (N, D) or a batch of point clouds (Batch, N, D):</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+<span># Batch of 2 point clouds, each with 3 points in 2D space -> Shape: (2, 3, 2)</span>
+points = np.array([
+    [[0, 0], [1, 0], [0, 1]],
+    [[2, 2], [4, 2], [2, 5]]
+])
+
+<span># Expand to (2, 3, 1, 2) and (2, 1, 3, 2)</span>
+<span># '...' preserves the leading Batch dimension (and N where needed)</span>
+diff = points[..., :, np.newaxis, :] - points[..., np.newaxis, :, :]
+
+<span># Compute Euclidean distance along the last axis -> Shape: (2, 3, 3)</span>
+dist_matrix = np.sqrt(np.sum(diff ** 2, axis=-1))
+print(f"{dist_matrix, dist_matrix.shape}") <span>==&gt; 
+(array([[[0.        , 1.        , 1.        ],
+        [1.        , 0.        , 1.41421356],
+        [1.        , 1.41421356, 0.        ]],
+
+       [[0.        , 2.        , 3.        ],
+        [2.        , 0.        , 3.60555128],
+        [3.        , 3.60555128, 0.        ]]]), (2, 3, 3))</span>
+</code></pre>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+<dl>
+  <dt>Normalizing Along Any Trailing Axis</dt>
+    <dd>When reducing an array with functions like np.mean() or np.sum(), the reduced axis disappears, which breaks broadcasting unless you restore it. While keepdims=True handles standard reductions, some functions or custom calculations return a lower-rank array where [..., np.newaxis] restores alignment:</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+<span># RGB image batch: (Batch=8, Height=64, Width=64, Channels=3)</span>
+images = np.random.default_rng(42).integers(0, 256, size=(8, 64, 64, 3))
+
+<span># Compute grayscale luminance (drops the last axis -> shape becomes (8, 64, 64))</span>
+luminance = 0.299 * images[..., 0] + 0.587 * images[..., 1] + 0.114 * images[..., 2]
+
+<span># Subtract luminance from all 3 color channels using [..., np.newaxis]</span>
+<span># Shape (8, 64, 64, 3) - (8, 64, 64, 1) -> (8, 64, 64, 3)</span>
+color_residual = images - luminance[..., np.newaxis]
+print(color_residual)
+</code></pre>
+
+<p><strong>Quick Reference: Shape Alignment Patterns</strong></p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Goal</th><th>Indexing Pattern</th><th>Shape Transformation</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Append a trailing dimension</th><td>arr[..., np.newaxis]</td><td>(..., M) → (..., M, 1)</td></tr>
+    <tr><th>Insert before the last dimension</th><td>arr[..., np.newaxis, :]</td><td>(..., M) → (..., 1, M)</td></tr>
+    <tr><th>Outer operation on last axis</th><td>a[..., :, np.newaxis] + b[..., np.newaxis, :]</td><td>(..., M, 1) + (..., 1, N) → (..., M, N)</td></tr>
+  </tbody>
+</table>
+
+<div class="note-box">
+<p>(Note: None is an exact alias for np.newaxis in NumPy, so arr[..., None] works identically to arr[..., np.newaxis].)</p>
+</div>
+
+<p>For a deeper look at dimension expansion and broadcasting rules, check the official <a href="https://numpy.org/doc/stable/user/basics.broadcasting.html" target="_blank">NumPy Broadcasting Documentation</a>.</p>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+<p id="PR"><strong>np.expand_dims() compares to ... with np.newaxis for performance and readability</strong></p>
+
+<p>For most everyday code, choose [..., np.newaxis] for inline broadcasting math because it is faster and mirrors the resulting shape visually, and choose np.expand_dims() when the target axis is determined dynamically by a variable.</p>
+
+<p>Both tools perform the exact same underlying operation: they return a zero-copy view of the original array with an extra size-1 dimension inserted. Neither copies your array's data in memory. However, they differ in Python call overhead and how clearly they express your intent.</p>
+
+<dl>
+  <dt>Performance Comparison</dt>
+    <dd>Zero-copy memory behavior. Both arr[..., np.newaxis] and np.expand_dims(arr, axis=-1) create a new array header pointing to the same underlying data buffer in O(1) time, regardless of whether the array holds 10 elements or 100 million elements.</dd>
+    <dd>Micro-benchmark speed. Direct bracket indexing (arr[..., np.newaxis]) is noticeably faster for small arrays or tight loops—typically around 2x to 4x faster than calling np.expand_dims(). Under the hood, np.expand_dims() is a Python wrapper function that validates the axis argument, normalizes negative indices, builds an indexing tuple dynamically, and then executes the exact same bracket indexing (a[out_idx]) that [..., np.newaxis] does directly.</dd>
+    <dd>Practical impact. Once your array contains more than a few thousand elements, the time spent doing actual math (like addition or multiplication) completely dwarfs the ~1-microsecond Python function overhead of np.expand_dims().</dd>
+</dl>
+
+<p><strong>Readability & Ergonomics Comparison</strong></p>
+
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Feature</th><th>... with np.newaxis</th><th>np.expand_dims(arr, axis)</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Visual shape mapping</th><td>
+	High. Mirrors the final tuple layout directly (arr[..., np.newaxis] looks like (..., 1)).</td><td>Low. Requires mentally counting where axis lands in the output shape.</td></tr>
+    <tr><th>Dynamic axis variables</th><td>
+	Awkward. Requires manually building a tuple of slices and None objects.</td><td>Clean. Accepts an integer variable directly, such as axis=target_axis.</td></tr>
+    <tr><th>Multiple new axes</th><td>
+	Very clean. arr[..., np.newaxis, np.newaxis] shows exact positions at a glance.</td><td>Supported via tuples. axis=(-2, -1) works, though index shifting can be confusing.</td></tr>
+    <tr><th>Combined slicing + expansion</th><td>
+	Single step. Can slice and expand at once: arr[0, ..., np.newaxis].</td><td>Two steps. Requires slicing first, then wrapping in np.expand_dims().</td></tr>
+    <tr><th>Beginner clarity</th><td>
+	Moderate. Requires knowing that ... absorbs axes and np.newaxis is None.</td><td>High. The function name explicitly states what the code is doing.</td></tr>
+  </tbody>
+</table>
+
+
+<dl>
+  <dt>Inline broadcasting (Where [..., np.newaxis] shines)</dt>
+    <dd>When aligning two arrays in a formula, bracket syntax lets you read the shapes left-to-right without breaking the flow of the equation:</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+<span># Subtracting row means from a batch of matrices: shape (10, 4, 5)</span>
+data = np.ones((10, 4, 5))
+row_means = data.mean(axis=-1)  # shape: (10, 4)
+print(row_means.shape) <span>==&gt; (10, 4)</span>
+
+<span># Clean, visual alignment: (10, 4, 5) - (10, 4, 1)</span>
+centered = data - row_means[..., np.newaxis]
+print(centered.shape) <span>==&gt; (10, 4, 5)</span>
+
+<span># More verbose inside an equation:</span>
+centered_alt = data - np.expand_dims(row_means, axis=-1)
+print(centered_alt.shape) <span>==&gt; (10, 4, 5)</span>
+</code></pre>
+
+<dl>
+  <dt>Dynamic axis selection (Where np.expand_dims() shines)</dt>
+    <dd>When writing a reusable helper function where the axis index comes from a parameter, np.expand_dims() avoids messy tuple construction:</dd>
+</dl>
+
+<pre><code>def broadcast_along_axis(arr, vector, axis):
+    <span># Normalize negative axis values (e.g., axis=-1)</span>
+    axis = axis % arr.ndim
+    
+    <span># Insert size-1 dimensions on all axes except the target axis</span>
+    axes_to_add = tuple(i for i in range(arr.ndim) if i != axis)
+    aligned_vec = np.expand_dims(vector, axis=axes_to_add)
+    
+    return arr + aligned_vec
+</code></pre>
+
+<p>Call broadcast_along_axis(arr, vector, axis) by passing a multi-dimensional NumPy array, a 1D vector whose length matches the target dimension of arr, and the integer index of that axis.</p>
+
+<dl>
+  <dt>Basic 2D Example (Adding to Columns or Rows)</dt>
+    <dd>Suppose you have a 2 x 3 array (2 rows, 3 columns):</dd>
+</dl>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+arr = np.array([
+    [10, 20, 30],
+    [40, 50, 60]
+])  <span># shape: (2, 3)</span>
+
+
+<span># Add a vector of length 3 along axis=1 (columns)</span>
+col_vec = np.array([1, 2, 3])
+print(f"Columns Vector:\n {col_vec, col_vec.shape}")
+res_cols = broadcast_along_axis(arr, col_vec, axis=1)
+print(f"Res Columns:\n {res_cols, res_cols.shape}")
+
+<span># Add a vector of length 2 along axis=0 (rows)</span>
+row_vec = np.array([100, 200])
+print(f"Rows Vector:\n {row_vec, row_vec.shape}")
+res_rows = broadcast_along_axis(arr, row_vec, axis=0)
+print(f"Res Rows:\n {res_rows, res_rows.shape}")
+</code></pre>
+
+<div class="output-box">
+Columns Vector:
+ (array([1, 2, 3]), (3,))
+
+Res Columns:
+ (array([[11, 22, 33],
+       [41, 52, 63]]), (2, 3))
+
+Rows Vector:
+ (array([100, 200]), (2,))
+
+Res Rows:
+ (array([[110, 120, 130],
+       [240, 250, 260]]), (2, 3))
+</div>
+</div>
+
+<dl>
+  <dt>Multi-Dimensional (3D) Example</dt>
+    <dd>When arr has 3 dimensions—for example, shape (2, 3, 4)—the length of vector must equal arr.shape[axis]:</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+arr_3d = np.zeros((2, 3, 4), dtype=int)
+
+<span># Broadcast along the middle axis (axis=1, size 3)</span>
+vec = np.array([10, 20, 30])
+result = broadcast_along_axis(arr_3d, vec, axis=1)
+
+print(result.shape) <span>==&gt; (2, 3, 4)</span>
+print(result[0]) <span>==&gt; 
+[[10 10 10 10]
+ [20 20 20 20]
+ [30 30 30 30]]</span>
+</code></pre>
+
+<dl>
+  <dt>Key Rules When Calling It</dt>
+    <dd>Matching length: len(vector) must equal arr.shape[axis].</dd>
+    <dd>Negative axes work: Passing axis=-1 targets the last axis (e.g., axis=2 in a 3D array).</dd>
+    <dd>1D vector: vector should be a 1D array (or Python list, since np.expand_dims converts it automatically).</dd>
+</dl>
+
+
+<dl>
+  <dt>Summary Recommendation</dt>
+    <dd>Use arr[..., np.newaxis] inside mathematical expressions, when adding multiple dimensions at once, or when combining slicing with dimension expansion.</dd>
+    <dd>Use np.expand_dims(arr, axis=...) when axis is stored in a variable, when chaining functional pipelines, or when writing introductory code where self-documenting function names help readers.</dd>
+</dl>
+
+<p>For exact parameter rules on tuple axes, see the <a href="https://numpy.org/doc/stable/reference/generated/numpy.expand_dims.html" target="_blank">NumPy expand_dims Reference.</a></p>
+
+<dl>
+  <dt>Critical Behavior: Views vs. Copies</dt>
+    <dd>Every array created by basic indexing is a view sharing the exact same underlying memory buffer as the original array (as detailed in the NumPy Indexing Manual). Modifying a slice modifies the original array in place.</dd>
+</dl>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Operation</th><th>Syntax Example</th><th>Output Shape (from (3, 4))</th><th>Memory Behavior</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Scalar Lookup</th><td>arr[1, 2]</td><td>() (Scalar)</td><td>Returns single value</td></tr>
+    <tr><th>Row / Column Slice</th><td>arr[:, 0]</td><td>(3,)</td><td>View (modifies original)</td></tr>
+    <tr><th>Sub-matrix Slice</th><td>arr[0:2, 1:3]</td><td>(2, 2)</td><td>View (modifies original)</td></tr>
+    <tr><th>Add Dimension</th><td>arr[:, np.newaxis, :]</td><td>(3, 1, 4)</td><td>View (modifies original)</td></tr>
+    <tr><th>Independent Copy</th><td>arr[0:2, 1:3].copy()</td><td>(2, 2)</td><td>Copy (safe to mutate)</td></tr>
+  </tbody>
+</table>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="FB">Fancy and Boolean (Masking) Indexing</h2>
+
+<ul class="menu">
+  <li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.07-fancy-indexing.html" target="_blank">Fancy Indexing</a></li>
+  <li><a href="https://www.pythonlikeyoumeanit.com/Module3_IntroducingNumpy/AdvancedIndexing.html#Basic-Indexing" target="_blank">Advanced Indexing</a></li>
+</ul>
+
+    <p>You can filter values using logical conditions or pick non-adjacent positions using a list of indices:</p>
+
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+scores = np.array([55, 82, 91, 64, 78, 95])
+
+<span># Boolean mask: select scores >= 80</span>
+high_scores = scores[scores >= 80]
+print("Scores >= 80:", high_scores)
+<span>==&gt; Scores >= 80: [82 91 95]</span>
+
+<span># Fancy indexing: pick elements at indices 0, 2, and 5</span>
+selected = scores[[0, 2, 5]]
+print("Selected indices:", selected)
+<span>==&gt; Selected indices: [55 91 95]</span>
+</code></pre>
+
+<pre><code>import numpy as np
+
+rand = np.random.RandomState(42)
+
+x = rand.randint(50, size= 9)
+print(x) <span>==&gt; [38 28 14 42  7 20 38 18 22]</span>
+
+<span># Pass three different elements</span>
+print([x[3], x[7], x[2]]) 
+<span>==&gt; [np.int32(42), np.int32(18), np.int32(14)]</span>
+
+<span># A single list or array of indices</span>
+ind = [3, 7, 2]
+print(x[ind]) <span>==&gt; [42 18 14]</span>
+</code></pre>
+</div>
+
+<p>When using fancy indexing, the shape of the result reflects the shape of the index arrays rather than the shape of the array being indexed:</p>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+rand = np.random.RandomState(42)
+
+x = rand.randint(50, size= 9)
+ind = np.array([[3, 7], [4, 5]])
+
+x[ind] <span>==&gt; 
+array([[42, 18],
+       [ 7, 20]], dtype=int32)</span> 
+</code></pre>
+
+<pre><code>import numpy as np
+
+rand = np.random.RandomState(42)
+
+x = rand.randint(50, size= 9)
+ind = np.array([[3, 7], [4, 5]])
+
+print(x[ind]) <span>==&gt; 
+[[42, 18],
+ [ 7, 20]]</span> 
+</code></pre>
+</div>
+
+<pre><code>import numpy as np
+
+<span># multiple dimensions</span>
+arr_2d = np.arange(12).reshape((3, 4))
+print(f"Array 2D: \n {arr_2d}") <span>==&gt; Array 2D: 
+ [[ 0  1  2  3]
+  [ 4  5  6  7]
+  [ 8  9 10 11]]</span>
+
+row = np.array([0, 1, 2])
+col = np.array([2, 1, 3])
+
+print(f"Array 1D:\n {arr_2d[row, col]}") <span>==&gt; Array 1D:
+ [ 2  5 11]</span>
+
+print(f"Array Row New Axis:\n {row[:, np.newaxis] * col}") <span>==&gt; Array Row new axis:
+ [[0 0 0]
+ [2 1 3]
+ [4 2 6]]</span>
+
+
+print(f"Array Row New Axis: \n{arr_2d[row[:, np.newaxis], col]}") <span>==&gt; Array New Axis: 
+[[ 2  1  3]
+ [ 6  5  7]
+ [10  9 11]]</span>
+</code></pre>
+
+<p>The code demonstrates NumPy advanced indexing and broadcasting, showing how to pull individual elements versus extracting an entire sub-grid from a 2D array.</p>
+
+<p>Step-by-step breakdown of what each section produces and why:</p>
+
+<dl>
+  <dt>Creating the 2D Array</dd>
+    <dd>arr_2d = np.arange(12).reshape((3, 4))</dd>
+    <dd>np.arange(12) creates a 1D array of numbers from 0 to 11</dd>
+    <dd>.reshape((3, 4)) turns it into a 3-row by 4-column matrix:</dd>
+  <dt>Paired Indexing (arr_2d[row, col])</dt>
+    <dd>print(f"Array 1D:\n {arr_2d[row, col]}")</dd>
+    <dd>(row[0], col[0]) → (0, 2) → 2</dd>
+    <dd>(row[1], col[1]) → (1, 1) → 5</dd>
+    <dd>(row[2], col[2]) → (2, 3) → 11</dd>
+    <dd>Output: Array 1D: [ 2  5 11]</dd>
+  <dt>Broadcasting with np.newaxis (row[:, np.newaxis] * col)</dt>
+    <dd>print(f"Row new axis:\n {row[:, np.newaxis] * col}")</dd>
+    <dd>row starts with shape (3,) (a flat horizontal list: [0, 1, 2])</dd>
+    <dd>row[:, np.newaxis] adds a second dimension, turning it into a column vector with shape (3, 1)</dd>
+    <dd>multiply a (3, 1) column by a (3,) row ([2, 1, 3])</dd>
+    <dd>0 * [2, 1, 3] → [0, 0, 0]</dd>
+    <dd>1 * [2, 1, 3] → [2, 1, 3]</dd>
+    <dd>2 * [2, 1, 3] → [4, 2, 6]</dd>
+    <dd>Output → [[0, 0, 0], [2, 1, 3], [4, 2, 6]]</dd>
+</dl>
+
+<p>Turning row (3,) into a (3, 1) column vector forces NumPy to combine every row in row with every column in col, forming a 3×3 grid:</p>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Row/Col</th><th>Col 2</th><th>Col 1</th><th>Col 3</th></tr>
+  </thead
+  <tbody>
+    <tr><th>Row 0</th><td>2</td><td>1</td><td>3</td></tr>
+    <tr><th>Row 1</th><td>6</td><td>5</td><td>7</td></tr>
+    <tr><th>Row 2</th><td>10</td><td>9</td><td>11</td></tr>
+  </tbody>
+</table>
+<span>==&gt; array([[ 2,  1,  3], [ 6,  5,  7], [10,  9, 11]])</span>
+
+<p>For more information see <a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.05-computation-on-arrays-broadcasting.html" target="_blank">Computation on Arrays: Broadcasting.</a></p>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+<p><strong>Boolean Indexing (Masking)</strong></p>
+
+<p>Boolean indexing filters an array using a matching array of True and False values. You usually create this mask with comparison operators (&gt;, &lt;, ==).</p>
+
+<p>Because selected items may be scattered across rows and columns, applying a same-shape boolean mask flattens the matching values into a 1D array.</p>
+
+<pre><code>import numpy as np
+
+data = np.array([[5, 18, 2], [12, 7, 25]])
+
+<span># Create a boolean mask where values are greater than 10</span>
+mask = data &gt; 10
+print(mask) <span>==&gt; 
+[[False  True False]
+ [ True False  True]]</span>
+
+print(data[mask]) <span>==&gt; [18 12 25]</span>
+</code></pre>
+
+<p>To combine multiple conditions, wrap each condition in parentheses and use bitwise operators (&amp; for AND, | for OR, ~ for NOT) instead of Python's and/or/not:</p>
+
+<pre><code>import numpy as np
+
+data = np.array([[5, 18, 2], [12, 7, 25]])
+
+<span># Values between 10 and 20 (inclusive)</span>
+filtered = data[(data >= 10) & (data <= 20)]
+print(filtered) <span>==&gt; [18 12]</span>
+</code></pre>
+
+<dl>
+  <dt>Critical Behavior: Copies vs. Views</dt>
+    <dd>Reading via advanced indexing allocates a new copy in memory. Changing the extracted variable does not change the original array. However, assigning directly to an advanced index on the left side of = updates the original array in place:</dd>
+</dl>
+
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Operation</th><th>Code Example</th><th>Memory Behavior</th><th>Effect on data</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Extract Copy</th><td>sub = data[data &gt; 10] sub[0] = 999</td><td>Copy</td><td>data stays unchanged</td></tr>
+    <tr><th>In-Place Assignment</th><td>data[data &gt; 10] = 0</td><td>Direct mutation</td><td>Replaces 18, 12, 25 with 0 inside data</td></tr>
+  </tbody>
+</table>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+<p><strong>Combining basic slicing</strong> (: or start:stop) with advanced indexing (integer arrays or boolean masks) lets you extract specific rows or columns across full slices, always returning a copy with axis order determined by whether the advanced indices are adjacent or separated.</p>
+
+<p>When you mix both indexing styles in a single bracket expression, NumPy follows two strict rules for memory and output shape:</p>
+
+<ol>
+  <li>Memory Rule: Any presence of an integer array or boolean mask triggers advanced indexing behavior, so the result is always a copy, never a view.</li>
+  <li>Axis Placement Rule: Where the new indexed dimensions appear in the output shape depends on whether the advanced indices sit right next to each other or have a basic slice (:) in between them.</li>
+</ol>
+
+<dl>
+  <dt>Basic Slice + Single Integer Array or Boolean Mask</dt>
+    <dd>Mixing a full slice (:) with one integer list or 1D boolean mask selects entire rows or columns in any order. The output keeps the dimensions in their natural left-to-right order.</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+<span># 2D array: shape (3, 4) -> 3 rows, 4 columns</span>
+arr = np.array([[10, 20, 30, 40],
+                [50, 60, 70, 80],
+                [90, 100, 110, 120]])
+
+<span># All rows (:), specific columns [3, 0, 3] -> shape (3, 3)</span>
+cols_picked = arr[:, [3, 0, 3]]
+print(cols_picked) <span>==&gt; 
+[[ 40  10  40]
+ [ 80  50  80]
+ [120  90 120]]</span>
+
+<span># Boolean row filter + column slice -> shape (2, 2)</span>
+row_mask = np.array([True, False, True])
+subset = arr[row_mask, 1:3]
+print(subset) <span>==&gt; 
+[[ 20  30]
+ [100 110]]</span>
+</code></pre>
+
+<dl>
+  <dt>Restoring Axis Order with .T (No Chained Brackets)</dt>
+    <dd>When separated advanced indices push the sliced row axis to the end—turning (2, 3, 4) into (2, 3)—use .T (or .swapaxes(0, 1)) in a single expression instead of chaining brackets:</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+arr_3d = np.arange(24).reshape(2, 3, 4)
+
+<span># Separated indices move the row axis (3) to the end</span>
+sep = arr_3d[[0, 1], :, [1, 3]]
+print(sep.shape) <span>==&gt; (2, 3)</span>
+
+<span># Transpose (.T) puts the 3 rows back on axis 0</span>
+aligned = arr_3d[[0, 1], :, [1, 3]].T
+print(aligned) <span>==&gt; 
+[[ 1 15]
+ [ 5 19]
+ [ 9 23]]</span>
+
+print(aligned.shape) <span>==&gt; (3, 2)</span>
+</code></pre>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h2 id="FI">Flat Iteration with <code>ndarray.flat</code></h2>
+
+<p><a href="https://numpy.org/doc/2.5/reference/generated/numpy.ndarray.flat.html" target="_blank"><strong>ndarray.flat</strong></a> is a NumPy attribute that returns a 1-D iterator (<code>numpy.flatiter</code>) over an array in C-style (row-major) order, letting you loop through, index, or assign values linearly without copying the data.</p>
+
+<div class="grid-container">
+<pre><code>import numpy as np
+
+arr_2D = np.arange(1, 7).reshape(2, 3)
+print(f"Original Array:\n{arr_2D}")
+
+print(f"Transposed:\n{arr_2D.T}")
+
+print("Flat Iteration over Original Array:")
+for val in arr_2D.flat:
+    print(val, end=" ")
+print()
+
+print(f"Element at Flat Index 3: {arr_2D.flat[3]}")
+print(f"Reflects Transposed Layout: {arr_2D.T.flat[3]}")
+
+<span># Assigning Values In Place</span>
+arr_2D.flat = 3
+print(f"Every Element Becomes 3:\n{arr_2D}")
+
+arr_2D.flat[[1, 4]] = 1
+print(f"Update Specific Flat Positions:\n{arr_2D}")
+
+arr_2D.flat[2:5] = 9
+print(f"Slice Assignment:\n{arr_2D}")
+</code></pre>
+
+<div class="output-box">
+Original Array:
+[[1 2 3]
+ [4 5 6]]
+Transposed:
+[[1 4]
+ [2 5]
+ [3 6]]
+Flat Iteration over Original Array:
+1 2 3 4 5 6 
+Element at Flat Index 3: 4
+Reflects Transposed Layout: 5
+Every Element Becomes 3:
+[[3 3 3]
+ [3 3 3]]
+Update Specific Flat Positions:
+[[3 1 3]
+ [3 1 3]]
+Slice Assignment:
+[[3 1 9]
+ [9 9 3]]
+</div>
+</div>
+
+
+<dl>
+  <dt>⚠️ Loop Variable Rebinding Does Not Mutate the Array</dt>
+  <dd>Iterating with <code>for val in arr.flat:</code> yields Python scalar values. Reassigning <code>val</code> inside the loop only rebinds the local loop variable—to update elements in place, assign directly to <code>arr.flat[...]</code>:</dd>
+</dl>
+
+<pre><code>import numpy as np
+
+nums = np.array([[1, 2], [3, 4]])
+
+<span># ❌ Does NOT change nums (only rebinds local variable val)</span>
+for val in nums.flat:
+    val *= 10
+print("After loop rebinding:\n", nums) <span>==&gt; [[1 2] [3 4]]</span>
+
+<span># ✅ Mutates nums in place via flat slice assignment</span>
+nums.flat[:] *= 10
+print("After flat slice assignment:\n", nums) <span>==&gt; [[10 20] [30 40]]</span>
+</code></pre>
+
+
+<dl>
+  <dt>Inspecting Position with <code>flatiter</code> Attributes</dt>
+  <dd>The iterator returned by <code>.flat</code> exposes <code>.index</code> (current 1-D offset), <code>.coords</code> (corresponding N-D tuple position), and <code>.copy()</code> (which returns a standalone 1-D array copy):</dd>
+</dl>
+
+
+<pre><code>import numpy as np
+
+mat = np.array([[10, 20, 30],
+                [40, 50, 60]])
+
+it = mat.flat
+for val in it:
+    print(f"index={it.index}, coords={it.coords} -> value={val}")
+<span>==&gt; index=0, coords=(0, 0) -&gt; value=10
+    index=1, coords=(0, 1) -&gt; value=20
+    index=2, coords=(0, 2) -&gt; value=30
+    index=3, coords=(1, 0) -&gt; value=40
+    index=4, coords=(1, 1) -&gt; value=50
+    index=5, coords=(1, 2) -&gt; value=60</span>
+
+<span># Create a 1-D copy directly from the iterator</span>
+flat_copy = mat.flat.copy()
+print("1-D Copy:", flat_copy) <span>==&gt; 1-D Copy: [10 20 30 40 50 60]</span>
+</code></pre>
+
+<p><strong>Choosing Between <code>.flat</code>, <code>.ravel()</code>, and <code>.flatten()</code></strong></p>
+<table class="outer-hidden">
+  <thead>
+    <tr><th>Tool</th><th>Return Type</th><th>Memory Behavior</th><th>Best Used When...</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th><code>arr.flat</code></th>
+      <td><code>numpy.flatiter</code> object</td>
+      <td>No copy (references original array)</td>
+      <td>You want memory-free linear iteration, flat indexing, or in-place assignment.</td>
+    </tr>
+    <tr>
+      <th><code>arr.ravel()</code></th>
+      <td>1-D <code>ndarray</code></td>
+      <td>View when contiguous; copy if needed</td>
+      <td>You need a 1-D array for vectorized math without copying contiguous data.</td>
+    </tr>
+    <tr>
+      <th><code>arr.flatten()</code></th>
+      <td>1-D <code>ndarray</code></td>
+      <td>Always allocates a new copy</td>
+      <td>You need an independent 1-D copy that will not mutate the original array.</td>
+    </tr>
+  </tbody>
+</table>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <!-- Previous / Index / Next Navigation -->
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-attributes-en.html" target="_blank" rel="noopener">Prev</a></div>
+      <div class="go-to"><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></div>
+      <div class="go-to"><a href="numpy-memory-en.html" target="_blank" rel="noopener">Next</a></div>
+    </div>
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

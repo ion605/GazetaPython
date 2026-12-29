@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Array Creation &amp; Basics - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div id="sus" class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy"></li>
+
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Light</button></li>
+          <li><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></li>
+          <li><a href="
+index.html" target="_blank" rel="noopener">Main Contents</a></li>
+          <li><a href="
+donare.html" target="_blank" rel="noopener">Support</a></li>
+          <li><a href="numpy-array-uri-ro.html" target="_blank" rel="noopener"
+              title="Schimbă în Română">RO</a>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="second-empty-1-1"></div>
+
+  <div class="subtitlu-1-1">
+    <div class="grid-cell"></div>
+  </div>
+
+
+  <div class="third-empty-1-1"></div>
+
+  <div class="ro-en">
+
+    <ul>
+      <li>In this chapter, you will study:</li>
+      <li><a href="#NP">Introduction to NumPy</a></li>
+      <li><a href="#CA">Creating Arrays in NumPy</a>
+        <ul>
+          <li><a href="#CAB">numpy.array</a></li>
+        </ul>
+      </li>
+      <li><a href="#AG">Built-in Array Generators</a>
+        <ul>
+          <li><a href="#AGA">numpy.zeros - numpy.zeros_like</a></li>
+          <li><a href="#AGB">numpy.ones - numpy.ones_like</a></li>
+          <li><a href="#AGC">numpy.eye</a>
+            <ul>
+              <li><a href="#GA">numpy.identity()</a></li>
+              <li><a href="#GB">numpy.diag()</a></li>
+              <li><a href="#GC">numpy.fill_diagonal</a></li>
+            </ul>
+          </li>
+          <li><a href="#AGD">numpy.full - numpy.full_like</a></li>
+          <li><a href="#AGE">numpy.arange - Data types</a></li>
+          <li><a href="#AGF">numpy.empty - numpy.empty_like</a></li>
+          <li><a href="#AGH">numpy.random.rand</a></li>
+          <li><a href="#AGK">numpy.linspace</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <main class="chapter-container">
+    <h1 id="NP">1. Introduction to NumPy</h1>
+
+    <p>Helpful Study Resources</p>
+
+    <ul class="menu">
+      <li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.00-introduction-to-numpy.html"
+          target="_blank">NumPy Intro</a></li>
+
+      <li><a href="https://www.w3schools.com/python/numpy/" target="_blank">NumPy Tutorial</a></li>
+
+      <li><a href="https://numpy.org/doc/2.5/user/absolute_beginners.html" target="_blank">NumPy basics</a></li>
+
+      <li><a href="https://numpy.org/learn/" target="_blank">NumPy Learn</a></li>
+
+      <li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/02.09-structured-data-numpy.html"
+          target="_blank">NumPy Arrays</a></li>
+    </ul>
+
+    <div>
+      <p>NumPy is a free, open-source, powerful, and well-optimized library for the Python programming language. It was
+        created to support large, multidimensional arrays (also referred to as matrices or tensors). NumPy includes a
+        collection of mathematical functions covering areas such as basic linear algebra, random simulation,
+        trigonometric operations, and statistical operations.</p>
+
+      <p>The name "NumPy" is derived from "numerical Python" with the goal of facilitating fast numerical computations in
+        Python.</p>
+
+      <p>NumPy is the fundamental library for scientific computing and serves as the basis for Pandas, Scikit-learn, and
+        SciPy.</p>
+    </div>
+
+    <p><strong>NumPy</strong> (Numerical Python) is the core library for scientific computing in Python. Its main object
+      is the <code>ndarray</code> (N-dimensional array), which stores elements of the same data type in a contiguous
+      block of memory for fast mathematical operations.</p>
+
+    <div class="note-box">
+      <p><strong>Why use NumPy instead of Python lists?</strong> A Python list stores pointers to separate objects
+        scattered in memory, while a NumPy array stores raw values side-by-side—making calculations dramatically faster
+        and using far less memory.</p>
+    </div>
+
+    <table class="outer-hidden">
+      <caption>Standard Python vs. NumPy</caption>
+      <tr>
+        <th>Feature</th>
+        <th>Standard Python Lists</th>
+        <th>NumPy Arrays</th>
+      </tr>
+      <tr>
+        <td>Speed</td>
+        <td>Slow on large datasets</td>
+        <td>Up to 50x faster</td>
+      </tr>
+      <tr>
+        <td>Data Types</td>
+        <td>Can mix text, numbers, and objects</td>
+        <td>Strictly one data type per array</td>
+      </tr>
+      <tr>
+        <td>Math Operations</td>
+        <td>Requires for loops for each item</td>
+        <td>Applies math to the whole array at once</td>
+      </tr>
+      <tr>
+        <td>Best Use Case</td>
+        <td>General programming and small lists</td>
+        <td>Data science, AI, and heavy math</td>
+      </tr>
+    </table>
+
+    <p>Floating-point numbers are a method of storing numbers in computers (most commonly in base 2, according to the <a
+        href="https://en.wikipedia.org/wiki/IEEE_754" target="_blank">IEEE 754</a> standard), where the position of the
+      decimal point can "shift" through the use of an exponent.</p>
+    <p>In computer science, floating-point numbers typically use base 2 (binary fractions), similar to scientific
+      notation.</p>
+    <p>In floating-point representation, a number is broken down into a sign, a mantissa, and an exponent, allowing for
+      the representation of very large or very small values ​​using a limited number of bits.</p>
+    <p>In NumPy, the distinction comes down to speed versus exact precision: NumPy relies almost entirely on
+      hardware-accelerated floating-point types (float32, float64) and does not have a native decimal data type.</p>
+    <p>When you create an array with fractional numbers (e.g., numpy.array([0.1, 0.2])), NumPy defaults to float64
+      (64-bit binary floating-point, matching Python's built-in float).</p>
+    <p>float32 uses half the memory and computes faster (common in machine learning), but only holds ~7 significant
+      digits. float64 provides ~15–17 significant digits.</p>
+    <p>Scaled integers (np.int64): The standard best practice for exact decimals in NumPy (such as currency) is to scale
+      values into the smallest unit (e.g., multiplying dollars by 100 to store cents) and use np.int64. This preserves
+      both exact accuracy and full vectorization speed.</p>
+
+    <dl>
+      <dt>Core Concepts to Focus On</dt>
+      <dd>Array Creation and Attributes. Learn to build arrays with np.array(), np.zeros(), and np.arange(), and inspect
+        their structure using .shape, .ndim, and .dtype.</dd>
+      <dd>Indexing and Slicing. Practice extracting subsets of data and using boolean masks to filter arrays without
+        writing slow Python loops.</dd>
+      <dd>Vectorization and Broadcasting. Master performing element-wise math across entire arrays at once and combining
+        arrays of different shapes.</dd>
+      <dd>Shape Manipulation. Get comfortable reshaping dimensions with .reshape(), transposing with .T, and combining
+        data using np.vstack() or np.hstack().</dd>
+      <dd>Aggregations and Linear Algebra. Use built-in statistical methods like .mean() and .sum() across specific
+        axes, alongside matrix operations like np.dot().</dd>
+    </dl>
+
+    <p><a href="https://numpy.org/doc/stable/reference/generated/numpy.matrix.html" target="_blank">numpy.matrix</a>: It
+      is no longer recommended to use this class, even for linear algebra. Instead use regular arrays. The class may be
+      removed in the future.</p>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="CA">Creating Arrays in NumPy</h2>
+
+    <h3>Importing NumPy</h3>
+    <p>By universal convention, NumPy is imported under the alias <code>np</code>:</p>
+
+    <pre>import numpy as np
+
+print(np.__version__)</pre>
+
+    <p>NumPy creates N-dimensional arrays (ndarray), which are most commonly used to represent mathematical matrices
+      rather than spreadsheet-style tables. While a 2-D array looks like a grid of rows and columns, it lacks features
+      like labeled column headers or mixed data types that define a true data table.</p>
+
+    <p>You can create a <strong>2-D matrix</strong> in NumPy by passing a nested list (a list of lists) into the
+        <strong>numpy.array()</strong> function. Each inner list represents a row, and the elements inside represent the
+          columns.
+    </p>
+
+    <p id="CAB">Use <code>np.array()</code> to convert a standard Python list (1D) or nested list (2D matrix) into an <code><code>ndarray</code>:</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># 1D array (vector)</span>
+a = np.array([10, 20, 30, 40])
+
+
+print("1D array:", a) 
+<span>==&gt; 1D array: [10 20 30 40]</span>
+</code></pre>
+
+      <pre><code><span># From a Python list (most common)</span>
+import numpy as np
+
+<span># Create a 2x3 matrix (2 rows, 3 columns)</span>
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+
+print(matrix)<span>==&gt;
+ [[1 2 3]
+ [4 5 6]]</span>
+</code></pre>
+    </div>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h2 id="AG">Built-in Array Generators</h2>
+
+    <p>Instead of typing numbers manually, NumPy provides helper functions to generate arrays filled with initial values
+      or evenly spaced sequences:</p>
+
+    <dl>
+      <dt>Using Built-In Placeholder Functions</dt>
+      <dd>If you need a matrix of a specific size filled with starter values, NumPy provides built-in shortcuts that
+        accept a (rows, columns) tuple.</dd>
+      <dd>All Zeros. Use numpy.zeros((2, 3)) to create a 2x3 matrix filled with 0.0.</dd>
+      <dd>All Ones. Use numpy.ones((3, 3)) to create a 3x3 matrix filled with 1.0.</dd>
+      <dd>Identity Matrix. Use numpy.eye(3) to create a 3x3 square matrix with 1s on the main diagonal and 0s elsewhere.
+      </dd>
+      <dd>Random Numbers. Use numpy.random.rand(2, 2) to create a 2x2 matrix with random decimals between 0 and 1.</dd>
+    </dl>
+
+    <table class="outer-hidden">
+      <thead>
+        <tr>
+          <th>Function</th>
+          <th>Purpose</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>np.zeros(shape)</code></td>
+          <td>Creates an array filled with <code>0.0</code></td>
+          <td><code>np.zeros((2, 3))</code></td>
+        </tr>
+        <tr>
+          <td><code>np.ones(shape)</code></td>
+          <td>Creates an array filled with <code>1.0</code></td>
+          <td><code>np.ones(4)</code></td>
+        </tr>
+        <tr>
+          <td><code>np.full(shape, val)</code></td>
+          <td>Creates an array filled with a specific value</td>
+          <td><code>np.full((2, 2), 7)</code></td>
+        </tr>
+        <tr>
+          <td><code>np.arange(start, stop, step)</code></td>
+          <td>Generates evenly spaced values using a step size</td>
+          <td><code>np.arange(0, 10, 2)</code> &rarr; <code>[0 2 4 6 8]</code></td>
+        </tr>
+        <tr>
+          <td><code>np.linspace(start, stop, num)</code></td>
+          <td>Generates an exact count of evenly spaced points</td>
+          <td><code>np.linspace(0, 1, 5)</code> &rarr; <code>[0. 0.25 0.5 0.75 1.]</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Code Example: Built-in Generators in Action</h3>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+zeros_grid = np.zeros((2, 3))
+step_seq = np.arange(1, 10, 2)
+even_points = np.linspace(0, 100, 5)
+
+print("Zeros:\n", zeros_grid)
+
+print("arange:", step_seq)
+print("Linspace:", even_points)
+</code></pre>
+
+<div class="output-box">
+Zeros:
+ [[0. 0. 0.]
+ [0. 0. 0.]]
+arange: [1 3 5 7 9]
+Linspace: [  0.  25.  50.  75. 100.]
+</div>
+</div>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h3 id="AGA"><a href="https://numpy.org/doc/stable/reference/generated/numpy.zeros.html"
+        target="_blank">numpy.zeros</a></h3>
+    <p>numpy.zeros(shape, dtype=None, order='C', *, device=None, like=None)</p>
+
+    <p>Return a new array of given shape and type, filled with zeros.</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># 1 block, containing 2 rows of 3 zeros each</span>
+matrix_one_block = np.zeros((2, 3))
+print(matrix_one_block)
+<span>==&gt; 
+[[0. 0. 0.]
+ [0. 0. 0.]]</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># 2 blocks, each containing 3 rows of 4 zeros each</span>
+matrix_blocks = np.zeros((2, 3, 4))
+print(matrix_blocks)
+<span>==&gt; 
+[[[0. 0. 0. 0.]
+  [0. 0. 0. 0.]
+  [0. 0. 0. 0.]]
+
+ [[0. 0. 0. 0.]
+  [0. 0. 0. 0.]
+  [0. 0. 0. 0.]]]</span>
+</code></pre>
+    </div>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h3 id="AGB"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ones.html"
+        target="_blank">numpy.ones</a></h3>
+    <p>numpy.ones(shape, dtype=None, order='C', *, device=None, like=None)</p>
+    <p>order ({'C', 'F'}, optional): Memory layout—'C' for row-major (default) or 'F' for column-major</p>
+
+    <p>Return a new array of given shape and type, filled with ones.</p>
+
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># One-dimensional array with 5 floating-point numbers (default)</span>
+
+np.ones(5) <span>==&gt; array([1., 1., 1., 1., 1.])</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># One-dimensional array with 5 integers</span>
+
+np.ones(5, dtype=int) <span>==&gt; array([1, 1, 1, 1, 1])</span>
+</code></pre>
+    </div>
+
+    <pre><code>import numpy as np
+
+<span># Create a 3x5 array of ones (floating-point by default)</span>
+np.ones((3, 5))
+
+<span>==&gt; 
+array([[1., 1., 1., 1., 1.],
+       [1., 1., 1., 1., 1.],
+       [1., 1., 1., 1., 1.]])</span>
+</code></pre>
+
+    <pre><code>import numpy as np
+
+<span># 3D array (2 blocks, 2 rows, 3 columns)</span>
+matrix_3d = np.ones((2, 2, 3))
+
+print(matrix_3d) <span>==&gt; 
+
+[[[1. 1. 1.]
+  [1. 1. 1.]]
+
+ [[1. 1. 1.]
+  [1. 1. 1.]]]</span>
+</code></pre>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+    <h3><a href="https://numpy.org/doc/stable/reference/generated/numpy.ones_like.html"
+        target="_blank">numpy.ones_like</a></h3>
+
+    <p>numpy.ones_like() creates a new array filled entirely with 1s that matches the shape, data type (dtype), and
+      memory layout of an existing array.</p>
+    <p>It is useful when you need a matching mask, weight matrix, or baseline array without manually checking the
+      original array's dimensions or data type.</p>
+
+
+    <p>numpy.ones_like(a, dtype=None, order='K', subok=True, shape=None, *, device=None)</p>
+
+    <ul>
+      <li><strong>a</strong>. The reference array_like object whose shape and data type you want to copy.</li>
+      <li><strong>dtype</strong>. Optional override for the output data type (e.g., float, int, bool). If omitted, it matches
+          a.
+      </li>
+      <li><strong>order</strong>. Controls memory layout ('K' matches a as closely as possible, 'C' for row-major, 'F' for
+          column-major, 'A' for Fortran if a is Fortran-contiguous, otherwise C).</li>
+      <li><strong>subok</strong>. If True (default), returns a subclass if a is an ndarray subclass; if False, forces a base
+          ndarray.</li>
+      <li><strong>shape</strong>. Optional integer or tuple of integers to override the shape of the returned array.</li>
+      <li><strong>device</strong>. Optional device placement string (such as 'cpu') for Array-API interoperability.</li>
+    </ul>
+
+    <div class="grid-container">
+      <pre><code><span># Basic usage (matches both the shape and the integer data type)</span>
+
+import numpy as np
+
+matrix = np.array([[10, 20, 30], [40, 50, 60]])
+ones_as_matrix = np.ones_like(matrix)
+
+print(ones_as_matrix
+)
+<span>==&gt; 
+[[1 1 1]
+ [1 1 1]]</span>
+print(ones_as_matrix.dtype) <span>==&gt; int64</span>
+</code></pre>
+
+      <pre><code><span># Overriding the data type</span>
+
+import numpy as np
+
+matrix = np.array([[10, 20, 30], [40, 50, 60]])
+
+float_ones = np.ones_like(matrix, dtype=np.float32)
+
+print(float_ones)
+<span>==&gt; 
+[[1. 1. 1.]
+ [1. 1. 1.]]</span>
+print(float_ones.dtype) <span>==&gt; float32</span>
+</code></pre>
+    </div>
+
+    <table class="outer-hidden">
+      <caption>np.ones_like vs. np.ones</caption>
+      <tr>
+        <th>Function</th>
+        <th>Required input</th>
+        <th>Default data type</th>
+        <th>Best use case</th>
+      </tr>
+      <tr>
+        <td>np.ones_like(a)</td>
+        <td>An existing array (a)</td>
+        <td>Matches the data type of a (a.dtype)</td>
+        <td>Creating masks or templates based on existing data</td>
+      </tr>
+      <tr>
+        <td>np.ones(shape)</td>
+        <td>A tuple defining the shape (e.g., (2, 3))</td>
+        <td>numpy.float64</td>
+        <td>Initializing a brand-new array from scratch</td>
+      </tr>
+    </table>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h3 id="AGC"><a href="https://numpy.org/doc/stable/reference/generated/numpy.eye.html" target="_blank">numpy.eye</a>
+    </h3>
+
+    <p>numpy.eye() creates a 2-D NumPy array with 1s on a specified diagonal and 0s everywhere else. It is primarily
+      used to generate identity matrices, rectangular diagonal matrices, or one-hot encoded arrays</p>
+
+    <p>numpy.eye(N, M=None, k=0, dtype=float, order='C', *, device=None, like=None)</p>
+
+    <ul>
+      <li>N (int). Number of rows in the output array.</li>
+      <li>M (int, optional). Number of columns. Defaults to N (creating a square matrix).</li>
+      <li>k (int, optional). Index of the diagonal. 0 (default) is the main diagonal, positive values (k &gt; 0) shift
+        the diagonal upward/right, and negative values (k &lt; 0) shift it downward/left.</li>
+      <li>dtype (data-type, optional). Data type of the returned array. Defaults to float (float64).</li>
+      <li>order ({'C', 'F'}, optional). Memory layout—row-major ('C') or column-major ('F').</li>
+      <li>device / like (optional). Used for Array-API interoperability (device="cpu") or creating non-NumPy reference
+        arrays (like).</li>
+    </ul>
+
+    <div class="grid-container">
+      <pre><code><span># Standard Identity Matrix</span>
+import numpy as np
+
+<span># 3x3 identity matrix (default float dtype)</span>
+arr = np.eye(3)
+print(arr)  <span>==&gt; 
+[[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]</span>
+</code></pre>
+
+      <pre><code><span># Rectangular Matrix & Shifted Diagonals (M and k)</span>
+
+import numpy as np
+
+<span># 3 rows, 4 columns, diagonal shifted up by 1 (k=1), integer type</span>
+rect = np.eye(3, 4, k=1, dtype=int)
+print(rect)  <span>==&gt; 
+[[0 1 0 0]
+ [0 0 1 0]
+ [0 0 0 1]]</span>
+</code></pre>
+    </div>
+
+    <p>Indexing an identity matrix with integer labels is a fast way to generate one-hot vectors.</p>
+
+    <pre><code><span># Quick One-Hot Encoding</span>
+import numpy as np
+
+labels = np.array([0, 2, 1])
+one_hot = np.eye(3, dtype=int)[labels]
+print(one_hot) <span>==&gt; 
+[[1 0 0]
+ [0 0 1]
+ [0 1 0]]</span>
+</code></pre>
+
+    <table class="outer-hidden">
+      <caption>np.eye() vs. <span id="GA">np.identity()</span></caption>
+      <tr>
+        <th>Feature</th>
+        <th>np.eye(N, M, k)</th>
+        <th>np.identity(n)</th>
+      </tr>
+      <tr>
+        <th>Matrix Shape</th>
+        <td>Square or rectangular (N x M)</td>
+        <td>Square only (n x n)</td>
+      </tr>
+      <tr>
+        <th>Diagonal Offset (k)</th>
+        <td>Supported (main, upper, or lower)</td>
+        <td>Main diagonal only (k=0)</td>
+      </tr>
+      <tr>
+        <th>Default dtype</th>
+        <td>float</td>
+        <td>float</td>
+      </tr>
+    </table>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+    <p id="GB">While np.eye() only places 1s on a diagonal, np.diag() places any custom sequence of values on a diagonal
+      (and can also extract an existing diagonal from a 2-D array).</p>
+
+    <table class="outer-hidden">
+      <caption>Key Differences: np.eye() vs. np.diag()</caption>
+
+      <tr>
+        <th>Feature</th>
+        <th>np.eye(N, M, k)</th>
+        <th>np.diag(v, k)</th>
+      </tr>
+      <tr>
+        <th>Diagonal Values</th>
+        <th>Always 1 (unless multiplied afterward)</th>
+        <th>Any custom 1-D array or list of values</th>
+      </tr>
+      <tr>
+        <th>Dual Purpose</th>
+        <td>Creation only</td>
+        <td>Both creates a 2-D matrix (from 1-D input) and extracts a diagonal (from 2-D input)</td>
+      </tr>
+      <tr>
+        <th>Matrix Dimensions</th>
+        <td>Explicitly set via N (rows) and M (columns)</td>
+        <td>Automatically sized to (len(v) + abs(k)) square matrix</td>
+      </tr>
+      <tr>
+        <th>Diagonal Offset (k)</th>
+        <td>Supported (k=0, k&gt;0, k&lt;0)</td>
+        <td>Supported (k=0, k&gt;0, k&lt;0)</td>
+      </tr>
+    </table>
+
+    <p>With np.eye(), you must multiply the resulting matrix by a scalar or array to change the 1s. With np.diag(), you
+      pass the values directly.</p>
+
+    <pre><code><span># Creating a Matrix with Custom Diagonal Values</span>
+
+import numpy as np
+
+<span># Using np.eye() with scalar multiplication (uniform values only)</span>
+uniform_diag = np.eye(3) * 5
+print(uniform_diag)  <span>==&gt; 
+[[5. 0. 0.]
+ [0. 5. 0.]
+ [0. 0. 5.]]</span>
+</code></pre>
+
+
+    <p>Notice how np.diag() automatically expands the square dimensions to fit the offset.</p>
+
+    <pre><code><span># Shifted Custom Diagonals (k parameter)</span>
+
+import numpy as np
+
+<span># 3 elements shifted up by 1 (k=1) creates a 4x4 matrix</span>
+shifted = np.diag([7, 8, 9], k=1)
+print(shifted)  <span>==&gt; 
+[[0 7 0 0]
+ [0 0 8 0]
+ [0 0 0 9]
+ [0 0 0 0]]</span>
+</code></pre>
+
+    <p>If you pass a 2-D array instead of a 1-D list, np.diag() returns a 1-D copy of that diagonal.</p>
+
+    <pre><code><span># Extracting a Diagonal (Unique to np.diag())</span>
+
+import numpy as np
+
+matrix = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+
+print(np.diag(matrix))  
+print(np.diag(matrix, k=-1))  <span>==&gt; 
+[1 5 9]
+[4 8]</span>
+</code></pre>
+
+    <dl>
+      <dt>When to Choose Which</dt>
+      <dd>Use np.eye() when you need a standard identity matrix, rectangular padding with 1s on an offset diagonal, or
+        quick one-hot encoding.</dd>
+      <dd>Use np.diag() when you have a specific list of numbers (such as eigenvalues or scaling weights) to place along
+        a square matrix diagonal, or when you want to read the diagonal of an existing matrix.</dd>
+      <dd>Use np.fill_diagonal() if you already have a rectangular matrix and want to overwrite its main diagonal
+        in-place with custom values without allocating a new array.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <p id="GC"><a href="https://numpy.org/doc/stable/reference/generated/numpy.fill_diagonal.html" target="_blank">numpy.fill_diagonal</a></p>
+
+    <p>numpy.fill_diagonal() modifies the main diagonal of an existing array directly in memory (in-place) and returns
+      None. Unlike np.eye() or np.diag(), it does not allocate a new array, making it ideal for updating large or
+      non-square matrices efficiently.</p>
+
+    <p>Syntax: numpy.fill_diagonal(a, val, wrap=False)</p>
+
+    <ul>
+      <li>a (ndarray). Target array with at least 2 dimensions (a.ndim &gt;= 2). If a.ndim &gt; 2, all dimensions must
+        have the same length.</li>
+      <li>val (scalar or array_like). Value(s) to write along the diagonal. If val is a sequence, it is flattened and
+        repeated (or truncated) to match the diagonal's length.</li>
+      <li>wrap (bool, optional). Only affects "tall" 2-D matrices where rows &gt; columns (N &gt; M). When True, the
+        diagonal wraps around to continue down the remaining rows after skipping one row.</li>
+    </ul>
+
+    <p><strong>Rectangular Matrix Behavior & Examples</strong></p>
+
+    <p>By default (wrap=False), np.fill_diagonal() stops as soon as it hits either the bottom row or the rightmost
+      column—filling min(rows, cols) elements.</p>
+
+    <pre><code><span># Wide vs. Tall Rectangular Arrays (wrap=False)</span>
+
+import numpy as np
+
+<span># Wide matrix (2 rows, 4 columns) -> fills 2 elements</span>
+wide = np.zeros((2, 4), dtype=int)
+np.fill_diagonal(wide, 9)
+print(wide)  <span>==&gt; 
+[[9 0 0 0]
+ [0 9 0 0]]</span>
+
+<span># Tall matrix (4 rows, 2 columns) -> fills 2 elements</span>
+tall = np.zeros((4, 2), dtype=int)
+np.fill_diagonal(tall, 9)
+print(tall)  <span>==&gt; 
+[[9 0]
+ [0 9]
+ [0 0]
+ [0 0]]</span>
+</code></pre>
+
+    <p>You can pass a list or 1-D array to val. If the sequence is shorter than the diagonal, NumPy cycles through it;
+      if longer, it ignores extra elements.</p>
+
+    <pre><code><span># Custom Sequence Values (Repeating & Truncating)</span>
+
+import numpy as np
+
+rect = np.zeros((3, 5), dtype=int)
+
+<span># Diagonal length is min(3, 5) = 3; sequence [10, 20] repeats to [10, 20, 10]</span>
+np.fill_diagonal(rect, [10, 20])
+print(rect)  <span>==&gt; 
+[[10  0  0  0  0]
+ [ 0 20  0  0  0]
+ [ 0  0 10  0  0]]</span>
+</code></pre>
+
+    <p>Setting wrap=True only changes behavior when rows > columns. After reaching the right edge, it skips one row and
+      starts a second diagonal pass.</p>
+
+    <pre><code><span>#  Wrapping on Tall Matrices (wrap=True)</span>
+
+import numpy as np
+
+tall_wrap = np.zeros((5, 2), dtype=int)
+np.fill_diagonal(tall_wrap, [1, 2, 3, 4], wrap=True)
+print(tall_wrap)  <span>==&gt; 
+[[1 0]
+ [0 2]
+ [0 0]
+ [3 0]
+ [0 4]]</span>
+</code></pre>
+
+    <dl>
+      <dt>Important Caveats</dt>
+      <dd>No k offset parameter. np.fill_diagonal() only targets the main diagonal. To modify an upper or lower offset
+        diagonal in-place, slice the array first (e.g., np.fill_diagonal(arr[:, 1:], 5) for k=1 or
+        np.fill_diagonal(arr[1:, :], 5) for k=-1).</dd>
+      <dd>Anti-diagonal workaround. To fill the secondary (top-right to bottom-left) diagonal in-place, flip the view
+        before calling the function: np.fill_diagonal(np.fliplr(arr), 5).</dd>
+      <dd>In-place return value. Because it mutates the original array directly and returns None, assigning arr =
+        np.fill_diagonal(arr, 5) will overwrite your variable with None.</dd>
+    </dl>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h3 id="AGD"><a href="https://numpy.org/doc/stable/reference/generated/numpy.full.html" target="_blank">numpy.full</a></h3>
+
+
+    <p>The numpy.full() function creates a new NumPy array of a specified shape and data type, filled entirely with a
+      given constant value. It is commonly used to initialize placeholder arrays, masks, or uniform matrices.</p>
+
+    <p>numpy.full(shape, fill_value, dtype=None, order='C', *, device=None, like=None)</p>
+
+    <ul>
+      <li>shape. An integer for a 1D array or a tuple of integers for multi-dimensional arrays (e.g., (2, 3)).</li>
+      <li>fill_value. The constant scalar value (or array-like pattern) used to populate the array.</li>
+      <li>dtype (optional). The desired data type. If omitted, NumPy automatically infers it from fill_value.</li>
+      <li>order (optional). Memory layout—'C' for row-major (default) or 'F' for column-major
+    </ul>
+
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Create an array filled with Euler's number</span>
+np.full(5, 2.72)  <span>==&gt; 
+
+array([2.72, 2.72, 2.72, 2.72, 2.72])
+</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Creating a 1D array of length 4, filled with the value 7</span>
+arr_1d = np.full(4, 7)
+print(arr_1d) <span>==&gt; [7 7 7 7]</span>
+</code></pre>
+    </div>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Creating a 2x3 array filled with the value infinity</span>
+arr_inf = np.full((2, 3), np.inf)
+print(arr_inf)  <span>==&gt;
+ 
+[[inf inf inf]
+ [inf inf inf]]</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Filling an array with a 1D pattern</span>
+<span># that repeats (via broadcasting)</span>
+arr_model = np.full((2, 3), [1, 2, 3])
+print(arr_model)  <span>==&gt; 
+[[1 2 3]
+ [1 2 3]]</span>
+</code></pre>
+    </div>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Creating a 2x2 array with an explicitly specified data type</span>
+arr_float = np.full((2, 2), 5, dtype=float)
+print(arr_float)  <span>==&gt; 
+[[5. 5.]
+ [5. 5.]]</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Specify a custom data type (float32)</span>
+arr_float = np.full((2, 2), 5, dtype=np.float32)
+print(arr_float)  <span>==&gt; 
+
+[[5. 5.]
+ [5. 5.]]</span>
+</code></pre>
+    </div>
+<div class="go-to"><a href="#sus">Top</a></div>
+
+    <h3><a href="https://numpy.org/doc/stable/reference/generated/numpy.full_like.html" target="_blank">numpy.full_like</a></h3>
+
+    <p>numpy.full_like() creates a new array with the exact same shape and data type (dtype) as an existing template
+      array, filled with a specified constant value.</p>
+
+    <p>numpy.full_like(a, fill_value, dtype=None, order='K', subok=True, shape=None, *, device=None)</p>
+
+    <ul>
+      <li>a. The prototype/template array whose shape and dtype you want to copy.</li>
+      <li>fill_value. The scalar value (or broadcastable array-like pattern) used to fill the new array.</li>
+      <li>dtype (optional). Overrides the template array's data type if specified.</li>
+      <li>order (optional). Memory layout ('C', 'F', 'A', or 'K' default, which matches the layout of a as closely as
+        possible).</li>
+      <li>subok (optional). If True (default), the returned array uses the subclass type of a (like a masked array); if
+        False, it forces a base ndarray.</li>
+      <li>shape (optional). Overrides the shape of a while still keeping its dtype.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Template array: 2x3 matrix of 64-bit integers</span>
+template = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int64)
+
+<span># Basic usage: matches shape (2, 3) and dtype (int64)</span>
+same_type = np.full_like(template, 9)
+print(same_type, "/", same_type.dtype)  <span>==&gt; 
+[[9 9 9]
+ [9 9 9]] / int64</span>
+
+<span># Watchout: Automatic truncation to match template dtype!</span>
+<span># Because 'template' is int64, 3.99 gets truncated to 3</span>
+truncated = np.full_like(template, 3.99)
+print(truncated, "/", truncated.dtype)  <span>==&gt; 
+[[3 3 3]
+ [3 3 3]] / int64</span>
+
+<span># Override the dtype to preserve decimals</span>
+as_float = np.full_like(template, 3.99, dtype=np.float64)
+print(as_float, "/", as_float.dtype)  <span>==&gt; 
+[[3.99 3.99 3.99]
+ [3.99 3.99 3.99]] / float64</span>
+</code></pre>
+
+    <table class="outer-hidden">
+      <caption>np.full() vs. np.full_like()</caption>
+      <tr>
+        <th>Feature</th>
+        <th>np.full(shape, fill_value)</th>
+        <th>np.full_like(a, fill_value)</th>
+      </tr>
+      <tr>
+        <th>First Argument</th>
+        <td>Explicit shape tuple or int</td>
+        <td>Existing reference array a</td>
+      </tr>
+      <tr>
+        <th>Default dtype</th>
+        <td>Inferred from fill_value</td>
+        <td>Copied from template array a</td>
+      </tr>
+      <tr>
+        <th>Best Use Case</th>
+        <td>Creating a brand-new array from scratch</td>
+        <td>Creating a mask, buffer, or baseline matching existing data</td>
+      </tr>
+    </table>
+
+    <p>In numpy.full_like(), subok controls whether the output preserves specialized NumPy subclasses (like Masked
+      Arrays), while order='K' preserves the template array's exact memory layout in RAM.</p>
+
+    <p><strong>I Preserving Subclasses (subok=True vs. subok=False)</strong></p>
+
+    <p>Standard NumPy arrays are of type numpy.ndarray, but specialized modules use subclasses like numpy.ma.MaskedArray
+      or numpy.matrix.</p>
+
+    <ul>
+      <li>subok=True (Default): Preserves the subclass type and behavior of the template array a.</li>
+      <li>subok=False: Strips the subclass wrapper and returns a standard, base numpy.ndarray.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Create a Masked Array subclass (where index 1 is masked/invalid)</span>
+masked_template = np.ma.array([10, 20, 30], mask=[False, True, False])
+
+<span># subok=True (Default): Keeps MaskedArray class and its mask</span>
+keep_sub = np.full_like(masked_template, 99, subok=True)
+print(type(keep_sub))  <span>==&gt; &lt;class 'numpy.ma.MaskedArray'&gt;</span>
+print(keep_sub)  <span>==&gt; [99 -- 99]</span>
+
+<span># subok=False: Forces a plain base ndarray (drops the mask)</span>
+base_only = np.full_like(masked_template, 99, subok=False)
+print(type(base_only))  <span>==&gt; &lt;class 'numpy.ndarray'&gt;</span>
+print(base_only)  <span>==&gt; [99 99 99]</span> 
+</code></pre>
+
+    <p><strong>II Preserving Memory Layout (order='K')</strong></p>
+
+    <p>Multi-dimensional arrays can be stored in computer memory row-by-row (C-order) or column-by-column
+      (Fortran/F-order).</p>
+
+    <ul>
+      <li>order='K' (Default, "Keep"): Matches the memory layout of a as closely as possible. If a is
+        Fortran-contiguous, the new array will also be Fortran-contiguous.</li>
+      <li>order='C': Forces row-major layout regardless of how a is stored.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Create a 2x3 template stored in column-major (Fortran) memory order</span>
+f_template = np.array([[1, 2, 3], [4, 5, 6]], order='F')
+
+<span># order='K' (Default): Preserves the column-major ('F') memory layout</span>
+kept_order = np.full_like(f_template, 7, order='K')
+print("Kept F-contiguous:", kept_order.flags['F_CONTIGUOUS'])  
+<span>==&gt; Kept F-contiguous: True</span>
+print("Kept C-contiguous:", kept_order.flags['C_CONTIGUOUS'])  
+<span>==&gt; Kept C-contiguous: False</span>
+
+<span># order='C': Overrides layout to standard row-major ('C')</span>
+forced_c = np.full_like(f_template, 7, order='C')
+print("Forced F-contiguous:", forced_c.flags['F_CONTIGUOUS'])  
+<span>==&gt; Forced F-contiguous: False</span>
+print("Forced C-contiguous:", forced_c.flags['C_CONTIGUOUS'])  
+<span>==&gt; Forced C-contiguous: True</span>
+</code></pre>
+
+    <table class="outer-hidden">
+      <caption>Summary</caption>
+      <tr>
+        <th>Parameter</th>
+        <th>Default</th>
+        <th>What It Does</th>
+        <th>When to Override</th>
+      </tr>
+      <tr>
+        <th>subok</th>
+        <td>True</td>
+        <td>Keeps subclasses like MaskedArray</td>
+        <td>Set subok=False when downstream functions only accept plain ndarray objects.</td>
+      </tr>
+      <tr>
+        <th>order</th>
+        <td>'K'</td>
+        <td>Keeps the template's exact memory strides</td>
+        <td>Set order='C' when interfacing with C libraries or standard row-by-row operations.</td>
+      </tr>
+    </table>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h3 id="AGE"><a href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html" target="_blank">numpy.arange</a></h3>
+
+    <p>numpy.arange([start, ]stop, [step, ]dtype=None, *, device=None, like=None)</p>
+
+    <ul>
+      <li><strong>start (optional)</strong>. The starting value of the sequence, which is included in the array. It defaults
+          to 0 if omitted.</li>
+      <li><strong>stop (required)</strong>. The end value of the interval, which is excluded from the final array.</li>
+      <li><strong>step (optional)</strong>. The spacing between consecutive values, defaulting to 1. Negative values for
+          descending sequences or decimals for floating-point steps.</li>
+      <li><strong>dtype (optional)</strong>. The desired data type of the output array, such as int32 or float64. If not
+          specified, NumPy infers the type from your other input arguments.</li>
+    </ul>
+
+    <p>Return evenly spaced values within a given interval.</p>
+
+    <pre><code>import numpy as np
+
+<span># Stop value only (starts at 0, step is 1)</span>
+print(np.arange(6)) <span>==&gt; [0 1 2 3 4 5]</span>
+
+<span># Start and stop values</span>
+print(np.arange(2, 7)) <span>==&gt; [2 3 4 5 6]</span>
+
+<span># Start, stop, and step values</span>
+print(np.arange(1, 11, 2)) <span>==&gt; [1 3 5 7 9]</span>
+
+<span># Negative step for counting backwards</span>
+print(np.arange(10, 4, -2)) <span>==&gt; [10  8  6]</span>
+
+<span># Floating-point step with explicit data type (dtype) specification</span>
+print(np.arange(0, 1, 0.25, dtype=np.float32)) <span>==&gt; [0.   0.25 0.5  0.75]</span>
+</code></pre>
+
+    <div class="grid-container">
+      <div>
+        <p>Negative Arguments</p>
+
+        <pre><code>import numpy as np
+
+np.arange(-6, -1)    <span>==&gt; array([-6, -5, -4, -3, -2])</span>
+
+np.arange(-9, -2, 2) <span>==&gt; array([-9, -7, -5, -3])</span>
+
+np.arange(-5, 8, 4)  <span>==&gt; array([-5, -1,  3,  7])</span>
+</code></pre>
+      </div>
+
+      <div>
+        <p>Negative step for countdown</p>
+
+        <pre><code>import numpy as np
+
+print(np.arange(6, 1, -1))  <span>==&gt; [6 5 4 3 2]</span>
+
+print(np.arange(6, -1, -1)) <span>==&gt; [6 5 4 3 2 1 0]</span>
+
+print(np.arange(9, 3, -2))  <span>==&gt; [9 7 5]
+</span>
+</code></pre>
+      </div>
+    </div>
+
+    <p>Data Types of numpy.arange()</p>
+
+    <p><a href="https://numpy.org/doc/2.5/user/basics.types.html" target="_blank">Data types</a></p>
+
+
+    <p>The np.arange() function always returns a numpy.ndarray, while the data type (dtype) of the elements inside that
+      array defaults to int64 or float64 depending on your input arguments. You can also manually override the element
+      type using the optional dtype parameter to support any valid numeric or temporal NumPy data type.</p>
+
+
+    <p>When you omit the dtype argument, NumPy's arange() determines the output element type based on the inputs you
+      pass for start, stop, and step.</p>
+
+    <p>Passing only integers produces an array of integers (typically int64 on 64-bit systems).</p>
+
+    <pre><code><span># Inferred from input data</span>
+
+import numpy as np
+
+<span># All integer arguments</span>
+int_arr = np.arange(0, 5, 1)
+print(int_arr)       <span>==&gt; [0 1 2 3 4]</span>
+print(int_arr.dtype) <span>==&gt; int32 or int64</span>
+</code></pre>
+
+    <p>Passing at least one floating-point number for start, stop, or step promotes the entire array to floating-point
+      numbers (typically float64).</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># A float argument (stop=5.0)</span>
+float_arr = np.arange(0, 5.0, 1)
+print(float_arr) <span>==&gt; [0. 1. 2. 3. 4.]</span>
+print(float_arr.dtype) <span>==&gt; float64</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Step size for a float number</span> 
+step_arr = np.arange(0, 2, 0.5)
+print(step_arr) <span>==&gt; [0.  0.5 1. 1.5]</span> 
+print(step_arr.dtype) <span>==&gt; float64</span>
+</code></pre>
+    </div>
+
+    <table class="outer-hidden">
+      <caption>Supported dtype values</caption>
+      <tr>
+        <th>Category</th>
+        <th>Common dtype values</th>
+        <th>Description and example</th>
+      </tr>
+      <tr>
+        <td>Signed integers</td>
+        <td>int, np.int8, np.int16, np.int32, np.int64</td>
+        <td>Whole numbers (positive and negative). np.arange(5, dtype=np.int16).</td>
+      </tr>
+      <tr>
+        <td>Unsigned integers</td>
+        <td>np.uint8, np.uint16, np.uint32, np.uint64</td>
+        <td>Non-negative whole numbers only. np.arange(3, dtype=np.uint8).</td>
+      </tr>
+      <tr>
+        <td>Floating-point numbers</td>
+        <td>float, np.float16, np.float32, np.float64</td>
+        <td>Decimal numbers. np.arange(0, 1, 0.2, dtype=np.float32).</td>
+      </tr>
+      <tr>
+        <td>Complex numbers</td>
+        <td>complex, np.csingle, np.cdouble</td>
+        <td>Numbers with a real part and an imaginary part. np.arange(3, dtype=np.csingle).</td>
+      </tr>
+      <tr>
+        <td>Date and time</td>
+        <td>np.datetime64, np.timedelta64</td>
+        <td>Sequences of calendar dates, used with dates expressed as strings and a step. np.arange('2026-01-01',
+          '2026-01-05', dtype='datetime64[D]').</td>
+      </tr>
+    </table>
+
+    <p>Using non-integer steps like 0.1 can cause unexpected array lengths due to floating-point rounding errors. Use
+      np.linspace() instead when you need exact endpoints with decimal steps.</p>
+
+    <p>Forcing an integer dtype with a decimal step (such as np.arange(0, 5, 0.5, dtype=int)) truncates the step to 0,
+      which raises a ZeroDivisionError or produces unintended values.</p>
+
+    <pre><code>import numpy as np
+
+start, stop, step, dtype = 0, 5, 0.5, int
+
+try:
+    if np.issubdtype(dtype, np.integer) and not float(step).is_integer():
+        raise ValueError(f"Cannot use a decimal step ({step}) with an integer dtype ({dtype}).")
+    
+    arr = np.arange(start, stop, step, dtype=dtype)
+    print("Array:", arr)
+
+except ValueError as e:
+    print(f"Error detected: {e}")
+
+<span>==&gt; Error detected: Cannot use a decimal step (0.5) with an integer dtype (&lt;class 'int'&gt;).</span>
+</code></pre>
+
+    <pre><code><span># Reshaping a one-dimensional array</span>
+<span># Creates numbers from 0 to 5, then arranges them into 2 rows and 3 columns</span>
+matrix = np.arange(6).reshape(2, 3)
+
+print(matrix)
+<span>==&gt; 
+[[0 1 2]
+ [3 4 5]]</span>
+</code></pre>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h3 id="AGF"><a href="https://numpy.org/doc/stable/reference/generated/numpy.empty.html"
+        target="_blank">numpy.empty</a></h3>
+    <p>numpy.empty(shape, dtype=None, order='C', *, device=None, like=None)</p>
+
+
+    <p>In Python, numpy.empty() is a NumPy function that allocates memory for a new array of a given shape and data type
+      without initializing its values. Instead of filling the array with zeros or ones, it leaves whatever arbitrary
+      data was already sitting in that memory location.</p>
+
+    <p>Short syntax: numpy.empty(shape, dtype=float, order='C')</p>
+
+    <dl>
+      <dt>Parameters</dt>
+      <dd>shape. An integer or tuple of integers defining the dimensions of the array, such as 5 or (2, 3).</dd>
+      <dd>dtype. The desired data type for the elements, which defaults to float64.</dd>
+      <dd>order. The memory layout, either 'C' for row-major order (default) or 'F' for column-major order.</dd>
+    </dl>
+
+
+    <p>Creating an uninitialized array</p>
+
+    <p>Because np.empty() skips setting initial values, the output contains random "garbage" values from memory. You
+      should always overwrite every element before reading from the array.</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Allocate a 2x3 array with arbitrary float values</span>
+arr = np.empty((2, 3))
+print(arr)
+<span>==&gt;
+[[4.45028353e-308 1.39073907e-308 4.45028353e-308]
+[4.45028353e-308 1.89136710e-307 4.22774898e-307]]</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+arr = np.empty((2, 3))
+<span># Overwrite the values ​​before using the array</span>
+arr[:] = 0
+print(arr)
+<span>==&gt; [[0. 0. 0.]
+    [0. 0. 0.]]</span>
+</code></pre>
+    </div>
+
+    <p>Creating a zero-element array</p>
+
+    <p>If you want an array with zero elements—for example, as a starting point for concatenation—pass 0 as one of the
+      dimensions.</p>
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+<span># Create an array with 0 rows and 3 columns</span>
+zero_dim_arr = np.empty((0, 3))
+print(f"Empty array: {zero_dim_arr}, With: {zero_dim_arr.size} rows")
+<span>==&gt; Empty array: [], With: 0 rows</span>
+</code></pre>
+
+      <pre><code>import numpy as np
+
+<span># Create an array with 3 rows and 0 columns</span>
+zero_dim_arr = np.empty((3, 0))
+print(f"Empty array: {zero_dim_arr}, With: {zero_dim_arr.size} columns")
+<span>==&gt; Empty array: [], With: 0 columns</span>
+</code></pre>
+    </div>
+
+    <table class="outer-hidden">
+      <caption>When to use these functions</caption>
+      <tr>
+        <th>Function</th>
+        <th>Optimal use case</th>
+        <th>Note</th>
+      </tr>
+      <tr>
+        <td>np.empty()</td>
+        <td>Large arrays where every element will be immediately overwritten in a subsequent step.</td>
+        <td>Reading data before overwriting leads to unpredictable results. Faster than using np.zeros() or np.ones().
+        </td>
+      </tr>
+      <tr>
+        <td>np.zeros()</td>
+        <td>Accumulators, masks, or situations requiring a clean initial base consisting entirely of zeros.</td>
+        <td>Slightly slower allocation due to the process of filling the memory with zeros.</td>
+      </tr>
+      <tr>
+        <td>np.ones()</td>
+        <td>Initializing weights, multipliers, or arrays that specifically require values ​​of 1.</td>
+        <td>Slightly slower than np.zeros(), though the difference is negligible for small arrays.</td>
+      </tr>
+    </table>
+
+    <p>Empty Arrays</p>
+
+    <pre><code>import numpy as np
+
+np.arange(3, 3)     <span>==&gt; array([], dtype=int64)</span>
+
+<span>start is greater than stop, and the step is positive</span>
+np.arange(7, 2, 1)  <span>==&gt; array([], dtype=int64)</span>
+
+<span>start is less than stop, and the step is negative</span>
+np.arange(2, 6, -1) <span>==&gt; array([], dtype=int64)</span>
+</code></pre>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h3><a href="https://numpy.org/doc/stable/reference/generated/numpy.empty_like.html" target="_blank">numpy.empty_like</a></h3>
+
+    <p>numpy.empty_like(prototype, /, dtype=None, order='K', subok=True, shape=None, *, device=None)</p>
+
+    <p>Use np.empty_like(prototype) when you want an uninitialized array that matches the exact shape and data type of
+      an existing array.</p>
+    <p>Because it allocates memory without setting the entries to zero or any default value, it is faster than
+      np.zeros_like() or np.ones_like(), making it ideal when you plan to immediately overwrite every element.</p>
+
+    <ul>
+      <li><strong>prototype (array_like):</strong> The reference array whose shape and data type define the new array.</li>
+      <li><strong>dtype (optional):</strong> Overrides the data type of the returned array.</li>
+      <li><strong>order (optional):</strong> Overrides memory layout ('C' for row-major, 'F' for column-major, 'A' for
+          Fortran if prototype is Fortran-contiguous, or 'K' to match prototype as closely as possible—the default).
+      </li>
+      <li><strong>subok (bool, optional):</strong> Defaults to True (uses the subclass type of prototype). Set to False to
+          force a
+          base ndarray.</li>
+      <li><strong>shape (int or sequence of ints, optional):</strong> Overrides the shape of the returned array.</li>
+      <li><strong>device (str, optional):</strong> Specifies the device on which to place the created array (must be "cpu" if
+          passed)</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Reference array</span>
+prototype = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int16)
+
+<span># Create an uninitialized array with the same shape (2, 3) and dtype (int16)</span>
+result = np.empty_like(prototype)
+
+<span># Always populate the array before reading its values</span>
+result[:] = [[10, 20, 30], [40, 50, 60]]
+
+print(result)
+<span>==&gt; 
+[[10 20 30]
+ [40 50 60]]</span>
+
+<span># Override the dtype while preserving the shape</span>
+as_float = np.empty_like(result, dtype=np.float64)
+print(as_float.shape, as_float.dtype) <span>==&gt; (2, 3) float64</span> 
+</code></pre>
+
+    <p>The values inside an empty_like array are whatever arbitrary data happened to be sitting in that RAM location.
+      Never read from the array before assigning values to every element. If you only plan to fill part of the array,
+      use np.zeros_like(prototype) instead.</p>
+
+    <p>If your goal is to keep the original values for most of the array and only modify a subset, you have two main
+      approaches depending on whether you want a modified copy or an in-place update.</p>
+
+    <pre><code><span># Create a modified copy (using empty_like)</span>
+
+import numpy as np
+
+original = np.array([10, 20, 30, 40, 50])
+
+<span># Allocate uninitialized memory corresponding to the original array</span>
+result = np.empty_like(original)
+
+<span># Copy values ​​from the original array into the new array, ensuring no residual (random) values ​​remain</span>
+np.copyto(result, original)
+
+<span># Modify only the desired portion (e.g., indices 1 through 3)</span>
+result[1:4] = [99, 88, 77]
+
+print(f"Original array: {original}") <span>==&gt; Original array: [10 20 30 40 50]</span>
+print(f"Resulting array: {result}") <span>==&gt; Resulting array: [10 99 88 77 50]</span>
+</code></pre>
+
+    <pre><code><span># Reuse a pre-allocated buffer, created via empty_like, within a loop</span>
+
+import numpy as np
+
+arr_data = np.array([[1, 2, 3], [0, 0, 0], [7, 8, 9]])
+
+<span># Allocate the buffer once, outside the loop</span>
+buffer = np.empty_like(arr_data)
+
+for i in range(2):
+    <span># Quickly reset the buffer to arr_data without a new memory allocation</span>
+    np.copyto(buffer, arr_data)
+
+<span># Modify only the second row (index 1)</span>
+buffer[1, :] = (4, 5, 6)
+print(f"Iteration {i}:\n{buffer}\n")
+<span>==&gt; Iteration 1:
+[[1 2 3]
+ [4 5 6]
+ [7 8 9]]</span>
+</code></pre>
+
+    <pre><code><span># Conditional partial updates using np.where</span>
+
+import numpy as np
+
+original = np.array([10, 20, 30, 40, 50])
+
+<span># Where the condition is True, -1 is used; otherwise, the original value is kept</span>
+result = np.where(original &gt; 25, -1, original)
+
+print(result) <span>==&gt; [10 20 -1 -1 -1]</span>
+</code></pre>
+
+
+    <div class="grid-container">
+      <pre><code>import numpy as np
+
+arr_data = np.array([[1, 0, 3], [0, 0, 0], [7, 8, 0]])
+
+<span># np.where(condition, value_if_true, value_if_false)</span>
+result = np.where(arr_data == 0, -1, arr_data)
+print(result)
+<span>==&gt; 
+[[ 1 -1  3]
+ [-1 -1 -1]
+ [ 7  8 -1]]</span>
+</code></pre>
+
+      <pre><code><span># Modify the existing array in-place</span>
+
+import numpy as np
+
+arr_data = np.array([[1, 0, 3], [0, 0, 0], [7, 8, 0]])
+arr_data[arr_data == 0] = -1
+
+print(arr_data)
+<span>==&gt; 
+[[ 1 -1  3]
+ [-1 -1 -1]
+ [ 7  8 -1]]</span>
+</code></pre>
+    </div>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+    <h3 id="AGH"><a href="https://numpy.org/doc/2.5/reference/random/generated/numpy.random.rand.html" target="_blank">numpy.random.rand</a></h3>
+
+    <p>Syntax & Key Feature: random.rand(d0, d1, ..., dn)</p>
+
+    <p>numpy.random.rand() generates random floating-point numbers from a uniform distribution over [0, 1) (meaning 0.0
+      is included, and 1.0 is excluded).</p>
+
+    <ul>
+      <li>Dimensions as separate arguments. Unlike np.zeros((2, 3)) or np.full((2, 3), 7) which take a single tuple (2,
+        3), np.random.rand(2, 3) takes the dimensions directly as separate integer arguments (passing a tuple raises a
+        TypeError).
+      <li>No arguments. Calling np.random.rand() with nothing inside returns a single Python float.</li>
+    </ul>
+
+    <pre><code>import numpy as np
+
+<span># Single random float in [0.0, 1.0)</span>
+single = np.random.rand()
+print(single)  <span>==&gt; 
+0.6913279679481386</span>
+
+<span># 1D array of 4 random floats</span>
+arr_1d = np.random.rand(4)
+print(arr_1d)  <span>==&gt; 
+[0.42701925 0.80362991 0.24306994 0.42857643]</span>
+
+
+<span># 2x3 matrix of random floats (note: separate arguments, no tuple!)</span>
+arr_2d = np.random.rand(2, 3)
+print(arr_2d)  <span>==&gt; 
+[[0.57575015 0.09271809 0.96025782]
+ [0.87268679 0.75665384 0.79135612]]</span>
+
+<span># Scale to a custom range [low, high), e.g., [10, 50)</span>
+scaled = 10 + (50 - 10) * np.random.rand(3)
+print(scaled)  <span>==&gt; 
+[34.08206816 19.0607348  36.56183024]</span>
+</code></pre>
+
+    <p><strong>Modern NumPy Note (np.random.default_rng)</strong></p>
+
+    <p>While np.random.rand() is still widely used in quick scripts and tutorials, modern NumPy recommends creating a
+      Generator instance (rng = np.random.default_rng()) and calling rng.random((2, 3))—which accepts a standard shape
+      tuple and uses a faster, statistically stronger random number generator.</p>
+
+    <ul>
+      <li>np.random.randn() (standard normal / bell-curve distribution) and np.random.randint()</li>
+      <li>Setting random seeds (np.random.seed() vs. np.random.default_rng(seed)) for reproducible results</li>
+    </ul>
+
+    <p>Using np.random.default_rng(seed) is the modern, recommended way to make NumPy random numbers reproducible,
+      because it creates an isolated random generator instead of mutating a shared global state like np.random.seed().
+    </p>
+
+    <p><strong>I. Legacy Approach: np.random.seed(seed)</strong></p>
+
+    <p>np.random.seed() resets a single, global random number generator shared across your entire Python process (and
+      any imported libraries that also use np.random).</p>
+
+
+    <pre><code>import numpy as np
+
+<span># Set the global seed</span>
+np.random.seed(42)
+a = np.random.rand(3)
+print(a)  <span>==&gt; 
+[0.37454012 0.95071431 0.73199394]</span>
+
+<span># Resetting to the same seed produces the exact same sequence</span>
+np.random.seed(42)
+b = np.random.rand(3)
+print(b)  <span>==&gt; 
+[0.37454012 0.95071431 0.73199394]</span>
+
+print(np.array_equal(a, b))  <span>==&gt; True</span>
+</code></pre>
+
+    <p>NumPy discourages it: If a third-party function or another module calls np.random.seed() or draws numbers from
+      np.random, it silently alters your sequence and breaks reproducibility.</p>
+
+    <p><strong>II. Modern Approach: np.random.default_rng(seed)</strong></p>
+
+    <p>default_rng() returns a self-contained Generator object backed by the faster, statistically superior PCG64
+      algorithm. PCG64 (Permuted Congruential Generator, 64-bit output) is a modern, fast, and statistically
+      high-quality pseudorandom number generator (PRNG) algorithm, most notably used as the default random number
+      generator in NumPy (np.random.default_rng()).</p>
+
+
+    <pre><code>import numpy as np
+
+<span># Create two independent generators with the same seed</span>
+rng1 = np.random.default_rng(seed=42)
+rng2 = np.random.default_rng(seed=42)
+
+<span># Note: Modern Generator uses .random((shape)) instead of .rand(d0, d1)</span>
+x = rng1.random(3)
+print(x)  <span>==&gt; [0.77395605 0.43887844 0.85859792]</span>
+y = rng2.random(3)
+print(y)  <span>==&gt; [0.77395605 0.43887844 0.85859792]</span>
+
+print(np.array_equal(x, y))  <span>==&gt; True</span>
+</code></pre>
+
+    <table class="outer-hidden">
+      <caption>Side-by-Side Comparison</caption>
+      <tr>
+        <th>Feature</th>
+        <th>np.random.seed(42) (Legacy)</th>
+        <th>np.random.default_rng(42) (Modern)</th>
+      </tr>
+      <tr>
+        <th>Scope</th>
+        <td>Global (shared across the whole program)</td>
+        <td>Local/Isolated (Generator instance)</td>
+      </tr>
+      <tr>
+        <th>Core Algorithm</th>
+        <td>Mersenne Twister (MT19937)</td>
+        <td>PCG64 (faster, better statistical properties)</td>
+      </tr>
+      <tr>
+        <th>Uniform Float Method</th>
+        <td>np.random.rand(2, 3) (separate args)</td>
+        <td>rng.random((2, 3)) (shape tuple)</td>
+      </tr>
+      <tr>
+        <th>Thread Safety</th>
+        <td>Unsafe without external locks</td>
+        <td>Safe when each thread has its own rng</td>
+      </tr>
+      <tr>
+        <th>NumPy Status</th>
+        <td>Frozen (maintained only for backward compatibility)</td>
+        <td>Active (recommended for all new code)</td>
+      </tr>
+    </table>
+
+    <ul>
+      <li>Parallel Streams: Legacy requires manual seed offsetting (error-prone); Modern supports built-in rng.spawn()
+        for statistically independent streams.</li>
+      <li>Normal Distribution Method: Legacy uses np.random.randn(2, 3) (separate args); Modern uses
+        rng.standard_normal((2, 3)) (shape tuple).</li>
+    </ul>
+
+    <p>np.random.default_rng(seed) is the modern, recommended standard for reproducible random numbers in NumPy, because
+      it creates an isolated Generator object rather than modifying a shared global state like np.random.seed().</p>
+
+    <p><strong>1. Why np.random.seed() is Legacy</strong></p>
+
+    <p>np.random.seed(42) configures a single, global random number generator shared across your entire Python process.
+    </p>
+
+
+    <pre><code>import numpy as np
+
+def helper_library_function():
+    <span># Another function drawing from the global state shifts your sequence!</span>
+    _ = np.random.rand(1)
+
+np.random.seed(42)
+helper_library_function()
+first_run = np.random.rand(2)
+print(first_run)  <span>==&gt; 
+[0.95071431 0.73199394]</span>
+
+np.random.seed(42)
+clean_run = np.random.rand(2)
+print(clean_run)  <span>==&gt; 
+[0.37454012 0.95071431]</span>
+</code></pre>
+
+    <ul>
+      <li>Global Interference: Any imported library or helper function that calls np.random silently advances or resets
+        your generator.</li>
+      <li>Older Algorithm: It relies on the legacy Mersenne Twister (MT19937) bit generator, which is slower and less
+        statistically robust than modern alternatives.</li>
+    </ul>
+
+    <p><strong>2. How np.random.default_rng(seed) Solves It</strong></p>
+
+    <p>default_rng() returns an independent Generator instance backed by the PCG64 algorithm.</p>
+
+    <pre><code>import numpy as np
+
+<span># Create an isolated generator with a fixed seed</span>
+rng = np.random.default_rng(seed=42)
+
+<span># Even if global np.random is called elsewhere, 'rng' is unaffected</span>
+_ = np.random.rand(10)
+
+<span># Modern methods accept standard shape tuples</span>
+sample = rng.random((2, 2))
+print(sample)<span>==&gt; 
+[[0.77395605 0.43887844]
+ [0.85859792 0.69736803]]</span>
+</code></pre>
+
+    <ul>
+      <li>Complete Isolation: You can pass rng explicitly into functions or classes, guaranteeing that external code
+        cannot disrupt your random sequence.</li>
+      <li>Parallel & Thread Safety: You can safely spawn independent child generators for multi-threaded or parallel
+        tasks using rng.spawn(n).</li>
+    </ul>
+
+    <table class="outer-hidden">
+      <caption>Quick Migration Guide (Legacy -&gt; Modern)</caption>
+      <tr>
+        <th>Task</th>
+        <th>Legacy (<code>np.random.seed</code>)</th>
+        <th>Modern (<code>rng = np.random.default_rng(seed)</code>)</th>
+      </tr>
+      <tr>
+        <th>Uniform floats [0, 1)</th>
+        <td><code>np.random.rand(2, 3)</code></td>
+        <td><code>rng.random((2, 3))</code></td>
+      </tr>
+      <tr>
+        <th>Standard normal floats</th>
+        <td><code>np.random.randn(2, 3)</code></td>
+        <td><code>rng.standard_normal((2, 3))</code></td>
+      </tr>
+      <tr>
+        <th>Random integers</th>
+        <td><code>np.random.randint(0, 10, size=5)</code></td>
+        <td><code>rng.integers(0, 10, size=5)</code></td>
+      </tr>
+      <tr>
+        <th>Random choice from array</th>
+        <td><code>np.random.choice(arr, size=3)</code></td>
+        <td><code>rng.choice(arr, size=3)</code></td>
+      </tr>
+      <tr>
+        <th>In-place shuffle</th>
+        <td><code>np.random.shuffle(arr)</code></td>
+        <td><code>rng.shuffle(arr)</code></td>
+      </tr>
+    </table>
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+    <h3 id="AGK"><a href="https://numpy.org/doc/stable/reference/generated/numpy.linspace.html"
+        target="_blank">numpy.linspace</a></h3>
+    <p>numpy.linspace(start, stop, num=50, endpoint=True, retstep=False, dtype=None, axis=0, *, device=None)</p>
+
+
+    <ul>
+      <li><strong>start:</strong> The starting value of the sequence.</li>
+      <li><strong>stop:</strong> The end value of the sequence.</li>
+      <li><strong>num:</strong> The number of samples to generate (default is 50).</li>
+      <li><strong>endpoint:</strong> If True (default), stop is included. If False, it is excluded.</li>
+      <li><strong>retstep:</strong> If True, returns both the array and the calculated step size.</li>
+      <li><strong>dtype:</strong> The data type of the output array (usually defaults to float64).</li>
+    </ul>
+
+    <p>Return evenly spaced numbers over a specified interval.</p>
+
+    <div class="grid-container">
+      <pre><code><span># Standard usage (includes the endpoint)</span>
+<span># By default, the function divides the interval into 50 parts,</span>
+<span># but you can explicitly pass a third argument to choose your own number.</span>
+
+import numpy as np
+
+<span># Generating 5 equally spaced values ​​from 0 to 10</span>
+arr = np.linspace(0, 10, num=5)
+print(arr)  <span>==&gt; [0. 2.5 5. 7.5 10.]</span>
+</code></pre>
+
+      <pre><code><span># Excluding the endpoint</span>
+<span># If you want the upper limit to be excluded, set endpoint=False</span>
+
+import numpy as np
+
+<span># Generates 5 values ​​from 0 up to (but not including) 10</span>
+arr = np.linspace(0, 10, num=5, endpoint=False)
+print(arr)  <span>==&gt; [0. 2. 4. 6. 8.]</span>
+</code></pre>
+    </div>
+
+    <pre><code><span># Get the step size</span>
+<span># Find out the exact mathematical difference between each step, set retstep=True</span>
+
+import numpy as np
+
+<span># Returns a tuple: (array, step_size)</span>
+arr, step = np.linspace(0, 10, num=5, retstep=True)
+print("Array:", arr) <span>==&gt; Array: [0.  2.5 5. 7.5 10.]</span>
+print("Step size:", step) <span>==&gt; Step size: 2.5</span>
+</code></pre>
+
+    <table class="outer-hidden">
+      <caption><code>np.linspace</code> vs. <code>np.arange</code></caption>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th><code>np.linspace</code></th>
+          <th><code>np.arange</code></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Control Parameter</th>
+          <td>Specify the number of elements (<code>num</code>).</td>
+          <td>Specify the step size (<code>step</code>).</td>
+        </tr>
+        <tr>
+          <th>Endpoint Inclusion</th>
+          <td>Included by default (<code>endpoint=True</code>).</td>
+          <td>Excluded by default.</td>
+        </tr>
+        <tr>
+          <th>Best Use Case</th>
+          <td>Floating-point sequences, plotting mathematical functions.</td>
+          <td>Integer sequences, loop counters.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="go-to"><a href="#sus">Top</a></div>
+
+
+
+
+    
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-index-en.html" target="_blank" rel="noopener">Index</a></div>
+      <div class="go-to"><a href="numpy-attributes-en.html" target="_blank" rel="noopener">Next</a></div>
+    </div>
+
+    <div class="footer footer-link">
+      <footer>
+        &copy; <span id="current-year"></span> Gazeta Python.
+        <address>www.gazetapython.com</address>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

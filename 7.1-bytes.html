@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="CSS/main-style.css">
+  <link rel="stylesheet" href="CSS/styles.css">
 
   <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 7.1 Bytes</title>
@@ -341,7 +341,7 @@ print("Bucureşti".encode("utf-8"), "/", type("Bucureşti".encode("utf-8")))
 print(b"Bucure\xc5\x9fti".decode("utf-8"), "/", type(b"Bucure\xc5\x9fti".decode("utf-8")))
 <span>==&gt; Bucureşti / &lt;class 'str'&gt;</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="FB">Funcția încorporată bytes() - The Built-in bytes() Function</h2>
@@ -447,7 +447,7 @@ print(mesaj)  <span>==&gt; b'Salut!'</span>
 mesaj = b"s" + mesaj[1:]
 print(mesaj)  <span>==&gt; b'salut!'</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="FH">Metoda clasă bytes.fromhex() - bytes.fromhex() Class Method</h2>
@@ -508,7 +508,7 @@ print(list(bytes.fromhex("308cd9"))) <span>==&gt; [48, 140, 217]</span>
 print(bytes.fromhex("30 8c d9"))       <span>==&gt; b'0\x8c\xd9'</span>
 print(list(bytes.fromhex("30 8c d9"))) <span>==&gt; [48, 140, 217]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="MB">Tehnici comune de manipulare - Common Manipulation Techniques</h2>
@@ -581,7 +581,7 @@ print(data[::2]) <span>==&gt; b'Smtm'</span>
 <span># Inversarea unui obiect de tip "bytes"</span>
 print(data[::-1]) <span>==&gt; b'motpmiS'</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="MBC">Căutare și înlocuire - Searching and Replacing</h3>
@@ -761,7 +761,7 @@ date_modificate = re.sub(de_inlocuit, inlocuitor, date_binar)
 
 print(f"Modificat cu Regex: b'\x11\xcc\xdd"'{date_modificate}") 
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="MBD">Separare și Îmbinare - Splitting and Joining</h3>
@@ -959,7 +959,7 @@ reconstruit = (octet_superior &lt;&lt; 8) + octet_inferior
 print(reconstruit, "/", type(reconstruit)) <span>==&gt; 4660 / &lt;class 'int'&gt;</span>
 </code></pre>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1224,9 +1224,9 @@ Dimensiunea ultimului segment: 904 octeți
       </div>
     </div>
   </div>
-  <p class="go-to"><a href="#sus">Sus-Top</a></p>
+  <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
-  <script src="JS/treileaGreeting.js"></script>
+  
   <script src="JS/script.js"></script>
 
 </body>

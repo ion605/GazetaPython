@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="CSS/main-style.css">
+  <link rel="stylesheet" href="CSS/styles.css">
 
   <link rel="icon" type="image/png" href="images/logo-title.png">
   <title>Gazeta Python 4.1 Liste</title>
@@ -31,7 +31,7 @@
       <div class="titlu-1-0">
         <div class="grid-cell">
           <img src="images/literaS.svg" alt="S" class="logo">
-          <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Dark Mode</button>
+          <h1>4.0 Tipuri secvență - Sequence Types</h1> <button id="theme-toggle" type="button">Alb</button>
         </div>
       </div>
 
@@ -281,7 +281,7 @@ print(fructe)  <span>==> ['măr', 'pară', 'cireșă', 'gutuie']</span>
 fructe.sort()
 print(fructe)  <span>==> ['cireșă', 'gutuie', 'măr', 'pară']</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h2 id="LTB">Listele sunt mutabile - Lists are mutable</h2>
@@ -372,7 +372,7 @@ print(f"Id listă modificată: {(id(fructe))}")
           </dd>
         </dl>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="LTC">Listele sunt eterogene - Lists are heterogeneous</h2>
 
@@ -404,7 +404,7 @@ print(type(listă_heterogenă[5]))  <span>==> &lt;class 'dict'></span>
         <p>This characteristic provides significant flexibility in how data is organized and manipulated within Python
           programs, allowing for diverse data types to be grouped together in a single collection.</p>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="CL">Constructori de liste în Python - Python list constructors</h2>
 
@@ -428,7 +428,7 @@ print(type(listă_heterogenă[5]))  <span>==> &lt;class 'dict'></span>
             more performant for creating empty lists.</p>
         </div>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="CLA">Utilizarea parantezelor pătrate - Using square brackets []</h2>
 
@@ -463,7 +463,7 @@ inventar = [
 ]
 funcții = [print, len, all, range, type, enumerate, max, min, zip]
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="LA" class="bold">Conversia unui iterabil într-o listă [] - Converting an iterable to a list []</h2>
 
@@ -616,7 +616,7 @@ print(listă_din_set)     <span>==> [10, 20, 30]</span>
 list({"nume": "Elena", "vârstă": 40, "oraş": "Severin"}.items())
 <span>==> [('nume', 'Elena'), ('vârstă', 40), ('oraş', 'Severin')]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="AE">Accesarea elementelor - Accessing elements</h2>
 
@@ -659,7 +659,7 @@ list({"nume": "Elena", "vârstă": 40, "oraş": "Severin"}.items())
           <td>Extrage elemente, sărind peste ele conform valorii intervalului de pas.</td>
         </tr>
       </table>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h3 id="AEA">Accesarea elementelor individuale (index) - Accessing Individual Elements (index)</h3>
 
@@ -686,7 +686,7 @@ print(fructe[-1])  <span>==> smochină</span>
 <span># Accesați al doilea element</span>
 print(fructe[-3])  <span>==> pară</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h3 id="AEB">Accesarea mai multor elemente (slicing) - Accessing Multiple Elements (Slicing)</h3>
 
@@ -901,7 +901,7 @@ print(separator_pătrate(numere, slice(1, None, 2))) <span>==> [4, 16, 36, 64]</
           </ul>
         </dd>
       </dl>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h3 id="AEC">Iterarea prin elemente - Iterating Through Elements</h3>
 
@@ -1092,7 +1092,7 @@ print("Magazia este goală!")
 <span>==> Sa_scos: lemne</span>
 <span>==> Magazia este goală!</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="AED">Accesarea elementelor cu map() - Accessing Elements with map()</h3>
@@ -1164,7 +1164,7 @@ print(list(map(abs, lista3)))
 
 print(list(map(abs, lista3))) <span>==> [1, 3, 3.5]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h3 id="AEF">List Comprehension listei (pentru indici specifici)- List Comprehension (for specific indices)</h3>
 
@@ -1321,7 +1321,7 @@ print(type(numere_array))  <span>==> &lt;class 'numpy.ndarray'></span>
       <pre><code>înapoi_la_listă = numere_array.tolist()
 print(type(înapoi_la_listă))  <span>==> &lt;class 'list'></span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="AG">Adăugarea de elemente la liste- Adding elements to lists</h2>
 
@@ -1383,7 +1383,7 @@ print(type(înapoi_la_listă))  <span>==> &lt;class 'list'></span>
       <div class="grid-container">
 
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h3 id="AGA">Adaugă un element la sfârșitul listei - Adds an item to the end of the list</h3>
 
@@ -1462,7 +1462,7 @@ y = x.append(5)
 print(y)  <span>==> None</span>
 print(x)  <span>==> [1, 2, 3, 4, 5]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="AGB">Inserează un element la un index specificat - Inserts an item at a specified index</h3>
@@ -1519,7 +1519,7 @@ print(fructe)  <span>==> ["caisă'", 'măr', 'prună', 'pară', 'cireșă']</spa
 fructe.insert(100, "ceapă")
 print(fructe)  <span>==> ["caisă'", 'măr', 'prună', 'pară', 'cireșă', 'ceapă']</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="AGC">Adaugă toate elementele dintr-un iterabil (de exemplu, o altă listă) - Appends all items from an
@@ -1578,7 +1578,7 @@ fructe[len(fructe):] = ["portocală", "mango", "banană"]
 print(fructe)
 <span>==> ['măr', 'pară', 'piersică', 'portocală', 'mango', 'banană']</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h3 id="AGD">Combinarea listelor: operatorul + sau += - Combining Lists: + Operator or +=</h3>
 
@@ -1678,7 +1678,7 @@ print(lista2) <span>==> [1, 2, 3] Neschimbat, deoarece list1 indică acum un obi
           <td>Acceptă orice obiect iterabil (tuples, strings, sets).</td>
         </tr>
       </table>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="AGE">Performanță în timp ce listele cresc în Python - Performance While Growing Lists python</h3>
@@ -1809,7 +1809,7 @@ print(lista2) <span>==> [1, 2, 3] Neschimbat, deoarece list1 indică acum un obi
           </dl>
         </div>
       </div>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h2 id="RE">Ștergerea elementelor - Removing elements</h2>
 
@@ -1871,7 +1871,7 @@ print(lista2) <span>==> [1, 2, 3] Neschimbat, deoarece list1 indică acum un obi
           <td>Golirea completă a întregii liste.</td>
         </tr>
       </table>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h3 id="REA">Elimină prima apariție a unei valori specificate - Removes the first occurrence of a specified
         value</h3>
@@ -1900,7 +1900,7 @@ listă_mixtă[1:3] = []
 <span># ca efect practic ștergerea elementelor respective din lista originală.</span>
 print(listă_mixtă) <span>==> ['salut', 1]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="REB">Elimină și returnează elementul de la un index specificat - Removes and returns the item at a
@@ -1966,7 +1966,7 @@ except IndexError:
     print(f"Error: Index {index_țintă} este în afara intervalului 0 : {len(fructe)}")
 <span>==> Error: Index 5 este în afara intervalului 0 : 3</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="REC">Eliminarea elementelor repetate dintr-o listă - Removing Repeated Items From a List</h3>
@@ -2162,7 +2162,7 @@ rezultat = random.sample(list(dict.fromkeys(numere)), k=len(dict.fromkeys(numere
 
 print(rezultat) <span>==> [3, 5, 2, 4, 1, 9, 7]</span>
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
       <h3 id="RED">Șterge elementul la un index specificat - Removes the item at a specified index</h3>
@@ -2195,7 +2195,7 @@ print(numere2)  <span>==> [4, 7, 8]</span>
 del numere3
 print(numere3)  # Acest lucru va genera o eroare de tip NameError: name 'numere3' is not defined
 </code></pre>
-      <p class="go-to"><a href="#sus">Sus-Top</a></p>
+      <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
       <h3 id="REF">Elimină toate elementele din listă - Removes all elements from the list</h3>
 
@@ -2263,16 +2263,15 @@ print(pseudonim)  <span>==> [4, 5, 6] (Neafectat)</span>
       <div class="footer footer-link">
         <footer>
           &copy; <span id="current-year"></span> Gazeta Python.
-          <address><a href="https://gazetapython.wordpress.com/" target="_blank" rel="noopener">www.gazetapython.com</a>
-          </address>
+<address>www.gazetapython.com</address>
         </footer>
       </div>
     </div>
   </div>
-  <p class="go-to"><a href="#sus">Sus-Top</a></p>
+  <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
-  <script src="JS/treileaGreeting.js"></script>
+  
   <script src="JS/script.js"></script>
 
 </body>

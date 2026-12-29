@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <style>
+    /* Previne suprapunerea butonului plutitor Ko-fi peste textul din subsol */
+    body {
+      padding-bottom: 95px;
+    }
+
+    /* Mută butonul plutitor "Support me" în colțul din dreapta-jos */
+    .floatingchat-container-wrap,
+    .floatingchat-container-wrap-mobi {
+      left: auto !important;
+      right: 12px !important;
+      bottom: 12px !important;
+    }
+  </style>
+
+  <style>
+    ul li a {
+      color: #dc2626;
+    }
+
+    ul li a:hover {
+      color: #991b1b !important;
+      /* Slightly darker red on hover */
+      text-decoration: underline;
+    }
+  </style>
+
+  <style>
+    #footer {
+      width: fit-content;
+      grid-column: 1 / -1;
+      grid-row: -1 / -2;
+    }
+  </style>
+
+  <link rel="icon" href="images/rectangleNP.svg" type="image/svg+xml" sizes="any">
+
+  <title>NumPy Capitolul II: Cuprins - Gazeta Python</title>
+</head>
+
+<body class="dark-mode">
+  <div class="header-menu">
+    <div class="navigare">
+      <nav>
+        <ul>
+          <li><img src="images/logo-menu-np.svg" width="80" height="35" alt="Gazeta Numpy">
+          </li>
+
+          <li><button id="theme-toggle" type="button"
+          style="margin: 0.45em; padding: 0.45em 0.75em; text-transform: uppercase; letter-spacing: 0.1em;">Alb</button></li>
+          <li><a href="index.html" target="_blank" rel="noopener">Cuprins General</a></li>
+          <li><a href="donare.html" target="_blank" rel="noopener">Susține</a></li>
+          <li><a href="numpy-index-en.html" target="_blank" rel="noopener"
+              title="Switch to English">EN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+
+  <main class="chapter-container">
+    <h1>Capitolul II: NumPy — Python numeric</h1>
+
+    <div class="note-box">
+      <p>Explorează elementele fundamentale ale calculului numeric de înaltă performanță în Python — de la crearea
+        tablourilor (arrays) și inspectarea memoriei brute până la broadcasting, statistică și algebră liniară.</p>
+    </div>
+
+    <h2>Cuprins</h2>
+    <ul>
+      <li><a class="link-active" href="numpy-array-uri-ro.html" target="_blank" rel="noopener">Crearea array-urilor și
+          noțiuni de bază</a> — ndarray, zeros, ones, arange, linspace și inițializare aleatorie</li>
+      <li><a href="numpy-atribute-ro.html" target="_blank" rel="noopener">Tipuri de date și atributele array-urilor</a>
+        — dtype, shape, ndim, size, itemsize și .astype()</li>
+      <li><a href="numpy-indexing-ro.html" target="_blank" rel="noopener">Indexare, feliere (slicing) și iterare
+          liniară</a> — feliere 2D, măști booleene, indexare avansată (fancy indexing) și ndarray.flat</li>
+      <li><a href="numpy-memory-ro.html" target="_blank" rel="noopener">Organizarea memoriei, vizualizări (views) vs.
+          copii și frombuffer</a> — vizualizări zero-copy, arr.data (memoryview) și reinterpretarea bytes-ilor</li>
+      <li><a href="numpy-reshaping-ro.html" target="_blank" rel="noopener">Redimensionarea, aplatizarea și stivuirea
+          array-urilor</a> — .reshape(), .ravel() vs.  .flatten(), .T, vstack și hstack</li>
+      <li><a href="Concatenarea și divizarea array-urilor-ro.html" target="_blank"  rel="noopener">Concatenarea și divizarea array-urilor</a> — np.concatenate(), np.stack(), np.vstack(), np.column_stack(), np.dstack(), np.split(), np.array_split(), np.vsplit(), np.hsplit() şi np.dsplit()</li>
+      <li><a href="rng.spawn(n)-ro.html" target="_blank" rel="noopener">rng.spawn(n)</a> — concurrent.futures,
+        rng.normal, rng.binomial, rng.choice, rng.uniform, rng.poisson, rng.exponential, Generator Distributions</li>
+    </ul>
+
+
+    <div class="chapter-nav">
+      <div class="go-to"><a href="numpy-array-uri-ro.html" target="_blank" rel="noopener">Înainte</a></div>
+    </div>
+
+    <footer id="footer">
+      &copy; <span id="current-year"></span> Gazeta Python.
+      <address>www.gazetapython.com</address>
+      <div class="visitor-counter">
+        Vizite: <span id="visitor-count">1</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      let visits = localStorage.getItem("gazeta_python_visits");
+      visits = visits ? parseInt(visits, 10) + 1 : 1;
+      localStorage.setItem("gazeta_python_visits", visits);
+      document.getElementById("visitor-count").textContent = visits;
+    })();
+  </script>
+
+  <!-- Official Ko-fi Floating Overlay Widget -->
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('ion78cuta', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Support me',
+      'floating-chat.donateButton.background-color': '#5cb85c',
+      'floating-chat.donateButton.text-color': '#fff'
+    });
+  </script>
+
+
+  <script src="JS/script.js"></script>
+</body>
+
+
+</html>

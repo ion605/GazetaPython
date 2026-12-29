@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="CSS/main-style.css">
+    <link rel="stylesheet" href="CSS/styles.css">
     <link rel="icon" type="image/png" href="images/logo-title.png">
     <title>Gazeta Python 4.2 Tuplu</title>
 </head>
@@ -139,7 +139,7 @@
                     </dl>
                 </div>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="DU">Definirea tuplurilor - Defining Tuples</h2>
@@ -237,7 +237,7 @@ except:
     print("TypeError: nu există suficiente argumente pentru șirul de formatare")
 <span>==> print("TypeError: nu există suficiente argumente pentru șirul de formatare")</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -400,7 +400,7 @@ nume, (anul, departament), statut = tuplu_imbricat
 
 print(f"Departamentul: {departament}") <span>==> Departamentul: Angajare</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="ZT">Combinarea tuplurilor - Zipping Tuples</h2>
@@ -422,7 +422,7 @@ numele_vârstă = tuple(combinat)
 print(numele_vârstă)
 <span>==> (('Busuioc', 'Cristina', 78), ('Matei', 'Andrei', 55), ('Murg', 'Mihai', 76), ('Petruțiu', 'Vasile', 66))</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="IS">Indexarea și felierea unui tuplu - Indexing and Slicing a Tuple</h2>
@@ -803,7 +803,7 @@ print(numere[-3:]) <span>==> (70, 80, 90)</span>
 <span># Inversează întregul tuplu folosind un pas negativ</span>
 print(numere[::-1]) <span>==> (90, 80, 70, 60, 50, 40)</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="TS">Schimbarea elementelor unui tuplu - Tuple Element Swapping</h2>
@@ -869,7 +869,7 @@ print(y)  <span>==> 7.5</span>
 x = x - y 
 print(x)  <span>==> 10.0</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="RV">Returnare a mai mult de o valoare (funcție) - Returning more than one value (function)</h2>
@@ -905,7 +905,7 @@ extremele = găsește_extremele([3, 4, 2, 6, 7, 1, 9])
 print(extremele)  <span>==> (1, 9)</span>
 print(type(extremele)) <span>==> &lt;class 'tuple'></span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="AT">Tupluri în argumentele funcțiilor - Tuples in function arguments</h2>
@@ -963,7 +963,7 @@ lista_sporturi("cititul", "tenisul", "gimnastica")
 print(înmulțește(2, 3, 4, 5))  <span>==> Produsul: 120</span>
 </code></pre>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="CT">Copii ale unui tuplu - Copies of a Tuple</h2>
@@ -1093,7 +1093,7 @@ print(persoană_info)
                     the deep-copied tuple contains mutable objects, Python creates a copy of these objects so that
                     mutations to them in the copy won't affect the original data.</p>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="TC">Concatenarea tuplurilor - Concatenating Tuples</h2>
@@ -1182,7 +1182,7 @@ un_element = 7
 rezultat = tuplu + tuple(listă) + (un_element,)
 print(rezultat) <span>==> (1, 2, 3, 4, 5, 6, 7)</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="RE">Repetarea elementelor unui tuplu - Repeating the elements of a Tuple</h2>
@@ -1253,7 +1253,7 @@ rezultat = tuple(chain.from_iterable(repeat(num, n) for num in original))
 
 print(rezultat) <span>==> (1, 1, 1, 2, 2, 2, 3, 3, 3)</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="RT">Inversarea unui tuplu - Reversing a Tuple</h2>
@@ -1375,7 +1375,7 @@ listă_imbricată = [(1, (2, "trei")), (("patru", 5), (6, (7, 8)))]
 rezultat = invers_imbricat(listă_imbricată)
 print(rezultat) <span>==> [(('trei', 2), 1), (((8, 7), 6), (5, 'patru'))]</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="ST">Sortarea unui tuplu - Sorting a Tuple</h2>
@@ -1436,7 +1436,7 @@ sortat_rapid = sorted(fructe_cantități, key=itemgetter(1))
 print(sortat_rapid)
 <span>==> [(3, 'gutui'), (1, 'mere'), (2, 'pere')]</span> 
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="LV">Parcurgerea fiecărei valori dintr-un tuplu - Looping over each value in a tuple</h2>
@@ -1553,7 +1553,7 @@ print(tuple(int(număr) for număr in șir_numere))
 <span>==> (4, 8, 5, 1, 7)</span>
 </code></pre>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
 
@@ -1631,7 +1631,7 @@ print(îndeplinește_condiția) <span>False (deoarece 5 nu este mai mic decât 4
                     Attempting (1, 2) &lt; ("apple", 2) throws a TypeError. Strict Type Safety: A tuple is never equal
                     to a list, even if they hold identical elements. (1, 2) == [1, 2] will always evaluate to False</p>
             </div>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="FI">Găsește și numără elementele dintr-un tuplu - Find and count items in a Tuple</h2>
@@ -1788,7 +1788,7 @@ print(fructe.count("prună"))   <span>==> 1</span>
 fructe = ("gutuie", "cireașă", "prună", "măr", "cireașă", "măr")
 print(fructe.index("măr")) <span>==> 3</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="DB">Diferența dintre tupluri și liste în Python - Difference Between Tuples and Lists in Python</h2>
@@ -1911,7 +1911,7 @@ print(f"Timp de căutare în listă: {căutare_în_listă:.4f} secunde")
 print(f"Timp de căutare în tuplu: {căutare_în_tuplu:.4f} secunde")
 <span>==> Timpul de căutare în tuplu: 0.3544 secunde</span>
 </code></pre>
-            <p class="go-to"><a href="#sus">Sus-Top</a></p>
+            <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
 
             <h2 id="DW">Decizia de a utiliza tupluri - Deciding Whether to Use Tuples</h2>
@@ -1938,9 +1938,9 @@ print(f"Timp de căutare în tuplu: {căutare_în_tuplu:.4f} secunde")
             </div>
         </div>
     </div>
-    <p class="go-to"><a href="#sus">Sus-Top</a></p>
+    <div class="go-to"><a href="#sus">Sus-Top</a></div>
 
-    <script src="JS/treileaGreeting.js"></script>
+    
     <script src="JS/script.js"></script>
 
 </body>
